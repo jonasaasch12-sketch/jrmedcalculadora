@@ -424,6 +424,87 @@ registrarMedicamentos({
             fonteRevisao: "Folha de Parada Cardiorrespiratória — Connect Ped (dose), enviada pelo Dr. Jonas, 11/2026. Bula do gluconato de cálcio injetável (FDA, via Drugs.com) e protocolo de cálcio EV do Birmingham Women's and Children's NHS (2023)."
         }
     },
+    "adrenalina_rn_iv": {
+        cat: "cat-pals", sub: "👶 Reanimação Neonatal (Sala de Parto)",
+        kw: "adrenalina epinefrina reanimacao neonatal sala de parto recem nascido rn bradicardia veia umbilical cateter umbilical parada",
+        nome: "Adrenalina Intravascular: Reanimação Neonatal", apres: "Ampola 1 mg/mL diluída em SF (0,1 mg/mL)",
+        info: "<strong>Posologia (SBP 2026):</strong> 0,02 mg/kg (0,2 mL/kg da diluída a 0,1 mg/mL), na veia umbilical, rápido + flush de 3 mL de SF. Repetir a cada 3 a 5 min.", badge: "RN ≥34 semanas", recLabel: "Texto para copiar:",
+        calc: (p) => {
+            /* PRN-SBP 2026 (Quadro 8 / Anexo 7): 1 mL de adrenalina 1 mg/mL + 9 mL de SF = 0,1 mg/mL; dose 0,02 mg/kg = 0,2 mL/kg, seringa de 1 mL */
+            let ml = Math.round(p * 0.2 * 100) / 100, t = String(ml).replace('.', ','), mg = String(Math.round(p * 0.02 * 1000) / 1000).replace('.', ',');
+            return { v: ml + " mL", r: `VIA ENDOVENOSA (VEIA UMBILICAL) - REANIMAÇÃO NEONATAL\n\n Diluir 1 mL de adrenalina 1 mg/mL em 9 mL de SF 0,9% (0,1 mg/mL).\n Aspirar ${t} mL (${mg} mg = 0,02 mg/kg) em seringa de 1 mL e infundir rápido na veia umbilical, seguido de flush de 3 mL de SF.\n Repetir a cada 3 a 5 minutos se a FC continuar < 60 bpm.` };
+        },
+        detalhes: {
+            indicacao: "FC < 60 bpm apesar de VPP por cânula traqueal com O₂ a 100% e massagem cardíaca adequada por pelo menos 60 segundos.",
+            dose: "0,02 mg/kg (0,2 mL/kg da diluída) na veia umbilical, a cada 3 a 5 min (SBP 2026).",
+            atencao: "Sempre diluída em SF, por qualquer via. Doses acima de 0,1 mg/kg não devem ser usadas no período neonatal. Intraóssea só se o cateter umbilical não for possível."
+        },
+        ficha: {
+            apresentacoes: "Ampola 1 mg/mL. Na sala de parto: 1 mL da ampola + 9 mL de SF 0,9% = 0,1 mg/mL.",
+            indicacoes: "Reanimação do RN ≥34 semanas: FC < 60 bpm apesar de VPP por cânula traqueal com O₂ a 100% e massagem cardíaca coordenada (3:1) por no mínimo 60 segundos.",
+            dose: "0,02 mg/kg = 0,2 mL/kg da solução diluída (faixa da diretriz: 0,01 a 0,03 mg/kg).\n1 kg: 0,2 mL · 2 kg: 0,4 mL · 3 kg: 0,6 mL · 4 kg: 0,8 mL.",
+            doseMaxima: "Não usar doses acima de 0,1 mg/kg por qualquer via no período neonatal (hipertensão grave, piora miocárdica e neurológica).",
+            via: "Intravascular: veia umbilical (eleição). Intraóssea só quando o cateterismo umbilical não for possível.",
+            intervalo: "A cada 3 a 5 minutos, se necessário.",
+            diluicao: "1 mL da ampola de 1 mg/mL em 9 mL de SF 0,9%. Seringa de 1 mL para a dose.",
+            infusao: "Rápida, seguida de flush de 3 mL de SF.",
+            alertasPediatricos: "Sem resposta: conferir VPP e massagem, repetir a adrenalina a cada 3 a 5 min e considerar o expansor de volume. Bicarbonato e naloxona não são recomendados na sala de parto.",
+            conservacao: "Diluída: preparar antes do uso, ou para o plantão (12 a 24 h), ou pela farmácia em ambiente estéril (cerca de 10 dias a 25 °C). Proteger da luz; descartar se rosada ou marrom; rotular concentração, dia e hora.",
+            fonteRevisao: "SBP — Programa Brasileiro de Reanimação Neonatal. Reanimação do recém-nascido ≥34 semanas em sala de parto: Diretrizes 2026 (Quadro 8 e Anexo 7)."
+        }
+    },
+    "adrenalina_rn_tot": {
+        cat: "cat-pals", sub: "👶 Reanimação Neonatal (Sala de Parto)",
+        kw: "adrenalina epinefrina endotraqueal canula traqueal tubo reanimacao neonatal sala de parto recem nascido rn",
+        nome: "Adrenalina Endotraqueal: Reanimação Neonatal (dose única)", apres: "Ampola 1 mg/mL diluída em SF (0,1 mg/mL)",
+        info: "<strong>Posologia (SBP 2026):</strong> 0,1 mg/kg (1 mL/kg da diluída a 0,1 mg/mL) dentro da cânula traqueal. Uso único, enquanto se faz o cateter umbilical.", badge: "Uso único", recLabel: "Texto para copiar:",
+        calc: (p) => {
+            /* PRN-SBP 2026: via traqueal 0,1 mg/kg = 1,0 mL/kg da diluída (0,1 mg/mL), seringa de 5 mL, dose única; sem flush */
+            let ml = Math.round(p * 1.0 * 10) / 10, t = String(ml).replace('.', ','), mg = String(Math.round(p * 0.1 * 100) / 100).replace('.', ',');
+            return { v: ml + " mL", r: `VIA ENDOTRAQUEAL (CÂNULA TRAQUEAL) - REANIMAÇÃO NEONATAL\n\n Diluir 1 mL de adrenalina 1 mg/mL em 9 mL de SF 0,9% (0,1 mg/mL).\n Aspirar ${t} mL (${mg} mg = 0,1 mg/kg) em seringa de 5 mL e infundir no interior da cânula traqueal (não no conector). Ventilar em seguida.\n DOSE ÚNICA, enquanto o cateter venoso umbilical é obtido. Não fazer flush de SF.` };
+        },
+        detalhes: {
+            indicacao: "Só enquanto o cateterismo venoso umbilical está sendo feito.",
+            dose: "0,1 mg/kg (1 mL/kg da diluída), uma única vez (SBP 2026).",
+            atencao: "Absorção lenta e imprevisível: não pode atrasar o acesso vascular. Não repetir por esta via."
+        },
+        ficha: {
+            apresentacoes: "Ampola 1 mg/mL. Na sala de parto: 1 mL da ampola + 9 mL de SF 0,9% = 0,1 mg/mL.",
+            indicacoes: "Reanimação do RN ≥34 semanas com indicação de adrenalina enquanto o cateter venoso umbilical ainda não está pronto.",
+            dose: "0,1 mg/kg = 1,0 mL/kg da solução diluída (faixa da diretriz: 0,05 a 0,10 mg/kg).\n1 kg: 1,0 mL · 2 kg: 2,0 mL · 3 kg: 3,0 mL · 4 kg: 4,0 mL.",
+            doseMaxima: "Uso único. Não usar doses acima de 0,1 mg/kg no período neonatal.",
+            via: "Endotraqueal: diretamente dentro da cânula traqueal.",
+            diluicao: "1 mL da ampola de 1 mg/mL em 9 mL de SF 0,9%. Seringa de 5 mL.",
+            infusao: "Infundir no interior da cânula e ventilar. É contraindicado fazer flush com salina.",
+            alertasPediatricos: "A via traqueal só serve para a adrenalina. Eficácia questionável: as doses seguintes são pela veia umbilical.",
+            fonteRevisao: "SBP — Programa Brasileiro de Reanimação Neonatal. Reanimação do recém-nascido ≥34 semanas em sala de parto: Diretrizes 2026 (seção 10.2, Quadro 8 e Anexo 7)."
+        }
+    },
+    "sf_expansao_rn": {
+        cat: "cat-pals", sub: "👶 Reanimação Neonatal (Sala de Parto)",
+        kw: "expansor de volume soro fisiologico sf expansao hipovolemia reanimacao neonatal sala de parto recem nascido rn choque",
+        nome: "Expansor de Volume (SF 0,9%): Reanimação Neonatal", apres: "SF 0,9%",
+        info: "<strong>Posologia (SBP 2026):</strong> 10 mL/kg na veia umbilical, lentamente, em 5 a 10 min. Pode repetir 10 mL/kg 1 vez, após corrigir a técnica.", badge: "10 mL/kg", recLabel: "Texto para copiar:",
+        calc: (p) => {
+            /* PRN-SBP 2026: SF 0,9% 10 mL/kg em 5-10 min; dose adicional de 10 mL/kg se sem resposta após corrigir VPP, massagem, acesso e adrenalina */
+            let ml = Math.round(p * 10);
+            return { v: ml + " mL", r: `VIA ENDOVENOSA (VEIA UMBILICAL) - REANIMAÇÃO NEONATAL\n\n SF 0,9% ${ml} mL (10 mL/kg), na veia umbilical, lentamente, em 5 a 10 minutos (2 seringas de 20 mL).\n Sem resposta: conferir cânula, O2 a 100%, VPP, massagem, acesso e dose da adrenalina; depois, pode repetir ${ml} mL.` };
+        },
+        detalhes: {
+            indicacao: "Suspeita de hipovolemia: perda de sangue ou sinais de choque (palidez, má perfusão, pulsos débeis) sem resposta às outras medidas.",
+            dose: "10 mL/kg em 5 a 10 min; pode repetir 1 vez (SBP 2026).",
+            atencao: "Cautela sem choque ou sem perda aguda de sangue: volume no RN com lesão miocárdica da asfixia pode piorar. Suspeita de anemia fetal grave: concentrado de hemácias O negativo."
+        },
+        ficha: {
+            apresentacoes: "Soro fisiológico (NaCl 0,9%).",
+            indicacoes: "RN ≥34 semanas na reanimação avançada com suspeita de hipovolemia: sem aumento da FC com as outras medidas e/ou perda de sangue (descolamento de placenta, laceração placentária, prolapso ou nó de cordão, sangramento pelo cordão) ou sinais de choque.",
+            dose: "10 mL/kg. Sem resposta, após corrigir todos os fatores: dose adicional de 10 mL/kg.\n1 kg: 10 mL · 2 kg: 20 mL · 3 kg: 30 mL · 4 kg: 40 mL.",
+            via: "Veia umbilical (intraóssea se o cateter umbilical não for possível).",
+            infusao: "Lentamente, em 5 a 10 minutos.",
+            alertasPediatricos: "Albumina não tem vantagem sobre o SF. Ringer lactato em geral não está disponível na sala de parto. Lembrar de pneumotórax e tamponamento cardíaco se o RN não melhora.",
+            fonteRevisao: "SBP — Programa Brasileiro de Reanimação Neonatal. Reanimação do recém-nascido ≥34 semanas em sala de parto: Diretrizes 2026 (seção 10.3 e Anexo 7)."
+        }
+    },
     "flumazenil_pals": {
         cat: "cat-pals", sub: "🚨 Parada / Arritmias (PALS)",
         kw: "flumazenil lanexat antidoto benzodiazepinico midazolam diazepam reversao pals", nome: "Flumazenil", apres: "Ampola 0,1 mg / mL",
