@@ -131,6 +131,10 @@ condutas/exantematicas.js  categoria "Doenças exantemáticas": guia de identifi
                            (img/exantemas/). Só foto com licença livre e crédito: DermNet (CC BY-NC-ND 4.0, `fonte: "dermnet"`:
                            arquivo original, sem corte, com marca d'água, crédito "Image sourced from DermNet" + link) ou Wikimedia/CDC
 condutas/pele_bacteriana.js infecções de pele (SBP 2022): acrescenta fotos DermNet de img/pele/ no mesmo FOTOS_EXANTEMA (chaves pele_*)
+condutas/reanimacao_neonatal.js  "Reanimação Neonatal (≥34 semanas)" (categoria Neonatologia): Diretrizes PRN-SBP 2026; avaliação ao nascer clicável, SpO₂ alvo,
+                           9 passos (destino, estímulo/cordão, passos iniciais, FC, VPP, cânula com tabela de tamanho/marca, massagem 3:1, adrenalina, volume).
+                           Cards adrenalina_rn_iv, adrenalina_rn_tot e sf_expansao_rn (medicamentos/pals.js, PALS → Reanimação Neonatal) valem em todas as versões;
+                           a conduta só no teste (REANIMACAO_NEONATAL_LIBERADA = false em medicamentos/menu.js) até o Dr. Jonas conferir
 condutas/<doenca>.js       uma doença por arquivo: registrarConduta({...}); as medicações
                            são ids de cards (farmaciaJR), a dose nunca é repetida na conduta
 ```

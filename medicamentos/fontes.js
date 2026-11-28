@@ -29,6 +29,7 @@ const REF = {
     cad_sc: "Instituto Fernandes Figueira (IFF/Fiocruz) — Cetoacidose diabética na infância: fase de transição; HC-UFTM / Ebserh — PRT.HC-UFTM-UCA.004 (2026); ISPAD 2022, seção 6.6.",
     crise_wb: "Whitebook (Afya) — Crise Convulsiva em Pediatria (Prescrição Hospitalar), atualizado em 29/04/2025.",
     bula: "Bula do medicamento (texto aprovado pela ANVISA).",
+    prn_2026: "SBP — Programa Brasileiro de Reanimação Neonatal. Almeida MFB, Guinsburg R et al. Reanimação do recém-nascido ≥34 semanas em sala de parto: Diretrizes 2026 da Sociedade Brasileira de Pediatria. Rio de Janeiro: SBP, 2026. doi:10.25060/PRN-SBP-2026-1.",
     folha_pcr: "Folha de Parada Cardiorrespiratória — Connect Ped (Curso de Medicina Pediátrica de Emergência), enviada pelo Dr. Jonas em 11/2026."
 };
 
@@ -78,6 +79,9 @@ const FONTES_CARDS = {
 
     // Ajustados às fontes escolhidas pelo Dr. Jonas (10/2026)
     torante: REF.bula + " Torante® xarope 15 mg/mL: 2-5 anos 2 mL, 6-12 anos 4 mL, acima de 12 anos 6 mL, 3x/dia (folheto Memento Clínica Médica, Momenta Farma, 06/2026, enviado pelo Dr. Jonas em 11/2026).",
+    adrenalina_rn_iv: REF.prn_2026 + " Adrenalina intravascular 0,02 mg/kg (0,2 mL/kg da diluída a 0,1 mg/mL), a cada 3 a 5 min.",
+    adrenalina_rn_tot: REF.prn_2026 + " Adrenalina endotraqueal 0,1 mg/kg (1 mL/kg da diluída), uso único.",
+    sf_expansao_rn: REF.prn_2026 + " SF 0,9% 10 mL/kg em 5 a 10 min.",
     acetilcisteina_xpe: REF.bula + " Aires® xarope 20 mg/mL: 2 a 4 anos 100 mg (5 mL) 2-3x/dia; acima de 4 anos 100 mg 3-4x/dia; fibrose cística 200 mg de 8/8h (folheto Memento Clínica Médica, Momenta Farma, 06/2026, enviado pelo Dr. Jonas em 11/2026).",
     cefdinir: REF.bula + " Tercen®/Terza® 250 mg/5 mL: 14 mg/kg/dia (7 mg/kg de 12/12h ou 14 mg/kg 1x/dia), máx. 600 mg/dia, a partir de 6 meses (folheto Memento Clínica Médica, Momenta Farma, 06/2026, enviado pelo Dr. Jonas em 11/2026).",
     pantoprazol: REF.bula + " Pantoprazol acima de 5 anos: 15 a 40 kg 20 mg; ≥ 40 kg 40 mg, 1x/dia por até 8 semanas (folheto Memento Clínica Médica, Momenta Farma, 06/2026, enviado pelo Dr. Jonas em 11/2026).",

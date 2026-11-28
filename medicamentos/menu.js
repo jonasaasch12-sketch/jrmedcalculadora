@@ -1,6 +1,8 @@
 // Conduta "Ventilação mecânica" (simulador de ventilador): só no teste até o Dr. Jonas conferir com a fisioterapia.
 // Trocar para true quando ele liberar (vale para o atalho na RSI e para a conduta em condutas/ventilacao.js).
 const VENTILACAO_LIBERADA = false;
+// Conduta "Reanimação neonatal" (condutas/reanimacao_neonatal.js): só no teste até o Dr. Jonas conferir. Os 3 cards da sala de parto valem em todas as versões.
+const REANIMACAO_NEONATAL_LIBERADA = false;
 
 // =====================================================
 // MENU: categorias → seções → remédios (ids dos cards), na ordem em que aparecem.
@@ -96,7 +98,8 @@ const categorias = [
         patologias: [
             { nome: "Parada e Arritmias", remedios: ["atropina", "adenosina_pals", "amiodarona_pals", "epinefrina_pals", "flumazenil_pals", "glicose_pals", "gluconato_calcio_pals", "lidocaina_pals", "magnesio_pals", "milrinone_pals", "naloxona_pals", "procainamida_pals", "bicarbonato_pals"] },
             { nome: "Sepse e Choque Séptico", conduta: "sepse", condutaNome: "Sepse e choque séptico", remedios: ["sepse_expansao", "cef_sepse", "adrenalina_sepse", "nora_sepse", "hidrocortisona_sepse"] },
-            { nome: "Sepse Neonatal: Antibióticos", conduta: "sepse", condutaNome: "Sepse e choque séptico", remedios: ["amp_neo_sepse", "genta_neo_sepse", "cefotax_neo_sepse", "aciclovir_sepse"] }
+            { nome: "Sepse Neonatal: Antibióticos", conduta: "sepse", condutaNome: "Sepse e choque séptico", remedios: ["amp_neo_sepse", "genta_neo_sepse", "cefotax_neo_sepse", "aciclovir_sepse"] },
+            { nome: "Reanimação Neonatal (Sala de Parto)", ...(REANIMACAO_NEONATAL_LIBERADA || (typeof MODO_TESTE !== 'undefined' && MODO_TESTE) ? { conduta: "reanimacao_neonatal", condutaNome: "Reanimação neonatal" } : {}), remedios: ["adrenalina_rn_iv", "adrenalina_rn_tot", "sf_expansao_rn"] }
         ]
     },
     { 
