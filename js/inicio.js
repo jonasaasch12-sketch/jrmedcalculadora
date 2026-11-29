@@ -36,8 +36,7 @@ function inQuad(nome, cor, grande) { return `<div class="in-q${grande ? " grande
 const INICIO_PEDIATRIA = [
     { d: "prescricao", ic: "pilula", cor: "var(--in-ped)", t: "Prescrição", s: "Remédios por sistema e por doença" },
     { d: "condutas", ic: "livro", cor: "var(--in-cond)", t: "Condutas", s: "Passo a passo, escores e critérios" },
-    { d: "emergencia", ic: "pulso", cor: "var(--in-emer)", t: "Emergência", s: "PALS, sequência rápida de intubação" },
-    { d: "exame", ic: "prancheta", cor: "var(--in-exa)", t: "Exame físico e orientações", s: "Modelos e sinais de alarme" },
+    /* "Emergência" e "Exame físico e orientações" saíram da tela inicial (pedido do Dr. Jonas, 11/2026): continuam na Prescrição */
     { d: "atalhos", ic: "raio", cor: "var(--in-ata)", t: "Atalhos", s: "Janela por cima do prontuário · Ctrl+V", so: "atalhos" }
 ];
 const INICIO_ADULTO = [
@@ -251,11 +250,31 @@ function irDoInicio(destino, busca) {
     else window.scrollTo(0, 0);
 }
 
+// Páginas abertas pela tela inicial (Procedimentos, Calculadoras, Sala vermelha, Calendário vacinal): procModoPagina()
+// grava um passo {modo: "pagina"} no histórico, para o "voltar" do celular/tablet voltar à tela inicial em vez de sair do app.
+// O botão "🏠 Início" da página usa voltarDaPagina(), que desfaz esse passo.
+function voltarDaPagina() {
+    try { if (history.state && history.state.modo === "pagina") { history.back(); return; } } catch (e) { }
+    montarInicio();
+    window.scrollTo(0, 0);
+}
+
 // Botão "voltar" do navegador/celular: volta para a tela inicial quando ela foi o passo anterior.
 window.addEventListener("popstate", (ev) => {
     if (!inicioAtivo()) return;
     if (ev.state && ev.state.modo === "inicio") mostrarInicio(true);
     else if (document.getElementById("tela-inicio").style.display === "flex") mostrarAppDoInicio();
+});
+
+// Logotipo e nome "JR MED" clicáveis = voltar à tela inicial, como em um site (pedido do Dr. Jonas, 11/2026).
+// Vale na tarja da Prescrição/Condutas e nas páginas abertas pela tela inicial (Calendário vacinal, Procedimentos...).
+document.addEventListener("click", (ev) => {
+    if (!inicioAtivo() || !ev.target.closest) return;
+    if (!ev.target.closest(".header-banner .header-left, #tela-inicio .in-b-l, #tela-inicio .in-logo-cel, #tela-inicio .in-marca")) return;
+    let tela = document.getElementById("tela-inicio");
+    if (tela && tela.style.display === "flex") {
+        if (typeof voltarDaPagina === "function") voltarDaPagina(); else { montarInicio(); window.scrollTo(0, 0); }
+    } else mostrarInicio();
 });
 
 // Botões para voltar ao início: "‹ Início" no cabeçalho (computador), aba na barra do celular e item no Menu.

@@ -49,12 +49,12 @@ registrarMedicamentos({
             let id = parseFloat(i);
             /* MS 2023 (Manejo do paciente com diarreia): < 1 ano 50-100 mL | 1 a 10 anos 100-200 mL | > 10 anos o volume tolerado. */
             let v = id < 1 ? "50 a 100 mL" : id <= 10 ? "100 a 200 mL" : "O VOLUME TOLERADO"; 
-            return { v: v, r: `${recHead}1) SAIS DE REIDRATAÇÃO ORAL (OMS) ------------ 05 SACHÊS\nDILUIR 1 SACHÊ EM 1L DE ÁGUA. OFERECER ${v} APÓS CADA EVACUAÇÃO LÍQUIDA.` }; 
+            return { v: v, r: `${recHead}1) SAIS DE REIDRATAÇÃO ORAL (OMS) ------------ 05 SACHÊS\nDILUIR 1 SACHÊ EM 1L DE ÁGUA. OFERECER ${v.toUpperCase()} DE 2 EM 2 HORAS OU APÓS CADA EVACUAÇÃO LÍQUIDA E/OU EPISÓDIO EMÉTICO.\nCONSERVAR NA GELADEIRA POR NO MÁXIMO 24 HORAS.` }; 
         },
         detalhes: {
             indicacao: "Diarreia: prevenir e tratar desidratação (Planos A e B).",
-            dose: "<2 anos: 50-100 mL | ≥2 anos: 100-200 mL após cada evacuação líquida.",
-            atencao: "Não acrescentar açúcar. Precisa da idade para calcular."
+            dose: "<1 ano: 50-100 mL | 1 a 10 anos: 100-200 mL | >10 anos: volume tolerado, de 2/2 h ou após cada evacuação líquida e/ou vômito.",
+            atencao: "Não acrescentar açúcar. Conservar na geladeira por no máximo 24 h. Precisa da idade para calcular."
         }
     },
     "tgi_zinco": {

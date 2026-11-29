@@ -50,11 +50,11 @@ registrarMedicamentos({
             if (i === "") return { v: "—", r: "Insira a idade acima." };
             let id = parseFloat(i);
             let t = "10 ML"; if(id<2) t="2 ML"; else if(id<5) t="2,5 ML"; else if(id<10) t="5 ML";
-            return { v: t.replace("ML", "mL"), r: `${recHead}1) DESLORATADINA XAROPE 0,5 MG/ML ---------- 1 FR\nDAR ${t} VIA ORAL UMA VEZ AO DIA.` };
+            return { v: t.replace("ML", "mL"), r: `${recHead}1) DESLORATADINA XAROPE 0,5 MG/ML ---------- 1 FR\nDAR ${t} VIA ORAL UMA VEZ AO DIA, POR 5 DIAS.` };
         },
         detalhes: {
             indicacao: "Rinite alérgica e urticária.",
-            dose: "6m-2a: 2 mL | 2-5a: 2,5 mL | 5-10a: 5 mL | >10a: 10 mL. 1x ao dia.",
+            dose: "6m-2a: 2 mL | 2-5a: 2,5 mL | 5-10a: 5 mL | >10a: 10 mL. 1x ao dia, por 5 dias.",
             atencao: "Liberado a partir de 6 meses. Pouca sonolência. Precisa da idade para calcular."
         }
     },
