@@ -1,8 +1,8 @@
-// Conduta "Ventilação mecânica" (simulador de ventilador): só no teste até o Dr. Jonas conferir com a fisioterapia.
+// Conduta "Ventilação mecânica" (simulador de ventilador): liberada para todos em 11/2026 (pedido do Dr. Jonas).
 // Trocar para true quando ele liberar (vale para o atalho na RSI e para a conduta em condutas/ventilacao.js).
-const VENTILACAO_LIBERADA = false;
-// Conduta "Reanimação neonatal" (condutas/reanimacao_neonatal.js): só no teste até o Dr. Jonas conferir. Os 3 cards da sala de parto valem em todas as versões.
-const REANIMACAO_NEONATAL_LIBERADA = false;
+const VENTILACAO_LIBERADA = true;
+// Conduta "Reanimação neonatal" (condutas/reanimacao_neonatal.js): liberada para todos em 11/2026.
+const REANIMACAO_NEONATAL_LIBERADA = true;
 
 // =====================================================
 // MENU: categorias → seções → remédios (ids dos cards), na ordem em que aparecem.

@@ -8,7 +8,7 @@
 // Página própria como a de Procedimentos (procModoPagina). Só no teste até o Dr. Jonas conferir (CALCULADORAS_LIBERADO).
 // Carregado depois de js/procedimentos.js.
 // =====================================================
-const CALCULADORAS_LIBERADO = false;
+const CALCULADORAS_LIBERADO = true;
 
 function calculadorasAtivo() {
     return CALCULADORAS_LIBERADO || (typeof MODO_TESTE !== "undefined" && MODO_TESTE);
