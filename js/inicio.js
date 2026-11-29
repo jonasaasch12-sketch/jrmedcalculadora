@@ -266,6 +266,17 @@ window.addEventListener("popstate", (ev) => {
     else if (document.getElementById("tela-inicio").style.display === "flex") mostrarAppDoInicio();
 });
 
+// Logotipo e nome "JR MED" clicáveis = voltar à tela inicial, como em um site (pedido do Dr. Jonas, 11/2026).
+// Vale na tarja da Prescrição/Condutas e nas páginas abertas pela tela inicial (Calendário vacinal, Procedimentos...).
+document.addEventListener("click", (ev) => {
+    if (!inicioAtivo() || !ev.target.closest) return;
+    if (!ev.target.closest(".header-banner .header-left, #tela-inicio .in-b-l, #tela-inicio .in-logo-cel, #tela-inicio .in-marca")) return;
+    let tela = document.getElementById("tela-inicio");
+    if (tela && tela.style.display === "flex") {
+        if (typeof voltarDaPagina === "function") voltarDaPagina(); else { montarInicio(); window.scrollTo(0, 0); }
+    } else mostrarInicio();
+});
+
 // Botões para voltar ao início: "‹ Início" no cabeçalho (computador), aba na barra do celular e item no Menu.
 function instalarBotoesInicio() {
     if (!inicioAtivo()) return;

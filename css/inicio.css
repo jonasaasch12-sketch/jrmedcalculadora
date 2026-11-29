@@ -657,3 +657,5 @@ html[data-theme="dark"] #tela-inicio button.busca-item { color: #e6edf3; }
 html[data-theme="dark"] #tela-inicio button.busca-item.on, html[data-theme="dark"] #tela-inicio button.busca-item:hover { background: #1d2833; }
 html[data-theme="dark"] #tela-inicio .busca-tx small, html[data-theme="dark"] #tela-inicio .busca-vazio { color: #9aa4ad; }
 #tela-inicio aside .busca-sugestoes { right: auto; width: min(400px, 90vw); }
+/* Logotipo e nome clicáveis: voltam à tela inicial (js/inicio.js) */
+.header-banner .header-left, #tela-inicio .in-b-l, #tela-inicio .in-logo-cel, #tela-inicio .in-marca { cursor: pointer; -webkit-tap-highlight-color: transparent; }
