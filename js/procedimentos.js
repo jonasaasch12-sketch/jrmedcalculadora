@@ -7,11 +7,11 @@
 // "Copiar texto" espera: enquanto faltar campo obrigatório, o botão mostra quantos faltam e leva ao próximo (ideia do Dr. Jonas, 11/2026).
 // \n no modelo = quebra de linha (vira <br> na tela e volta a ser quebra no texto copiado).
 // Nada é guardado: os campos se apagam ao fechar (não colocar dado que identifique o paciente).
-// Só no teste até o Dr. Jonas conferir os textos (PROCEDIMENTOS_LIBERADO).
+// Liberado para todos em 11/2026 (PROCEDIMENTOS_LIBERADO = true).
 // Carregado depois de js/inicio.js (usa INICIO_PEDIATRIA, mostrarInicio, montarInicio, escaparHtml).
 // A página abre dentro da tela inicial (#tela-inicio main), com a mesma tarja, logo e menus.
 // =====================================================
-const PROCEDIMENTOS_LIBERADO = false;
+const PROCEDIMENTOS_LIBERADO = true;
 
 function procedimentosAtivo() {
     return PROCEDIMENTOS_LIBERADO || (typeof MODO_TESTE !== "undefined" && MODO_TESTE);

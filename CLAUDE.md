@@ -93,12 +93,12 @@ js/inicio.js + css/inicio.css  🏠 TELA INICIAL depois do login (liberada para 
 js/procedimentos.js        📝 Descrição de procedimentos (tela inicial → Pediatria): modelos de texto para o prontuário (PL, CVC, IOT, intraósseo,
                            drenagem torácica, toracocentese, paracentese, recepção do RN, politrauma ABCDE, sutura, cateterismo vesical); campos {{rótulo}}, {{?rótulo}} (opcional),
                            {{rótulo|opção|opção}} ou {{=nome}} (conta feita pela função calc do modelo), \\n = quebra de linha; em vermelho até
-                           preencher; "Copiar texto" espera: enquanto faltar campo obrigatório, mostra "Faltam N campos" e leva ao que falta. Página própria como Prescrição/Condutas (sem a lateral do início, subtítulo do app, "🏠 Início"). Lista em ordem alfabética. Nada é salvo. Só no teste até o Dr. Jonas conferir os textos (PROCEDIMENTOS_LIBERADO = false)
+                           preencher; "Copiar texto" espera: enquanto faltar campo obrigatório, mostra "Faltam N campos" e leva ao que falta. Página própria como Prescrição/Condutas (sem a lateral do início, subtítulo do app, "🏠 Início"). Lista em ordem alfabética. Nada é salvo. Liberado para todos em 11/2026 (PROCEDIMENTOS_LIBERADO = true)
 js/calculadoras.js         🧮 Calculadoras e escores (tela inicial → Pediatria): os escores e as ferramentas que já existem nas condutas, num lugar só,
                            em ordem alfabética, com busca. NADA É COPIADO: CALCULADORAS aponta { conduta, escore: id } ou { ferramenta: "função" };
                            o escore é desenhado com htmlEscore() com id "calc_<id>". Peso/idade da página escrevem em #pesoInput/#idadeInput.
                            Escore ou ferramenta nova numa conduta? Acrescentar em CALCULADORAS. Balanço hídrico mora aqui (calcBalancoHidrico).
-                           Botão "📖 Abrir a conduta". Mesma página dos procedimentos (procModoPagina). Só no teste (CALCULADORAS_LIBERADO = false)
+                           Botão "📖 Abrir a conduta". Mesma página dos procedimentos (procModoPagina). Liberado para todos em 11/2026 (CALCULADORAS_LIBERADO = true)
 js/pressao-arterial.js     🩺 PA por percentil (item de Calculadoras e escores, calcPressaoArterial): tabelas AAP 2017 (PA_AAP2017, 1 a 17 anos, transcrição do
                            pacote pedbp) + altura pelo LMS do CDC 2000 (PA_ALTURA_LMS); coluna = percentil de altura mais próximo. Classificação da tabela 3 da AAP:
                            1–12 anos pelo percentil ou valor de adulto (o menor); ≥ 13 anos 120/80, 130/80, 140/90
@@ -140,7 +140,7 @@ condutas/pele_bacteriana.js infecções de pele (SBP 2022): acrescenta fotos Der
 condutas/reanimacao_neonatal.js  "Reanimação Neonatal (≥34 semanas)" (categoria Neonatologia): Diretrizes PRN-SBP 2026; avaliação ao nascer clicável, SpO₂ alvo,
                            9 passos (destino, estímulo/cordão, passos iniciais, FC, VPP, cânula com tabela de tamanho/marca, massagem 3:1, adrenalina, volume).
                            Cards adrenalina_rn_iv, adrenalina_rn_tot e sf_expansao_rn (medicamentos/pals.js, PALS → Reanimação Neonatal) valem em todas as versões;
-                           a conduta só no teste (REANIMACAO_NEONATAL_LIBERADA = false em medicamentos/menu.js) até o Dr. Jonas conferir
+                           a conduta liberada para todos em 11/2026 (REANIMACAO_NEONATAL_LIBERADA = true em medicamentos/menu.js)
 condutas/<doenca>.js       uma doença por arquivo: registrarConduta({...}); as medicações
                            são ids de cards (farmaciaJR), a dose nunca é repetida na conduta
 ```
@@ -200,8 +200,7 @@ condutas/<doenca>.js       uma doença por arquivo: registrarConduta({...}); as 
 - Categoria ou seção da Prescrição ligada a uma conduta: `conduta: "<id>"` (e `condutaNome` opcional) no menu.js põe o botão
   "📖 Conduta passo a passo" na tarja/título, que abre a conduta já no bloco "Condução..." (só onde a aba Condutas existe).
 - **Condutas liberadas no oficial** (pedido do Dr. Jonas, 10/2026): `CONDUTAS_LIBERADAS = true` em `condutas/condutas.js`.
-  Exceção: **Ventilação mecânica só no teste** (`VENTILACAO_LIBERADA = false` em `medicamentos/menu.js`), até ele conferir
-  com a fisioterapia; trocar para `true` só quando ele pedir. Conduta nova que ainda não foi conferida: mesma ideia (registrar só com `MODO_TESTE`).
+  Ventilação mecânica liberada para todos em 11/2026 (`VENTILACAO_LIBERADA = true` em `medicamentos/menu.js`), a pedido do Dr. Jonas. Conduta nova que ainda não foi conferida: mesma ideia (registrar só com `MODO_TESTE`).
 - **Cards criados ou ajustados durante uma conduta podem ir direto para o oficial** (autorizado
   pelo Dr. Jonas): depois do teste, já fazer o PR `teste` → `main`. A conduta continua escondida.
 
