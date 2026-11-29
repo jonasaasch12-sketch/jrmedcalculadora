@@ -641,3 +641,19 @@ html[data-theme="dark"] #tela-inicio .sv-passo, html[data-theme="dark"] #tela-in
 html[data-theme="dark"] #tela-inicio .sv-ind { color: #9aa4ad; }
 html[data-theme="dark"] #tela-inicio .sv-ind b { color: #75e0a7; }
 html[data-theme="dark"] #tela-inicio .sv-contra b { color: #fda29b; }
+/* Busca geral do Início (js/busca.js): sugestões embaixo da caixinha */
+#tela-inicio .in-busca { position: relative; }
+#tela-inicio .busca-sugestoes { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; max-height: min(60vh, 460px); overflow-y: auto; background: #fff; border: 1px solid #e3e7ec; border-radius: 12px; box-shadow: 0 10px 30px rgba(16,24,40,.16); padding: 4px; }
+#tela-inicio .busca-sugestoes[hidden] { display: none; }
+#tela-inicio button.busca-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; text-align: left; cursor: pointer; font: inherit; color: #212b32; }
+#tela-inicio button.busca-item.on, #tela-inicio button.busca-item:hover { background: #eef4fb; }
+#tela-inicio .busca-item .in-q { width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0; }
+#tela-inicio .busca-tx { display: flex; flex-direction: column; min-width: 0; }
+#tela-inicio .busca-tx b { font-weight: 600; font-size: 14.5px; line-height: 1.3; }
+#tela-inicio .busca-tx small { font-size: 12.5px; color: #5b6670; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#tela-inicio .busca-vazio { padding: 12px; font-size: 14px; color: #5b6670; }
+html[data-theme="dark"] #tela-inicio .busca-sugestoes { background: #17212b; border-color: #2a3644; }
+html[data-theme="dark"] #tela-inicio button.busca-item { color: #e6edf3; }
+html[data-theme="dark"] #tela-inicio button.busca-item.on, html[data-theme="dark"] #tela-inicio button.busca-item:hover { background: #1d2833; }
+html[data-theme="dark"] #tela-inicio .busca-tx small, html[data-theme="dark"] #tela-inicio .busca-vazio { color: #9aa4ad; }
+#tela-inicio aside .busca-sugestoes { right: auto; width: min(400px, 90vw); }

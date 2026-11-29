@@ -341,7 +341,8 @@ function filtrarMedicas() {
             let subHasVisible = false;
             sub.querySelectorAll('.med-card').forEach(card => {
                 let kwNorm = normalizar(card.getAttribute('data-keywords') || "");
-                let isMatch = cardCorrespondeABusca(kwNorm, q);
+                /* também pelo nome do card (a busca geral do Início abre o card pelo nome) */
+                let isMatch = cardCorrespondeABusca(kwNorm, q) || (q !== "" && (card.getAttribute('data-nome') || "").includes(q));
                 let g = card.getAttribute('data-grupo');
                 if (isMatch && g && q !== "") { if (gruposMostrados[g]) isMatch = false; else gruposMostrados[g] = true; }
                 card.style.display = isMatch ? "flex" : "none";
