@@ -659,3 +659,6 @@ html[data-theme="dark"] #tela-inicio .busca-tx small, html[data-theme="dark"] #t
 #tela-inicio aside .busca-sugestoes { right: auto; width: min(400px, 90vw); }
 /* Logotipo e nome clicáveis: voltam à tela inicial (js/inicio.js) */
 .header-banner .header-left, #tela-inicio .in-b-l, #tela-inicio .in-logo-cel, #tela-inicio .in-marca { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* Sala vermelha: tela toda no computador (pedido do Dr. Jonas) */
+#tela-inicio .proc-corpo.sv-corpo { max-width: none; }
+@media (min-width: 1100px) { #tela-inicio .sv-corpo #svConteudo { column-count: 2; column-gap: 18px; } #tela-inicio .sv-corpo #svConteudo > * { break-inside: avoid; } #tela-inicio .sv-corpo #svConteudo .sv-bloco:first-of-type { margin-top: 0; } }
