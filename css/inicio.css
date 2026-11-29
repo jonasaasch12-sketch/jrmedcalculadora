@@ -659,3 +659,21 @@ html[data-theme="dark"] #tela-inicio .busca-tx small, html[data-theme="dark"] #t
 #tela-inicio aside .busca-sugestoes { right: auto; width: min(400px, 90vw); }
 /* Logotipo e nome clicáveis: voltam à tela inicial (js/inicio.js) */
 .header-banner .header-left, #tela-inicio .in-b-l, #tela-inicio .in-logo-cel, #tela-inicio .in-marca { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* Sala vermelha: tela toda no computador (pedido do Dr. Jonas) */
+#tela-inicio .proc-corpo.sv-corpo { max-width: 1200px; }
+/* Sala vermelha: medicação em destaque (opção escolhida pelo Dr. Jonas, 11/2026): nome grande e a dose logo abaixo, numa etiqueta na cor do bloco */
+#tela-inicio .sv-item { border-left: 5px solid var(--sv-cor); }
+#tela-inicio .sv-item summary { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px; }
+#tela-inicio .sv-item summary > .sv-prep, #tela-inicio .sv-item summary > .sv-ind { align-self: stretch; }
+#tela-inicio .sv-nome { font-size: 18px; font-weight: 800; color: #101828; letter-spacing: -.01em; line-height: 1.25; }
+#tela-inicio .sv-nome small { font-size: 13px; font-weight: 500; margin-top: 2px; }
+#tela-inicio .sv-dose { max-width: none; text-align: left; font-size: 21px; font-weight: 800; color: #fff; background: var(--sv-cor); padding: 6px 14px; border-radius: 10px; box-shadow: 0 2px 6px rgba(16,24,40,.15); }
+#tela-inicio .sv-dose:empty { display: none; }
+@media (min-width: 850px) {
+    #tela-inicio .sv-nome { font-size: 21px; }
+    #tela-inicio .sv-nome small { font-size: 14px; }
+    #tela-inicio .sv-dose { font-size: 24px; }
+    #tela-inicio .sv-prep { font-size: 15px; }
+    #tela-inicio .sv-ind { font-size: 14px; }
+}
+html[data-theme="dark"] #tela-inicio .sv-nome { color: #f2f4f7; }

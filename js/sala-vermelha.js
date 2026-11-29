@@ -121,14 +121,17 @@ function svDesenhar() {
     if (!main) return;
     if (typeof procModoPagina === "function") procModoPagina();
     let peso = typeof calcLer === "function" ? calcLer("pesoInput") : (document.getElementById("pesoInput") || {}).value || "";
-    let idade = typeof calcLerIdadeAnos === "function" ? calcLerIdadeAnos() : "";
+    /* idade em dias, meses ou anos, igual à Prescrição (pedido do Dr. Jonas, 11/2026) */
+    let idade = (document.getElementById("idadeInput") || {}).value || "";
+    let un = (document.getElementById("idadeUnidade") || {}).value || "anos";
     main.innerHTML = `<div class="proc-corpo sv-corpo">
         <div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-sv-acao="fechar" title="Voltar à tela inicial"><span aria-hidden="true">🏠</span>Início</button></div>
         <h1>Sala vermelha</h1>
         <p class="proc-dica">Tudo da emergência numa tela, pelo peso. Toque num item para ver o preparo e copiar.</p>
         <div class="calc-paciente sv-paciente">
             <label>Peso (kg)<input type="number" inputmode="decimal" min="0" step="0.1" id="svPeso" value="${e(peso)}" placeholder="—"></label>
-            <label>Idade (anos)<input type="number" inputmode="decimal" min="0" step="any" id="svIdade" value="${e(idade)}" placeholder="—"></label>
+            <label>Idade<input type="number" inputmode="decimal" min="0" step="any" id="svIdade" value="${e(idade)}" placeholder="—"></label>
+            <label>Em<select id="svUnidade">${["dias", "meses", "anos"].map(u => `<option value="${u}"${u === un ? " selected" : ""}>${u}</option>`).join("")}</select></label>
         </div>
         <div id="svConteudo"></div>
         <p class="proc-aviso">As doses vêm dos cards da Prescrição. Confira sempre antes de administrar.</p></div>`;
@@ -139,7 +142,7 @@ function svDesenhar() {
 function svAtualizar() {
     let caixa = document.getElementById("svConteudo"); if (!caixa) return;
     let p = parseFloat(String(calcLerSv("svPeso")).replace(",", "."));
-    let i = String(calcLerSv("svIdade")).replace(",", ".");
+    let i = svIdadeAnos();
     if (!(p > 0)) { caixa.innerHTML = `<div class="sv-vazio">Digite o <strong>peso</strong> para ver as doses e os materiais.</div>`; return; }
     let e = escaparHtml, limpar = t => String(t).replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "");
     let html = "";
@@ -169,13 +172,24 @@ function svIndicacaoHtml(id) {
     let e = escaparHtml;
     return `<span class="sv-ind"><b>Indicação:</b> ${e(x.ind)}</span><span class="sv-ind sv-contra"><b>Contraindicação:</b> ${e(x.contra)}</span>`;
 }
+/* idade digitada → anos (texto), como idadeComoAnos() da Prescrição; vazio = "" */
+function svIdadeAnos() {
+    let n = parseFloat(String(calcLerSv("svIdade")).replace(",", "."));
+    if (isNaN(n) || n < 0) return "";
+    let u = calcLerSv("svUnidade") || "anos";
+    return String(u === "dias" ? n / 365.25 : u === "meses" ? n / 12 : n);
+}
 function calcLerSv(id) { let c = document.getElementById(id); return c ? c.value.trim() : ""; }
 
 function svDigitou(ev) {
     let t = ev.target;
-    if (t.id !== "svPeso" && t.id !== "svIdade") return;
+    if (t.id !== "svPeso" && t.id !== "svIdade" && t.id !== "svUnidade") return;
     if (t.id === "svPeso") { if (typeof calcEscrever === "function") calcEscrever("pesoInput", t.value); }
-    else { let u = document.getElementById("idadeUnidade"); if (u) u.value = "anos"; if (typeof calcEscrever === "function") calcEscrever("idadeInput", t.value); }
+    else {
+        /* mesma idade e unidade no topo da Prescrição */
+        let u = document.getElementById("idadeUnidade"); if (u) u.value = calcLerSv("svUnidade") || "anos";
+        if (typeof calcEscrever === "function") calcEscrever("idadeInput", calcLerSv("svIdade"));
+    }
     svAtualizar();
 }
 

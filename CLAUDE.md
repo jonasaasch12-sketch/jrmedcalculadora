@@ -107,7 +107,9 @@ js/sala-vermelha.js        🚨 Sala vermelha (tela inicial → Pediatria, abaix
                            da tabela de SRI do Dr. Jonas), PCR e arritmias,
                            choque, anafilaxia, crise convulsiva, hipoglicemia e antídotos (naloxona, flumazenil). NENHUMA DOSE AQUI: SV_BLOCOS lista ids de cards e chama o calc() deles.
                            Só a energia do desfibrilador/cardioversão é conta própria (PALS/AHA 2020, svEnergia).
-                           "Como fazer" sempre visível em cada item (SV_PREPARO: diluição tirada do texto do card; pedido do Dr. Jonas: ver sem clicar). Só no teste (SALA_VERMELHA_LIBERADA = false)
+                           "Como fazer" sempre visível em cada item (SV_PREPARO: diluição tirada do texto do card; pedido do Dr. Jonas: ver sem clicar).
+                           Idade em dias/meses/anos (svIdadeAnos, igual à Prescrição); uma coluna, até 1200px no computador; nome do remédio grande e a dose
+                           logo abaixo numa etiqueta na cor do bloco (escolha do Dr. Jonas). Só no teste (SALA_VERMELHA_LIBERADA = false)
 js/vacinas.js              💉 Calendário vacinal (tela inicial → Pediatria, antes de Atalhos): calendário SBP 2026/2027 em VACINAS_SBP (m = mês em que a dose
                            é devida; ate = some depois dessa idade, ex.: rotavírus aos 8 meses; opcional = ○ da tabela). Pela idade, marca o que já deveria ter
                            sido tomado; o que for desmarcado entra no texto "ORIENTAÇÕES (VACINAÇÃO)" para copiar. Nada é salvo.
