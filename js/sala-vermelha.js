@@ -5,9 +5,9 @@
 // Única conta própria: energia do desfibrilador/cardioversão (PALS/AHA 2020), em SV_ENERGIA.
 // Tela inicial → Pediatria → "Sala vermelha" (logo abaixo de Emergência). Página própria como a de Procedimentos.
 // Peso/idade da página escrevem em #pesoInput/#idadeInput (os mesmos da Prescrição).
-// Só no teste até o Dr. Jonas conferir (SALA_VERMELHA_LIBERADA). Carregado depois de js/calculadoras.js.
+// Liberada para todos em 11/2026 (SALA_VERMELHA_LIBERADA = true). Carregado depois de js/calculadoras.js.
 // =====================================================
-const SALA_VERMELHA_LIBERADA = false;
+const SALA_VERMELHA_LIBERADA = true;
 
 function salaVermelhaAtiva() {
     return SALA_VERMELHA_LIBERADA || (typeof MODO_TESTE !== "undefined" && MODO_TESTE);
