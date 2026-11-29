@@ -86,7 +86,7 @@ js/atalhos.js              ⚡ Atalhos por cima do prontuário (Document Picture
                            (iframe sem src, abrirPainelAtalhos; ✕ fecha). Celular: botão não aparece.
                            Termos e Privacidade na versão 2026-11: VERSAO_TERMOS (js/cadastro.js) é igual à versão escrita no topo de termos.html e privacidade.html
 js/inicio.js + css/inicio.css  🏠 TELA INICIAL depois do login (liberada para todos em 11/2026: INICIO_LIBERADO = true): estilo "Apple" (ícones SVG de traço,
-                           listas com ›), blocos Pediatria (Prescrição, Condutas, Calendário vacinal, Atalhos; Emergência e Exame físico saíram em 11/2026, pedido do Dr. Jonas) e Adulto ("Em breve"),
+                           listas com ›), blocos Pediatria (Prescrição, Condutas, Sala vermelha, Procedimentos, Calculadoras, Exame físico e orientações, Calendário vacinal, Atalhos; Emergência saiu em 11/2026, pedido do Dr. Jonas) e Adulto ("Em breve"),
                            Prescrições prontas (kits dos atalhos) e Recentes (localStorage jrmed_recentes; embrulha adicionarAoCarrinho/abrirConduta).
                            firebase.js chama aoEntrarNoApp()/aoSairDoApp(). Volta: logotipo/nome "JR MED" clicável (tarja e páginas), aba 🏠 no celular, item no Menu.
                            O adulto terá os PRÓPRIOS atalhos (decisão do Dr. Jonas).
