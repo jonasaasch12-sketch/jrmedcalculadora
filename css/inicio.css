@@ -660,7 +660,7 @@ html[data-theme="dark"] #tela-inicio .busca-tx small, html[data-theme="dark"] #t
 /* Logotipo e nome clicáveis: voltam à tela inicial (js/inicio.js) */
 .header-banner .header-left, #tela-inicio .in-b-l, #tela-inicio .in-logo-cel, #tela-inicio .in-marca { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* Sala vermelha: tela toda no computador (pedido do Dr. Jonas) */
-#tela-inicio .proc-corpo.sv-corpo { max-width: 1200px; }
+#tela-inicio .proc-corpo.sv-corpo { max-width: 1200px; margin-left: auto; margin-right: auto; } /* centralizada no computador (pedido do Dr. Jonas) */
 /* Sala vermelha: medicação em destaque (opção escolhida pelo Dr. Jonas, 11/2026): nome grande e a dose logo abaixo, numa etiqueta na cor do bloco */
 #tela-inicio .sv-item { border-left: 5px solid var(--sv-cor); }
 #tela-inicio .sv-item summary { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px; }
