@@ -94,17 +94,34 @@ const SV_INDICACAO = {
 
 function svPega(t, re) { let m = String(t).toUpperCase().match(re); return m ? m[1].toLowerCase().replace(/ ml$/, " mL") : ""; }
 
-/* PALS (AHA 2020): desfibrilação 2 → 4 → ≥ 4 J/kg (máx. 10 J/kg ou a dose de adulto); cardioversão sincronizada 0,5–1 → 2 J/kg */
+/* PALS (AHA 2020), choque a choque (pedido do Dr. Jonas, 11/2026: ver rápido na emergência).
+   Desfibrilação: 1º 2 J/kg, 2º 4 J/kg, seguintes ≥ 4 J/kg, máximo 10 J/kg ou a dose de adulto (o que for menor; adulto bifásico em geral 200 J).
+   O PALS não fixa degraus entre 4 e 10 J/kg: do 3º em diante mostra 4 J/kg e até onde pode subir.
+   Drogas entre os choques (algoritmo de PCR do PALS): adrenalina após o 2º choque, a cada 3–5 min; amiodarona ou lidocaína após o 3º.
+   Cardioversão sincronizada: 0,5–1 J/kg; se não reverter, 2 J/kg. */
+const SV_DESFIB_ADULTO = 200;
 function svEnergia(p) {
-    let j = x => (Math.round(x * 10) / 10).toString().replace(".", ",");
+    let max = Math.min(10 * p, SV_DESFIB_ADULTO);
+    let J = x => Math.round(Math.min(x, max)) + " J";
+    let maxTxt = 10 * p <= SV_DESFIB_ADULTO ? "10 J/kg" : "dose de adulto";
+    let linhas = [
+        ["1º choque", "2 J/kg", J(2 * p), "RCP 2 min · acesso IV/IO"],
+        ["2º choque", "4 J/kg", J(4 * p), "RCP 2 min · adrenalina (repetir a cada 3–5 min)"],
+        ["3º choque", "≥ 4 J/kg", `${J(4 * p)} (até ${J(max)})`, "RCP 2 min · amiodarona ou lidocaína"],
+        ["4º choque", "≥ 4 J/kg", `${J(4 * p)} (até ${J(max)})`, "RCP 2 min · adrenalina a cada 3–5 min"],
+        ["5º e seguintes", "≥ 4 J/kg", `${J(4 * p)} (até ${J(max)})`, "RCP 2 min · amiodarona até 3 doses; tratar causas (Hs e Ts)"]
+    ];
+    let tab = (cab, ls) => `<table class="sv-choques"><thead><tr>${cab.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${ls.map(l => `<tr>${l.map((c, k) => k === 2 ? `<td><b>${c}</b></td>` : `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     return `<div class="sv-energia">
-        <div class="sv-energia-item"><span>Desfibrilação (FV / TV sem pulso)</span>
-            <strong>1º choque: ${j(2 * p)} J · 2º: ${j(4 * p)} J</strong>
-            <em>Seguintes: ≥ 4 J/kg (${j(4 * p)} J), máx. 10 J/kg (${j(10 * p)} J) ou a dose de adulto</em></div>
-        <div class="sv-energia-item"><span>Cardioversão sincronizada (TSV / TV com pulso)</span>
-            <strong>${j(0.5 * p)} a ${j(1 * p)} J</strong>
-            <em>Se não reverter: 2 J/kg (${j(2 * p)} J)</em></div>
-        <div class="sv-fonte">Energia: PALS (AHA 2020).</div>
+        <div class="sv-energia-item"><span>Desfibrilação (FV / TV sem pulso): choque a choque</span>
+            ${tab(["Choque", "Carga", "Energia", "Depois do choque"], linhas)}
+            <em>Carga máxima: ${maxTxt} = ${J(max)}. Entre os choques: RCP de alta qualidade por 2 minutos.</em></div>
+        <div class="sv-energia-item"><span>Cardioversão sincronizada (TSV / TV com pulso, instável)</span>
+            ${tab(["Choque", "Carga", "Energia", ""], [
+                ["1º choque", "0,5 a 1 J/kg", `${J(0.5 * p)} a ${J(1 * p)}`, "sincronizar antes de cada choque"],
+                ["2º e seguintes", "2 J/kg", J(2 * p), "se não reverteu; sedar se não atrasar"]
+            ])}</div>
+        <div class="sv-fonte">Energia e sequência: PALS (AHA 2020).</div>
     </div>`;
 }
 
