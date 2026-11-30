@@ -36,6 +36,8 @@ const SV_BLOCOS = [
         ] }
     ] },
     { titulo: "Parada cardiorrespiratória e arritmias", cor: "#ff3b30", energia: true, ids: ["epinefrina_pals", "amiodarona_pals", "lidocaina_pals", "adenosina_pals", "atropina", "magnesio_pals", "bicarbonato_pals", "gluconato_calcio_pals"] },
+    /* Fluxogramas do PALS (taquicardia e bradicardia com pulso), pedido do Dr. Jonas, 11/2026 */
+    { titulo: "Arritmias com pulso: estável ou instável", cor: "#ff9f0a", fluxo: true },
     { titulo: "Choque", cor: "#ff9f0a", ids: ["sepse_expansao", "adrenalina_sepse", "nora_sepse"] },
     { titulo: "Anafilaxia", cor: "#af52de", ids: ["adrenalina_im", "anaf_expansao"] },
     { titulo: "Crise convulsiva", cor: "#5856d6", ids: ["neuro_midaz_nasal", "neuro_midaz", "neuro_diaz", "neuro_levetiracetam", "neuro_fenitoina", "fenobarbital"] },
@@ -125,6 +127,51 @@ function svEnergia(p) {
     </div>`;
 }
 
+/* Fluxogramas de taquicardia e de bradicardia com pulso do PALS (AHA 2020). As doses vêm dos cards (calc); a energia, de svEnergia. */
+function svFluxoArritmias(p, i) {
+    let e = escaparHtml;
+    let d = id => { try { return typeof farmaciaJR !== "undefined" && farmaciaJR[id] ? `<span class="fx-d">${e(String(farmaciaJR[id].calc(p, i).v).replace(/<[^>]+>/g, ""))}</span>` : ""; } catch (err) { return ""; } };
+    let max = Math.min(10 * p, SV_DESFIB_ADULTO), J = x => `${Math.round(Math.min(x, max))} J`;
+    return `<div class="fx">
+<h3>Taquicardia com pulso</h3>
+<div class="fx-caixa">Avaliar e apoiar ABC · O₂ · monitor e oxímetro · ECG de 12 derivações se não atrasar · acesso IV/IO · tratar causas</div>
+<div class="fx-pergunta">QRS estreito (≤ 0,09 s) ou largo (> 0,09 s)?</div>
+<div class="fx-2">
+ <div class="fx-caixa"><b>QRS estreito</b><br>Sinusal provável: P normais, FC variável, lactente &lt; 220, criança &lt; 180 → tratar a causa.<br><b>TSV provável:</b> P ausentes ou anormais, FC fixa, lactente ≥ 220, criança ≥ 180.</div>
+ <div class="fx-caixa"><b>QRS largo</b><br>TV provável.</div>
+</div>
+<div class="fx-pergunta">Comprometimento cardiopulmonar? (hipotensão, alteração aguda da consciência, sinais de choque)</div>
+<div class="fx-2">
+ <div class="fx-ramo fx-inst"><b class="t">SIM · Instável</b><ol>
+  <li><b>TSV:</b> adenosina se o acesso já estiver pronto ${d("adenosina_pals")} (2ª dose 0,2 mg/kg)</li>
+  <li>ou <b>cardioversão sincronizada</b> <span class="fx-d fx-j">${J(0.5 * p)} a ${J(p)}</span>; se não reverter <span class="fx-d fx-j">${J(2 * p)}</span></li>
+  <li><b>TV:</b> cardioversão sincronizada (mesmas cargas); sedar se não atrasar</li>
+  <li>Refratária: amiodarona ${d("amiodarona_pals")} em 20–60 min ou procainamida ${d("procainamida_pals")} em 30–60 min (nunca as duas juntas); chamar especialista</li></ol></div>
+ <div class="fx-ramo fx-est"><b class="t">NÃO · Estável</b><ol>
+  <li><b>TSV:</b> manobras vagais (gelo na face no lactente; Valsalva na criança maior)</li>
+  <li>Sem resposta: adenosina ${d("adenosina_pals")} em bolus rápido + flush (2ª dose 0,2 mg/kg)</li>
+  <li><b>TV:</b> adenosina só se regular e monomórfica; chamar especialista</li>
+  <li>Considerar amiodarona ${d("amiodarona_pals")} ou procainamida ${d("procainamida_pals")}</li></ol></div>
+</div>
+<h3>Bradicardia com pulso</h3>
+<div class="fx-caixa">Via aérea e ventilação com O₂ · monitor e oxímetro · acesso IV/IO · ECG · tratar causas (hipóxia, hipotermia, bloqueio, tóxicos)</div>
+<div class="fx-pergunta">Comprometimento cardiopulmonar?</div>
+<div class="fx-2">
+ <div class="fx-ramo fx-inst"><b class="t">SIM · Instável</b><ol>
+  <li>FC &lt; 60 apesar de oxigenação e ventilação: <b>iniciar RCP</b></li>
+  <li><b>Adrenalina</b> ${d("epinefrina_pals")} a cada 3–5 min</li>
+  <li><b>Atropina</b> ${d("atropina")} se tônus vagal aumentado ou bloqueio AV primário; pode repetir 1 vez</li>
+  <li>Considerar marcapasso transtorácico ou transvenoso</li>
+  <li>Sem pulso: seguir a parada cardiorrespiratória (bloco acima)</li></ol></div>
+ <div class="fx-ramo fx-est"><b class="t">NÃO · Estável</b><ol>
+  <li>Manter ABC e O₂, observar</li>
+  <li>ECG de 12 derivações</li>
+  <li>Tratar a causa e chamar especialista</li></ol></div>
+</div>
+<div class="sv-fonte">Fluxogramas de taquicardia e bradicardia com pulso: PALS (AHA 2020). Doses dos cards da Prescrição.</div>
+</div>`;
+}
+
 let svEscutando = false;
 function abrirSalaVermelha() {
     if (typeof mostrarInicio === "function") mostrarInicio();
@@ -179,7 +226,7 @@ function svAtualizar() {
             ? b.passos.map((ps, n) => `<div class="sv-passo"><div class="sv-passo-tit"><span class="sv-passo-n">${n + 1}</span>${e(ps.titulo)}</div>
                 ${ps.texto ? `<ul class="sv-passo-txt">${ps.texto.map(x => `<li>${e(x)}</li>`).join("")}</ul>` : ""}${ps.ids ? svItens(ps.ids) : ""}</div>`).join("")
                 + `<div class="sv-fonte sv-fonte-srl">Indicações e contraindicações: tabela de medicações da sequência rápida de intubação (material do Dr. Jonas).</div>`
-            : svItens(b.ids);
+            : b.fluxo ? svFluxoArritmias(p, i) : svItens(b.ids);
         html += `<section class="sv-bloco" style="--sv-cor:${b.cor}"><h2>${e(b.titulo)}</h2>${b.energia ? svEnergia(p) : ""}${corpo}</section>`;
     });
     caixa.innerHTML = html;
