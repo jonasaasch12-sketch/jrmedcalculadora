@@ -106,7 +106,8 @@ js/sala-vermelha.js        🚨 Sala vermelha (tela inicial → Pediatria, abaix
                            pré-medicação → analgesia → sedação → bloqueio neuromuscular; bloco com `passos`, indicação/contraindicação de cada droga em SV_INDICACAO,
                            da tabela de SRI do Dr. Jonas), PCR e arritmias,
                            choque, anafilaxia, crise convulsiva, hipoglicemia e antídotos (naloxona, flumazenil). NENHUMA DOSE AQUI: SV_BLOCOS lista ids de cards e chama o calc() deles.
-                           Só a energia do desfibrilador/cardioversão é conta própria (PALS/AHA 2020, svEnergia).
+                           Só a energia do desfibrilador/cardioversão é conta própria (PALS/AHA 2020, svEnergia): tabela choque a choque (1º 2 J/kg, 2º 4 J/kg, 3º em diante ≥ 4 J/kg até
+                           10 J/kg ou 200 J), com o que fazer depois de cada choque (adrenalina após o 2º, amiodarona/lidocaína após o 3º).
                            "Como fazer" sempre visível em cada item (SV_PREPARO: diluição tirada do texto do card; pedido do Dr. Jonas: ver sem clicar).
                            Idade em dias/meses/anos (svIdadeAnos, igual à Prescrição); uma coluna, até 1200px e centralizada no computador; nome do remédio grande e a dose
                            logo abaixo numa etiqueta na cor do bloco (escolha do Dr. Jonas). Liberada para todos em 11/2026 (SALA_VERMELHA_LIBERADA = true)
