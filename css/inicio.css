@@ -688,3 +688,21 @@ html[data-theme="dark"] #tela-inicio .sv-nome { color: #f2f4f7; }
 html[data-theme="dark"] #tela-inicio .sv-choques { background: #17212b; }
 html[data-theme="dark"] #tela-inicio .sv-choques th { background: #3a1d1d; color: #e6edf3; }
 html[data-theme="dark"] #tela-inicio .sv-choques td { color: #e6edf3; border-color: #4a2a2a; }
+/* Sala vermelha: fluxogramas de arritmias com pulso (PALS) */
+#tela-inicio .fx { padding: 12px 14px; display: grid; gap: 10px; background: #fff; }
+#tela-inicio .fx h3 { margin: 4px 0 0; font-size: 16px; color: #101828; }
+#tela-inicio .fx-caixa { border: 1px solid #e3e7ec; border-radius: 12px; padding: 10px 12px; background: #f7f9fb; font-size: 14px; line-height: 1.4; color: #212b32; }
+#tela-inicio .fx-pergunta { border: 2px solid #5b6670; border-radius: 12px; padding: 8px 12px; font-weight: 700; text-align: center; background: #fff; color: #212b32; }
+#tela-inicio .fx-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#tela-inicio .fx-ramo { border-radius: 12px; padding: 10px 12px; font-size: 14px; line-height: 1.45; color: #212b32; }
+#tela-inicio .fx-ramo b.t { display: block; font-size: 15px; margin-bottom: 4px; }
+#tela-inicio .fx-inst { background: #fff1f0; border: 2px solid #d92d20; } #tela-inicio .fx-inst b.t { color: #b42318; }
+#tela-inicio .fx-est { background: #ecfdf3; border: 2px solid #12b76a; } #tela-inicio .fx-est b.t { color: #067647; }
+#tela-inicio .fx-ramo ol { margin: 4px 0 0; padding-left: 18px; } #tela-inicio .fx-ramo li { margin: 3px 0; }
+#tela-inicio .fx-d { display: inline-block; background: #ff3b30; color: #fff; font-weight: 800; border-radius: 8px; padding: 1px 8px; font-size: 14px; white-space: nowrap; }
+#tela-inicio .fx-d.fx-j { background: #b42318; }
+@media (max-width: 600px) { #tela-inicio .fx-2 { grid-template-columns: 1fr; } }
+html[data-theme="dark"] #tela-inicio .fx { background: #17212b; }
+html[data-theme="dark"] #tela-inicio .fx h3, html[data-theme="dark"] #tela-inicio .fx-caixa, html[data-theme="dark"] #tela-inicio .fx-pergunta, html[data-theme="dark"] #tela-inicio .fx-ramo { color: #e6edf3; }
+html[data-theme="dark"] #tela-inicio .fx-caixa, html[data-theme="dark"] #tela-inicio .fx-pergunta { background: #1d2833; border-color: #2a3644; }
+html[data-theme="dark"] #tela-inicio .fx-inst { background: #2a1a1a; } html[data-theme="dark"] #tela-inicio .fx-est { background: #12261d; }
