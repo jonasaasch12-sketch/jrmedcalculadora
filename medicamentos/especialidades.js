@@ -278,13 +278,30 @@ registrarMedicamentos({
     },
     "postec": {
         cat: "cat-especialidades", sub: "🏠 Tópicos Genitais",
-        kw: "postec creme fimose betametasona hialuronidase", nome: "Postec (Fimose)", apres: "Creme",
-        info: "<strong>Conduta:</strong> Aplicar 2 vezes ao dia por 3 meses.", badgeSt: "static-blue", badge: "Uso Tópico", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "Uso Tópico", r: `USO TÓPICO\n\n1) POSTEC -------------------------------------- 1 TUBO\nAPLICAR 2 VEZES AO DIA POR 3 MESES.` }),
+        kw: "postec pomada fimose betametasona hialuronidase prepucio", nome: "Postec (Fimose)", apres: "Pomada · betametasona 2,5 mg/g + hialuronidase 150 UTR/g",
+        info: "<strong>Posologia (bula):</strong> aplicar na região do prepúcio 2x ao dia, de 12/12h, por 3 semanas; reavaliar. A partir de 1 ano.", badgeSt: "static-blue", badge: "Uso Tópico", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: (p, i) => {
+            /* Bula Postec: uso tópico acima de 1 ano; 2x/dia de 12/12h por 3 semanas, depois reavaliar. Idade em branco: prescreve. */
+            let id = parseFloat(String(i).replace(',', '.'));
+            if (!isNaN(id) && id < 1) return { v: "Contraind.", r: "ATENÇÃO: Postec é contraindicado em menores de 1 ano (bula)." };
+            return { v: "Uso Tópico", r: `USO TÓPICO\n\n1) POSTEC POMADA (BISNAGA 10 G) ---------------- 1 BISNAGA\nAPLICAR NA REGIÃO DO PREPÚCIO 2 VEZES AO DIA, DE 12/12 HORAS, POR 3 SEMANAS. REAVALIAR APÓS ESSE PERÍODO.` };
+        },
         detalhes: {
-            indicacao: "Fimose.",
-            dose: "Aplicar 2x/dia por 3 meses.",
-            atencao: "—"
+            indicacao: "Tratamento clínico tópico da fimose, a partir de 1 ano.",
+            dose: "Ver 📋 Ficha completa, abaixo.",
+            atencao: "Contraindicado em menores de 1 ano. Contém corticoide: evitar grandes quantidades, uso prolongado e contato com os olhos."
+        },
+        ficha: {
+            apresentacoes: "Pomada com 2,5 mg/g de valerato de betametasona e 150 UTR/g de hialuronidase. Caixa com bisnaga de 10 g ou 20 g.",
+            indicacoes: "Tratamento clínico tópico da fimose.",
+            dose: "Aplicar na região do prepúcio 2 vezes ao dia, de 12/12 horas, durante 3 semanas, ou conforme orientação médica. Após esse período, reavaliar; se necessário, repetir por mais um período.",
+            via: "Tópica (prepúcio).",
+            intervalo: "12/12 horas.",
+            alertasPediatricos: "Uso pediátrico acima de 1 ano. Corticoide tópico em grandes quantidades, por longos períodos ou em áreas extensas: risco de supressão adrenal, principalmente em crianças. A absorção aumenta com curativo oclusivo.",
+            contraindicacoes: "Hipersensibilidade aos componentes da fórmula. Crianças menores de 1 ano.",
+            efeitosAdversos: "Hiperemia local, irritação com queimação, ardor ou edema. O desconforto pode inibir a micção e levar à retenção urinária. Desaparecem com a suspensão do tratamento.",
+            interacoes: "Não aplicar junto com outros produtos no local: a ação pode ser prejudicada.",
+            fonteRevisao: "Bula do Postec® (hialuronidase + valerato de betametasona), Apsen Farmacêutica: folheto enviado pelo Dr. Jonas em 12/2026."
         }
     },
     "flogo_rosa": {
