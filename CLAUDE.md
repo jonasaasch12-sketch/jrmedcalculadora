@@ -143,6 +143,9 @@ condutas/reanimacao_neonatal.js  "Reanimação Neonatal (≥34 semanas)" (catego
                            9 passos (destino, estímulo/cordão, passos iniciais, FC, VPP, cânula com tabela de tamanho/marca, massagem 3:1, adrenalina, volume).
                            Cards adrenalina_rn_iv, adrenalina_rn_tot e sf_expansao_rn (medicamentos/pals.js, PALS → Reanimação Neonatal) valem em todas as versões;
                            a conduta liberada para todos em 11/2026 (REANIMACAO_NEONATAL_LIBERADA = true em medicamentos/menu.js)
+condutas/mordeduras.js     "Mordeduras: raiva e tétano" (Trauma e Emergência): Guia de Vigilância em Saúde 2024 (MS). Fluxogramas clicáveis raiva_pep (animal + acidente +
+                           profilaxia anterior + imunodeprimido) e tetano_ferimento (Quadro 4), também em Calculadoras. Cards vacina_raiva, sar_raiva (40 UI/kg), ighar_raiva (20 UI/kg),
+                           sat_tetano (5.000 UI), ighat_tetano (250 UI) em Especialidades → "Mordeduras: Raiva e Tétano". Só no teste: MORDEDURAS_LIBERADA = false (menu.js)
 condutas/<doenca>.js       uma doença por arquivo: registrarConduta({...}); as medicações
                            são ids de cards (farmaciaJR), a dose nunca é repetida na conduta
 ```

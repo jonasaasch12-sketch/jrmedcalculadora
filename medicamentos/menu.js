@@ -3,6 +3,8 @@
 const VENTILACAO_LIBERADA = true;
 // Conduta "Reanimação neonatal" (condutas/reanimacao_neonatal.js): liberada para todos em 11/2026.
 const REANIMACAO_NEONATAL_LIBERADA = true;
+// Conduta "Mordeduras: raiva e tétano" (condutas/mordeduras.js): só no teste até o Dr. Jonas conferir.
+const MORDEDURAS_LIBERADA = false;
 
 // =====================================================
 // MENU: categorias → seções → remédios (ids dos cards), na ordem em que aparecem.
@@ -157,6 +159,7 @@ const categorias = [
             { nome: "Otorrino: Ouvido", remedios: ["espec_otociriax", "otosporin", "espec_cerumin"] },
             { nome: "Otorrino: Orofaringe (Dor de Garganta)", remedios: ["hexomedine", "bismujet"] },
             { nome: "Genital (Sinéquia, Fimose, Vulvovaginite)", remedios: ["premarin", "postec", "flogo_rosa"] },
+            { nome: "Mordeduras: Raiva e Tétano", ...(MORDEDURAS_LIBERADA || (typeof MODO_TESTE !== 'undefined' && MODO_TESTE) ? { conduta: "mordeduras", condutaNome: "Mordeduras: raiva e tétano" } : {}), remedios: ["vacina_raiva", "sar_raiva", "ighar_raiva", "sat_tetano", "ighat_tetano"] },
             { nome: "Toxicologia (Intoxicações)", remedios: ["carvao"] },
             { nome: "Doença de Kawasaki", conduta: "kawasaki", condutaNome: "Kawasaki", remedios: ["ivig_kawasaki", "aas_kawasaki_aguda", "aas_kawasaki_baixa"] },
             { nome: "Hematologia (Ferro e Hemoderivados)", remedios: ["sulfato_ferroso", "sulfato_ferroso_prof", "hemacias", "plaquetas", "plasma", "ivig_neo"] }
