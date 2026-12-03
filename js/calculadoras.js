@@ -44,7 +44,9 @@ const CALCULADORAS = [
     { id: "pa", nome: "Pressão arterial por percentil (AAP 2017)", ferramenta: "calcPressaoArterial", tipo: "calc" },
     { id: "phoenix", nome: "Sepse: escore de Phoenix", conduta: "sepse", escore: "phoenix" },
     { id: "queimados", nome: "Queimados: superfície queimada e hidratação", conduta: "queimados", ferramenta: "ferramentaQueimados", peso: true, idade: true, tipo: "calc" },
-    { id: "sinusite", nome: "Sinusite: antibiótico ou observar?", conduta: "sinusite", escore: "sinusite_decisao" }
+    { id: "raiva", nome: "Raiva: profilaxia pós-exposição (mordedura)", conduta: "mordeduras", escore: "raiva_pep" },
+    { id: "sinusite", nome: "Sinusite: antibiótico ou observar?", conduta: "sinusite", escore: "sinusite_decisao" },
+    { id: "tetano", nome: "Tétano: profilaxia conforme o ferimento", conduta: "mordeduras", escore: "tetano_ferimento" }
 ];
 
 const CALC_ICONES = {

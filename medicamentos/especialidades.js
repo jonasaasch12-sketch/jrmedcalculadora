@@ -329,6 +329,75 @@ registrarMedicamentos({
             atencao: "Máximo 50 g por dose."
         }
     },
+    // ===== Mordeduras: profilaxia da raiva e do tétano (Guia de Vigilância em Saúde, MS, 2024) =====
+    "sar_raiva": {
+        cat: "cat-especialidades", sub: "🏥 Uso Hospitalar / UBS (Vias Injetáveis)",
+        kw: "soro antirrabico sar raiva mordedura mordida cachorro cao gato morcego arranhadura profilaxia pos exposicao heterologo equino",
+        nome: "Soro Antirrábico (SAR)", apres: "Ampola 5 mL = 1.000 UI (200 UI/mL)",
+        info: "<strong>Conduta (MS):</strong> 40 UI/kg, dose única no dia 0, infiltrada dentro e ao redor da(s) lesão(ões).", badge: "Dose única", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            /* GVS 2024 (MS): SAR 40 UI/kg; ampola 1.000 UI/5 mL = 200 UI/mL. Sem teto de dose na norma */
+            let ui = Math.round(p * 40), ml = Math.round(p * 40 / 200 * 10) / 10, amp = Math.ceil(ml / 5), f = x => String(x).replace('.', ',');
+            return { v: `${f(ml)} mL (${ui} UI)`, r: `VIA INTRAMUSCULAR / INFILTRAÇÃO (PROFILAXIA DA RAIVA)\n\n1) SORO ANTIRRÁBICO (SAR) 200 UI/ML ---- ${amp} AMPOLA(S)\nFAZER ${ui} UI (40 UI/KG) = ${f(ml)} ML, DOSE ÚNICA, NO DIA 0.\nINFILTRAR O MÁXIMO POSSÍVEL DENTRO E AO REDOR DA(S) LESÃO(ÕES). O RESTANTE, O MENOR POSSÍVEL, IM NO GRUPO MUSCULAR MAIS PRÓXIMO DA LESÃO, DIFERENTE DO DA VACINA.\nLESÕES EXTENSAS OU MÚLTIPLAS: DILUIR EM SF 0,9%, DE PREFERÊNCIA ATÉ 2 VEZES O VOLUME (MÁXIMO 3 VEZES).\nNÃO FAZER EV. OBSERVAR POR 2 HORAS APÓS A APLICAÇÃO.` };
+        },
+        detalhes: {
+            indicacao: "Profilaxia da raiva pós-exposição, junto com a vacina, quando o Guia de Vigilância indica soro (acidente grave, morcego).",
+            dose: "40 UI/kg, dose única no dia 0 (MS, Guia de Vigilância em Saúde 2024).",
+            atencao: "Sem soro no dia 0: aplicar até o 7º dia após a 1ª dose da vacina; depois disso é contraindicado. Não usar em reexposição nem em quem já recebeu SAR. Risco de reação (soro equino prévio, contato frequente com cavalos, alergia grave): preferir IGHAR."
+        }
+    },
+    "ighar_raiva": {
+        cat: "cat-especialidades", sub: "🏥 Uso Hospitalar / UBS (Vias Injetáveis)",
+        kw: "imunoglobulina humana antirrabica ighar raiva mordedura soro homologo crie profilaxia pos exposicao",
+        nome: "Imunoglobulina Humana Antirrábica (IGHAR)", apres: "150 UI/mL (frascos de 150, 300 ou 1.500 UI)",
+        info: "<strong>Conduta (MS):</strong> 20 UI/kg, dose única no dia 0, infiltrada dentro e ao redor da(s) lesão(ões). Disponível nos CRIE.", badge: "Dose única", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            /* GVS 2024 (MS): IGHAR 20 UI/kg; concentração 150 UI/mL. Sem teto de dose na norma */
+            let ui = Math.round(p * 20), ml = Math.round(p * 20 / 150 * 10) / 10, f = x => String(x).replace('.', ',');
+            return { v: `${f(ml)} mL (${ui} UI)`, r: `VIA INTRAMUSCULAR / INFILTRAÇÃO (PROFILAXIA DA RAIVA)\n\n1) IMUNOGLOBULINA HUMANA ANTIRRÁBICA (IGHAR) 150 UI/ML\nFAZER ${ui} UI (20 UI/KG) = ${f(ml)} ML, DOSE ÚNICA, NO DIA 0.\nINFILTRAR O MÁXIMO POSSÍVEL DENTRO E AO REDOR DA(S) LESÃO(ÕES). O RESTANTE IM NO GRUPO MUSCULAR MAIS PRÓXIMO DA LESÃO, DIFERENTE DO DA VACINA (MENOR DE 2 ANOS: COXA OPOSTA À DA VACINA).\nSE NECESSÁRIO, DILUIR EM SF 0,9% ATÉ O DOBRO DO VOLUME.` };
+        },
+        detalhes: {
+            indicacao: "No lugar do SAR: hipersensibilidade ao SAR, uso prévio de soro de origem equina ou contato frequente com equinos.",
+            dose: "20 UI/kg, dose única no dia 0 (MS, Guia de Vigilância em Saúde 2024).",
+            atencao: "Sem IGHAR no dia 0: aplicar até o 7º dia após a 1ª dose da vacina; depois disso é contraindicada."
+        }
+    },
+    "vacina_raiva": {
+        cat: "cat-especialidades", sub: "🏥 Uso Hospitalar / UBS (Vias Injetáveis)",
+        kw: "vacina raiva antirrabica inativada cultivo celular vero mordedura profilaxia pos exposicao dias 0 3 7 14",
+        nome: "Vacina Raiva (Inativada)", apres: "Frasco 0,5 mL ou 1,0 mL (conforme o laboratório)",
+        info: "<strong>Conduta (MS):</strong> 4 doses IM (dias 0, 3, 7 e 14), volume total do frasco. Não depende do peso nem da idade.", badgeSt: "static-blue", badge: "Dias 0, 3, 7, 14", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: () => ({ v: "Dias 0, 3, 7, 14", r: `VIA INTRAMUSCULAR (PROFILAXIA DA RAIVA)\n\n1) VACINA RAIVA (INATIVADA) ---- 4 DOSES\nAPLICAR TODO O VOLUME DO FRASCO (0,5 OU 1,0 ML, CONFORME O LABORATÓRIO), IM PROFUNDA, NOS DIAS 0, 3, 7 E 14.\nLOCAL: DELTOIDE; MENOR DE 2 ANOS: VASTO LATERAL DA COXA. NÃO APLICAR NO GLÚTEO.\nFALTOU A UMA DOSE: APLICAR NO DIA EM QUE COMPARECER E MANTER OS INTERVALOS (NUNCA ADIANTAR).` }),
+        detalhes: {
+            indicacao: "Profilaxia da raiva pós-exposição (esquema conforme o animal e o tipo de acidente); reexposição: dias 0 e 3.",
+            dose: "4 doses IM nos dias 0, 3, 7 e 14 (MS, Guia de Vigilância em Saúde 2024). Via intradérmica: 0,2 mL divididos em 2 pontos de 0,1 mL, nos mesmos dias, só em serviços habilitados.",
+            atencao: "Sem contraindicação na pós-exposição (qualquer idade, imunodeprimidos). Não interromper o esquema por reação leve."
+        }
+    },
+    "sat_tetano": {
+        cat: "cat-especialidades", sub: "🏥 Uso Hospitalar / UBS (Vias Injetáveis)",
+        kw: "soro antitetanico sat tetano ferimento mordedura profilaxia 5000 ui heterologo equino",
+        nome: "Soro Antitetânico (SAT) — dose profilática", apres: "5.000 UI",
+        info: "<strong>Conduta (MS):</strong> dose profilática 5.000 UI IM (em duas massas musculares diferentes) ou EV diluído.", badgeSt: "static-blue", badge: "5.000 UI", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: () => ({ v: "5.000 UI", r: `VIA INTRAMUSCULAR (PROFILAXIA DO TÉTANO)\n\n1) SORO ANTITETÂNICO (SAT) ---- 5.000 UI\nAPLICAR 5.000 UI IM, DIVIDIDO EM DUAS MASSAS MUSCULARES DIFERENTES, EM LOCAL DIFERENTE DO DA VACINA.\nSE EV: DILUIR EM SF 0,9% OU SG 5%.\nMANTER ACESSO VENOSO E OBSERVAR POR 2 HORAS APÓS A APLICAÇÃO.` }),
+        detalhes: {
+            indicacao: "Ferimento com alto risco de tétano em vacinação incerta ou com menos de 3 doses, e nas situações especiais do Guia de Vigilância.",
+            dose: "Profilática 5.000 UI IM ou EV (MS, Guia de Vigilância em Saúde 2024).",
+            atencao: "Soro de origem equina: imunodeprimido ou reação prévia a soro heterólogo deve receber IGHAT. Doses subsequentes de soro são contraindicadas."
+        }
+    },
+    "ighat_tetano": {
+        cat: "cat-especialidades", sub: "🏥 Uso Hospitalar / UBS (Vias Injetáveis)",
+        kw: "imunoglobulina humana antitetanica ighat tetano ferimento profilaxia 250 ui crie imunodeprimido",
+        nome: "Imunoglobulina Humana Antitetânica (IGHAT) — dose profilática", apres: "Frasco-ampola 250 UI",
+        info: "<strong>Conduta (MS):</strong> dose profilática 250 UI IM, em grupo muscular diferente do da vacina.", badgeSt: "static-blue", badge: "250 UI", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: () => ({ v: "250 UI", r: `VIA INTRAMUSCULAR (PROFILAXIA DO TÉTANO)\n\n1) IMUNOGLOBULINA HUMANA ANTITETÂNICA (IGHAT) 250 UI ---- 1 FA\nAPLICAR 250 UI IM, DOSE ÚNICA, EM GRUPO MUSCULAR DIFERENTE DO DA VACINA COM TOXOIDE TETÂNICO.` }),
+        detalhes: {
+            indicacao: "No lugar do SAT: imunodeprimidos (sempre), reação prévia a soro heterólogo, recém-nascido de mãe não vacinada ou desconhecida, prematuro com lesão de risco.",
+            dose: "Profilática 250 UI IM (MS, Guia de Vigilância em Saúde 2024).",
+            atencao: "Disponível nos CRIE."
+        }
+    },
     // ===== Doença de Kawasaki: card próprio (AHA 2017) =====
     "ivig_kawasaki": {
         cat: "cat-especialidades", sub: "🏥 Uso Hospitalar (Hemoderivados)",
