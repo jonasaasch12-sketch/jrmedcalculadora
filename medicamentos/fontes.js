@@ -82,6 +82,7 @@ const FONTES_CARDS = {
     adrenalina_rn_iv: REF.prn_2026 + " Adrenalina intravascular 0,02 mg/kg (0,2 mL/kg da diluída a 0,1 mg/mL), a cada 3 a 5 min.",
     adrenalina_rn_tot: REF.prn_2026 + " Adrenalina endotraqueal 0,1 mg/kg (1 mL/kg da diluída), uso único.",
     sf_expansao_rn: REF.prn_2026 + " SF 0,9% 10 mL/kg em 5 a 10 min.",
+    postec: REF.bula + " Postec® pomada: 2x ao dia, de 12/12h, por 3 semanas, a partir de 1 ano (folheto Apsen enviado pelo Dr. Jonas em 12/2026).",
     acetilcisteina_xpe: REF.bula + " Aires® xarope 20 mg/mL: 2 a 4 anos 100 mg (5 mL) 2-3x/dia; acima de 4 anos 100 mg 3-4x/dia; fibrose cística 200 mg de 8/8h (folheto Memento Clínica Médica, Momenta Farma, 06/2026, enviado pelo Dr. Jonas em 11/2026).",
     cefdinir: REF.bula + " Tercen®/Terza® 250 mg/5 mL: 14 mg/kg/dia (7 mg/kg de 12/12h ou 14 mg/kg 1x/dia), máx. 600 mg/dia, a partir de 6 meses (folheto Memento Clínica Médica, Momenta Farma, 06/2026, enviado pelo Dr. Jonas em 11/2026).",
     pantoprazol: REF.bula + " Pantoprazol acima de 5 anos: 15 a 40 kg 20 mg; ≥ 40 kg 40 mg, 1x/dia por até 8 semanas (folheto Memento Clínica Médica, Momenta Farma, 06/2026, enviado pelo Dr. Jonas em 11/2026).",

@@ -104,7 +104,8 @@ js/pressao-arterial.js     🩺 PA por percentil (item de Calculadoras e escores
                            1–12 anos pelo percentil ou valor de adulto (o menor); ≥ 13 anos 120/80, 130/80, 140/90
 js/sala-vermelha.js        🚨 Sala vermelha (tela inicial → Pediatria, abaixo de Condutas): uma tela pelo peso/idade com a SEQUÊNCIA RÁPIDA DE INTUBAÇÃO em passos (posicionar → pré-oxigenar → material →
                            pré-medicação → analgesia → sedação → bloqueio neuromuscular; bloco com `passos`, indicação/contraindicação de cada droga em SV_INDICACAO,
-                           da tabela de SRI do Dr. Jonas), PCR e arritmias,
+                           da tabela de SRI do Dr. Jonas), PCR e arritmias, "Arritmias com pulso" (fluxogramas de taquicardia e bradicardia do PALS,
+                           instável × estável, bloco com `fluxo: true` → svFluxoArritmias, doses dos cards),
                            choque, anafilaxia, crise convulsiva, hipoglicemia e antídotos (naloxona, flumazenil). NENHUMA DOSE AQUI: SV_BLOCOS lista ids de cards e chama o calc() deles.
                            Só a energia do desfibrilador/cardioversão é conta própria (PALS/AHA 2020, svEnergia): tabela choque a choque (1º 2 J/kg, 2º 4 J/kg, 3º em diante ≥ 4 J/kg até
                            10 J/kg ou 200 J), com o que fazer depois de cada choque (adrenalina após o 2º, amiodarona/lidocaína após o 3º).
