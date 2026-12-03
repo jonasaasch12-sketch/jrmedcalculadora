@@ -146,6 +146,10 @@ condutas/reanimacao_neonatal.js  "Reanimação Neonatal (≥34 semanas)" (catego
 condutas/mordeduras.js     "Mordeduras: raiva e tétano" (Trauma e Emergência): Guia de Vigilância em Saúde 2024 (MS). Fluxogramas clicáveis raiva_pep (animal + acidente +
                            profilaxia anterior + imunodeprimido) e tetano_ferimento (Quadro 4), também em Calculadoras. Cards vacina_raiva, sar_raiva (40 UI/kg), ighar_raiva (20 UI/kg),
                            sat_tetano (5.000 UI), ighat_tetano (250 UI) em Especialidades → "Mordeduras: Raiva e Tétano". Só no teste: MORDEDURAS_LIBERADA = false (menu.js)
+condutas/intoxicacoes.js   "Intoxicações por medicamentos" (Trauma e Emergência): Guia Prático SBP Toxicologia nº 1 (2018). Bloco inicial (carvão, observação, internação clicável)
+                           + um bloco por medicamento (paracetamol, ibuprofeno, nafazolina/efedrina, anti-histamínicos, hioscina, anticonvulsivantes, salbutamol).
+                           Nomograma de Rumack-Matthew clicável (ferramentaNomogramaParacetamol, também em Calculadoras). Cards nac_ev e nac_vo (Especialidades → Toxicologia;
+                           na Sala vermelha, junto com o carvão). Só no teste: INTOXICACOES_LIBERADA = false (menu.js)
 condutas/<doenca>.js       uma doença por arquivo: registrarConduta({...}); as medicações
                            são ids de cards (farmaciaJR), a dose nunca é repetida na conduta
 ```

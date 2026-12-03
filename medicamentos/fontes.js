@@ -28,6 +28,7 @@ const REF = {
     imip_cad: "UTI Pediátrica — IMIP. Protocolo de Cetoacidose Diabética (2018): fórmula do bicarbonato.",
     cad_sc: "Instituto Fernandes Figueira (IFF/Fiocruz) — Cetoacidose diabética na infância: fase de transição; HC-UFTM / Ebserh — PRT.HC-UFTM-UCA.004 (2026); ISPAD 2022, seção 6.6.",
     crise_wb: "Whitebook (Afya) — Crise Convulsiva em Pediatria (Prescrição Hospitalar), atualizado em 29/04/2025.",
+    sbp_tox: "SBP — Departamento Científico de Toxicologia. Guia Prático de Atualização nº 1: Intoxicações agudas por medicamentos de uso comum em pediatria (fev/2018).",
     gvs_raiva_tetano: "Ministério da Saúde. Guia de Vigilância em Saúde, 6ª ed. revisada, 2024: volume 3 (Raiva — profilaxia pós-exposição, SAR e IGHAR) e volume 1 (Tétano acidental — SAT e IGHAT).",
     bula: "Bula do medicamento (texto aprovado pela ANVISA).",
     prn_2026: "SBP — Programa Brasileiro de Reanimação Neonatal. Almeida MFB, Guinsburg R et al. Reanimação do recém-nascido ≥34 semanas em sala de parto: Diretrizes 2026 da Sociedade Brasileira de Pediatria. Rio de Janeiro: SBP, 2026. doi:10.25060/PRN-SBP-2026-1.",
@@ -35,6 +36,7 @@ const REF = {
 };
 
 const FONTES_CARDS = {
+    nac_ev: REF.sbp_tox, nac_vo: REF.sbp_tox, carvao: REF.sbp_tox,
     vacina_raiva: REF.gvs_raiva_tetano, sar_raiva: REF.gvs_raiva_tetano, ighar_raiva: REF.gvs_raiva_tetano, sat_tetano: REF.gvs_raiva_tetano, ighat_tetano: REF.gvs_raiva_tetano,
     amox_oma: REF.oma, clav_oma: REF.oma, cef_oma: REF.oma,
     amox_sinusite: REF.sinusite, clav_sinusite: REF.sinusite, cef_sinusite: REF.sinusite,

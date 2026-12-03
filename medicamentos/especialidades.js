@@ -329,6 +329,42 @@ registrarMedicamentos({
             atencao: "Máximo 50 g por dose."
         }
     },
+    // ===== Intoxicação por paracetamol: N-acetilcisteína (SBP, DC Toxicologia nº 1, 2018) =====
+    "nac_ev": {
+        cat: "cat-especialidades", sub: "🏥 Uso Hospitalar (Toxicologia)",
+        kw: "n acetilcisteina nac antidoto paracetamol acetaminofeno intoxicacao endovenosa fluimucil injetavel 21 horas",
+        nome: "N-Acetilcisteína EV (antídoto do paracetamol)", apres: "Ampola 100 mg/mL (10%, 3 mL = 300 mg)",
+        info: "<strong>Conduta (SBP):</strong> 150 mg/kg em 40–60 min; depois 50 mg/kg em 4 h; depois 100 mg/kg em 16 h.", badge: "3 etapas (21 h)", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            /* SBP 2018 (DC Toxicologia nº 1): EV 150 mg/kg em 40-60 min; 50 mg/kg em 4 h; 100 mg/kg em 16 h. Ampola 100 mg/mL. Sem teto na fonte */
+            let f = x => String(x).replace('.', ',');
+            let d1 = Math.round(p * 150), d2 = Math.round(p * 50), d3 = Math.round(p * 100);
+            let ml = mg => f(Math.round(mg / 100 * 10) / 10);
+            return { v: `${d1} mg (1ª etapa)`, r: `VIA ENDOVENOSA (INTOXICAÇÃO POR PARACETAMOL)\n\n1) N-ACETILCISTEÍNA 100 MG/ML (10%)\n1ª ETAPA: ${d1} MG (150 MG/KG) = ${ml(d1)} ML, DILUÍDOS EM SG 5%, EV EM 40 A 60 MINUTOS.\n2ª ETAPA: ${d2} MG (50 MG/KG) = ${ml(d2)} ML, DILUÍDOS EM SG 5%, EV EM 4 HORAS.\n3ª ETAPA: ${d3} MG (100 MG/KG) = ${ml(d3)} ML, DILUÍDOS EM SG 5%, EV EM 16 HORAS.\nVOLUME DO DILUENTE CONFORME O PESO E O PROTOCOLO DO SERVIÇO.\n\n * Colher transaminases e TP. Lesão hepática: manter o tratamento até a melhora dos exames.` };
+        },
+        detalhes: {
+            indicacao: "Intoxicação por paracetamol: nível sérico acima da linha de toxicidade possível no nomograma, ou sem nível disponível, ou ingestão crônica com critério (SBP 2018).",
+            dose: "150 mg/kg em 40–60 min; 50 mg/kg em 4 h; 100 mg/kg em 16 h (SBP, DC Toxicologia nº 1, 2018).",
+            atencao: "Iniciar o quanto antes, idealmente até 8 a 10 h da ingestão; o benefício diminui, mas não desaparece, depois de 12 a 16 h. Vômito: ondansetrona."
+        }
+    },
+    "nac_vo": {
+        cat: "cat-especialidades", sub: "🏥 Uso Hospitalar (Toxicologia)",
+        kw: "n acetilcisteina nac antidoto paracetamol acetaminofeno intoxicacao via oral sng 140 mg/kg 70 mg/kg",
+        nome: "N-Acetilcisteína VO (antídoto do paracetamol)", apres: "Envelope 200 ou 600 mg; xarope 20 mg/mL",
+        info: "<strong>Conduta (SBP):</strong> ataque 140 mg/kg; manutenção 70 mg/kg de 4/4 h.", badge: "Ataque + 4/4 h", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            /* SBP 2018 (DC Toxicologia nº 1): VO 140 mg/kg ataque; 70 mg/kg 4/4 h. Arredonda de 50 em 50 mg. Sem teto na fonte */
+            let r50 = x => Math.round(x / 50) * 50;
+            let a = r50(p * 140), m = r50(p * 70);
+            return { v: `${a} mg (ataque)`, r: `USO ORAL OU POR SONDA (INTOXICAÇÃO POR PARACETAMOL)\n\n1) N-ACETILCISTEÍNA\nATAQUE: ${a} MG (140 MG/KG), VO OU POR SNG.\nMANUTENÇÃO: ${m} MG (70 MG/KG), DE 4/4 HORAS.\nDISSOLVER A APRESENTAÇÃO DISPONÍVEL EM ÁGUA OU SUCO.\nVOMITOU EM ATÉ 1 HORA: REPETIR A DOSE (ONDANSETRONA ANTES).\n\n * Colher transaminases e TP. Duração conforme o protocolo e a evolução dos exames.` };
+        },
+        detalhes: {
+            indicacao: "Intoxicação por paracetamol, quando a via oral é possível (SBP 2018).",
+            dose: "Ataque 140 mg/kg; manutenção 70 mg/kg de 4/4 h (SBP, DC Toxicologia nº 1, 2018).",
+            atencao: "O protocolo norte-americano usa 17 doses em 72 h; os protocolos europeus usam 20 h. Lesão hepática: manter até a melhora dos exames."
+        }
+    },
     // ===== Mordeduras: profilaxia da raiva e do tétano (Guia de Vigilância em Saúde, MS, 2024) =====
     "sar_raiva": {
         cat: "cat-especialidades", sub: "🏥 Uso Hospitalar / UBS (Vias Injetáveis)",
