@@ -1037,3 +1037,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: false });
 });
 
+
+// Tecla Tab no computador (pedido do Dr. Jonas, 12/2026): peso → idade → caixa de busca dos remédios.
+// Sem isso, o Tab saía da idade para a unidade e depois para outros campos. Shift+Tab na busca volta para a idade.
+document.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Tab' || !window.matchMedia('(min-width: 850px)').matches) return;
+    let busca = document.getElementById('searchInput'), idade = document.getElementById('idadeInput');
+    if (!busca || !idade || !busca.offsetParent || !idade.offsetParent) return;
+    if (!ev.shiftKey && ev.target === idade) { ev.preventDefault(); busca.focus(); busca.select(); }
+    else if (ev.shiftKey && ev.target === busca) { ev.preventDefault(); idade.focus(); idade.select(); }
+});
