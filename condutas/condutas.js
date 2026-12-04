@@ -28,8 +28,8 @@ function montarEstruturaCondutas() {
     abas.id = 'abasModo';
     abas.className = 'abas-modo';
     abas.innerHTML = `
-        <button type="button" data-modo="prescricao" class="aba-modo ativa">💊 Prescrição</button>
-        <button type="button" data-modo="condutas" class="aba-modo">📖 Condutas</button>`;
+        <button type="button" data-modo="prescricao" class="aba-modo ativa">Prescrição</button>
+        <button type="button" data-modo="condutas" class="aba-modo">Condutas</button>`;
     let slot = document.getElementById('slotAbas'); // Layout B: abas no cabeçalho
     if (slot) slot.appendChild(abas); else painel.insertBefore(abas, painel.firstChild);
     abas.querySelectorAll('.aba-modo').forEach(b => b.addEventListener('click', () => trocarModo(b.dataset.modo)));
@@ -48,7 +48,7 @@ function montarEstruturaCondutas() {
     let secaoTelas = document.createElement('div');
     secaoTelas.className = 'config-secao';
     secaoTelas.innerHTML = `<div class="config-secao-titulo">Telas</div>
-<button type="button" id="btnIrCondutas" class="config-acao"><span>📖</span> Condutas</button>`;
+<button type="button" id="btnIrCondutas" class="config-acao"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg> Condutas</button>`;
     let primeiraSecao = document.querySelector('#painelConfig .config-secao');
     if (primeiraSecao) primeiraSecao.parentNode.insertBefore(secaoTelas, primeiraSecao);
     else if (drawer) drawer.parentNode.insertBefore(secaoTelas, drawer);
@@ -179,7 +179,7 @@ function htmlBlocoConduta(b) {
     if (b.ferramenta && typeof window[b.ferramenta] === 'function') html += window[b.ferramenta]();
     if (b.escore) html += htmlEscore(b.escore);
     if (b.remedios && b.remedios.length) {
-        html += `<div class="cond-meds-titulo">💊 Medicações desta etapa</div><div class="cond-meds">`;
+        html += `<div class="cond-meds-titulo">Medicações desta etapa</div><div class="cond-meds">`;
         b.remedios.forEach(rid => { html += htmlMedConduta(rid); });
         html += `</div>`;
     }
@@ -442,7 +442,7 @@ function htmlMedConduta(rid) {
         <div class="cond-med-texto" data-texto></div>
         <div class="cond-med-botoes">
             <button type="button" class="cond-btn-receita" onclick="addCondutaReceita('${rid}', this)">＋ Receita</button>
-            <button type="button" class="cond-btn-copiar" onclick="copiarCondutaMed(this)">📋 Copiar</button>
+            <button type="button" class="cond-btn-copiar" onclick="copiarCondutaMed(this)">Copiar</button>
         </div>
     </div>`;
 }

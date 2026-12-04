@@ -587,7 +587,7 @@ function instalarBotaoAtalhos() {
         let sec = document.createElement("div");
         sec.className = "config-secao";
         sec.innerHTML = `<div class="config-secao-titulo">Ferramentas</div>
-<button type="button" id="btnAtalhosCfg" class="config-acao" title="Janela que fica por cima do prontuário do hospital"><span>⚡</span> Atalhos por cima do prontuário</button>`;
+<button type="button" id="btnAtalhosCfg" class="config-acao" title="Janela que fica por cima do prontuário do hospital"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/></svg> Atalhos por cima do prontuário</button>`;
         drawer.parentNode.insertBefore(sec, drawer);
         sec.querySelector("button").addEventListener("click", abrirAtalhos);
     }
@@ -596,7 +596,7 @@ function instalarBotaoAtalhos() {
         let b = document.createElement("button");
         b.type = "button"; b.id = "btnAtalhosTopo"; b.className = "btn-config btn-atalhos-topo";
         b.title = "Atalhos por cima do prontuário: exame físico e doses para colar com Ctrl+V";
-        b.innerHTML = `<span aria-hidden="true">⚡</span><span class="btn-config-texto">Atalhos</span>`;
+        b.innerHTML = `<svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/></svg><span class="btn-config-texto">Atalhos</span>`;
         b.addEventListener("click", abrirAtalhos);
         cfg.parentNode.insertBefore(b, cfg);
     }

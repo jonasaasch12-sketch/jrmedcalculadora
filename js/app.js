@@ -170,7 +170,7 @@ function renderizarBlocoFicha(idRemedio, instanceId) {
     if (!temConteudo && !ehAdmin) return ""; // ninguém cadastrou ainda, e quem está vendo não pode cadastrar
 
     let botaoEditar = ehAdmin
-        ? `<button class="btn-editar-ficha" onclick="abrirModalFicha('${idRemedio}')">✏️ ${temConteudo ? "Editar" : "Adicionar"} ficha completa</button>`
+        ? `<button class="btn-editar-ficha" onclick="abrirModalFicha('${idRemedio}')"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg> ${temConteudo ? "Editar" : "Adicionar"} ficha completa</button>`
         : "";
 
     if (!temConteudo) {
@@ -486,7 +486,7 @@ function inicializarApp() {
                 let btnCarrinhoId = "btn-cart-" + instanceId;
 
                 let btnExcluir = (med.custom && window.usuarioEhAdmin)
-                    ? `<button class="btn-excluir-custom" onclick="abrirModalEdicao('${idRemedio}')">✏️ Editar</button> <button class="btn-excluir-custom" onclick="excluirMedicamentoCustom('${idRemedio}')">🗑️ Remover</button>`
+                    ? `<button class="btn-excluir-custom" onclick="abrirModalEdicao('${idRemedio}')"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg> Editar</button> <button class="btn-excluir-custom" onclick="excluirMedicamentoCustom('${idRemedio}')"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg> Remover</button>`
                     : "";
 
                 let blocoFicha = renderizarBlocoFicha(idRemedio, instanceId);
@@ -952,7 +952,7 @@ function atualizarCarrinhoUI() {
     });
     html += `</div><div class="cart-acoes">`;
     html += `<button class="btn-copiar-receita-completa" onclick="copiarReceitaCompleta()">Copiar receita completa (${carrinhoPrescricao.length} itens)</button>`;
-    html += `<button class="btn-limpar-carrinho" onclick="limparCarrinho()">🗑️ Limpar receita</button></div>`;
+    html += `<button class="btn-limpar-carrinho" onclick="limparCarrinho()"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg> Limpar receita</button></div>`;
     lista.innerHTML = html;
 }
 
