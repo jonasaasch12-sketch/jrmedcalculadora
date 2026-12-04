@@ -4211,6 +4211,24 @@
   "70 kg | idade 4": "[2 mL] USO INALATÓRIO\n\n1) PULMICORT 0,25 MG/ML --------------------- 1 CX\nNEBULIZAR COM 2 ML + 2 ML DE SORO FISIOLÓGICO 0,9%, 1 VEZ AO DIA POR 5 DIAS.",
   "70 kg | idade 13": "[2 mL] USO INALATÓRIO\n\n1) PULMICORT 0,25 MG/ML --------------------- 1 CX\nNEBULIZAR COM 2 ML + 2 ML DE SORO FISIOLÓGICO 0,9%, 1 VEZ AO DIA POR 5 DIAS."
  },
+ "pyverm": {
+  "3 kg | idade -": "[3 mL] USO ORAL\n\n1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR 3 ML VIA ORAL, EM DOSE ÚNICA.",
+  "3 kg | idade 0.5": "[3 mL] USO ORAL\n\n1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR 3 ML VIA ORAL, EM DOSE ÚNICA.",
+  "3 kg | idade 4": "[3 mL] USO ORAL\n\n1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR 3 ML VIA ORAL, EM DOSE ÚNICA.",
+  "3 kg | idade 13": "[3 mL] USO ORAL\n\n1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR 3 ML VIA ORAL, EM DOSE ÚNICA.",
+  "10 kg | idade -": "[10 mL] USO ORAL\n\n1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR 10 ML VIA ORAL, EM DOSE ÚNICA.",
+  "10 kg | idade 0.5": "[10 mL] USO ORAL\n\n1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR 10 ML VIA ORAL, EM DOSE ÚNICA.",
+  "10 kg | idade 4": "[10 mL] USO ORAL\n\n1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR 10 ML VIA ORAL, EM DOSE ÚNICA.",
+  "10 kg | idade 13": "[10 mL] USO ORAL\n\n1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR 10 ML VIA ORAL, EM DOSE ÚNICA.",
+  "25 kg | idade -": "[25 mL] USO ORAL\n\n1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR 25 ML VIA ORAL, EM DOSE ÚNICA.",
+  "25 kg | idade 0.5": "[25 mL] USO ORAL\n\n1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR 25 ML VIA ORAL, EM DOSE ÚNICA.",
+  "25 kg | idade 4": "[25 mL] USO ORAL\n\n1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR 25 ML VIA ORAL, EM DOSE ÚNICA.",
+  "25 kg | idade 13": "[25 mL] USO ORAL\n\n1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR 25 ML VIA ORAL, EM DOSE ÚNICA.",
+  "70 kg | idade -": "[60 mL] USO ORAL\n\n1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR 60 ML VIA ORAL, EM DOSE ÚNICA.",
+  "70 kg | idade 0.5": "[60 mL] USO ORAL\n\n1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR 60 ML VIA ORAL, EM DOSE ÚNICA.",
+  "70 kg | idade 4": "[60 mL] USO ORAL\n\n1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR 60 ML VIA ORAL, EM DOSE ÚNICA.",
+  "70 kg | idade 13": "[60 mL] USO ORAL\n\n1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR 60 ML VIA ORAL, EM DOSE ÚNICA."
+ },
  "quadriderm": {
   "3 kg | idade -": "[Uso Tópico] USO TÓPICO\n\n1) QUADRIDERM CREME ---------------------------- 1 TUBO\nAPLICAR 2 VEZES AO DIA POR 5 DIAS.",
   "3 kg | idade 0.5": "[Uso Tópico] USO TÓPICO\n\n1) QUADRIDERM CREME ---------------------------- 1 TUBO\nAPLICAR 2 VEZES AO DIA POR 5 DIAS.",
