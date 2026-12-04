@@ -17,7 +17,7 @@ html:root {
     --p-perigo: #c8102e; --p-perigo-claro: #fbe9ec; --p-perigo-texto: #a10d25;
     --p-atencao: #b45309; --p-atencao-claro: #fdf3e7; --p-atencao-texto: #7a3a06;
     --p-seguro: #0f7a3d; --p-seguro-claro: #e6f4ec;
-    --p-seta: #9aa5ae; --p-sombra: 0 1px 2px rgba(16, 24, 40, .06); --p-sombra-alta: 0 10px 30px rgba(16, 24, 40, .12);
+    --p-seta: #9aa5ae; --p-logo: linear-gradient(135deg, #0f766e, #14b8a6); --p-sombra: 0 1px 2px rgba(16, 24, 40, .06); --p-sombra-alta: 0 10px 30px rgba(16, 24, 40, .12);
     --p-r-campo: 8px; --p-r-cartao: 12px;
     --p-fonte: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     /* as camadas antigas leem estas: ficam iguais ao padrão */
@@ -263,3 +263,15 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #painelConfig .config-sair .p-ic { color: var(--p-perigo); }
 #painelConfig .config-secao-titulo { font: 600 13px var(--p-fonte) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--p-legenda) !important; }
 #painelConfig .config-fonte-btn { min-width: 44px; min-height: 44px; }
+
+/* ---------- 10. Cabeçalho: mesma altura, logo e posição em todas as telas ---------- */
+#aplicativo-principal .header-banner, #tela-inicio .in-band { min-height: 60px !important; height: auto; box-sizing: border-box; padding: 10px 20px !important; gap: 12px !important; display: flex !important; align-items: center !important; }
+#aplicativo-principal .header-banner .header-left, #tela-inicio .in-b-l, #tela-inicio .in-logo-cel { display: flex !important; align-items: center !important; gap: 10px !important; }
+#aplicativo-principal .header-banner .logo-futurista, #tela-inicio .in-band .in-lg, #tela-inicio .in-topo-cel .in-lg {
+    width: 36px !important; height: 36px !important; min-width: 36px; border-radius: 9px !important; margin: 0 !important; font-size: 14px !important;
+    background: var(--p-logo) !important; color: #fff !important; box-shadow: none !important;
+}
+@media (max-width: 849px), (orientation: portrait) {
+    #aplicativo-principal .header-banner, #tela-inicio .in-topo-cel { min-height: 56px !important; padding: 10px 16px !important; }
+    #aplicativo-principal .header-banner .logo-futurista, #tela-inicio .in-topo-cel .in-lg { width: 32px !important; height: 32px !important; min-width: 32px; border-radius: 8px !important; font-size: 13px !important; }
+}
