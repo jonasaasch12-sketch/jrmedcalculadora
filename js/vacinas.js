@@ -143,7 +143,7 @@ function vacDesenhar() {
     let un = (document.getElementById("idadeUnidade") || {}).value || "anos";
     if (un !== "meses" && un !== "anos") { idade = ""; un = "anos"; }
     main.innerHTML = `<div class="proc-corpo vac-corpo">
-        <div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-vac-acao="fechar" title="Voltar à tela inicial"><span aria-hidden="true">🏠</span>Início</button></div>
+        <div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-vac-acao="fechar" title="Voltar à tela inicial">${typeof inIcone === "function" ? inIcone("casa") : ""}Início</button></div>
         <h1>Calendário vacinal</h1>
         <p class="proc-dica">Digite a idade: as vacinas que a criança já deveria ter recebido ficam <strong>verdes</strong>. Toque na que ela não tomou (fica <strong>vermelha</strong>) e a orientação para a sala de vacina se monta sozinha.</p>
         <div class="calc-paciente">

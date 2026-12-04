@@ -41,10 +41,13 @@ const CALCULADORAS = [
     { id: "oma", nome: "Otite média aguda: antibiótico ou observar?", conduta: "otite_media", escore: "oma_decisao" },
     { id: "pecarn_menor", nome: "PECARN: TC de crânio em < 2 anos", conduta: "tce", escore: "pecarn_menor2" },
     { id: "pecarn_maior", nome: "PECARN: TC de crânio em ≥ 2 anos", conduta: "tce", escore: "pecarn_maior2" },
+    { id: "paracetamol", nome: "Paracetamol: nomograma de Rumack-Matthew (intoxicação)", conduta: "intoxicacoes", ferramenta: "ferramentaNomogramaParacetamol", tipo: "calc" },
     { id: "pa", nome: "Pressão arterial por percentil (AAP 2017)", ferramenta: "calcPressaoArterial", tipo: "calc" },
     { id: "phoenix", nome: "Sepse: escore de Phoenix", conduta: "sepse", escore: "phoenix" },
     { id: "queimados", nome: "Queimados: superfície queimada e hidratação", conduta: "queimados", ferramenta: "ferramentaQueimados", peso: true, idade: true, tipo: "calc" },
-    { id: "sinusite", nome: "Sinusite: antibiótico ou observar?", conduta: "sinusite", escore: "sinusite_decisao" }
+    { id: "raiva", nome: "Raiva: profilaxia pós-exposição (mordedura)", conduta: "mordeduras", escore: "raiva_pep" },
+    { id: "sinusite", nome: "Sinusite: antibiótico ou observar?", conduta: "sinusite", escore: "sinusite_decisao" },
+    { id: "tetano", nome: "Tétano: profilaxia conforme o ferimento", conduta: "mordeduras", escore: "tetano_ferimento" }
 ];
 
 const CALC_ICONES = {
@@ -91,7 +94,7 @@ function calcDesenhar() {
     if (!main) return;
     if (typeof procModoPagina === "function") procModoPagina();
     let x = CALCULADORAS.find(c => c.id === calcAtual);
-    let inicio = `<div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-calc-acao="fechar" title="Voltar à tela inicial"><span aria-hidden="true">🏠</span>Início</button></div>`;
+    let inicio = `<div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-calc-acao="fechar" title="Voltar à tela inicial">${typeof inIcone === "function" ? inIcone("casa") : ""}Início</button></div>`;
     let topo = inicio + (x ? `<button type="button" class="proc-voltar" data-calc-acao="lista">‹ Calculadoras e escores</button>` : "") + `<h1>${x ? e(x.nome) : "Calculadoras e escores"}</h1>`;
     if (!x) {
         main.innerHTML = `<div class="proc-corpo calc-corpo">${topo}

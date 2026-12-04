@@ -45,6 +45,7 @@ const TETOS = {
     cef_resp_ev: 20,      // mL 24/24h (2 g)
     metil: 0.96,          // mL (60 mg)
     ipra: 40,             // gotas
+    salb_crise: 10,       // jatos (máx. 10 por série)
     genta: 3,             // mL por dose 12/12h (120 mg)
     pen_cristalina_pac: 12, // mL (6 milhões UI/dose)
     claritro_pac: 10,     // mL de 250 mg/5 mL (500 mg)

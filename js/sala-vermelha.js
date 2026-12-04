@@ -41,7 +41,7 @@ const SV_BLOCOS = [
     { titulo: "Choque", cor: "#ff9f0a", ids: ["sepse_expansao", "adrenalina_sepse", "nora_sepse"] },
     { titulo: "Anafilaxia", cor: "#af52de", ids: ["adrenalina_im", "anaf_expansao"] },
     { titulo: "Crise convulsiva", cor: "#5856d6", ids: ["neuro_midaz_nasal", "neuro_midaz", "neuro_diaz", "neuro_levetiracetam", "neuro_fenitoina", "fenobarbital"] },
-    { titulo: "Hipoglicemia e antídotos", cor: "#34c759", ids: ["glicose_pals", "naloxona_pals", "flumazenil_pals"] }
+    { titulo: "Hipoglicemia e antídotos", cor: "#34c759", ids: ["glicose_pals", "naloxona_pals", "flumazenil_pals", "nac_ev", "carvao"] }
 ];
 
 /* "Como fazer", sempre visível (pedido do Dr. Jonas, 11/2026: na emergência, ver a diluição sem clicar).
@@ -77,6 +77,8 @@ const SV_PREPARO = {
         return m ? `${["RN", "Criança", "Adolescente"][n]}: glicose ${m[1]} ${m[2].toLowerCase()}` : "";
     }).filter(Boolean).join(" · "),
     naloxona_pals: () => "Pura (0,4 mg/mL). IV a cada 2 a 3 min.",
+    nac_ev: t => `Diluir em SG 5%. 1ª etapa em 40 a 60 min; depois ${svPega(t, /2ª ETAPA: ([\d.,]+ MG)/) || "50 mg/kg"} em 4 h e ${svPega(t, /3ª ETAPA: ([\d.,]+ MG)/) || "100 mg/kg"} em 16 h.`,
+    carvao: () => "VO ou por SNG, até 1 a 2 h da ingestão. Rebaixado: só com via aérea protegida.",
     rsi_propofol: () => "Puro (10 mg/mL). IV/IO.",
     rsi_pancuronio: () => "Puro (2 mg/mL). IV/IO.",
     gluconato_calcio_pals: () => "Gluconato de cálcio 10% puro. IV/IO lento.",
@@ -189,7 +191,7 @@ function svDesenhar() {
     let idade = (document.getElementById("idadeInput") || {}).value || "";
     let un = (document.getElementById("idadeUnidade") || {}).value || "anos";
     main.innerHTML = `<div class="proc-corpo sv-corpo">
-        <div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-sv-acao="fechar" title="Voltar à tela inicial"><span aria-hidden="true">🏠</span>Início</button></div>
+        <div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-sv-acao="fechar" title="Voltar à tela inicial">${typeof inIcone === "function" ? inIcone("casa") : ""}Início</button></div>
         <h1>Sala vermelha</h1>
         <p class="proc-dica">Tudo da emergência numa tela, pelo peso. Toque num item para ver o preparo e copiar.</p>
         <div class="calc-paciente sv-paciente">

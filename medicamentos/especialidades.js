@@ -329,6 +329,111 @@ registrarMedicamentos({
             atencao: "Máximo 50 g por dose."
         }
     },
+    // ===== Intoxicação por paracetamol: N-acetilcisteína (SBP, DC Toxicologia nº 1, 2018) =====
+    "nac_ev": {
+        cat: "cat-especialidades", sub: "🏥 Uso Hospitalar (Toxicologia)",
+        kw: "n acetilcisteina nac antidoto paracetamol acetaminofeno intoxicacao endovenosa fluimucil injetavel 21 horas",
+        nome: "N-Acetilcisteína EV (antídoto do paracetamol)", apres: "Ampola 100 mg/mL (10%, 3 mL = 300 mg)",
+        info: "<strong>Conduta (SBP):</strong> 150 mg/kg em 40–60 min; depois 50 mg/kg em 4 h; depois 100 mg/kg em 16 h.", badge: "3 etapas (21 h)", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            /* SBP 2018 (DC Toxicologia nº 1): EV 150 mg/kg em 40-60 min; 50 mg/kg em 4 h; 100 mg/kg em 16 h. Ampola 100 mg/mL. Sem teto na fonte */
+            let f = x => String(x).replace('.', ',');
+            let d1 = Math.round(p * 150), d2 = Math.round(p * 50), d3 = Math.round(p * 100);
+            let ml = mg => f(Math.round(mg / 100 * 10) / 10);
+            return { v: `${d1} mg (1ª etapa)`, r: `VIA ENDOVENOSA (INTOXICAÇÃO POR PARACETAMOL)\n\n1) N-ACETILCISTEÍNA 100 MG/ML (10%)\n1ª ETAPA: ${d1} MG (150 MG/KG) = ${ml(d1)} ML, DILUÍDOS EM SG 5%, EV EM 40 A 60 MINUTOS.\n2ª ETAPA: ${d2} MG (50 MG/KG) = ${ml(d2)} ML, DILUÍDOS EM SG 5%, EV EM 4 HORAS.\n3ª ETAPA: ${d3} MG (100 MG/KG) = ${ml(d3)} ML, DILUÍDOS EM SG 5%, EV EM 16 HORAS.\nVOLUME DO DILUENTE CONFORME O PESO E O PROTOCOLO DO SERVIÇO.\n\n * Colher transaminases e TP. Lesão hepática: manter o tratamento até a melhora dos exames.` };
+        },
+        detalhes: {
+            indicacao: "Intoxicação por paracetamol: nível sérico acima da linha de toxicidade possível no nomograma, ou sem nível disponível, ou ingestão crônica com critério (SBP 2018).",
+            dose: "150 mg/kg em 40–60 min; 50 mg/kg em 4 h; 100 mg/kg em 16 h (SBP, DC Toxicologia nº 1, 2018).",
+            atencao: "Iniciar o quanto antes, idealmente até 8 a 10 h da ingestão; o benefício diminui, mas não desaparece, depois de 12 a 16 h. Vômito: ondansetrona."
+        }
+    },
+    "nac_vo": {
+        cat: "cat-especialidades", sub: "🏥 Uso Hospitalar (Toxicologia)",
+        kw: "n acetilcisteina nac antidoto paracetamol acetaminofeno intoxicacao via oral sng 140 mg/kg 70 mg/kg",
+        nome: "N-Acetilcisteína VO (antídoto do paracetamol)", apres: "Envelope 200 ou 600 mg; xarope 20 mg/mL",
+        info: "<strong>Conduta (SBP):</strong> ataque 140 mg/kg; manutenção 70 mg/kg de 4/4 h.", badge: "Ataque + 4/4 h", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            /* SBP 2018 (DC Toxicologia nº 1): VO 140 mg/kg ataque; 70 mg/kg 4/4 h. Arredonda de 50 em 50 mg. Sem teto na fonte */
+            let r50 = x => Math.round(x / 50) * 50;
+            let a = r50(p * 140), m = r50(p * 70);
+            return { v: `${a} mg (ataque)`, r: `USO ORAL OU POR SONDA (INTOXICAÇÃO POR PARACETAMOL)\n\n1) N-ACETILCISTEÍNA\nATAQUE: ${a} MG (140 MG/KG), VO OU POR SNG.\nMANUTENÇÃO: ${m} MG (70 MG/KG), DE 4/4 HORAS.\nDISSOLVER A APRESENTAÇÃO DISPONÍVEL EM ÁGUA OU SUCO.\nVOMITOU EM ATÉ 1 HORA: REPETIR A DOSE (ONDANSETRONA ANTES).\n\n * Colher transaminases e TP. Duração conforme o protocolo e a evolução dos exames.` };
+        },
+        detalhes: {
+            indicacao: "Intoxicação por paracetamol, quando a via oral é possível (SBP 2018).",
+            dose: "Ataque 140 mg/kg; manutenção 70 mg/kg de 4/4 h (SBP, DC Toxicologia nº 1, 2018).",
+            atencao: "O protocolo norte-americano usa 17 doses em 72 h; os protocolos europeus usam 20 h. Lesão hepática: manter até a melhora dos exames."
+        }
+    },
+    // ===== Mordeduras: profilaxia da raiva e do tétano (Guia de Vigilância em Saúde, MS, 2024) =====
+    "sar_raiva": {
+        cat: "cat-especialidades", sub: "🏥 Uso Hospitalar / UBS (Vias Injetáveis)",
+        kw: "soro antirrabico sar raiva mordedura mordida cachorro cao gato morcego arranhadura profilaxia pos exposicao heterologo equino",
+        nome: "Soro Antirrábico (SAR)", apres: "Ampola 5 mL = 1.000 UI (200 UI/mL)",
+        info: "<strong>Conduta (MS):</strong> 40 UI/kg, dose única no dia 0, infiltrada dentro e ao redor da(s) lesão(ões).", badge: "Dose única", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            /* GVS 2024 (MS): SAR 40 UI/kg; ampola 1.000 UI/5 mL = 200 UI/mL. Sem teto de dose na norma */
+            let ui = Math.round(p * 40), ml = Math.round(p * 40 / 200 * 10) / 10, amp = Math.ceil(ml / 5), f = x => String(x).replace('.', ',');
+            return { v: `${f(ml)} mL (${ui} UI)`, r: `VIA INTRAMUSCULAR / INFILTRAÇÃO (PROFILAXIA DA RAIVA)\n\n1) SORO ANTIRRÁBICO (SAR) 200 UI/ML ---- ${amp} AMPOLA(S)\nFAZER ${ui} UI (40 UI/KG) = ${f(ml)} ML, DOSE ÚNICA, NO DIA 0.\nINFILTRAR O MÁXIMO POSSÍVEL DENTRO E AO REDOR DA(S) LESÃO(ÕES). O RESTANTE, O MENOR POSSÍVEL, IM NO GRUPO MUSCULAR MAIS PRÓXIMO DA LESÃO, DIFERENTE DO DA VACINA.\nLESÕES EXTENSAS OU MÚLTIPLAS: DILUIR EM SF 0,9%, DE PREFERÊNCIA ATÉ 2 VEZES O VOLUME (MÁXIMO 3 VEZES).\nNÃO FAZER EV. OBSERVAR POR 2 HORAS APÓS A APLICAÇÃO.` };
+        },
+        detalhes: {
+            indicacao: "Profilaxia da raiva pós-exposição, junto com a vacina, quando o Guia de Vigilância indica soro (acidente grave, morcego).",
+            dose: "40 UI/kg, dose única no dia 0 (MS, Guia de Vigilância em Saúde 2024).",
+            atencao: "Sem soro no dia 0: aplicar até o 7º dia após a 1ª dose da vacina; depois disso é contraindicado. Não usar em reexposição nem em quem já recebeu SAR. Risco de reação (soro equino prévio, contato frequente com cavalos, alergia grave): preferir IGHAR."
+        }
+    },
+    "ighar_raiva": {
+        cat: "cat-especialidades", sub: "🏥 Uso Hospitalar / UBS (Vias Injetáveis)",
+        kw: "imunoglobulina humana antirrabica ighar raiva mordedura soro homologo crie profilaxia pos exposicao",
+        nome: "Imunoglobulina Humana Antirrábica (IGHAR)", apres: "150 UI/mL (frascos de 150, 300 ou 1.500 UI)",
+        info: "<strong>Conduta (MS):</strong> 20 UI/kg, dose única no dia 0, infiltrada dentro e ao redor da(s) lesão(ões). Disponível nos CRIE.", badge: "Dose única", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            /* GVS 2024 (MS): IGHAR 20 UI/kg; concentração 150 UI/mL. Sem teto de dose na norma */
+            let ui = Math.round(p * 20), ml = Math.round(p * 20 / 150 * 10) / 10, f = x => String(x).replace('.', ',');
+            return { v: `${f(ml)} mL (${ui} UI)`, r: `VIA INTRAMUSCULAR / INFILTRAÇÃO (PROFILAXIA DA RAIVA)\n\n1) IMUNOGLOBULINA HUMANA ANTIRRÁBICA (IGHAR) 150 UI/ML\nFAZER ${ui} UI (20 UI/KG) = ${f(ml)} ML, DOSE ÚNICA, NO DIA 0.\nINFILTRAR O MÁXIMO POSSÍVEL DENTRO E AO REDOR DA(S) LESÃO(ÕES). O RESTANTE IM NO GRUPO MUSCULAR MAIS PRÓXIMO DA LESÃO, DIFERENTE DO DA VACINA (MENOR DE 2 ANOS: COXA OPOSTA À DA VACINA).\nSE NECESSÁRIO, DILUIR EM SF 0,9% ATÉ O DOBRO DO VOLUME.` };
+        },
+        detalhes: {
+            indicacao: "No lugar do SAR: hipersensibilidade ao SAR, uso prévio de soro de origem equina ou contato frequente com equinos.",
+            dose: "20 UI/kg, dose única no dia 0 (MS, Guia de Vigilância em Saúde 2024).",
+            atencao: "Sem IGHAR no dia 0: aplicar até o 7º dia após a 1ª dose da vacina; depois disso é contraindicada."
+        }
+    },
+    "vacina_raiva": {
+        cat: "cat-especialidades", sub: "🏥 Uso Hospitalar / UBS (Vias Injetáveis)",
+        kw: "vacina raiva antirrabica inativada cultivo celular vero mordedura profilaxia pos exposicao dias 0 3 7 14",
+        nome: "Vacina Raiva (Inativada)", apres: "Frasco 0,5 mL ou 1,0 mL (conforme o laboratório)",
+        info: "<strong>Conduta (MS):</strong> 4 doses IM (dias 0, 3, 7 e 14), volume total do frasco. Não depende do peso nem da idade.", badgeSt: "static-blue", badge: "Dias 0, 3, 7, 14", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: () => ({ v: "Dias 0, 3, 7, 14", r: `VIA INTRAMUSCULAR (PROFILAXIA DA RAIVA)\n\n1) VACINA RAIVA (INATIVADA) ---- 4 DOSES\nAPLICAR TODO O VOLUME DO FRASCO (0,5 OU 1,0 ML, CONFORME O LABORATÓRIO), IM PROFUNDA, NOS DIAS 0, 3, 7 E 14.\nLOCAL: DELTOIDE; MENOR DE 2 ANOS: VASTO LATERAL DA COXA. NÃO APLICAR NO GLÚTEO.\nFALTOU A UMA DOSE: APLICAR NO DIA EM QUE COMPARECER E MANTER OS INTERVALOS (NUNCA ADIANTAR).` }),
+        detalhes: {
+            indicacao: "Profilaxia da raiva pós-exposição (esquema conforme o animal e o tipo de acidente); reexposição: dias 0 e 3.",
+            dose: "4 doses IM nos dias 0, 3, 7 e 14 (MS, Guia de Vigilância em Saúde 2024). Via intradérmica: 0,2 mL divididos em 2 pontos de 0,1 mL, nos mesmos dias, só em serviços habilitados.",
+            atencao: "Sem contraindicação na pós-exposição (qualquer idade, imunodeprimidos). Não interromper o esquema por reação leve."
+        }
+    },
+    "sat_tetano": {
+        cat: "cat-especialidades", sub: "🏥 Uso Hospitalar / UBS (Vias Injetáveis)",
+        kw: "soro antitetanico sat tetano ferimento mordedura profilaxia 5000 ui heterologo equino",
+        nome: "Soro Antitetânico (SAT) — dose profilática", apres: "5.000 UI",
+        info: "<strong>Conduta (MS):</strong> dose profilática 5.000 UI IM (em duas massas musculares diferentes) ou EV diluído.", badgeSt: "static-blue", badge: "5.000 UI", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: () => ({ v: "5.000 UI", r: `VIA INTRAMUSCULAR (PROFILAXIA DO TÉTANO)\n\n1) SORO ANTITETÂNICO (SAT) ---- 5.000 UI\nAPLICAR 5.000 UI IM, DIVIDIDO EM DUAS MASSAS MUSCULARES DIFERENTES, EM LOCAL DIFERENTE DO DA VACINA.\nSE EV: DILUIR EM SF 0,9% OU SG 5%.\nMANTER ACESSO VENOSO E OBSERVAR POR 2 HORAS APÓS A APLICAÇÃO.` }),
+        detalhes: {
+            indicacao: "Ferimento com alto risco de tétano em vacinação incerta ou com menos de 3 doses, e nas situações especiais do Guia de Vigilância.",
+            dose: "Profilática 5.000 UI IM ou EV (MS, Guia de Vigilância em Saúde 2024).",
+            atencao: "Soro de origem equina: imunodeprimido ou reação prévia a soro heterólogo deve receber IGHAT. Doses subsequentes de soro são contraindicadas."
+        }
+    },
+    "ighat_tetano": {
+        cat: "cat-especialidades", sub: "🏥 Uso Hospitalar / UBS (Vias Injetáveis)",
+        kw: "imunoglobulina humana antitetanica ighat tetano ferimento profilaxia 250 ui crie imunodeprimido",
+        nome: "Imunoglobulina Humana Antitetânica (IGHAT) — dose profilática", apres: "Frasco-ampola 250 UI",
+        info: "<strong>Conduta (MS):</strong> dose profilática 250 UI IM, em grupo muscular diferente do da vacina.", badgeSt: "static-blue", badge: "250 UI", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: () => ({ v: "250 UI", r: `VIA INTRAMUSCULAR (PROFILAXIA DO TÉTANO)\n\n1) IMUNOGLOBULINA HUMANA ANTITETÂNICA (IGHAT) 250 UI ---- 1 FA\nAPLICAR 250 UI IM, DOSE ÚNICA, EM GRUPO MUSCULAR DIFERENTE DO DA VACINA COM TOXOIDE TETÂNICO.` }),
+        detalhes: {
+            indicacao: "No lugar do SAT: imunodeprimidos (sempre), reação prévia a soro heterólogo, recém-nascido de mãe não vacinada ou desconhecida, prematuro com lesão de risco.",
+            dose: "Profilática 250 UI IM (MS, Guia de Vigilância em Saúde 2024).",
+            atencao: "Disponível nos CRIE."
+        }
+    },
     // ===== Doença de Kawasaki: card próprio (AHA 2017) =====
     "ivig_kawasaki": {
         cat: "cat-especialidades", sub: "🏥 Uso Hospitalar (Hemoderivados)",

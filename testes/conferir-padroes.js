@@ -53,6 +53,9 @@ const REGRAS = {
     'geral-fora-do-index': ['Arquivo .js ou .css que o index.html não carrega', 'Acrescentar no index.html e no sw.js, ou apagar o arquivo.'],
     'geral-sw': ['sw.js lista um arquivo que não existe', 'Tirar da lista ARQUIVOS_ESSENCIAIS: um arquivo faltando impede o modo offline de instalar.'],
     'geral-console': ['console.log ou debugger esquecido', 'Apagar (console.warn pode ficar).'],
+    'visual-camada': ['Arquivo de estilo novo (outra camada visual)', 'O visual tem um padrão só: css/padrao.css (pedido do Dr. Jonas, 12/2026). Acrescentar a regra lá, com as variáveis --p-*, em vez de criar outro arquivo.'],
+    'visual-emoji': ['Emoji em botão, aba ou menu da interface', 'Usar ícone de traço (inIcone() em js/inicio.js, iconeCategoria() em js/app.js ou <svg class="p-ic">). Emoji só no texto das condutas e dos cards.'],
+    'visual-cor-padrao': ['Cor escrita à mão no css/padrao.css', 'No padrão, toda cor vem de uma variável --p-* (definida no topo do arquivo, com a versão escura).'],
 };
 
 const achados = []; // { regra, alvo, detalhe }
@@ -233,6 +236,24 @@ for (const arq of ['termos.html', 'privacidade.html']) {
 const noIndex = new Set(locais);
 for (const pasta of ['js', 'css', 'medicamentos', 'condutas']) for (const nome of fs.readdirSync(path.join(RAIZ, pasta))) {
     if (/\.(js|css)$/.test(nome) && !noIndex.has(`${pasta}/${nome}`)) achar('geral-fora-do-index', `${pasta}/${nome}`);
+}
+// ---------- visual: um padrão só (css/padrao.css, 12/2026) ----------
+{
+    const CSS_PERMITIDOS = ['estilo.css', 'visual.css', 'layout-b.css', 'inicio.css', 'padrao.css'];
+    fs.readdirSync(path.join(RAIZ, 'css')).filter(n => n.endsWith('.css') && !CSS_PERMITIDOS.includes(n)).forEach(n => achar('visual-camada', 'css/' + n));
+    /* emoji dentro de botão/aba/menu escritos no index.html e nos textos de botão montados pelo JS */
+    const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{1F000}-\u{1F2FF}]/u;
+    const botoes = t => [...t.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/g)].map(m => m[1].replace(/<svg[\s\S]*?<\/svg>/g, ''));
+    ['index.html', 'js/app.js', 'js/inicio.js', 'condutas/condutas.js'].forEach(arq => botoes(ler(arq)).forEach(txt => {
+        let limpo = txt.replace(/<[^>]+>/g, '').replace(/\$\{[^}]*\}/g, '').trim();
+        if (EMOJI.test(limpo.replace(/[✕✓]/g, ''))) achar('visual-emoji', `${arq}: ${limpo.slice(0, 40)}`);
+    }));
+    /* no padrão, cor só por variável (fora do bloco das variáveis no topo) */
+    const pad = ler('css/padrao.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    const corpo = pad.slice(pad.indexOf('html body'));
+    [...corpo.matchAll(/#[0-9a-fA-F]{3,8}\b(?![\w-])/g)].map(m => m[0]).filter(c => !/^#(aplicativo|area|tela|painel|btn|modal)/i.test(c)).forEach(c => {
+        if (/^#[0-9a-fA-F]{3}([0-9a-fA-F]{3})?$/.test(c) && !['#fff', '#ffffff'].includes(c.toLowerCase())) achar('visual-cor-padrao', 'css/padrao.css: ' + c);
+    });
 }
 [...ler('sw.js').matchAll(/"\.\/([^"]+)"/g)].forEach(m => { if (!fs.existsSync(path.join(RAIZ, m[1]))) achar('geral-sw', m[1]); });
 

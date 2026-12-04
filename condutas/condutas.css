@@ -321,7 +321,7 @@ html[data-theme="dark"] .cond-secao li.cond-item-alerta { background: #3b2a06; c
 
 /* ===== Conduta em destaque na lista (ventilação mecânica) ===== */
 .cond-item-destaque { border-width: 2px; border-left-width: 6px; border-color: var(--cor-cat); background: color-mix(in srgb, var(--cor-cat) 7%, var(--surface)); }
-.cond-item-destaque .cond-item-nome::before { content: "🫁 "; }
+/* (padrão 12/2026: sem emoji antes do nome) */
 
 /* ===== Simulador de ventilador (condutas/ventilacao.js) ===== */
 .vm-sim { margin-bottom: 14px; }
