@@ -410,6 +410,18 @@ registrarMedicamentos({
             atencao: "Sem contraindicação na pós-exposição (qualquer idade, imunodeprimidos). Não interromper o esquema por reação leve."
         }
     },
+    "vacina_raiva_reexposicao": {
+        cat: "cat-especialidades", sub: "🏥 Uso Hospitalar / UBS (Vias Injetáveis)",
+        kw: "vacina raiva antirrabica reexposicao novo acidente profilaxia anterior pre exposicao dias 0 3",
+        nome: "Vacina Raiva (Inativada) — Reexposição", apres: "Frasco 0,5 mL ou 1,0 mL (conforme o laboratório)",
+        info: "<strong>Reexposição (MS):</strong> 2 doses IM (dias 0 e 3), volume total do frasco. Sem soro.", badgeSt: "static-blue", badge: "Dias 0 e 3", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: () => ({ v: "Dias 0 e 3", r: `VIA INTRAMUSCULAR (PROFILAXIA DA RAIVA - REEXPOSIÇÃO)\n\n1) VACINA RAIVA (INATIVADA) ---- 2 DOSES\nAPLICAR TODO O VOLUME DO FRASCO (0,5 OU 1,0 ML, CONFORME O LABORATÓRIO), IM PROFUNDA, NOS DIAS 0 E 3.\nLOCAL: DELTOIDE; MENOR DE 2 ANOS: VASTO LATERAL DA COXA. NÃO APLICAR NO GLÚTEO.\nSEM SORO (SAR OU IGHAR NÃO INDICADOS NA REEXPOSIÇÃO).` }),
+        detalhes: {
+            indicacao: "Novo acidente em quem já fez pré-exposição completa, ou pós-exposição (pelo menos 2 doses) há mais de 90 dias.",
+            dose: "2 doses IM, nos dias 0 e 3 (MS, Guia de Vigilância em Saúde 2024).",
+            atencao: "Imunodeprimido: soro e vacina no esquema completo, com sorologia. Pós-exposição completa há até 90 dias: não indicar."
+        }
+    },
     "sat_tetano": {
         cat: "cat-especialidades", sub: "🏥 Uso Hospitalar / UBS (Vias Injetáveis)",
         kw: "soro antitetanico sat tetano ferimento mordedura profilaxia 5000 ui heterologo equino",

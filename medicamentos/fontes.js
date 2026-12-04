@@ -37,7 +37,7 @@ const REF = {
 
 const FONTES_CARDS = {
     nac_ev: REF.sbp_tox, nac_vo: REF.sbp_tox, carvao: REF.sbp_tox,
-    vacina_raiva: REF.gvs_raiva_tetano, sar_raiva: REF.gvs_raiva_tetano, ighar_raiva: REF.gvs_raiva_tetano, sat_tetano: REF.gvs_raiva_tetano, ighat_tetano: REF.gvs_raiva_tetano,
+    vacina_raiva: REF.gvs_raiva_tetano, vacina_raiva_reexposicao: REF.gvs_raiva_tetano, sar_raiva: REF.gvs_raiva_tetano, ighar_raiva: REF.gvs_raiva_tetano, sat_tetano: REF.gvs_raiva_tetano, ighat_tetano: REF.gvs_raiva_tetano,
     amox_oma: REF.oma, clav_oma: REF.oma, cef_oma: REF.oma,
     amox_sinusite: REF.sinusite, clav_sinusite: REF.sinusite, cef_sinusite: REF.sinusite,
     amox_faringo: REF.faringo, amox_faringo400: REF.faringo, azitro_faringo: REF.faringo, benza: REF.faringo,

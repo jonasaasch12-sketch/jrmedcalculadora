@@ -145,7 +145,7 @@ condutas/reanimacao_neonatal.js  "Reanimação Neonatal (≥34 semanas)" (catego
                            Cards adrenalina_rn_iv, adrenalina_rn_tot e sf_expansao_rn (medicamentos/pals.js, PALS → Reanimação Neonatal) valem em todas as versões;
                            a conduta liberada para todos em 11/2026 (REANIMACAO_NEONATAL_LIBERADA = true em medicamentos/menu.js)
 condutas/mordeduras.js     "Mordeduras: raiva e tétano" (Trauma e Emergência): Guia de Vigilância em Saúde 2024 (MS). Fluxogramas clicáveis raiva_pep (animal + acidente +
-                           profilaxia anterior + imunodeprimido) e tetano_ferimento (Quadro 4), também em Calculadoras. Cards vacina_raiva, sar_raiva (40 UI/kg), ighar_raiva (20 UI/kg),
+                           profilaxia anterior + imunodeprimido) e tetano_ferimento (Quadro 4), também em Calculadoras. Cards vacina_raiva, vacina_raiva_reexposicao (dias 0 e 3), sar_raiva (40 UI/kg), ighar_raiva (20 UI/kg),
                            sat_tetano (5.000 UI), ighat_tetano (250 UI) em Especialidades → "Mordeduras: Raiva e Tétano". Só no teste: MORDEDURAS_LIBERADA = false (menu.js)
 condutas/intoxicacoes.js   "Intoxicações por medicamentos" (Trauma e Emergência): Guia Prático SBP Toxicologia nº 1 (2018). Bloco inicial (carvão, observação, internação clicável)
                            + um bloco por medicamento (paracetamol, ibuprofeno, nafazolina/efedrina, anti-histamínicos, hioscina, anticonvulsivantes, salbutamol).
@@ -198,6 +198,8 @@ condutas/<doenca>.js       uma doença por arquivo: registrarConduta({...}); as 
   - Itálico só em nome científico. Fonte entre parênteses no fim da frase. Legenda sem negrito.
   - Toda conduta tem `padraoTexto: true` (todas convertidas em 10/2026). Conduta nova já nasce no padrão.
 - Escores clínicos (WDF, PRAM...) sempre **clicáveis** (`escore: {...}`), com soma automática.
+  Resultado que muda a conduta pode mostrar os cards só quando indicados e as orientações para a família: `classificar` devolve
+  `remedios` e `orientacoes` (e `final: true` quando decide antes de todos os itens). Modelo: raiva em condutas/mordeduras.js (pedido do Dr. Jonas, 12/2026).
 - Ferramenta própria numa seção: `ferramenta: "<nomeDaFunção>"` (função global que devolve o HTML), ex.: boneco
   clicável de Lund-Browder em `condutas/queimados.js`.
 - Medicações: linkar os cards; se a fonte diverge do card, **não mudar o card sem perguntar**.
