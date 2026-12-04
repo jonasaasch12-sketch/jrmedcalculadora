@@ -162,6 +162,17 @@ registrarMedicamentos({
             atencao: "Dose para maiores de 2 anos."
         }
     },
+    "pyverm": {
+        cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
+        kw: "pyverm pyr-pam pirvinio pamoato embonato oxiuro oxiuriase enterobius enterobiase verme vermifugo parasitose oral ambulatorial", nome: "Pamoato de Pirvínio Suspensão (Pyverm)", apres: "10 mg / mL",
+        info: "<strong>Conduta:</strong> 1 mL por kg (10 mg/kg), dose única. Máximo 60 mL (600 mg).", badge: "Teto Máx: 60 mL (600 mg)", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => { let v = Math.min(Math.round(p), 60); /* 10 mg/kg = 1 mL/kg, dose única, teto 600 mg (bula) */ return { v: v + " mL", r: `${recHead}1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR ${v} ML VIA ORAL, EM DOSE ÚNICA.` }; },
+        detalhes: {
+            indicacao: "Enterobíase (oxiúro).",
+            dose: "10 mg/kg (1 mL/kg) VO em dose única.",
+            atencao: "Máximo 600 mg (60 mL). Não recomendado abaixo de 10 kg. Deixa as fezes vermelhas (avisar a família)."
+        }
+    },
     "tgi_planoc": {
         cat: "cat-diarreia", sub: "🏥 Uso Hospitalar (Vias Injetáveis / Expansão)", 
         kw: "plano c soro fisiologico expansao venosa desidratacao choque hospitalar injetavel", nome: "Fase Rápida de Expansão (Plano C)", apres: "Soro Fisiológico 0,9%",
