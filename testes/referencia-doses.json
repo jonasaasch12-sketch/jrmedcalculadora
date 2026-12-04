@@ -3473,6 +3473,24 @@
   "70 kg | idade 4": "[4.00 mL] VIA ENDOVENOSA (ANTIEMÉTICO)\n\n Aspirar 4.00 mL de Ondansetrona (2 mg/mL). Diluir em 50 mL de SF 0,9% e infundir por via EV lenta agora.",
   "70 kg | idade 13": "[4.00 mL] VIA ENDOVENOSA (ANTIEMÉTICO)\n\n Aspirar 4.00 mL de Ondansetrona (2 mg/mL). Diluir em 50 mL de SF 0,9% e infundir por via EV lenta agora."
  },
+ "ondan_im": {
+  "3 kg | idade -": "[0.22 mL] VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar 0.22 mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.",
+  "3 kg | idade 0.5": "[0.22 mL] VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar 0.22 mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.",
+  "3 kg | idade 4": "[0.22 mL] VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar 0.22 mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.",
+  "3 kg | idade 13": "[0.22 mL] VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar 0.22 mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.",
+  "10 kg | idade -": "[0.75 mL] VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar 0.75 mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.",
+  "10 kg | idade 0.5": "[0.75 mL] VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar 0.75 mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.",
+  "10 kg | idade 4": "[0.75 mL] VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar 0.75 mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.",
+  "10 kg | idade 13": "[0.75 mL] VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar 0.75 mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.",
+  "25 kg | idade -": "[1.88 mL] VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar 1.88 mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.",
+  "25 kg | idade 0.5": "[1.88 mL] VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar 1.88 mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.",
+  "25 kg | idade 4": "[1.88 mL] VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar 1.88 mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.",
+  "25 kg | idade 13": "[1.88 mL] VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar 1.88 mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.",
+  "70 kg | idade -": "[4.00 mL] VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar 4.00 mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.",
+  "70 kg | idade 0.5": "[4.00 mL] VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar 4.00 mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.",
+  "70 kg | idade 4": "[4.00 mL] VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar 4.00 mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.",
+  "70 kg | idade 13": "[4.00 mL] VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar 4.00 mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora."
+ },
  "ondan_vo": {
   "3 kg | idade -": "[—] Insira a idade acima para calcular a dose (6 meses a 2 anos: 2 mg; > 2 a 10 anos: 4 mg).",
   "3 kg | idade 0.5": "[2,5 mL] USO ORAL\n\n1) ONDANSETRONA SOLUÇÃO ORAL 4 MG/5ML ------ 1 FR\nOFERECER 2,5 ML, VIA ORAL, DE 8/8 HORAS SE NÁUSEAS E VÔMITOS.",
