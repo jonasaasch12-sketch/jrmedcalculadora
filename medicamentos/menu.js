@@ -56,7 +56,7 @@ const categorias = [
                     // Prescrição Ambulatorial
                     "clenil_hfa", "bud_formoterol", "pred_sol", "predsin_cp", "salb_spray",
                     // Prescrição para Emergência
-                    "metil", "magnesio_ev",
+                    "salb_crise", "metil", "magnesio_ev",
                     // Adicionados (manual HIAS)
                     "fenoterol_spray", "fenoterol_gts"
                 ] 

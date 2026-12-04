@@ -176,7 +176,7 @@ registrarConduta({
                         "Salbutamol spray + espaçador conforme o card.",
                         "Reavaliar a resposta e repetir se necessário."
                     ],
-                    remedios: ["salb_spray"]
+                    remedios: ["salb_crise"]
                 },
                 {
                     nome: "🟠 Moderada",
@@ -185,7 +185,7 @@ registrarConduta({
                         "Ipratrópio junto com o broncodilatador, a cada 20–30 min, até 3 vezes.",
                         "<strong>Iniciar corticoide sistêmico:</strong> prednisolona VO (alternativa: dexametasona VO 0,3–0,6 mg/kg, máx. 12 mg, 1–2 dias; vomita menos)."
                     ],
-                    remedios: ["salb_spray", "ipra", "pred_sol"]
+                    remedios: ["salb_crise", "ipra", "pred_sol"]
                 },
                 {
                     nome: "🔴 Grave",
@@ -195,7 +195,7 @@ registrarConduta({
                         "O₂ se SpO₂ < 92% (acordado), alvo ≥ 92%.",
                         "Corticoide sistêmico (VO, ou EV se não tolerar VO). Considerar sulfato de magnésio EV. Monitorização contínua."
                     ],
-                    remedios: ["salb_spray", "ipra", "metil", "magnesio_ev", "adrenalina_im"]
+                    remedios: ["salb_crise", "ipra", "metil", "magnesio_ev", "adrenalina_im"]
                 },
                 {
                     nome: "⛔ Ameaça à vida (sonolento, confuso, cianótico ou PRAM 11–12)",

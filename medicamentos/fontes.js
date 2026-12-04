@@ -76,6 +76,7 @@ const FONTES_CARDS = {
     cad_manitol: REF.ispad, cad_nacl3: REF.ispad, cad_bicarbonato: REF.imip_cad, cad_insulina_sc: REF.cad_sc,
     neuro_fenitoina: REF.crise_wb + " Fenitoína 15–20 mg/kg.",
     dexclor: REF.bula + " Polaramine solução oral 2 mg/5 mL: 2–6 anos 1,25 mL; 6–12 anos 2,5 mL; > 12 anos 5 mL, 3x ao dia.",
+    salb_crise: "Esquema escolhido pelo Dr. Jonas para o app: dose da crise do salbutamol spray (1 jato/2 kg = 50 mcg/kg, mínimo 4, máximo 10 jatos) do Guia Prático de Atualização nº 6 — Anafilaxia: atualização 2021 (SBP); repetição de 20/20 min na 1ª hora conforme a conduta de asma (GINA 2026).",
     salb_spray: "Esquema escolhido pelo Dr. Jonas para o app. A dose da crise (1 jato/2 kg = 50 mcg/kg, máx. 10 jatos) é a do Guia Prático de Atualização nº 6 — Anafilaxia: atualização 2021 (SBP). Esquema da alta: fonte ainda não registrada.",
     magnesio_ev: "Protocolo do IMIP (Instituto de Medicina Integral Prof. Fernando Figueira) — crise de asma: sulfato de magnésio 50 mg/kg/h em infusão contínua por 5 horas (máx. 2 g/h).",
     cef_resp_im: REF.pac + " Ceftriaxona 50–100 mg/kg/dia (PAC complicada).",
