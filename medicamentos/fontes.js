@@ -67,6 +67,7 @@ const FONTES_CARDS = {
     tgi_azitro: REF.diarreia, tgi_culturelle: "ESPGHAN 2023 (Szajewska H et al. Probiotics for the management of pediatric gastrointestinal disorders: position paper of the ESPGHAN Special Interest Group on Gut Microbiota and Modifications. J Pediatr Gastroenterol Nutr. 2023;76(2):232-47): LGG ≥ 10¹⁰ UFC/dia por 5 a 7 dias na gastroenterite aguda. Culturelle Júnior: 5 × 10⁹ UFC por sachê, a partir de 1 ano (fabricante); posologia de 12/12h por 5 dias escolhida pelo Dr. Jonas.",
     tgi_flora: REF.diarreia_sbp + " Saccharomyces boulardii CNCM I-745: 250–750 mg/dia por 5 a 7 dias.",
     tgi_alben: REF.parasitoses + " Enterobíase: albendazol 400 mg VO dose única.",
+    pyverm: "Bula Pyverm® (embonato/pamoato de pirvínio 10 mg/mL): 1 mL/kg (10 mg/kg) VO em dose única; máximo 600 mg (60 mL).",
     tgi_meben: REF.parasitoses + " Enterobíase: mebendazol 100 mg VO dose única.",
     nitazoxanida: REF.parasitoses + " Nitazoxanida 7,5 mg/kg/dose (máx. 500 mg) de 12/12h por 3 dias.",
     pred_sol: REF.gina + " Prednisolona 1–2 mg/kg/dia por 3 a 5 dias.",
