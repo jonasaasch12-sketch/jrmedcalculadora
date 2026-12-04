@@ -21,6 +21,9 @@ function textoDoseMgKg(p, mgkg, teto, intervalo) {
 const doseCef = (mgkg, teto) => (p) => `DOSE: ${textoDoseMgKg(p, mgkg, teto)}.`;
 const doseCef2 = (a, b) => (p) => `DOSE: ${textoDoseMgKg(p, a[0], a[1], a[2])} OU ${textoDoseMgKg(p, b[0], b[1], b[2])}.`;
 
+// Ondansetrona: 0,15 mg/kg/dose, teto de 8 mg (mesma conta dos cards ondan_ev e ondan_im).
+const doseOndan = (p) => p * 0.15 > 8 ? "DOSE: 8 MG/DOSE (DOSE MÁXIMA)." : "DOSE: 0,15 MG/KG/DOSE.";
+
 const GRUPOS_CARDS = {
     ceftriaxona: {
         nome: "Ceftriaxona",
@@ -85,6 +88,16 @@ GRUPOS_CARDS.amoxiclav = {
             { rotulo: "🩸 EV (hospital)", id: "amoxclav_ev", dose: doseCef(25, 1000) }
         ] },
         { rotulo: "Sinusite", id: "clav_sinusite" }
+    ]
+};
+// Ondansetrona injetável: mesma dose nas duas vias; a via escolhida troca o preparo da receita (pedido do Dr. Jonas, 12/2026).
+GRUPOS_CARDS.ondansetrona = {
+    nome: "Ondansetrona Injetável",
+    apres: "Ampola 2 mg / mL",
+    vias: [{ via: "EV", rotulo: "EV" }, { via: "IM", rotulo: "IM" }],
+    opcoes: [
+        { via: "EV", rotulo: "Náuseas e vômitos", id: "ondan_ev", dose: doseOndan },
+        { via: "IM", rotulo: "Náuseas e vômitos", id: "ondan_im", dose: doseOndan }
     ]
 };
 

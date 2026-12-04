@@ -37,6 +37,7 @@ const TETOS = {
     azi_oral: 12.5,       // mL (500 mg)
     azi_ev: 5,            // mL (500 mg)
     ondan_ev: 4,          // mL (8 mg)
+    ondan_im: 4,          // mL (8 mg)
     neuro_fenitoina: 30,  // mL (1.500 mg, Whitebook)
     fenobarbital: 10,     // mL de 100 mg/mL (1 g, Whitebook)
     neuro_midaz: 2,       // mL (10 mg)

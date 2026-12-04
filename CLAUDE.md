@@ -67,7 +67,7 @@ medicamentos/registro.js   registrarMedicamentos(): cria farmaciaJR, detalhesMed
 medicamentos/<categoria>.js um arquivo por categoria (cat: "cat-<categoria>")
 medicamentos/menu.js       árvore do menu: categoria → seções → ids dos remédios (ordem de exibição)
 medicamentos/grupos.js     cards agrupados (GRUPOS_CARDS): na Prescrição, um card só por remédio (ceftriaxona, cefalexina, amoxicilina, amoxi+clav) com
-                           botões de via e doenças (começa em branco; até 5 doenças = botões, mais = lista, em ordem alfabética; `variantes` = 2ª fila "Frasco / via"); a receita é a do
+                           botões de via e doenças (começa em branco; via com uma opção só já marca o card, ex.: ondansetrona EV/IM; até 5 doenças = botões, mais = lista, em ordem alfabética; `variantes` = 2ª fila "Frasco / via"); a receita é a do
                            card da doença escolhida + linha "DOSE: X MG/KG/DOSE". Os cards por doença seguem em farmaciaJR (condutas usam)
 medicamentos/fontes.js     FONTES_CARDS: fonte da dose de cada card (quadro "📚 Dose preconizada" abaixo do nome; não entra na receita).
                            Ordem: FONTES_CARDS → ficha.fonteRevisao → sigla do info. Sem fonte: "⚠️ Fonte ainda não registrada" (só no teste; no oficial, só a dose). Não inventar fonte

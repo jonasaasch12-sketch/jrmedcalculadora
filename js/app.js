@@ -640,6 +640,9 @@ function escolherViaGrupo(instanceId, via) {
     document.querySelectorAll(`#card-${instanceId} .grupo-via`).forEach(b => b.classList.toggle('on', b.dataset.via === inst.via));
     let aindaExiste = inst.opcao && GRUPOS_CARDS[inst.grupo].opcoes.some(o => o.chave === inst.opcao && (!inst.via || o.via === inst.via));
     if (!aindaExiste) { inst.opcao = null; inst.escolha = null; }
+    // Via com uma opção só (ex.: ondansetrona EV/IM): já marca, sem precisar tocar na doença.
+    let daVia = inst.via ? GRUPOS_CARDS[inst.grupo].opcoes.filter(o => o.via === inst.via) : [];
+    if (daVia.length === 1 && daVia[0].id) { inst.opcao = daVia[0].chave; inst.escolha = daVia[0].id; }
     atualizarCardGrupo(inst);
 }
 
