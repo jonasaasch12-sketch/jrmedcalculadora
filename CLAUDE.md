@@ -60,7 +60,8 @@ css/layout-b.css           Layout B (proposta do Figma): barra lateral de ícone
                            barra inferior. Carregado por último. Texto da receita lido com textoDaCaixa() (js/base.js)
 css/padrao.css             PADRÃO VISUAL ÚNICO (12/2026, demonstração aprovada pelo Dr. Jonas): cores --p-* (claro e escuro no mesmo lugar), cabeçalho,
                            barra de baixo única (Início · Prescrição · Condutas · Receita · Menu), faixa do paciente, botões, campos, cards, condutas e páginas.
-                           Carregado por último. Os visuais A/B/C/D (temas-teste.css) foram apagados. As camadas antigas ainda têm regras que ele sobrepõe (limpeza = próxima etapa)
+                           Carregado por último. Os visuais A/B/C/D (temas-teste.css) foram apagados. Limpeza das camadas antigas (12/2026): saiu o que o padrao.css já sobrepunha
+                           (1.464 declarações, 302 regras, 118 !important), conferido tela a tela sem nenhuma mudança visual. O que sobrou nelas ainda vale; mudar aparência = só no padrao.css
 js/base.js                 auxiliares usados nos cálculos (recHead, round05, ceftriaxona)
 js/modo-teste.js           versão de teste: faixa, selo e bloqueio de quem não é admin
 medicamentos/registro.js   registrarMedicamentos(): cria farmaciaJR, detalhesMedicacoes, fichasPadrao

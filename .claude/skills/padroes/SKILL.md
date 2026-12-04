@@ -81,7 +81,7 @@ risco real na tela de usuários.
 - São cinco arquivos em camadas (o último, padrao.css, decide), e o mais novo vence o mais antigo. Antes de mexer, descobrir em qual
   camada a regra está: `git grep -n "seletor" -- "*.css"`. Mudar na camada errada parece não fazer efeito.
 - Tema escuro: `html[data-theme="dark"]`. Toda cor nova precisa do par escuro.
-- Aparência nova vai em `css/padrao.css`, com as variáveis `--p-*` (claro e escuro juntos). Não criar arquivo de estilo novo nem ícone em emoji: `node testes/conferir-padroes.js` reprova (regras visual-*). Os `!important` antigos (inicio.css, layout-b.css) estão na fila de limpeza; não acrescentar nas camadas antigas.
+- Aparência nova vai em `css/padrao.css`, com as variáveis `--p-*` (claro e escuro juntos). Não criar arquivo de estilo novo nem ícone em emoji: `node testes/conferir-padroes.js` reprova (regras visual-*). As camadas antigas foram limpas em 12/2026 (saiu tudo o que o padrao.css já sobrepunha, sem mudar nada na tela); o que restou nelas ainda faz efeito. Não acrescentar nada nas camadas antigas.
 - Cores combinadas com o Dr. Jonas (não inventar cor nova):
 
 | Uso | Valor |
