@@ -5,7 +5,7 @@
 //   volume 1 (Tétano acidental: Quadro 2 — SAT/IGHAT; Quadro 4 — conduta pelo ferimento e pela vacinação).
 // Nota Informativa nº 26/2017 (MS): esquema pós-exposição de 4 doses (dias 0, 3, 7 e 14).
 // Os remédios são ids dos cards (farmaciaJR, medicamentos/especialidades.js): a dose é calculada lá.
-// Só no teste até o Dr. Jonas conferir: MORDEDURAS_LIBERADA (medicamentos/menu.js).
+// Liberada para todos em 12/2026: MORDEDURAS_LIBERADA (medicamentos/menu.js).
 // =====================================================
 
 /* texto do esquema da raiva conforme a profilaxia anterior (GVS 2024, reexposição) */
@@ -19,6 +19,33 @@ function raivaComReexposicao(base, prev, imuno) {
     if (prev === 2) return "Pós-exposição completa há até 90 dias: NÃO indicar profilaxia.";
     if (prev === 3) return "Pós-exposição incompleta há até 90 dias: completar as doses que faltam. Sem soro.";
     return "Pós-exposição (pelo menos 2 doses) há mais de 90 dias: VACINA nos dias 0 e 3. Sem soro.";
+}
+
+/* tipo do esquema, a partir do texto de raivaComReexposicao */
+function raivaTipoEsquema(t) {
+    if (!t || /NÃO indicar/.test(t)) return "nada";
+    if (/completar as doses/.test(t)) return "completar";
+    if (/SORO/.test(t)) return "soro";
+    if (/dias 0 e 3/.test(t)) return "reexposicao";
+    return "vacina";
+}
+/* cards que aparecem no resultado (só quando a profilaxia é indicada) */
+const RAIVA_CARDS = { nada: [], completar: [], vacina: ["vacina_raiva"], reexposicao: ["vacina_raiva_reexposicao"], soro: ["vacina_raiva", "sar_raiva", "ighar_raiva"] };
+/* orientações para a família, em linguagem simples (GVS 2024) */
+function raivaOrientacoes(tipo, seIniciar, sorologia) {
+    let o = ["Lavar o ferimento com bastante água corrente e sabão."];
+    if (tipo === "nada") return o.concat(["Neste caso não é preciso tomar a vacina contra a raiva.", "Procurar atendimento se o ferimento ficar vermelho, quente, inchado ou com pus, ou se houver febre."]);
+    if (tipo === "observar") return o.concat([
+        "Observar o cão ou o gato por 10 dias, contando a partir do dia do acidente.",
+        "Se o animal continuar vivo e saudável depois dos 10 dias, não é preciso vacina.",
+        "Se o animal morrer, desaparecer ou mudar de comportamento (ficar agressivo ou muito quieto, babar muito, não conseguir beber água, arrastar as pernas), voltar IMEDIATAMENTE à unidade de saúde para iniciar " + (seIniciar === "soro" ? "a vacina e o soro." : "a vacina."),
+        "Procurar atendimento se o ferimento ficar vermelho, quente, inchado ou com pus, ou se houver febre."]);
+    if (tipo === "completar") return o.concat(["Completar as doses que faltaram da vacina anterior, nas datas marcadas pela equipe.", "Levar o cartão de vacina."]);
+    if (tipo === "reexposicao") return o.concat(["Tomar a vacina contra a raiva hoje (dia 0) e no dia 3.", "Levar o cartão de vacina."]);
+    o = o.concat(["Tomar a vacina contra a raiva nos dias 0 (hoje), 3, 7 e 14. Levar o cartão de vacina.", "Não faltar. Se perder uma data, tomar no dia em que conseguir e seguir as próximas datas sem adiantar."]);
+    if (tipo === "soro") o.push("Recebeu soro hoje: procurar atendimento se aparecer febre, coceira com manchas na pele, dor nas juntas, ínguas ou dor forte no local, principalmente entre o 7º e o 12º dia.");
+    if (sorologia) o.push("Fazer o exame de sangue (sorologia) a partir do 14º dia após a última dose, como a equipe orientar.");
+    return o.concat(["Procurar atendimento se o ferimento ficar vermelho, quente, inchado ou com pus, ou se houver febre."]);
 }
 
 if (MORDEDURAS_LIBERADA || (typeof MODO_TESTE !== 'undefined' && MODO_TESTE)) registrarConduta({
@@ -194,22 +221,24 @@ if (MORDEDURAS_LIBERADA || (typeof MODO_TESTE !== 'undefined' && MODO_TESTE)) re
                         ],
                         classificar: (v, m, n) => {
                             let cinza = { num: "?", rotulo: "", cor: "#64748b", texto: "" };
-                            if (m[0] === 0) return { num: "✓", rotulo: "Não indicar profilaxia", cor: "#16a34a", texto: "Roedores urbanos e coelho são de baixo risco. Lavar a ferida com água e sabão e avaliar o tétano (passo 5)." };
+                            if (m[0] === 0) return { num: "✓", rotulo: "Não indicar profilaxia", cor: "#16a34a", texto: "Roedores urbanos e coelho são de baixo risco. Lavar a ferida com água e sabão e avaliar o tétano (passo 5).", final: true, orientacoes: raivaOrientacoes("nada") };
                             if (Object.keys(m).length < n) return cinza;
                             let animal = m[0], exp = m[1], prev = m[2], imuno = m[3] === 1;
-                            if (exp === 0 && animal !== 4) return { num: "✓", rotulo: "Não indicar profilaxia", cor: "#16a34a", texto: "Contato indireto não é acidente de risco. Lavar com água e sabão." };
+                            if (exp === 0 && animal !== 4) return { num: "✓", rotulo: "Não indicar profilaxia", cor: "#16a34a", texto: "Contato indireto não é acidente de risco. Lavar com água e sabão.", orientacoes: raivaOrientacoes("nada") };
                             let base = (exp === 2 || animal === 4) ? "soro" : "vacina";
                             if (animal === 1) {
                                 let se = raivaComReexposicao(base, prev, imuno);
-                                return { num: "👁️", rotulo: "Não iniciar: observar o animal 10 dias", cor: "#d97706", texto: "Lavar com água e sabão. Se o animal ficar vivo e saudável, encerrar o caso no 10º dia. Se morrer, desaparecer ou apresentar sinais de raiva: " + se };
+                                /* não inicia: nenhum card; só as orientações de observação do animal (pedido do Dr. Jonas, 12/2026) */
+                                return { num: "👁️", rotulo: "Não iniciar: observar o animal 10 dias", cor: "#d97706", texto: "Lavar com água e sabão. Se o animal ficar vivo e saudável, encerrar o caso no 10º dia. Se morrer, desaparecer ou apresentar sinais de raiva: " + se, orientacoes: raivaOrientacoes("observar", raivaTipoEsquema(se)) };
                             }
                             let t = raivaComReexposicao(base, prev, imuno);
-                            let rot = /NÃO indicar/.test(t) ? "Não indicar profilaxia" : /SORO/.test(t) ? "Soro + vacina" : "Vacina";
-                            return { num: rot === "Não indicar profilaxia" ? "✓" : "💉", rotulo: rot, cor: rot === "Soro + vacina" ? "#dc2626" : rot === "Vacina" ? "#d97706" : "#16a34a", texto: (animal === 4 ? "Morcego: acidente sempre grave, mesmo contato indireto. " : animal === 3 ? "Silvestre ou de produção: não é observável. " : "") + t };
+                            let tipo = raivaTipoEsquema(t);
+                            let rot = tipo === "nada" ? "Não indicar profilaxia" : tipo === "soro" ? "Soro + vacina" : "Vacina";
+                            return { num: tipo === "nada" ? "✓" : "💉", rotulo: rot, cor: tipo === "soro" ? "#dc2626" : tipo === "nada" ? "#16a34a" : "#d97706", texto: (animal === 4 ? "Morcego: acidente sempre grave, mesmo contato indireto. " : animal === 3 ? "Silvestre ou de produção: não é observável. " : "") + t,
+                                remedios: RAIVA_CARDS[tipo], orientacoes: raivaOrientacoes(tipo, null, imuno && tipo === "soro") };
                         },
                         nota: "Quadro 2 e Figura 3 da Raiva, Guia de Vigilância em Saúde 2024 (MS). Reexposição: o soro não é indicado; imunodeprimido recebe soro e vacina e faz sorologia a partir do 14º dia após a última dose."
-                    },
-                    remedios: ["vacina_raiva"]
+                    }
                 },
                 {
                     passo: 4,

@@ -85,6 +85,9 @@ Repetir o mesmo card em várias doenças quando a dose é a mesma; dose diferent
 - Escore clínico (PRAM, Westley...) é sempre **clicável**, com soma automática:
   `escore: { id, instrucao, itens: [{ nome, opcoes: [[pontos, "texto"]] }], faixas: [{ min, max, rotulo, cor, texto }], nota }`.
 - Regra que não é soma: `classificar: (v) => ({ num, rotulo, cor, texto })`, onde `v` é a lista dos valores marcados.
+- O resultado pode trazer `remedios: [ids]` (cards que só aparecem quando o resultado os indica) e `orientacoes: [textos]`
+  ("Orientações para a família", com botão de copiar). `final: true` fecha o resultado antes de todos os itens. Modelo: raiva em `condutas/mordeduras.js`
+  (pedido do Dr. Jonas, 12/2026: card de vacina/soro só quando indicado; senão, só as orientações).
 - O `id` do escore é único no app inteiro (`internacao_oma`, `pram`).
 - Ferramenta própria (boneco clicável, calculadora): `ferramenta: "nomeDaFuncao"`, uma função global do
   arquivo que devolve o HTML. O nome não pode existir em outro arquivo.
