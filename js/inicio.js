@@ -27,7 +27,8 @@ const INICIO_ICONES = {
     lupa: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>',
     seta: '<path d="m9 5 7 7-7 7"/>',
     receita: '<path d="M6 2.5h9l3.5 3.5v15.5H6z"/><path d="M9 9h6M9 13h6M9 17h4"/>',
-    lista: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'
+    lista: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
 };
 function inIcone(nome) { return `<svg class="in-i" viewBox="0 0 24 24" aria-hidden="true">${INICIO_ICONES[nome] || ""}</svg>`; }
 function inQuad(nome, cor, grande) { return `<div class="in-q${grande ? " grande" : ""}" style="background:${cor}">${inIcone(nome)}</div>`; }
@@ -118,12 +119,12 @@ function htmlInicio() {
 
     return `
   <header class="in-topo-cel">
-    <div class="in-logo-cel"><div class="in-lg">JR</div><div><b>JR MED</b><small>Prescrição médica</small></div></div>
+    <div class="in-logo-cel"><div class="in-lg">JR</div><div><b>JR MED</b><small>Prescrição e condutas médicas</small></div></div>
     ${teste ? '<span class="in-teste">TESTE</span>' : ""}
   </header>
 <header class="in-band">
-  <div class="in-b-l"><div class="in-lg">JR</div><div><b>JR MED</b>${teste ? '<span class="in-teste">TESTE</span>' : ""}<small>Início</small></div></div>
-  <button type="button" class="in-menu" data-ir="menu">☰ Menu</button>
+  <div class="in-b-l"><div class="in-lg">JR</div><div><b>JR MED</b>${teste ? '<span class="in-teste">TESTE</span>' : ""}<small>Prescrição e condutas médicas</small></div></div>
+  <button type="button" class="in-menu" data-ir="menu">${inIcone("menu")}Menu</button>
 </header>
 <div class="in-corpo">
 <aside>
@@ -157,10 +158,10 @@ function htmlInicio() {
 </div>
 <nav class="in-tab" aria-label="Início">
   <button type="button" class="on">${inIcone("casa")}Início</button>
-  <button type="button" data-ir="prescricao">${inIcone("crianca")}Pediatria</button>
-  <button type="button" disabled style="opacity:.45">${inIcone("adulto")}Adulto</button>
-  ${inicioTemAtalhos() ? `<button type="button" data-ir="atalhos">${inIcone("raio")}Atalhos</button>` : ""}
-  <button type="button" data-ir="menu">${inIcone("lista")}Menu</button>
+  <button type="button" data-ir="prescricao">${inIcone("pilula")}Prescrição</button>
+  <button type="button" data-ir="condutas">${inIcone("livro")}Condutas</button>
+  <button type="button" data-ir="receita">${inIcone("receita")}Receita</button>
+  <button type="button" data-ir="menu">${inIcone("menu")}Menu</button>
 </nav>`;
 }
 
@@ -248,6 +249,7 @@ function irDoInicio(destino, busca) {
     else if (destino === "exame") irParaCategoria("cat-exame-fisico");
     else if (destino === "atalhos") { if (typeof abrirAtalhos === "function") abrirAtalhos(); }
     else if (destino === "menu") { if (typeof abrirConfig === "function") abrirConfig(); }
+    else if (destino === "receita") { window.scrollTo(0, 0); if (typeof abrirModal === "function") abrirModal("modalCarrinho"); }
     else window.scrollTo(0, 0);
 }
 
@@ -286,7 +288,7 @@ function instalarBotoesInicio() {
     if (barra && !document.getElementById("tabInicio")) {
         let b = document.createElement("button");
         b.type = "button"; b.id = "tabInicio"; b.className = "tab-b";
-        b.innerHTML = "<span>🏠</span>Início";
+        b.innerHTML = inIcone("casa") + "Início";
         b.addEventListener("click", () => mostrarInicio());
         barra.insertBefore(b, barra.firstChild);
     }

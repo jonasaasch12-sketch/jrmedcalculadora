@@ -39,7 +39,7 @@ function montarEstruturaCondutas() {
     let btnPresc = document.createElement('button');
     btnPresc.type = 'button'; btnPresc.id = 'btnIrPrescricao'; btnPresc.className = 'btn-config btn-ir-prescricao';
     btnPresc.title = 'Voltar para a Prescrição';
-    btnPresc.innerHTML = '<span aria-hidden="true">💊</span><span class="btn-config-texto">Prescrição</span>';
+    btnPresc.innerHTML = (typeof inIcone === 'function' ? inIcone('pilula') : '') + '<span class="btn-config-texto">Prescrição</span>';
     btnPresc.addEventListener('click', () => trocarModo('prescricao'));
     let btnMenu = document.getElementById('btnAbrirConfig');
     if (btnMenu) btnMenu.parentNode.insertBefore(btnPresc, btnMenu);

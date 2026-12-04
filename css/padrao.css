@@ -1,0 +1,206 @@
+/* =====================================================
+   JR MED — PADRÃO VISUAL ÚNICO (aprovado pelo Dr. Jonas na demonstração de 12/2026)
+   Carregado por último. É o ÚNICO lugar onde se decide cor, letra, canto, sombra,
+   cabeçalho, barra de baixo, faixa do paciente, botões e campos.
+   Regra: tela nova usa só as variáveis --p-* e as peças daqui. Não criar outra camada.
+   Os arquivos antigos (estilo.css, visual.css, layout-b.css, inicio.css, condutas.css)
+   ainda têm regras que este arquivo sobrepõe; a limpeza deles é a etapa seguinte.
+   Seletores começam por #aplicativo-principal / #tela-inicio para vencer as camadas antigas.
+   ===================================================== */
+
+/* ---------- 1. Cores (claro e escuro no mesmo lugar) ---------- */
+html:root {
+    --p-azul: #005eb8; --p-azul-hover: #0a6fd6; --p-azul-claro: #e8f1fa; --p-azul-texto: #005eb8;
+    --p-botao: #005eb8; --p-tarja: #005eb8;
+    --p-texto: #212b32; --p-legenda: #5b6670; --p-borda: #e3e7ec; --p-campo: #cfd6de;
+    --p-fundo: #f2f4f7; --p-cartao: #ffffff; --p-cartao-2: #f6f8fa;
+    --p-perigo: #c8102e; --p-perigo-claro: #fbe9ec; --p-perigo-texto: #a10d25;
+    --p-atencao: #b45309; --p-atencao-claro: #fdf3e7; --p-atencao-texto: #7a3a06;
+    --p-seguro: #0f7a3d; --p-seguro-claro: #e6f4ec;
+    --p-sombra: 0 1px 2px rgba(16, 24, 40, .06); --p-sombra-alta: 0 10px 30px rgba(16, 24, 40, .12);
+    --p-r-campo: 8px; --p-r-cartao: 12px;
+    --p-fonte: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    /* as camadas antigas leem estas: ficam iguais ao padrão */
+    --primary: var(--p-azul); --primary-dark: #004a91; --primary-soft: var(--p-azul-claro);
+    --bg-app: var(--p-fundo); --surface: var(--p-cartao); --surface-2: var(--p-cartao-2); --surface-3: #eef1f4;
+    --text-main: var(--p-texto); --text-soft: #3a4750; --text-muted: var(--p-legenda);
+    --border: var(--p-borda); --border-strong: var(--p-campo);
+}
+html:root[data-theme="dark"] {
+    --p-azul: #5aa9ff; --p-azul-hover: #8cc4ff; --p-azul-claro: #12304f; --p-azul-texto: #8cc4ff;
+    --p-botao: #1a73d0; --p-tarja: #005eb8;
+    --p-texto: #e8edf2; --p-legenda: #9fb0c0; --p-borda: #2a3644; --p-campo: #3a4856;
+    --p-fundo: #0f1720; --p-cartao: #18222d; --p-cartao-2: #121b24;
+    --p-perigo: #ff6b7d; --p-perigo-claro: #3a1620; --p-perigo-texto: #ff8f9f;
+    --p-atencao: #f5a524; --p-atencao-claro: #33240e; --p-atencao-texto: #f8c77a;
+    --p-seguro: #3cc98a; --p-seguro-claro: #0f2c1f;
+    --p-sombra: none; --p-sombra-alta: 0 10px 30px rgba(0, 0, 0, .5);
+    --primary: var(--p-botao); --primary-dark: #8cc4ff; --primary-soft: var(--p-azul-claro);
+    --bg-app: var(--p-fundo); --surface: var(--p-cartao); --surface-2: var(--p-cartao-2); --surface-3: #202c38;
+    --text-main: var(--p-texto); --text-soft: #c5d0db; --text-muted: var(--p-legenda);
+    --border: var(--p-borda); --border-strong: var(--p-campo);
+}
+html body { background: var(--p-fundo) !important; color: var(--p-texto); font-family: var(--p-fonte); }
+
+/* Ícones de traço (mesmo desenho em qualquer celular) */
+.in-i, .p-ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---------- 2. Cabeçalho único (tarja azul em todas as telas e nos dois temas) ---------- */
+#aplicativo-principal .header-banner, #tela-inicio .in-band, #tela-inicio .in-topo-cel {
+    background: var(--p-tarja) !important; color: #fff !important; border: 0 !important; box-shadow: none !important;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+#aplicativo-principal .header-banner .brand-title, #tela-inicio .in-b-l b, #tela-inicio .in-logo-cel b { color: #fff !important; font-size: 16px !important; font-weight: 700 !important; letter-spacing: 0 !important; }
+#aplicativo-principal .header-banner .brand-subtitle, #tela-inicio .in-b-l small, #tela-inicio .in-logo-cel small { color: rgba(255, 255, 255, .85) !important; font-size: 12px !important; font-weight: 500 !important; }
+#aplicativo-principal .header-banner .btn-config, #aplicativo-principal .header-banner .btn-ir-prescricao, #tela-inicio .in-band .in-menu {
+    height: 40px !important; padding: 0 14px !important; border: 0 !important; border-radius: var(--p-r-campo) !important;
+    background: rgba(255, 255, 255, .16) !important; color: #fff !important; box-shadow: none !important;
+    font: 600 15px var(--p-fonte) !important; align-items: center; gap: 8px;
+}
+#aplicativo-principal .header-banner .btn-config:hover, #aplicativo-principal .header-banner .btn-ir-prescricao:hover, #tela-inicio .in-band .in-menu:hover { background: rgba(255, 255, 255, .26) !important; }
+#aplicativo-principal .header-banner .btn-config svg, #aplicativo-principal .header-banner .btn-ir-prescricao svg, #tela-inicio .in-band .in-menu svg { width: 20px; height: 20px; color: #fff; stroke: #fff; }
+
+/* ---------- 3. Barra de baixo única (celular) ---------- */
+@media (max-width: 849px), (orientation: portrait) {
+    #aplicativo-principal .barra-abas, #tela-inicio .in-tab {
+        display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+        width: auto !important; max-width: none !important; height: auto !important; min-height: 64px; box-sizing: border-box; z-index: 120;
+        background: var(--p-cartao) !important; border-top: 1px solid var(--p-borda) !important; box-shadow: none !important;
+        padding: 4px 0 env(safe-area-inset-bottom) !important; margin: 0 !important; border-radius: 0 !important;
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+    }
+    #aplicativo-principal .barra-abas .tab-b, #tela-inicio .in-tab button {
+        display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+        min-height: 56px; padding: 0 !important; margin: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important;
+        color: var(--p-legenda) !important; font: 600 12px var(--p-fonte) !important; opacity: 1 !important; min-width: 0;
+    }
+    #aplicativo-principal .barra-abas .tab-b.ativa, #tela-inicio .in-tab button.on { color: var(--p-azul) !important; }
+    #aplicativo-principal .barra-abas .tab-b .in-i, #tela-inicio .in-tab button .in-i { width: 24px !important; height: 24px !important; margin: 0 !important; }
+    #aplicativo-principal .barra-abas .tab-b span { display: none; }
+}
+
+/* ---------- 4. Faixa do paciente ---------- */
+#aplicativo-principal .control-panel {
+    background: var(--p-cartao) !important; border-bottom: 1px solid var(--p-borda) !important; box-shadow: none !important;
+}
+#aplicativo-principal .control-panel .linha-secundaria { display: grid !important; gap: 8px !important; align-items: center; padding: 10px 16px !important; }
+#aplicativo-principal .control-panel .input-group, html[data-theme="dark"] #aplicativo-principal .control-panel .input-group {
+    display: flex !important; align-items: center; gap: 6px !important; height: 44px !important; box-sizing: border-box;
+    min-width: 0 !important; width: auto !important; padding: 0 10px !important; margin: 0 !important;
+    background: var(--p-cartao) !important; border: 1px solid var(--p-campo) !important; border-radius: var(--p-r-campo) !important;
+    box-shadow: none !important; outline: 0 !important;
+}
+#aplicativo-principal .control-panel .input-group:focus-within, html[data-theme="dark"] #aplicativo-principal .control-panel .input-group:focus-within {
+    border: 2px solid var(--p-azul) !important; padding: 0 9px !important; box-shadow: 0 0 0 3px var(--p-azul-claro) !important; outline: 0 !important;
+}
+#aplicativo-principal .control-panel .input-group .input-label, #aplicativo-principal .control-panel .input-group .input-unidade {
+    color: var(--p-legenda) !important; font: 600 12px var(--p-fonte) !important; letter-spacing: 0 !important; text-transform: none !important; flex: none;
+}
+#aplicativo-principal .control-panel .input-group .input-unidade { font-weight: 500 !important; font-size: 14px !important; }
+#aplicativo-principal .control-panel .input-group input, #aplicativo-principal .control-panel .input-group input:focus {
+    flex: 1 1 auto !important; width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; text-align: right;
+    color: var(--p-texto) !important; -webkit-text-fill-color: var(--p-texto) !important; background: transparent !important;
+    border: 0 !important; outline: 0 !important; box-shadow: none !important; padding: 0 !important; font: 700 17px var(--p-fonte) !important;
+}
+#aplicativo-principal .control-panel .input-group input::placeholder { color: var(--p-legenda) !important; -webkit-text-fill-color: var(--p-legenda) !important; }
+#aplicativo-principal .control-panel .idade-unidade {
+    flex: none; border: 0 !important; background: transparent !important; color: var(--p-legenda) !important;
+    font: 500 14px var(--p-fonte) !important; padding: 0 !important; outline: 0; cursor: pointer;
+}
+#aplicativo-principal .control-panel .search-container { margin: 0 !important; min-width: 0 !important; max-width: none !important; position: relative; }
+#aplicativo-principal .control-panel .search-input, html[data-theme="dark"] #aplicativo-principal .control-panel .search-input {
+    width: 100% !important; height: 44px !important; box-sizing: border-box; padding: 0 12px 0 40px !important;
+    background: var(--p-cartao) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6670' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 12px center / 18px !important;
+    color: var(--p-texto) !important; border: 1px solid var(--p-campo) !important; border-radius: var(--p-r-campo) !important;
+    font: 15px var(--p-fonte) !important; box-shadow: none !important;
+}
+#aplicativo-principal .control-panel .search-input:focus { border: 2px solid var(--p-azul) !important; padding-left: 39px !important; box-shadow: 0 0 0 3px var(--p-azul-claro) !important; outline: 0 !important; }
+#aplicativo-principal .control-panel .allergy-input, html[data-theme="dark"] #aplicativo-principal .control-panel .allergy-input {
+    height: 44px !important; box-sizing: border-box; width: 100% !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; padding: 0 12px !important;
+    background: var(--p-perigo-claro) !important; color: var(--p-perigo-texto) !important; border: 1px solid color-mix(in srgb, var(--p-perigo) 30%, transparent) !important;
+    border-radius: var(--p-r-campo) !important; font: 600 15px var(--p-fonte) !important; box-shadow: none !important;
+}
+#aplicativo-principal .control-panel .allergy-input::placeholder { color: var(--p-perigo-texto) !important; opacity: .75; font-weight: 500; }
+#aplicativo-principal .control-panel .btn-novo-paciente, html[data-theme="dark"] #aplicativo-principal .control-panel .btn-novo-paciente {
+    height: 44px !important; margin: 0 !important; padding: 0 14px !important; width: auto !important; box-sizing: border-box;
+    display: inline-flex !important; align-items: center; justify-content: center; gap: 6px;
+    background: var(--p-cartao) !important; color: var(--p-azul-texto) !important; border: 1px solid var(--p-campo) !important;
+    border-radius: var(--p-r-campo) !important; font: 600 15px var(--p-fonte) !important; white-space: nowrap; box-shadow: none !important;
+}
+#aplicativo-principal .control-panel .btn-novo-paciente .p-ic { width: 18px; height: 18px; }
+#btnAlergiaToggle { display: none; }
+
+/* Computador e tablet deitado: uma linha (peso · idade · busca · alergias · novo paciente) */
+@media (min-width: 850px) and (orientation: landscape) {
+    #aplicativo-principal .control-panel { padding: 0 !important; }
+    #aplicativo-principal .control-panel .linha-secundaria { grid-template-columns: 150px 180px minmax(0, 1fr) minmax(160px, 260px) auto; padding: 12px 24px !important; }
+    #aplicativo-principal .control-panel .input-group:has(#pesoInput) { grid-column: 1; grid-row: 1; }
+    #aplicativo-principal .control-panel .input-group:has(#idadeInput) { grid-column: 2; grid-row: 1; }
+    #aplicativo-principal .control-panel .search-container { grid-column: 3; grid-row: 1; }
+    #aplicativo-principal .control-panel .allergy-input { grid-column: 4; grid-row: 1; }
+    #aplicativo-principal .control-panel .btn-novo-paciente { grid-column: 5; grid-row: 1; }
+}
+/* Celular: peso e idade na 1ª linha; busca, alergia e novo paciente na 2ª; alergias abrem ao tocar no triângulo */
+@media (max-width: 849px), (orientation: portrait) {
+    #aplicativo-principal .control-panel { padding: 0 !important; }
+    #aplicativo-principal .control-panel .linha-secundaria { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px 44px; }
+    #aplicativo-principal .control-panel .input-group:has(#pesoInput) { grid-column: 1; grid-row: 1; }
+    #aplicativo-principal .control-panel .input-group:has(#idadeInput) { grid-column: 2 / -1; grid-row: 1; }
+    #aplicativo-principal .control-panel .search-container { grid-column: 1 / 3; grid-row: 2; }
+    #btnAlergiaToggle {
+        display: inline-flex; grid-column: 3; grid-row: 2; width: 44px; height: 44px; align-items: center; justify-content: center; padding: 0;
+        background: var(--p-perigo-claro); color: var(--p-perigo-texto); border: 1px solid color-mix(in srgb, var(--p-perigo) 30%, transparent);
+        border-radius: var(--p-r-campo); cursor: pointer;
+    }
+    #btnAlergiaToggle.tem-alergia { background: var(--p-perigo); color: #fff; border-color: var(--p-perigo); }
+    #aplicativo-principal .control-panel .btn-novo-paciente { grid-column: 4; grid-row: 2; width: 44px !important; padding: 0 !important; }
+    #aplicativo-principal .control-panel .btn-novo-paciente .btn-novo-texto { display: none; }
+    #aplicativo-principal .control-panel .allergy-input { grid-column: 1 / -1; grid-row: 3; display: none; }
+    #aplicativo-principal .control-panel.alergia-aberta .allergy-input { display: block; }
+}
+
+/* Início no celular: nada passa da largura da tela */
+#tela-inicio .in-areas, #tela-inicio .in-duas { grid-template-columns: minmax(0, 1fr) !important; }
+@media (min-width: 850px) and (orientation: landscape) { #tela-inicio .in-areas { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } #tela-inicio .in-duas { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+#tela-inicio .in-area, #tela-inicio .in-lista, #tela-inicio .in-row { min-width: 0 !important; }
+
+/* ---------- 5. Menu lateral e categorias (computador) e botões de categoria (celular) ---------- */
+#aplicativo-principal .sidebar-nav .rail-ico { display: inline-flex !important; width: 22px; justify-content: center; color: var(--p-legenda); font-size: 0 !important; }
+#aplicativo-principal .sidebar-nav .rail-ico .p-ic { width: 20px; height: 20px; }
+#aplicativo-principal .sidebar-link.aberto .rail-ico, #aplicativo-principal .sidebar-link:hover .rail-ico { color: var(--p-azul); }
+.p-ic-mini { width: 15px !important; height: 15px !important; vertical-align: -2px; margin-right: 2px; }
+#aplicativo-principal .bottom-nav .nav-btn {
+    height: 36px; padding: 0 14px !important; border-radius: 999px !important; font: 600 14px var(--p-fonte) !important;
+    background: var(--p-cartao) !important; color: var(--p-texto) !important; border: 1px solid var(--p-borda) !important; box-shadow: none !important;
+}
+#aplicativo-principal .bottom-nav .nav-btn.ativa, #aplicativo-principal .bottom-nav .nav-btn:active { background: var(--p-azul) !important; color: #fff !important; border-color: var(--p-azul) !important; }
+#aplicativo-principal .bottom-nav, html[data-theme="dark"] #aplicativo-principal .bottom-nav { background: var(--p-fundo) !important; box-shadow: none !important; border: 0 !important; }
+
+/* ---------- 6. Títulos e cards de remédio ---------- */
+#aplicativo-principal #app-container .section-header { font-size: 22px !important; font-weight: 800 !important; color: var(--p-texto) !important; }
+#aplicativo-principal #app-container .section-header::before { display: none !important; }
+#aplicativo-principal #app-container .sub-type-title { color: var(--p-legenda) !important; font: 600 13px var(--p-fonte) !important; letter-spacing: 0 !important; text-transform: none !important; }
+#aplicativo-principal #app-container .med-card {
+    background: var(--p-cartao) !important; border: 1px solid var(--p-borda) !important; border-top: 1px solid var(--p-borda) !important;
+    border-radius: var(--p-r-cartao) !important; box-shadow: var(--p-sombra) !important; padding: 16px !important;
+}
+#aplicativo-principal #app-container .med-name { font-size: 17px !important; font-weight: 600 !important; color: var(--p-texto) !important; }
+#aplicativo-principal #app-container .med-header .result-box, html[data-theme="dark"] #aplicativo-principal #app-container .med-header .result-box {
+    background: var(--p-azul-claro) !important; color: var(--p-azul-texto) !important; border: 0 !important;
+    border-radius: var(--p-r-campo) !important; font: 700 18px var(--p-fonte) !important; padding: 8px 14px !important; box-shadow: none !important;
+}
+#aplicativo-principal #app-container .card-actions-row { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px !important; width: 100%; }
+#aplicativo-principal #app-container .btn-add-carrinho, #aplicativo-principal #app-container .btn-copiar {
+    height: 44px !important; min-width: 0 !important; width: 100% !important; padding: 0 14px !important; border-radius: var(--p-r-campo) !important;
+    font: 600 15px var(--p-fonte) !important; box-shadow: none !important; display: inline-flex !important; align-items: center; justify-content: center;
+}
+#aplicativo-principal #app-container .btn-add-carrinho { background: var(--p-botao) !important; color: #fff !important; border: 0 !important; }
+#aplicativo-principal #app-container .btn-add-carrinho:hover { background: var(--p-azul-hover) !important; }
+#aplicativo-principal #app-container .btn-add-carrinho.adicionado { background: var(--p-seguro) !important; color: #fff !important; }
+#aplicativo-principal #app-container .btn-copiar { background: var(--p-cartao) !important; color: var(--p-azul-texto) !important; border: 1px solid var(--p-campo) !important; }
+#aplicativo-principal #app-container .prescription-text-box, html[data-theme="dark"] #aplicativo-principal #app-container .prescription-text-box {
+    background: var(--p-cartao-2) !important; color: var(--p-texto) !important; border: 1px solid var(--p-borda) !important; border-radius: var(--p-r-campo) !important;
+}
+#aplicativo-principal #app-container .prescription-label { color: var(--p-legenda) !important; font: 600 12px var(--p-fonte) !important; letter-spacing: 0 !important; text-transform: none !important; }
+#aplicativo-principal .clinical-disclaimer { background: var(--p-atencao-claro) !important; color: var(--p-atencao-texto) !important; border: 0 !important; border-radius: var(--p-r-cartao) !important; font-size: 13px !important; }
+#aplicativo-principal .cart-fab { background: var(--p-botao) !important; color: #fff !important; border-radius: 999px !important; font: 600 15px var(--p-fonte) !important; box-shadow: var(--p-sombra-alta) !important; }
