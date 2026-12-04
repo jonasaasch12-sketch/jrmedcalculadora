@@ -3,8 +3,8 @@
 const VENTILACAO_LIBERADA = true;
 // Conduta "Reanimação neonatal" (condutas/reanimacao_neonatal.js): liberada para todos em 11/2026.
 const REANIMACAO_NEONATAL_LIBERADA = true;
-// Conduta "Mordeduras: raiva e tétano" (condutas/mordeduras.js): só no teste até o Dr. Jonas conferir.
-const MORDEDURAS_LIBERADA = false;
+// Conduta "Mordeduras: raiva e tétano" (condutas/mordeduras.js): liberada para todos em 12/2026 (Dr. Jonas).
+const MORDEDURAS_LIBERADA = true;
 // Conduta "Intoxicações por medicamentos de uso comum" (condutas/intoxicacoes.js): só no teste até o Dr. Jonas conferir.
 const INTOXICACOES_LIBERADA = false;
 

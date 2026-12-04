@@ -5,7 +5,7 @@
 //   volume 1 (Tétano acidental: Quadro 2 — SAT/IGHAT; Quadro 4 — conduta pelo ferimento e pela vacinação).
 // Nota Informativa nº 26/2017 (MS): esquema pós-exposição de 4 doses (dias 0, 3, 7 e 14).
 // Os remédios são ids dos cards (farmaciaJR, medicamentos/especialidades.js): a dose é calculada lá.
-// Só no teste até o Dr. Jonas conferir: MORDEDURAS_LIBERADA (medicamentos/menu.js).
+// Liberada para todos em 12/2026: MORDEDURAS_LIBERADA (medicamentos/menu.js).
 // =====================================================
 
 /* texto do esquema da raiva conforme a profilaxia anterior (GVS 2024, reexposição) */
