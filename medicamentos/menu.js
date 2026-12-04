@@ -34,7 +34,7 @@ const categorias = [
         id: "cat-vomitos", titulo: "Vômitos", dotClass: "dot-diarreia", cor: "tarja-diarreia", nome: "Vômitos", icone: "🤮 Vômitos",
         patologias: [
             { nome: "Náuseas e Vômitos (Ambulatorial)", remedios: ["ondif_cp", "ondan_vo", "broma_vo", "dramin_vo", "dramin_sol"] },
-            { nome: "Náuseas e Vômitos (Hospitalar)", remedios: ["ondan_ev", "broma_ev", "dramin_im"] }
+            { nome: "Náuseas e Vômitos (Hospitalar)", remedios: ["ondan_ev", "ondan_im", "broma_ev", "dramin_im"] }
         ]
     },
     { 
