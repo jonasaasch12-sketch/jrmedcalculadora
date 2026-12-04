@@ -7,9 +7,6 @@
    ===================================================== */
 
 :root {
-    --primary: #0f766e;
-    --primary-dark: #115e59;
-    --primary-soft: #e6f4f2;
     --brand-1: #0f766e;
     --brand-2: #14b8a6;
     --navy: #0b1f33;
@@ -23,32 +20,24 @@
     --largura-receita: 340px;
 }
 html[data-theme="dark"] {
-    --primary: #2dd4bf;
-    --primary-dark: #5eead4;
-    --primary-soft: #0f2e2c;
     --navy: #060d17;
     --navy-2: #13263d;
 }
 .logo-futurista { box-shadow: 0 6px 16px -6px rgba(15, 118, 110, .55), inset 0 1px 0 rgba(255, 255, 255, .25); }
 
 /* ---------- Cabeçalho: marca · abas · busca · menu ---------- */
-.header-banner { gap: 14px; }
-.slot-abas { display: flex; align-items: center; }
-body.condutas-on .slot-abas .abas-modo { margin: 0; }
+.slot-abas { align-items: center; }
 .header-banner .search-container { flex: 1; max-width: 720px; }
 .header-banner .search-input { height: 42px; border-radius: 12px; border: 1px solid transparent; background-color: var(--surface-3); }
 .header-banner .search-input:focus { background-color: var(--surface); border-color: var(--primary); }
 
 /* ---------- Faixa do paciente ---------- */
 .pac-rotulo { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); flex: none; }
-.input-group { border: 1.5px solid color-mix(in srgb, var(--primary) 55%, var(--border-strong)); }
 .input-group:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent); }
 
 /* ---------- Títulos de categoria e de seção ---------- */
 #app-container .section-header {
-    background: transparent !important; border: none !important; box-shadow: none !important;
-    color: var(--text-main) !important; padding: 0 !important; margin: 30px 0 2px !important;
-    font-size: 22px; font-weight: 800; letter-spacing: -0.02em; text-transform: none;
+    background: transparent !important; margin: 30px 0 2px !important; letter-spacing: -0.02em;
     display: flex; align-items: center; gap: 10px;
 }
 #app-container .section-header::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--cor-cat, var(--primary)); flex: none; }
@@ -57,35 +46,14 @@ body.condutas-on .slot-abas .abas-modo { margin: 0; }
 #app-container .category-group:first-child .section-header { margin-top: 6px !important; }
 
 /* ---------- Cards enxutos ---------- */
-#app-container .med-card { border-radius: 16px; padding: 18px; }
-#app-container .med-name { font-size: 16px; font-weight: 700; }
-#app-container .med-header .result-box:not(.static-blue):not(.static-gray) {
-    background: var(--primary-soft); color: var(--primary-dark); border: none;
-    font-size: 17px; font-weight: 800; padding: 8px 14px; border-radius: 12px;
-}
-#app-container .badge-teto { background: var(--surface-3); color: var(--text-soft); border: none; text-transform: none; letter-spacing: 0; font-size: 11.5px; font-weight: 600; padding: 5px 10px; }
-#app-container .prescription-header-row { background: transparent; border: none; padding: 0; margin-top: 12px; flex-wrap: wrap; gap: 8px; }
+#app-container .badge-teto { background: var(--surface-3); color: var(--text-soft); font-size: 11.5px; font-weight: 600; padding: 5px 10px; }
+#app-container .prescription-header-row { margin-top: 12px; flex-wrap: wrap; gap: 8px; }
 #app-container .prescription-label { flex: 1 0 100%; }
 /* Botões Receita e Copiar compactos, do mesmo tamanho, à direita (modelo 3 aprovado pelo Dr. Jonas) */
-#app-container .card-actions-row { width: 100%; gap: 8px; display: flex; justify-content: flex-end; }
-#app-container .btn-add-carrinho {
-    flex: 0 0 auto; min-width: 120px; justify-content: center; background: var(--primary); color: #fff; border: none;
-    padding: 9px 16px; font-size: 13.5px; font-weight: 700; border-radius: 999px;
-}
+#app-container .card-actions-row { justify-content: flex-end; }
 #app-container .btn-add-carrinho:hover { background: var(--primary-dark); color: #fff; }
-html[data-theme="dark"] #app-container .btn-add-carrinho { color: #04201d; }
-#app-container .btn-add-carrinho.adicionado { background: #15803d !important; color: #fff !important; }
-#app-container .btn-copiar {
-    flex: 0 0 auto; min-width: 120px; display: inline-flex; align-items: center; justify-content: center;
-    background: var(--surface); color: var(--text-soft); border: 1px solid var(--border-strong);
-    padding: 9px 16px; font-size: 13.5px; font-weight: 700; border-radius: 999px; cursor: pointer; white-space: nowrap;
-}
 #app-container .btn-copiar:hover { border-color: var(--primary); color: var(--primary); background: var(--surface); }
-#app-container .prescription-text-box { margin-top: 10px; border-radius: 10px; border: 1px solid var(--border); }
-
-/* ---------- Receita (modal no celular; painel fixo no computador largo) ---------- */
-#modalCarrinho .modal-title::before { content: none; }
-.btn-copiar-receita-completa { background: var(--primary); border-radius: 12px; }
+#app-container .prescription-text-box { margin-top: 10px; }
 
 /* ---------- Barra inferior (só celular) ---------- */
 .barra-abas { display: none; }
@@ -99,43 +67,31 @@ html[data-theme="dark"] #app-container .btn-add-carrinho { color: #04201d; }
 
     /* Barra lateral escura: ícone + nome; as doenças abrem logo abaixo da categoria */
     .sidebar-nav {
-        width: 224px; min-width: 224px; padding: 14px 10px 24px; background: var(--navy);
-        top: var(--altura-topo, 100px); height: calc(100vh - var(--altura-topo, 100px));
-        margin: 0; border-radius: 0; scrollbar-width: thin; scrollbar-color: var(--navy-2) transparent;
+        width: 224px; min-width: 224px;
+        top: var(--altura-topo, 100px); height: calc(100vh - var(--altura-topo, 100px)); scrollbar-width: thin; scrollbar-color: var(--navy-2) transparent;
     }
-    .sidebar-nav .nav-category-title { color: var(--rail-txt); margin: 2px 10px 10px; }
     .sidebar-link .dot, .sidebar-link .rail-txt { display: none; }
     .sidebar-link {
-        width: 100%; height: auto; padding: 9px 10px; margin: 0 0 2px; gap: 10px; border-radius: 10px;
-        color: var(--rail-link); font-size: 13.5px; font-weight: 600; background: transparent; text-align: left;
+        width: 100%; padding: 9px 10px; margin: 0 0 2px; gap: 10px; background: transparent; text-align: left;
     }
-    .rail-ico { font-size: 17px; line-height: 1; width: 22px; text-align: center; flex: none; }
+    .rail-ico { line-height: 1; text-align: center; flex: none; }
     .sidebar-link:hover { background: var(--navy-2); color: var(--rail-forte); }
     .sidebar-link.aberto, html[data-theme="dark"] .sidebar-link.aberto { background: var(--navy-2); color: var(--rail-ativo); font-weight: 800; }
-    html[data-theme="dark"] .sidebar-link { color: var(--rail-link); }
-    .sidebar-sub { margin: 2px 0 8px 21px; padding-left: 10px; border-left: 2px solid var(--rail-ativo); }
-    .sidebar-sublink, html[data-theme="dark"] .sidebar-sublink { color: var(--rail-txt); font-size: 12.5px; padding: 6px 8px; border-radius: 8px; }
+    .sidebar-sub { margin: 2px 0 8px 21px; padding-left: 10px; }
+    .sidebar-sublink, html[data-theme="dark"] .sidebar-sublink { padding: 6px 8px; }
     .sidebar-sublink:hover, html[data-theme="dark"] .sidebar-sublink:hover { background: var(--navy-2); color: var(--rail-forte); }
     .sidebar-sublink.ativo { background: color-mix(in srgb, var(--rail-ativo) 18%, transparent); color: var(--rail-forte); font-weight: 700; }
 
     /* Faixa do paciente numa linha só */
-    .control-panel { display: flex; align-items: center; gap: 12px; padding: 10px 24px; }
+    .control-panel { display: flex; align-items: center; gap: 12px; }
     .control-panel .panel-inner { margin: 0; max-width: none; flex: none; }
-    .control-panel .linha-secundaria { margin: 0; flex: 1; max-width: none; flex-wrap: nowrap; }
+    .control-panel .linha-secundaria { margin: 0; flex: 1; max-width: none; }
     /* "Novo paciente" logo ao lado do peso; caixa de alergia menor (pedido do Dr. Jonas) */
-    .control-panel .btn-novo-paciente { order: -1; margin-left: 0; flex: none; }
-    .control-panel .allergy-input { flex: 0 1 340px; max-width: 340px; }
+    .control-panel .btn-novo-paciente { flex: none; }
     /* Faixa do paciente colorida, igual ao celular */
-    .control-panel, html[data-theme="dark"] .control-panel { background: var(--navy); border-bottom: none; box-shadow: 0 10px 20px -16px rgba(0, 0, 0, .5); }
     .pac-rotulo { color: var(--rail-txt); }
-    .control-panel .input-group, html[data-theme="dark"] .control-panel .input-group { background: var(--navy-2); border: 1.5px solid transparent; }
     .control-panel .input-group:focus-within, html[data-theme="dark"] .control-panel .input-group:focus-within { background: var(--navy-2); border-color: var(--rail-ativo); box-shadow: none; }
-    .control-panel .input-group .input-label, .control-panel .input-group .input-unidade { color: var(--rail-txt); }
     .control-panel .input-group input, .control-panel .input-group input:focus { color: var(--rail-forte) !important; -webkit-text-fill-color: var(--rail-forte); background: transparent !important; }
-    .control-panel .input-group input::placeholder { color: var(--rail-txt); }
-    .control-panel .allergy-input, html[data-theme="dark"] .control-panel .allergy-input { background-color: color-mix(in srgb, #dc2626 22%, var(--navy-2)); border-color: transparent; color: var(--alergia-txt); }
-    .control-panel .allergy-input::placeholder { color: var(--alergia-ph); }
-    .control-panel .btn-novo-paciente, html[data-theme="dark"] .control-panel .btn-novo-paciente { background: transparent; color: var(--rail-forte); border-color: color-mix(in srgb, var(--rail-forte) 35%, transparent); }
     .control-panel .btn-novo-paciente:hover { background: color-mix(in srgb, var(--rail-forte) 12%, transparent); }
     .control-panel .aviso-peso-idade:empty { display: none; }
 
@@ -145,32 +101,27 @@ html[data-theme="dark"] #app-container .btn-add-carrinho { color: #04201d; }
     html:not([data-theme="dark"]) .control-panel {
         --navy: var(--gelo); --navy-2: #fff; --rail-txt: #4f6580; --rail-forte: #0b1f33; --rail-ativo: #0f766e;
         --alergia-txt: #9f1d1d; --alergia-ph: #b45454;
-        box-shadow: 0 10px 20px -18px rgba(11, 31, 51, .45);
     }
-    html:not([data-theme="dark"]) .header-banner { background: var(--gelo); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid color-mix(in srgb, #0b1f33 8%, transparent); }
+    html:not([data-theme="dark"]) .header-banner { -webkit-backdrop-filter: none; }
     html:not([data-theme="dark"]) .header-banner .search-input { background-color: #fff; }
     html:not([data-theme="dark"]) body.condutas-on .slot-abas .abas-modo { background: color-mix(in srgb, #0b1f33 8%, transparent); }
 
     /* Cards um debaixo do outro (pedido do Dr. Jonas: nada de 2 colunas) */
     #app-container .subtype-group { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
-    #app-container .subtype-group > .sub-type-title { grid-column: 1 / -1; margin: 16px 0 0; }
-    #app-container .med-card { margin: 0; }
+    #app-container .subtype-group > .sub-type-title { grid-column: 1 / -1; }
 }
 
 /* Receita fixa à direita (tela larga) */
 @media (min-width: 1280px) and (orientation: landscape) {
     #aplicativo-principal .app-layout { padding-right: calc(var(--largura-receita) + 48px); }
     #modalCarrinho {
-        display: block !important; position: fixed; inset: auto; top: calc(var(--altura-topo, 100px) + 18px); right: 24px;
+        display: block !important; inset: auto; top: calc(var(--altura-topo, 100px) + 18px); right: 24px;
         width: var(--largura-receita); background: transparent; z-index: 90; pointer-events: none;
     }
     #modalCarrinho .modal-box {
-        pointer-events: auto; max-width: none; width: 100%; max-height: calc(100vh - var(--altura-topo, 100px) - 36px);
-        border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--shadow-md); padding: 18px;
+        pointer-events: auto; max-width: none; max-height: calc(100vh - var(--altura-topo, 100px) - 36px); box-shadow: var(--shadow-md); padding: 18px;
     }
     #modalCarrinho .btn-fechar-modal { display: none; }
-    #modalCarrinho .modal-title { font-size: 16px; }
-    body.modo-condutas #modalCarrinho { display: none !important; }
     .cart-fab, .cart-fab.visivel { display: none !important; }
 }
 
@@ -181,67 +132,39 @@ html[data-theme="dark"] #app-container .btn-add-carrinho { color: #04201d; }
     body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 
     /* Cabeçalho e paciente em azul-marinho */
-    .header-banner, html[data-theme="dark"] .header-banner {
-        background: var(--navy); border-bottom: none; flex-wrap: wrap; gap: 10px; padding: 10px 14px 6px;
-        backdrop-filter: none; -webkit-backdrop-filter: none;
+    .header-banner, html[data-theme="dark"] .header-banner { flex-wrap: wrap; -webkit-backdrop-filter: none;
     }
-    .header-banner .brand-title { color: #fff; }
-    .header-banner .brand-subtitle { color: var(--rail-txt); }
     .header-banner .btn-config { display: none; } /* o Menu fica só na barra de baixo */
-    .slot-abas { display: none; }
     .header-banner .search-container { order: 5; flex: 1 0 100%; max-width: none; }
     .header-banner .search-input, html[data-theme="dark"] .header-banner .search-input { background-color: #fff; color: #0f172a; border-color: transparent; }
-
-    .control-panel, html[data-theme="dark"] .control-panel { background: var(--navy); border-bottom: none; box-shadow: 0 10px 20px -16px rgba(0, 0, 0, .5); padding: 6px 14px 12px; }
     .pac-rotulo { display: none; }
-    .input-group, html[data-theme="dark"] .input-group { background: var(--navy-2); border: 1.5px solid transparent; }
     .input-group:focus-within { border-color: var(--rail-ativo); box-shadow: none; }
-    .input-group .input-label, .input-group .input-unidade { color: var(--rail-txt); }
     .input-group:focus-within, html[data-theme="dark"] .input-group:focus-within { background: var(--navy-2); }
     .input-group input, .input-group input:focus { color: #fff !important; -webkit-text-fill-color: #fff; background: transparent !important; }
     .category-group, .subtype-group { scroll-margin-top: calc(var(--altura-topo, 100px) + 66px); }
-    .input-group input::placeholder { color: var(--rail-txt); }
-    .allergy-input, html[data-theme="dark"] .allergy-input { background-color: color-mix(in srgb, #dc2626 22%, var(--navy-2)); border-color: transparent; color: #ffd7d5; }
-    .allergy-input::placeholder { color: #ffb3b0; }
-    .btn-novo-paciente, html[data-theme="dark"] .btn-novo-paciente { background: transparent; color: #fff; border-color: color-mix(in srgb, #fff 35%, transparent); }
 
     /* Categorias em botões que deslizam, logo abaixo do paciente */
     .bottom-nav, html[data-theme="dark"] .bottom-nav {
-        position: sticky; top: var(--altura-topo, 100px); bottom: auto; z-index: 100;
-        background: var(--bg-app); border-top: none; box-shadow: 0 8px 12px -12px rgba(16, 24, 40, .35);
-        padding: 10px 12px; backdrop-filter: none; -webkit-backdrop-filter: none;
+        position: sticky; top: var(--altura-topo, 100px); bottom: auto; z-index: 100; backdrop-filter: none; -webkit-backdrop-filter: none;
     }
-    .bottom-nav .nav-btn { background: var(--surface) !important; border-color: var(--border-strong); color: var(--text-soft); }
     body.modo-condutas .bottom-nav { display: none !important; }
 
     /* Barra inferior fixa */
-    .barra-abas {
-        display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 120;
-        background: var(--surface); border-top: 1px solid var(--border);
-        padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
-    }
-    .tab-b { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: none; padding: 4px 0; font-size: 11px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+    .tab-b { flex: 1; cursor: pointer; }
     .tab-b span { font-size: 19px; line-height: 1.1; }
-    .tab-b.ativa { color: var(--primary); font-weight: 800; }
     body:not(.condutas-on) .tab-condutas { display: none; }
 
     /* Botão flutuante da receita, centralizado acima da barra */
     .cart-fab {
-        left: 50%; right: auto; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom));
-        background: var(--primary); box-shadow: 0 10px 24px -8px rgba(15, 118, 110, .6); padding: 12px 20px; gap: 4px;
+        left: 50%; right: auto; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom)); padding: 12px 20px; gap: 4px;
     }
-    .cart-fab .badge-count { background: none; color: #fff; width: auto; height: auto; font-size: 14px; }
-    html[data-theme="dark"] .cart-fab { color: #04201d; }
-    html[data-theme="dark"] .cart-fab .badge-count { color: #04201d; }
-    body.modo-condutas .cart-fab { display: none !important; }
+    .cart-fab .badge-count { background: none; width: auto; height: auto; font-size: 14px; }
 
-    #app-container .section-header { font-size: 20px; margin-top: 22px !important; }
+    #app-container .section-header { margin-top: 22px !important; }
 }
 
 /* Receita: botões "Copiar" e "Limpar receita" sempre visíveis no fim, mesmo com muitos itens */
-#modalCarrinho .cart-acoes { position: sticky; bottom: -18px; margin: 8px -18px -18px; padding: 10px 18px 18px; background: var(--surface); border-top: 1px solid var(--border); z-index: 2; }
-#modalCarrinho .cart-acoes .btn-copiar-receita-completa { margin-top: 0; }
-#modalCarrinho .btn-limpar-carrinho { font-size: 13px; color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, var(--border)); }
+#modalCarrinho .cart-acoes { position: sticky; bottom: -18px; margin: 8px -18px -18px; padding: 10px 18px 18px; z-index: 2; }
 /* Computador largo: receita vazia = painel some e os cards usam a largura toda */
 @media (min-width: 1280px) and (orientation: landscape) {
     body.receita-vazia #modalCarrinho { display: none !important; }
@@ -257,7 +180,7 @@ html[data-theme="dark"] #app-container .btn-add-carrinho { color: #04201d; }
 .med-card-grupo .grupo-via.on { background: var(--primary); border-color: var(--primary); color: #fff; }
 .med-card-grupo .grupo-select {
     width: 100%; margin: 6px 0 8px; padding: 10px 12px; border: 1.5px solid var(--primary); border-radius: 10px;
-    background: var(--surface); color: var(--text-main); font: 600 14px var(--fonte); cursor: pointer;
+    background: var(--surface); font: 600 14px var(--fonte); cursor: pointer;
 }
 .med-card-grupo .grupo-select.vazio, .med-card-grupo .grupo-select:invalid { color: var(--text-muted); }
 .med-card-grupo .grupo-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
@@ -272,7 +195,7 @@ html[data-theme="dark"] #app-container .btn-add-carrinho { color: #04201d; }
 .dose-fonte {
     margin: 6px 0 8px; padding: 9px 12px; border-radius: 10px; background: var(--primary-soft);
     border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); border-left: 4px solid var(--primary);
-    font: 13px/1.45 var(--fonte); color: var(--text-main);
+    font: 13px/1.45 var(--fonte);
 }
 .dose-fonte > b { color: var(--primary); }
 .dose-fonte-ref { margin-top: 5px; font-size: 12px; color: var(--text-muted); }
