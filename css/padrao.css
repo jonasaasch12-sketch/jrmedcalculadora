@@ -17,7 +17,7 @@ html:root {
     --p-perigo: #c8102e; --p-perigo-claro: #fbe9ec; --p-perigo-texto: #a10d25;
     --p-atencao: #b45309; --p-atencao-claro: #fdf3e7; --p-atencao-texto: #7a3a06;
     --p-seguro: #0f7a3d; --p-seguro-claro: #e6f4ec;
-    --p-seta: #9aa5ae; --p-logo: linear-gradient(135deg, #0f766e, #14b8a6); --p-sombra: 0 1px 2px rgba(16, 24, 40, .06); --p-sombra-alta: 0 10px 30px rgba(16, 24, 40, .12);
+    --p-seta: #9aa5ae; --p-linha-secao: #c9dcf0; --p-logo: linear-gradient(135deg, #0f766e, #14b8a6); --p-sombra: 0 1px 2px rgba(16, 24, 40, .06); --p-sombra-alta: 0 10px 30px rgba(16, 24, 40, .12);
     --p-r-campo: 8px; --p-r-cartao: 12px;
     --p-fonte: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     /* as camadas antigas leem estas: ficam iguais ao padrão */
@@ -34,7 +34,7 @@ html:root[data-theme="dark"] {
     --p-perigo: #ff6b7d; --p-perigo-claro: #3a1620; --p-perigo-texto: #ff8f9f;
     --p-atencao: #f5a524; --p-atencao-claro: #33240e; --p-atencao-texto: #f8c77a;
     --p-seguro: #3cc98a; --p-seguro-claro: #0f2c1f;
-    --p-seta: #6f8193; --p-sombra: none; --p-sombra-alta: 0 10px 30px rgba(0, 0, 0, .5);
+    --p-seta: #6f8193; --p-linha-secao: #24415f; --p-sombra: none; --p-sombra-alta: 0 10px 30px rgba(0, 0, 0, .5);
     --primary: var(--p-botao); --primary-dark: #8cc4ff; --primary-soft: var(--p-azul-claro);
     --bg-app: var(--p-fundo); --surface: var(--p-cartao); --surface-2: var(--p-cartao-2); --surface-3: #202c38;
     --text-main: var(--p-texto); --text-soft: #c5d0db; --text-muted: var(--p-legenda);
@@ -179,7 +179,6 @@ html body { background: var(--p-fundo) !important; color: var(--p-texto); font-f
 /* ---------- 6. Títulos e cards de remédio ---------- */
 #aplicativo-principal #app-container .section-header { font-size: 22px !important; font-weight: 800 !important; color: var(--p-texto) !important; }
 #aplicativo-principal #app-container .section-header::before { display: none !important; }
-#aplicativo-principal #app-container .sub-type-title { color: var(--p-legenda) !important; font: 600 13px var(--p-fonte) !important; letter-spacing: 0 !important; text-transform: none !important; }
 #aplicativo-principal #app-container .med-card {
     background: var(--p-cartao) !important; border: 1px solid var(--p-borda) !important; border-top: 1px solid var(--p-borda) !important;
     border-radius: var(--p-r-cartao) !important; box-shadow: var(--p-sombra) !important; padding: 16px !important;
@@ -209,7 +208,6 @@ html body { background: var(--p-fundo) !important; color: var(--p-texto); font-f
 #aplicativo-principal #area-condutas .cond-inicio-linha { display: none !important; } /* Início fica na trilha e na barra de baixo */
 #aplicativo-principal #area-condutas .cond-intro { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 8px 0 !important; color: var(--p-legenda) !important; font-size: 15px !important; }
 #aplicativo-principal #area-condutas .cond-intro strong { color: var(--p-texto); }
-#aplicativo-principal #area-condutas .cond-cat-titulo { color: var(--p-legenda) !important; font: 600 13px var(--p-fonte) !important; letter-spacing: 0 !important; text-transform: none !important; margin: 20px 0 8px !important; }
 #aplicativo-principal #area-condutas .cond-grade { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)) !important; gap: 10px !important; }
 #aplicativo-principal #area-condutas .cond-item, #aplicativo-principal #area-condutas .cond-item.cond-item-destaque, html[data-theme="dark"] #aplicativo-principal #area-condutas .cond-item {
     background: var(--p-cartao) !important; border: 1px solid var(--p-borda) !important; border-left: 1px solid var(--p-borda) !important;
@@ -234,7 +232,6 @@ html body { background: var(--p-fundo) !important; color: var(--p-texto); font-f
 #aplicativo-principal #area-condutas .cond-secao > summary h3, #aplicativo-principal #area-condutas .cond-secao > summary, #aplicativo-principal #area-condutas h3, #aplicativo-principal #area-condutas h4 { color: var(--p-texto) !important; }
 #aplicativo-principal #area-condutas .cond-secao > summary h3 { font: 600 16px var(--p-fonte) !important; }
 html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="dark"] #aplicativo-principal #area-condutas li, html[data-theme="dark"] #aplicativo-principal #area-condutas p { color: var(--p-texto); }
-#aplicativo-principal #area-condutas .cond-bloco-titulo { color: var(--p-legenda) !important; font: 600 13px var(--p-fonte) !important; letter-spacing: 0 !important; text-transform: none !important; }
 
 /* ---------- 8. Páginas abertas pelo Início (Procedimentos, Calculadoras, Sala vermelha, Calendário vacinal) ---------- */
 #tela-inicio .proc-corpo:not(.vac-corpo) { max-width: 1200px !important; margin-left: auto !important; margin-right: auto !important; width: 100% !important; box-sizing: border-box; }
@@ -275,3 +272,23 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
     #aplicativo-principal .header-banner, #tela-inicio .in-topo-cel { min-height: 56px !important; padding: 10px 16px !important; }
     #aplicativo-principal .header-banner .logo-futurista, #tela-inicio .in-topo-cel .in-lg { width: 32px !important; height: 32px !important; min-width: 32px; border-radius: 8px !important; font-size: 13px !important; }
 }
+
+/* ---------- 11. Título de seção: UM estilo só (pedido do Dr. Jonas, 12/2026) ----------
+   Vale para: as divisões dentro da categoria na Prescrição (ex.: "Infecção do Trato Urinário (ITU) e Cistite"),
+   os sistemas na lista de Condutas (Respiratório, Gastrointestinal...) e os blocos dentro da conduta.
+   Hierarquia: título da página 28 px > título de seção 18 px azul > nome do remédio/conduta 17 px. */
+#aplicativo-principal #app-container .sub-type-title,
+#aplicativo-principal #area-condutas .cond-cat-titulo,
+#aplicativo-principal #area-condutas .cond-bloco-titulo,
+#aplicativo-principal #area-condutas .cond-bloco > span {
+    display: block; color: var(--p-azul-texto) !important; font: 700 18px/1.3 var(--p-fonte) !important;
+    letter-spacing: -.01em !important; text-transform: none !important; opacity: 1 !important;
+}
+#aplicativo-principal #app-container .sub-type-title, #aplicativo-principal #area-condutas .cond-cat-titulo {
+    background: transparent !important; border: 0 !important; border-bottom: 2px solid var(--p-linha-secao) !important;
+    padding: 0 0 8px !important; margin: 28px 0 12px !important; box-shadow: none !important;
+}
+#aplicativo-principal #area-condutas .cond-cat-titulo:first-of-type { margin-top: 12px !important; }
+#aplicativo-principal #area-condutas .cond-bloco { text-transform: none !important; border-bottom: 2px solid var(--p-linha-secao) !important; padding-bottom: 8px !important; margin: 28px 0 12px !important; background: transparent !important; }
+#aplicativo-principal #area-condutas .cond-bloco small { color: var(--p-legenda) !important; font-size: 13px !important; }
+#aplicativo-principal #app-container .sub-type-title .link-conduta { margin-left: 10px !important; vertical-align: 2px; }
