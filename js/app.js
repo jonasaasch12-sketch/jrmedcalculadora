@@ -170,7 +170,7 @@ function renderizarBlocoFicha(idRemedio, instanceId) {
     if (!temConteudo && !ehAdmin) return ""; // ninguém cadastrou ainda, e quem está vendo não pode cadastrar
 
     let botaoEditar = ehAdmin
-        ? `<button class="btn-editar-ficha" onclick="abrirModalFicha('${idRemedio}')">✏️ ${temConteudo ? "Editar" : "Adicionar"} ficha completa</button>`
+        ? `<button class="btn-editar-ficha" onclick="abrirModalFicha('${idRemedio}')"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg> ${temConteudo ? "Editar" : "Adicionar"} ficha completa</button>`
         : "";
 
     if (!temConteudo) {
@@ -203,7 +203,7 @@ function renderizarBlocoFicha(idRemedio, instanceId) {
 
     return `
                 <div class="ficha-completa-area">
-                    <button class="btn-toggle-ficha" onclick="alternarFicha('${instanceId}')">📋 Ficha completa <span id="seta-${instanceId}">▾</span></button>
+                    <button class="btn-toggle-ficha" onclick="alternarFicha('${instanceId}')">Ficha completa <span id="seta-${instanceId}">▾</span></button>
                     <div id="ficha-conteudo-${instanceId}" class="ficha-conteudo" style="display:none;">${linhas}</div>
                     ${botaoEditar}
                 </div>`;
@@ -406,7 +406,7 @@ function inicializarApp() {
     let htmlFinal = "";
     // Item "Início" no topo da lateral (quando a tela inicial está ligada), acima de NAVEGAÇÃO (mesmo padrão da tela inicial)
     let itemInicioLateral = ((typeof inicioAtivo === 'function' && inicioAtivo()) && document.getElementById('tela-inicio'))
-        ? `<button type="button" class="sidebar-link sidebar-inicio" onclick="mostrarInicio()" title="Voltar à tela inicial"><span class="dot"></span><span class="rail-ico" aria-hidden="true">🏠</span><span class="rail-txt">Início</span><span class="rail-nome">Início</span></button>`
+        ? `<button type="button" class="sidebar-link sidebar-inicio" onclick="mostrarInicio()" title="Voltar à tela inicial"><span class="dot"></span><span class="rail-ico" aria-hidden="true"><svg class="p-ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg></span><span class="rail-txt">Início</span><span class="rail-nome">Início</span></button>`
         : '';
     let htmlMenuSidebar = `${itemInicioLateral}<div class="nav-category-title">NAVEGAÇÃO</div>`;
     let htmlMenuBottom = "";
@@ -420,7 +420,7 @@ function inicializarApp() {
         // Computador: ao clicar na categoria, abre embaixo a lista das doenças (seções) dela.
         let subSidebar = cat.patologias.map((pat, pi) => {
             let hosp = /hospitalar/i.test(pat.nome) || SECOES_HOSPITALARES.includes(pat.nome);
-            return `<button class="sidebar-sublink" onclick="irParaSecao('${cat.id}', ${pi})">${hosp ? '🏥 ' : ''}${escaparHtml(pat.nome)}</button>`;
+            return `<button class="sidebar-sublink" onclick="irParaSecao('${cat.id}', ${pi})">${hosp ? ICONE_HOSPITAL : ''}${escaparHtml(pat.nome)}</button>`;
         }).join('');
         // Layout B: barra lateral com ícone (emoji do início de cat.icone) e rótulo curto.
         let partesIcone = String(cat.icone || '').trim().split(/\s+/);
@@ -428,16 +428,16 @@ function inicializarApp() {
         let rotuloCat = partesIcone.length > 1 ? partesIcone.slice(1).join(' ') : cat.nome;
         htmlMenuSidebar += `
                     <button class="sidebar-link" data-cat="${cat.id}" onclick="clicarCategoriaMenu('${cat.id}')" title="${escaparHtml(cat.titulo || cat.nome)}">
-                        <span class="dot ${cat.dotClass || ''}"${estiloCor}></span><span class="rail-ico" aria-hidden="true">${escaparHtml(emojiCat)}</span><span class="rail-txt">${escaparHtml(rotuloCat)}</span><span class="rail-nome">${escaparHtml(cat.nome)}</span>
+                        <span class="dot ${cat.dotClass || ''}"${estiloCor}></span><span class="rail-ico" aria-hidden="true">${iconeCategoria(cat.id)}</span><span class="rail-txt">${escaparHtml(rotuloCat)}</span><span class="rail-nome">${escaparHtml(cat.nome)}</span>
                     </button>
                     <div class="sidebar-sub" data-cat="${cat.id}" style="--cor-cat:${escaparHtml(cat.corHex || CORES_CATEGORIA[cat.cor] || '#0284c7')}">${subSidebar}</div>
                 `;
-        htmlMenuBottom += `<button class="nav-btn ${cat.cor || ''}"${estiloCor} onclick="irParaCategoria('${cat.id}')">${escaparHtml(cat.icone)}</button>`;
+        htmlMenuBottom += `<button class="nav-btn ${cat.cor || ''}"${estiloCor} onclick="irParaCategoria('${cat.id}')">${escaparHtml(cat.nome)}</button>`;
 
         // Categoria ou seção com conduta (conduta: "<id>" no menu.js): botão que abre a conduta já na
         // condução (emergência/hospital). Só aparece onde a aba Condutas existe (body.condutas-on).
         let botaoConduta = (item) => item.conduta
-            ? `<button type="button" class="link-conduta" style="--cor-link:${escaparHtml(corCat)}" onclick="event.stopPropagation(); irParaConduta('${item.conduta}', 'condução')">📖 ${escaparHtml(item.condutaNome || 'Conduta passo a passo')} ›</button>` : '';
+            ? `<button type="button" class="link-conduta" style="--cor-link:${escaparHtml(corCat)}" onclick="event.stopPropagation(); irParaConduta('${item.conduta}', 'condução')">${ICONE_LIVRO}${escaparHtml(item.condutaNome || 'Conduta passo a passo')} ›</button>` : '';
         let linkConduta = botaoConduta(cat);
         htmlFinal += `<div id="${cat.id}" class="category-group"><div class="section-header ${cat.cor || ''}${linkConduta ? ' com-link-conduta' : ''}"${estiloCor}><span>${escaparHtml(cat.titulo)}</span>${linkConduta}</div>`;
 
@@ -486,7 +486,7 @@ function inicializarApp() {
                 let btnCarrinhoId = "btn-cart-" + instanceId;
 
                 let btnExcluir = (med.custom && window.usuarioEhAdmin)
-                    ? `<button class="btn-excluir-custom" onclick="abrirModalEdicao('${idRemedio}')">✏️ Editar</button> <button class="btn-excluir-custom" onclick="excluirMedicamentoCustom('${idRemedio}')">🗑️ Remover</button>`
+                    ? `<button class="btn-excluir-custom" onclick="abrirModalEdicao('${idRemedio}')"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg> Editar</button> <button class="btn-excluir-custom" onclick="excluirMedicamentoCustom('${idRemedio}')"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg> Remover</button>`
                     : "";
 
                 let blocoFicha = renderizarBlocoFicha(idRemedio, instanceId);
@@ -505,8 +505,8 @@ function inicializarApp() {
                             <div class="prescription-header-row">
                                 <div class="prescription-label">${med.recLabel}</div>
                                 <div class="card-actions-row">
-                                    <button id="${btnCarrinhoId}" class="btn-add-carrinho" onclick="adicionarAoCarrinho('${instanceId}', '${btnCarrinhoId}')">➕ Receita</button>
-                                    <button id="${btnCopiarId}" class="btn-copiar" onclick="copiarTexto('${btnCopiarId}', '${instanceId}')">📋 Copiar</button>
+                                    <button id="${btnCarrinhoId}" class="btn-add-carrinho" onclick="adicionarAoCarrinho('${instanceId}', '${btnCarrinhoId}')">+ Receita</button>
+                                    <button id="${btnCopiarId}" class="btn-copiar" onclick="copiarTexto('${btnCopiarId}', '${instanceId}')">Copiar</button>
                                 </div>
                             </div>
                             <div id="rec-${instanceId}" class="prescription-text-box">Insira o peso ou digite a idade acima.</div>
@@ -575,8 +575,8 @@ function htmlCardGrupo(grupo, instanceId) {
                             <div class="prescription-header-row">
                                 <div class="prescription-label">Texto para selecionar e copiar:</div>
                                 <div class="card-actions-row">
-                                    <button id="${btnCarrinhoId}" class="btn-add-carrinho" onclick="adicionarAoCarrinho('${instanceId}', '${btnCarrinhoId}')">➕ Receita</button>
-                                    <button id="${btnCopiarId}" class="btn-copiar" onclick="copiarTexto('${btnCopiarId}', '${instanceId}')">📋 Copiar</button>
+                                    <button id="${btnCarrinhoId}" class="btn-add-carrinho" onclick="adicionarAoCarrinho('${instanceId}', '${btnCarrinhoId}')">+ Receita</button>
+                                    <button id="${btnCopiarId}" class="btn-copiar" onclick="copiarTexto('${btnCopiarId}', '${instanceId}')">Copiar</button>
                                 </div>
                             </div>
                             <div id="rec-${instanceId}" class="prescription-text-box">Escolha a doença / patologia acima.</div>
@@ -727,6 +727,26 @@ function irParaSecao(catId, i) {
 }
 
 // Seringa com líquido vermelho (desenho próprio, igual em qualquer aparelho) para medicações injetáveis.
+// Ícones de traço das categorias (padrão visual 12/2026: sem emoji na interface; mesmo desenho em qualquer celular)
+const ICONES_CATEGORIA = {
+    'cat-exame-fisico': '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+    'cat-sintomaticos': '<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/>',
+    'cat-vomitos': '<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/>',
+    'cat-antialergicos': '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+    'cat-respiratorio': '<path d="M12 4v8M12 12c-2 1-3 2.5-3 5v2.5c0 1-1 1.5-2 1.5-2 0-3-2-3-5 0-4 2-8 5-9"/><path d="M12 12c2 1 3 2.5 3 5v2.5c0 1 1 1.5 2 1.5 2 0 3-2 3-5 0-4-2-8-5-9"/>',
+    'cat-antibioticos': '<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/>',
+    'cat-rsi': '<path d="M9 3v8a5 5 0 0 0 10 0V8"/><path d="M19 8a2 2 0 1 0 0-4"/><path d="M6 3h6"/>',
+    'cat-pals': '<path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.4 8.8 11.4 8.8 11.4s8.8-6 8.8-11.4z"/><path d="M3.5 12h4l1.5-3 3 6 1.5-3h7"/>',
+    'cat-neuro': '<path d="M12 5a3 3 0 0 0-5.5-1.6A3 3 0 0 0 4 8a3 3 0 0 0 0 5 3 3 0 0 0 3 4.5A3 3 0 0 0 12 19z"/><path d="M12 5a3 3 0 0 1 5.5-1.6A3 3 0 0 1 20 8a3 3 0 0 1 0 5 3 3 0 0 1-3 4.5A3 3 0 0 1 12 19z"/>',
+    'cat-urinario': '<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
+    'cat-diarreia': '<path d="M8 3v5c0 2-3 3-3 7a6 6 0 0 0 6 6h2a5 5 0 0 0 0-10h-1a3 3 0 0 1-3-3V3"/>',
+    'cat-pele': '<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M10 10h.01M14 14h.01M12 12h.01"/>',
+    'cat-cad': '<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/><path d="M12 11v6M9 14h6"/>',
+    'cat-especialidades': '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
+};
+function iconeCategoria(id) { return `<svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true">${ICONES_CATEGORIA[id] || '<circle cx="12" cy="12" r="4"/>'}</svg>`; }
+const ICONE_HOSPITAL = '<svg class="p-ic p-ic-mini" viewBox="0 0 24 24" aria-label="hospitalar"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 7v6M9 10h6M9 21v-4h6v4"/></svg> ';
+const ICONE_LIVRO = '<svg class="p-ic p-ic-mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg> ';
 const ICONE_SERINGA = '<span class="icone-injetavel" title="Medicação injetável"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><rect x="10.6" y="0.5" width="2.8" height="2.2" rx="0.6" fill="#475569"/><rect x="11.4" y="2.6" width="1.2" height="3" fill="#64748b"/><rect x="8" y="5.4" width="8" height="1.6" rx="0.6" fill="#475569"/><rect x="9" y="7" width="6" height="11" rx="1" fill="#f8fafc" stroke="#475569" stroke-width="1.1"/><rect x="9.6" y="10" width="4.8" height="7.4" rx="0.4" fill="#dc2626"/><path d="M10 9.4h1.4M10 12h1.4M10 14.6h1.4" stroke="#475569" stroke-width="0.7"/><rect x="11.2" y="18" width="1.6" height="1.6" fill="#475569"/><rect x="11.75" y="19.6" width="0.5" height="4" fill="#94a3b8"/></g></svg></span> ';
 
 // Seções de uso hospitalar cujo título não tem a palavra "Hospitalar" (também ganham o 🏥 e o destaque).
@@ -931,8 +951,8 @@ function atualizarCarrinhoUI() {
                 </div>`;
     });
     html += `</div><div class="cart-acoes">`;
-    html += `<button class="btn-copiar-receita-completa" onclick="copiarReceitaCompleta()">📋 Copiar Receita Completa (${carrinhoPrescricao.length} itens)</button>`;
-    html += `<button class="btn-limpar-carrinho" onclick="limparCarrinho()">🗑️ Limpar receita</button></div>`;
+    html += `<button class="btn-copiar-receita-completa" onclick="copiarReceitaCompleta()">Copiar receita completa (${carrinhoPrescricao.length} itens)</button>`;
+    html += `<button class="btn-limpar-carrinho" onclick="limparCarrinho()"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg> Limpar receita</button></div>`;
     lista.innerHTML = html;
 }
 
@@ -1047,3 +1067,28 @@ document.addEventListener('keydown', (ev) => {
     if (!ev.shiftKey && ev.target === idade) { ev.preventDefault(); busca.focus(); busca.select(); }
     else if (ev.shiftKey && ev.target === busca) { ev.preventDefault(); idade.focus(); idade.select(); }
 });
+
+// Celular: alergias abrem ao tocar no triângulo (padrão visual 12/2026, css/padrao.css). Com alergia digitada, o botão fica vermelho e o campo aberto.
+(function instalarBotaoAlergia() {
+    let campo = document.getElementById('alergiaInput'), painel = document.querySelector('#aplicativo-principal .control-panel');
+    if (!campo || !painel || document.getElementById('btnAlergiaToggle')) return;
+    let b = document.createElement('button');
+    b.type = 'button'; b.id = 'btnAlergiaToggle'; b.title = 'Alergias do paciente'; b.setAttribute('aria-label', 'Alergias do paciente');
+    b.innerHTML = '<svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>';
+    campo.parentNode.insertBefore(b, campo);
+    let atualizar = () => {
+        let tem = campo.value.trim() !== '';
+        b.classList.toggle('tem-alergia', tem);
+        if (tem) painel.classList.add('alergia-aberta');
+        b.setAttribute('aria-expanded', painel.classList.contains('alergia-aberta') ? 'true' : 'false');
+    };
+    b.addEventListener('click', () => {
+        let abrir = !painel.classList.contains('alergia-aberta') || campo.value.trim() !== '';
+        painel.classList.toggle('alergia-aberta', abrir);
+        if (abrir) campo.focus();
+        atualizar();
+    });
+    campo.addEventListener('input', atualizar);
+    campo.addEventListener('change', atualizar);
+    atualizar();
+})();

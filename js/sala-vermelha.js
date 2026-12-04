@@ -191,7 +191,7 @@ function svDesenhar() {
     let idade = (document.getElementById("idadeInput") || {}).value || "";
     let un = (document.getElementById("idadeUnidade") || {}).value || "anos";
     main.innerHTML = `<div class="proc-corpo sv-corpo">
-        <div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-sv-acao="fechar" title="Voltar à tela inicial"><span aria-hidden="true">🏠</span>Início</button></div>
+        <div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-sv-acao="fechar" title="Voltar à tela inicial">${typeof inIcone === "function" ? inIcone("casa") : ""}Início</button></div>
         <h1>Sala vermelha</h1>
         <p class="proc-dica">Tudo da emergência numa tela, pelo peso. Toque num item para ver o preparo e copiar.</p>
         <div class="calc-paciente sv-paciente">

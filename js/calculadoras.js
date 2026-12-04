@@ -94,7 +94,7 @@ function calcDesenhar() {
     if (!main) return;
     if (typeof procModoPagina === "function") procModoPagina();
     let x = CALCULADORAS.find(c => c.id === calcAtual);
-    let inicio = `<div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-calc-acao="fechar" title="Voltar à tela inicial"><span aria-hidden="true">🏠</span>Início</button></div>`;
+    let inicio = `<div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-calc-acao="fechar" title="Voltar à tela inicial">${typeof inIcone === "function" ? inIcone("casa") : ""}Início</button></div>`;
     let topo = inicio + (x ? `<button type="button" class="proc-voltar" data-calc-acao="lista">‹ Calculadoras e escores</button>` : "") + `<h1>${x ? e(x.nome) : "Calculadoras e escores"}</h1>`;
     if (!x) {
         main.innerHTML = `<div class="proc-corpo calc-corpo">${topo}

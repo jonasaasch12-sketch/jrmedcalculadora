@@ -72,7 +72,7 @@
     <link rel="stylesheet" href="css/visual.css">
     <link rel="stylesheet" href="css/layout-b.css">
     <link rel="stylesheet" href="css/inicio.css">
-    <link rel="stylesheet" href="css/temas-teste.css">
+    <link rel="stylesheet" href="css/padrao.css">
 </head>
 <body>
 
@@ -181,7 +181,7 @@
             <label class="login-label" for="senhaInput">Senha</label>
             <div class="login-input-group">
                 <input type="password" id="senhaInput" class="login-input" placeholder="Sua senha" autocomplete="current-password">
-                <button type="button" class="btn-toggle-password" onclick="toggleSenha()" title="Mostrar/Ocultar Senha">👁️</button>
+                <button type="button" class="btn-toggle-password" onclick="toggleSenha()" title="Mostrar/Ocultar Senha" aria-label="Mostrar ou ocultar a senha"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
             </div>
             <button type="button" id="btnEsqueciSenha" class="login-esqueci">Esqueci minha senha</button>
             <div id="cadastroExtra" style="display:none;"></div>
@@ -201,7 +201,7 @@
             <div class="logo-futurista logo-login" aria-hidden="true">JR</div>
             <h2 class="login-titulo">JR MED bloqueado</h2>
             <p class="login-sub">Use a digital (ou o rosto) deste celular para continuar.</p>
-            <button type="button" id="btnDesbloquear" class="btn-login">🔓 Desbloquear</button>
+            <button type="button" id="btnDesbloquear" class="btn-login"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/></svg> Desbloquear</button>
             <button type="button" id="btnBloqueioSenha" class="btn-register">Sair e entrar com e-mail e senha</button>
             <p id="bloqueioMsg" class="login-erro"></p>
         </div>
@@ -280,7 +280,7 @@
 
             <div class="config-secao">
                 <div class="config-secao-titulo">Minha conta</div>
-                <button type="button" id="btnMeusDados" class="config-acao" title="Ver, corrigir, baixar ou excluir os seus dados"><span>👤</span> Meus dados</button>
+                <button type="button" id="btnMeusDados" class="config-acao" title="Ver, corrigir, baixar ou excluir os seus dados"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg> Meus dados</button>
             </div>
 
             <div class="config-secao" id="linhaDigital" style="display:none;">
@@ -294,13 +294,13 @@
 
             <div class="config-secao" id="cfgEquipe" style="display:none;">
                 <div class="config-secao-titulo">Equipe (administrador)</div>
-                <button id="btnAddMed" class="config-acao" style="display:none;" title="Adicionar medicamento para a equipe"><span>➕</span> Adicionar medicamento</button>
-                <button id="btnCategorias" class="config-acao" style="display:none;" title="Gerenciar categorias e subcategorias"><span>🗂️</span> Gerenciar categorias</button>
-                <button id="btnUsuarios" class="config-acao" style="display:none;" title="Ver quem já entrou no app"><span>👥</span> Usuários cadastrados</button>
+                <button id="btnAddMed" class="config-acao" style="display:none;" title="Adicionar medicamento para a equipe"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Adicionar medicamento</button>
+                <button id="btnCategorias" class="config-acao" style="display:none;" title="Gerenciar categorias e subcategorias"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Gerenciar categorias</button>
+                <button id="btnUsuarios" class="config-acao" style="display:none;" title="Ver quem já entrou no app"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg> Usuários cadastrados</button>
             </div>
 
             <div class="config-rodape">
-                <button id="btnSair" class="config-sair"><span>⎋</span> Sair da conta</button>
+                <button id="btnSair" class="config-sair"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4"/></svg> Sair da conta</button>
                 <p class="config-sessao" id="infoSessao"></p>
                 <p>© 2026 JR MED</p>
                 <p><a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a> · <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a></p>
@@ -330,7 +330,7 @@
             </div>
             <div class="linha-secundaria">
                 <input type="text" id="alergiaInput" class="allergy-input" placeholder="Alergias do paciente (ex.: dipirona, penicilina)" oninput="calcularTudo()">
-                <button id="btnNovoPaciente" class="btn-novo-paciente" title="Limpar peso, idade, alergias e o carrinho de prescrição">↺ Novo paciente</button>
+                <button id="btnNovoPaciente" class="btn-novo-paciente" title="Limpar peso, idade, alergias e o carrinho de prescrição" aria-label="Novo paciente"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.5 15a8 8 0 1 0 1.9-8.3L4 10"/></svg><span class="btn-novo-texto">Novo paciente</span></button>
             </div>
             <div id="avisoPesoIdade" class="aviso-peso-idade"></div>
         </div>
@@ -346,7 +346,7 @@
 
             <main class="main-content">
                 <div class="clinical-disclaimer">
-                    <span>⚠️</span>
+                    <svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>
                     <span><strong>Ferramenta de apoio à decisão.</strong> As doses são calculadas automaticamente e devem ser sempre conferidas pelo profissional prescritor antes do uso, considerando o quadro clínico completo, alergias, contraindicações e protocolos vigentes na instituição.</span>
                 </div>
                 <div id="app-container"></div>
@@ -360,15 +360,15 @@
 
         <!-- BARRA INFERIOR (celular): Prescrição · Condutas · Receita · Menu -->
         <nav class="barra-abas" id="barraAbas" aria-label="Navegação principal">
-            <button type="button" class="tab-b ativa" data-modo="prescricao" onclick="irParaModo('prescricao')"><span>💊</span>Prescrição</button>
-            <button type="button" class="tab-b tab-condutas" data-modo="condutas" onclick="irParaModo('condutas')"><span>📖</span>Condutas</button>
-            <button type="button" class="tab-b" onclick="abrirModal('modalCarrinho')"><span>🧾</span>Receita</button>
-            <button type="button" class="tab-b" onclick="abrirConfig()"><span>☰</span>Menu</button>
+            <button type="button" class="tab-b ativa" data-modo="prescricao" onclick="irParaModo('prescricao')"><svg class="in-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></svg>Prescrição</button>
+            <button type="button" class="tab-b tab-condutas" data-modo="condutas" onclick="irParaModo('condutas')"><svg class="in-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg>Condutas</button>
+            <button type="button" class="tab-b" onclick="abrirModal('modalCarrinho')"><svg class="in-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h9l3.5 3.5v15.5H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>Receita</button>
+            <button type="button" class="tab-b" onclick="abrirConfig()"><svg class="in-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
         </nav>
 
         <!-- BOTÃO FLUTUANTE DO CARRINHO DE PRESCRIÇÃO -->
         <button id="btnAbrirCarrinho" class="cart-fab">
-            🧾 Receita · <span id="cartBadgeCount" class="badge-count">0</span> <span class="cart-fab-itens">itens →</span>
+            Receita · <span id="cartBadgeCount" class="badge-count">0</span> <span class="cart-fab-itens">itens →</span>
         </button>
 
         <!-- MODAL: CARRINHO DE PRESCRIÇÃO -->
@@ -453,13 +453,13 @@
                     <div id="gListaSubcategorias" class="lista-subcategorias"></div>
                     <div class="form-row-2" style="margin-top:8px;">
                         <input type="text" id="gNovaSubcategoria" class="form-input" placeholder="Nome da subcategoria">
-                        <button type="button" class="btn-copiar" style="white-space:nowrap;" onclick="adicionarSubcategoriaTemp()">➕ Adicionar</button>
+                        <button type="button" class="btn-copiar" style="white-space:nowrap;" onclick="adicionarSubcategoriaTemp()"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Adicionar</button>
                     </div>
                 </div>
 
                 <div id="erroFormCategoria" class="form-erro"></div>
                 <button id="btnSalvarCategoria" class="btn-salvar-med" onclick="salvarCategoriaEquipe()">Salvar categoria</button>
-                <button id="btnExcluirCategoria" class="btn-limpar-carrinho" style="display:none; color:#dc2626; border-color:#fecaca;" onclick="excluirCategoriaEquipe()">🗑️ Excluir esta categoria</button>
+                <button id="btnExcluirCategoria" class="btn-limpar-carrinho" style="display:none; color:#dc2626; border-color:#fecaca;" onclick="excluirCategoriaEquipe()"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg> Excluir esta categoria</button>
             </div>
         </div>
 
@@ -556,7 +556,7 @@
         <div id="modalAddMed" class="modal-overlay">
             <div class="modal-box">
                 <div class="modal-header-row">
-                    <h3 class="modal-title">➕ Adicionar Item</h3>
+                    <h3 class="modal-title">Adicionar item</h3>
                     <button class="btn-fechar-modal" onclick="fecharModal('modalAddMed')">✕</button>
                 </div>
                 <p class="form-hint" style="margin-bottom:12px;">Visível para todos os colegas que usarem o app, dentro da categoria que você escolher abaixo.</p>

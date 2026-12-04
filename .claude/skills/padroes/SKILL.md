@@ -28,7 +28,7 @@ consequências que explicam quase todas as regras abaixo:
 | `js/atalhos.js`, `js/inicio.js` | Atalhos ⚡ e tela inicial |
 | `js/firebase.js` | Login e banco. É **módulo**: não divide variáveis com os outros |
 | `condutas/` | `condutas.js` e `condutas.css` (motor) e um arquivo por doença |
-| `css/` | `estilo` → (`condutas/condutas.css`) → `visual` → `layout-b` → `inicio` → `temas-teste` (nesta ordem; o último vence) |
+| `css/` | `estilo` → (`condutas/condutas.css`) → `visual` → `layout-b` → `inicio` → `padrao` (nesta ordem; o último vence). Regra nova de aparência: SÓ em `css/padrao.css` |
 | `sw.js` | Modo offline (rede primeiro) |
 | `testes/` | `verificar.js` (doses) e `conferir-padroes.js` (organização). Não vai para o site |
 
@@ -78,10 +78,10 @@ risco real na tela de usuários.
 
 ## CSS e padrão visual
 
-- São seis arquivos em camadas, e o mais novo vence o mais antigo. Antes de mexer, descobrir em qual
+- São cinco arquivos em camadas (o último, padrao.css, decide), e o mais novo vence o mais antigo. Antes de mexer, descobrir em qual
   camada a regra está: `git grep -n "seletor" -- "*.css"`. Mudar na camada errada parece não fazer efeito.
 - Tema escuro: `html[data-theme="dark"]`. Toda cor nova precisa do par escuro.
-- Evitar `!important` novo: só `css/inicio.css` e `css/temas-teste.css` já têm cerca de 300. Preferir um seletor mais específico.
+- Aparência nova vai em `css/padrao.css`, com as variáveis `--p-*` (claro e escuro juntos). Não criar arquivo de estilo novo nem ícone em emoji: `node testes/conferir-padroes.js` reprova (regras visual-*). Os `!important` antigos (inicio.css, layout-b.css) estão na fila de limpeza; não acrescentar nas camadas antigas.
 - Cores combinadas com o Dr. Jonas (não inventar cor nova):
 
 | Uso | Valor |

@@ -58,8 +58,9 @@ css/visual.css             camada visual "profissional" (tokens, Inter, cabeçal
 css/layout-b.css           Layout B (proposta do Figma): barra lateral de ícones, faixa do paciente, cards um embaixo do outro,
                            receita fixa à direita (≥1280px); celular: cabeçalho azul-marinho, chips de categoria,
                            barra inferior. Carregado por último. Texto da receita lido com textoDaCaixa() (js/base.js)
-css/temas-teste.css        visuais A/B/C/D (classe html.visual-a/b/c/d, js/modo-teste.js). A · Hospitalar = PADRÃO no oficial e no teste (sai no modo escuro);
-                           no teste, Menu → 🎨 Visual (teste) compara com Antigo/B/C/D
+css/padrao.css             PADRÃO VISUAL ÚNICO (12/2026, demonstração aprovada pelo Dr. Jonas): cores --p-* (claro e escuro no mesmo lugar), cabeçalho,
+                           barra de baixo única (Início · Prescrição · Condutas · Receita · Menu), faixa do paciente, botões, campos, cards, condutas e páginas.
+                           Carregado por último. Os visuais A/B/C/D (temas-teste.css) foram apagados. As camadas antigas ainda têm regras que ele sobrepõe (limpeza = próxima etapa)
 js/base.js                 auxiliares usados nos cálculos (recHead, round05, ceftriaxona)
 js/modo-teste.js           versão de teste: faixa, selo e bloqueio de quem não é admin
 medicamentos/registro.js   registrarMedicamentos(): cria farmaciaJR, detalhesMedicacoes, fichasPadrao
@@ -271,7 +272,7 @@ Todas as telas (login, início, prescrição, condutas e as próximas) seguem o 
 
 - **Página nova aberta pela tela inicial** (pedido do Dr. Jonas, 11/2026): é uma página do app, igual à Prescrição e às Condutas,
   e NÃO uma cópia da tela inicial. Mesma tarja azul com o logotipo JR e o subtítulo "Prescrição e condutas médicas" (nunca "Início"),
-  **sem a lateral da tela inicial**, só o botão "🏠 Início" para voltar (no celular, a aba Início da barra de baixo).
+  **sem a lateral da tela inicial**, só o botão "Início" (ícone de casa) para voltar (no celular, a aba Início da barra de baixo).
   Modelo: `js/procedimentos.js` (`procModoPagina()`, que grava o passo {modo: "pagina"} no histórico para o "voltar" do celular/tablet
   voltar à tela inicial em vez de sair do app; o "🏠 Início" da página chama `voltarDaPagina()` em js/inicio.js).
 
@@ -282,8 +283,10 @@ Todas as telas (login, início, prescrição, condutas e as próximas) seguem o 
 - **Cartões:** fundo branco, borda `#e3e7ec`, cantos 12–14px, sombra suave (`0 10px 30px rgba(16,24,40,.08)`).
 - **Campos:** borda `#cfd6de`, cantos 10px; foco com contorno azul fino.
 - **Texto:** `#212b32` para título e corpo; `#5b6670` para legenda. Fonte Inter.
-- **Verde (opção D · Verde, Menu → 🎨 Visual (teste)):** `#0f766e`, o tom do login, para comparar com o azul.
-- **Onde fica:** o estilo novo vale em todas as versões desde 11/2026 (`html.estilo-apple`, em `css/inicio.css`; ligado em `js/inicio.js`). Nas opções de visual (`css/temas-teste.css`), cada uma redefine as cores de `--primary` e do cabeçalho.
+- **Um padrão só (12/2026):** tudo isso mora em `css/padrao.css`, como variáveis `--p-*` (com a versão escura no mesmo bloco). Tela nova usa as variáveis e as peças
+  de lá; **não criar outro arquivo de estilo** nem pôr cor escrita à mão no padrão. Ícones só de traço (`inIcone()`, `iconeCategoria()`, `<svg class="p-ic">`),
+  **sem emoji em botão, aba ou menu** (emoji só no texto das condutas e dos cards). Botões e campos com 44 px de altura. A conferência de padrões reprova
+  arquivo de estilo novo, emoji em botão e cor fora das variáveis (regras visual-*).
 
 ## Testar a tela
 

@@ -28,8 +28,8 @@ function montarEstruturaCondutas() {
     abas.id = 'abasModo';
     abas.className = 'abas-modo';
     abas.innerHTML = `
-        <button type="button" data-modo="prescricao" class="aba-modo ativa">💊 Prescrição</button>
-        <button type="button" data-modo="condutas" class="aba-modo">📖 Condutas</button>`;
+        <button type="button" data-modo="prescricao" class="aba-modo ativa">Prescrição</button>
+        <button type="button" data-modo="condutas" class="aba-modo">Condutas</button>`;
     let slot = document.getElementById('slotAbas'); // Layout B: abas no cabeçalho
     if (slot) slot.appendChild(abas); else painel.insertBefore(abas, painel.firstChild);
     abas.querySelectorAll('.aba-modo').forEach(b => b.addEventListener('click', () => trocarModo(b.dataset.modo)));
@@ -39,7 +39,7 @@ function montarEstruturaCondutas() {
     let btnPresc = document.createElement('button');
     btnPresc.type = 'button'; btnPresc.id = 'btnIrPrescricao'; btnPresc.className = 'btn-config btn-ir-prescricao';
     btnPresc.title = 'Voltar para a Prescrição';
-    btnPresc.innerHTML = '<span aria-hidden="true">💊</span><span class="btn-config-texto">Prescrição</span>';
+    btnPresc.innerHTML = (typeof inIcone === 'function' ? inIcone('pilula') : '') + '<span class="btn-config-texto">Prescrição</span>';
     btnPresc.addEventListener('click', () => trocarModo('prescricao'));
     let btnMenu = document.getElementById('btnAbrirConfig');
     if (btnMenu) btnMenu.parentNode.insertBefore(btnPresc, btnMenu);
@@ -48,7 +48,7 @@ function montarEstruturaCondutas() {
     let secaoTelas = document.createElement('div');
     secaoTelas.className = 'config-secao';
     secaoTelas.innerHTML = `<div class="config-secao-titulo">Telas</div>
-<button type="button" id="btnIrCondutas" class="config-acao"><span>📖</span> Condutas</button>`;
+<button type="button" id="btnIrCondutas" class="config-acao"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg> Condutas</button>`;
     let primeiraSecao = document.querySelector('#painelConfig .config-secao');
     if (primeiraSecao) primeiraSecao.parentNode.insertBefore(secaoTelas, primeiraSecao);
     else if (drawer) drawer.parentNode.insertBefore(secaoTelas, drawer);
@@ -121,7 +121,7 @@ function voltarListaCondutas() {
 // Botão "Início" fora da tarja (computador), no mesmo estilo do item Início da lateral
 function htmlBotaoInicioCondutas() {
     return (typeof inicioAtivo === 'function' && inicioAtivo())
-        ? `<div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" onclick="mostrarInicio()" title="Voltar à tela inicial"><span aria-hidden="true">🏠</span>Início</button></div>`
+        ? `<div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" onclick="mostrarInicio()" title="Voltar à tela inicial">${typeof inIcone === 'function' ? inIcone('casa') : ''}Início</button></div>`
         : '';
 }
 
@@ -137,13 +137,13 @@ function renderizarListaCondutas() {
     let topoInicio = htmlBotaoInicioCondutas();
     let html = topoInicio + (CONDUTAS_VISUAL_NOVO
         ? `<div class="cond-intro"><h2>Condutas</h2><p>Protocolos das doenças mais prevalentes. As medicações de cada conduta usam o peso e a idade digitados acima.</p></div>`
-        : `<div class="cond-intro">📖 <strong>Condutas</strong> — protocolos das doenças mais prevalentes. As medicações de cada conduta usam o peso e a idade digitados acima.</div>`);
+        : `<div class="cond-intro"><strong>Condutas</strong> — protocolos das doenças mais prevalentes. As medicações de cada conduta usam o peso e a idade digitados acima.</div>`);
     if (!lista.length) html += `<div class="cond-vazio">Nenhuma conduta encontrada.</div>`;
     Object.keys(porCat).forEach(cat => {
         html += `<div class="cond-cat-titulo">${escCond(cat)}</div><div class="cond-grade">`;
         porCat[cat].forEach(c => {
             html += `<button type="button" class="cond-item${c.destaque ? ' cond-item-destaque' : ''}" style="--cor-cat:${c.cor}" onclick="abrirConduta('${c.id}')">
-                <span class="cond-item-nome">${escCond(c.nome)}</span>
+                <span class="cond-item-nome">${escCond(semEmoji(c.nome))}</span>
                 <span class="cond-item-resumo">${escCond(c.resumo || '')}</span>
                 <span class="cond-item-seta">›</span></button>`;
         });
@@ -179,7 +179,7 @@ function htmlBlocoConduta(b) {
     if (b.ferramenta && typeof window[b.ferramenta] === 'function') html += window[b.ferramenta]();
     if (b.escore) html += htmlEscore(b.escore);
     if (b.remedios && b.remedios.length) {
-        html += `<div class="cond-meds-titulo">💊 Medicações desta etapa</div><div class="cond-meds">`;
+        html += `<div class="cond-meds-titulo">Medicações desta etapa</div><div class="cond-meds">`;
         b.remedios.forEach(rid => { html += htmlMedConduta(rid); });
         html += `</div>`;
     }
@@ -285,7 +285,7 @@ function abrirConduta(id, bloco) {
     let indice = (novo || apple) ? '' : blocos.filter(b => b.titulo).map((b, bi) =>
         `<a href="#cond-bloco-${bi}" class="cond-indice-bloco" style="--cor-bloco:${b.cor || c.cor}" onclick="document.getElementById('cond-bloco-${bi}').scrollIntoView({behavior:'smooth'});return false;">${apple ? '' : (b.icone || '') + ' '}${escCond(apple ? nomeAbaBloco(b) : b.titulo)}</a>`).join('');
     let html = `
-        <div class="cond-barra"><button type="button" class="cond-voltar" onclick="voltarListaCondutas()" title="Voltar para todas as condutas">← Condutas</button><span class="cond-caminho">Condutas › <b>${escCond(c.nome)}</b></span></div>
+        <div class="cond-barra"><button type="button" class="cond-voltar" onclick="voltarListaCondutas()" title="Voltar para todas as condutas">← Condutas</button><span class="cond-caminho">${(typeof inicioAtivo === 'function' && inicioAtivo()) ? '<a href="#" class="cond-caminho-inicio" onclick="mostrarInicio();return false;">Início</a> › ' : ''}Condutas › <b>${escCond(c.nome)}</b></span></div>
         <div class="cond-cabecalho" style="--cor-cat:${c.cor}">
             <div class="cond-cabecalho-cat">${escCond(c.categoria)}</div>
             <h2>${escCond(c.nome)}</h2>
@@ -316,7 +316,7 @@ function abrirConduta(id, bloco) {
     });
     html += `<div class="cond-fonte" id="cond-fontes"><strong>Fontes:</strong><ol>${c.fontes.map((f, k) => `<li id="cond-fonte-${k}"><span class="cond-fonte-txt">${escCond(f)}</span><button type="button" class="cond-fonte-voltar" onclick="voltarDaFonte()">↩ voltar ao texto</button></li>`).join('')}</ol><strong>Revisão:</strong> ${escCond(c.revisao)}</div>`;
     let area = document.getElementById('area-condutas');
-    let topoInicio = htmlBotaoInicioCondutas();
+    let topoInicio = ''; /* padrão 12/2026: na conduta aberta a volta ao Início fica na trilha (Início › Condutas › nome) */
     area.innerHTML = novo ? topoInicio + html : topoInicio + textoVisualAntigo(html);
     area.classList.toggle('cond-padrao', !!c.padraoTexto); /* conduta já reescrita no padrão de escrita (rótulo azul) */
     linkarCitacoes(area, c);
@@ -442,7 +442,7 @@ function htmlMedConduta(rid) {
         <div class="cond-med-texto" data-texto></div>
         <div class="cond-med-botoes">
             <button type="button" class="cond-btn-receita" onclick="addCondutaReceita('${rid}', this)">＋ Receita</button>
-            <button type="button" class="cond-btn-copiar" onclick="copiarCondutaMed(this)">📋 Copiar</button>
+            <button type="button" class="cond-btn-copiar" onclick="copiarCondutaMed(this)">Copiar</button>
         </div>
     </div>`;
 }

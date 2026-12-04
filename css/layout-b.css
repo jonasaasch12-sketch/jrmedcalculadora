@@ -84,7 +84,7 @@ html[data-theme="dark"] #app-container .btn-add-carrinho { color: #04201d; }
 #app-container .prescription-text-box { margin-top: 10px; border-radius: 10px; border: 1px solid var(--border); }
 
 /* ---------- Receita (modal no celular; painel fixo no computador largo) ---------- */
-#modalCarrinho .modal-title::before { content: "🧾 "; }
+#modalCarrinho .modal-title::before { content: none; }
 .btn-copiar-receita-completa { background: var(--primary); border-radius: 12px; }
 
 /* ---------- Barra inferior (só celular) ---------- */
