@@ -42,6 +42,24 @@ registrarMedicamentos({
             atencao: "Mínimo 4 e máximo 10 jatos por vez. Pode causar taquicardia e tremor. A receita sai só com a manutenção de casa (a dose da crise é para a sala de emergência)."
         }
     },
+    // ===== Asma: salbutamol da CRISE na emergência (pedido do Dr. Jonas, 12/2026) =====
+    // O salb_spray é o de casa (receita de alta). Este é o da sala de emergência: mesma dose da crise do salb_spray (peso ÷ 2 jatos, 4 a 10),
+    // de 20/20 min na 1ª hora (até 3 vezes), como a conduta de asma.
+    "salb_crise": {
+        cat: "cat-respiratorio", sub: "🏥 Uso Hospitalar (Vias Injetáveis / Nebulização)",
+        kw: "salbutamol spray aerolin crise asma emergencia sala de emergencia broncoespasmo sibilancia 20/20 min espacador hospitalar",
+        nome: "Salbutamol Spray: Crise de Asma (Emergência)", apres: "100 mcg/jato + Espaçador",
+        info: "<strong>Crise (emergência):</strong> Peso ÷ 2 jatos (1 jato/2 kg = 50 mcg/kg), mínimo 4 e máximo 10, de 20/20 min na 1ª hora (até 3 vezes).", badge: "Mín 4, Máx 10 Jatos", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            let j = Math.max(4, Math.min(Math.round(p / 2), 10));
+            return { v: `${j} jatos 20/20 min`, r: `USO INALATÓRIO (SALA DE EMERGÊNCIA - CRISE DE ASMA)\n\n SALBUTAMOL SPRAY 100 MCG + ESPAÇADOR: FAZER ${j} JATOS, UM JATO POR VEZ (AGITAR ANTES DE CADA JATO; 5 A 6 RESPIRAÇÕES APÓS CADA JATO), DE 20/20 MINUTOS NA 1ª HORA (ATÉ 3 VEZES).\n REAVALIAR APÓS CADA SÉRIE. SE MELHORAR, OBSERVAR POR 1 HORA OU MAIS ANTES DA ALTA.` };
+        },
+        detalhes: {
+            indicacao: "Crise de asma ou sibilância na sala de emergência.",
+            dose: "Peso ÷ 2 jatos (mínimo 4, máximo 10) de 20/20 min na 1ª hora, até 3 vezes.",
+            atencao: "Para a receita de casa (alta), usar o card \"Salbutamol Spray 100 mcg\" (Uso ambulatorial). Pode causar taquicardia e tremor."
+        }
+    },
     "pred_sol": {
         cat: "cat-respiratorio", sub: "🏠 Uso Ambulatorial (Vias Orais / Inalatórios)", 
         kw: "prednisolona prelone asma corticoide oral ambulatorial", nome: "Prednisolona Solução (Prelone)", apres: "3 mg / mL",
