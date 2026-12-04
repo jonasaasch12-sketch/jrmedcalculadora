@@ -332,26 +332,75 @@ function cardCorrespondeABusca(keywordsNormalizadas, queryNormalizada) {
     return palavrasBusca.every(pb => tokensCard.some(tc => distanciaLevenshtein(pb, tc) <= 1));
 }
 
+// Busca da Prescrição (refeita em 12/2026, pedido do Dr. Jonas): cada card ganha uma nota de relevância
+// (nome que começa com o que foi digitado > nome que contém > palavra-chave que começa > palavra-chave que contém > erro de 1 letra),
+// os resultados aparecem numa lista só, do mais relevante para o menos, e a tela volta para o topo dos resultados.
+function notaDaBusca(nomeNorm, kwNorm, q) {
+    if (!q) return 1;
+    let palavras = q.split(/\s+/).filter(Boolean);
+    let tokensNome = nomeNorm.split(/[^a-z0-9]+/).filter(Boolean);
+    let tokensKw = kwNorm.split(/[^a-z0-9]+/).filter(Boolean);
+    let total = 0;
+    for (let w of palavras) {
+        let n = 0;
+        if (nomeNorm.startsWith(w)) n = 100;
+        else if (tokensNome.some(t => t.startsWith(w))) n = 80;
+        else if (w.length >= 3 && nomeNorm.includes(w)) n = 50;
+        else if (tokensKw.some(t => t.startsWith(w))) n = 30;
+        else if (w.length >= 4 && kwNorm.includes(w)) n = 15;
+        else if (w.length >= 5 && tokensNome.concat(tokensKw).some(t => Math.abs(t.length - w.length) <= 1 && distanciaLevenshtein(w, t) <= 1)) n = 5;
+        if (!n) return 0; /* toda palavra digitada precisa aparecer */
+        total += n;
+    }
+    if (nomeNorm === q) total += 50;
+    return total;
+}
+
 function filtrarMedicas() {
-    let q = normalizar(document.getElementById('searchInput').value.trim());
+    let q = normalizar(document.getElementById('searchInput').value.trim()).replace(/\s+/g, ' ');
+    let container = document.getElementById('app-container');
+    let buscando = q !== '';
     let gruposMostrados = {}; // na busca, o card agrupado aparece uma vez só
-    document.querySelectorAll('.category-group').forEach(cat => {
+    let achados = [];
+    document.querySelectorAll('#app-container .category-group').forEach(cat => {
         let catHasVisible = false;
+        let nomeCat = ((cat.querySelector('.section-header') || {}).textContent || '').replace(/›.*$/, '').trim();
         cat.querySelectorAll('.subtype-group').forEach(sub => {
             let subHasVisible = false;
+            let nomeSub = ((sub.querySelector('.sub-type-title span') || sub.querySelector('.sub-type-title') || {}).textContent || '').trim();
             sub.querySelectorAll('.med-card').forEach(card => {
-                let kwNorm = normalizar(card.getAttribute('data-keywords') || "");
-                /* também pelo nome do card (a busca geral do Início abre o card pelo nome) */
-                let isMatch = cardCorrespondeABusca(kwNorm, q) || (q !== "" && (card.getAttribute('data-nome') || "").includes(q));
+                if (!card.dataset.onde) card.dataset.onde = [nomeCat, nomeSub].filter(Boolean).join(' · ');
+                let nota = notaDaBusca(card.getAttribute('data-nome') || '', normalizar(card.getAttribute('data-keywords') || ''), q);
                 let g = card.getAttribute('data-grupo');
-                if (isMatch && g && q !== "") { if (gruposMostrados[g]) isMatch = false; else gruposMostrados[g] = true; }
-                card.style.display = isMatch ? "flex" : "none";
-                if (isMatch) { subHasVisible = true; catHasVisible = true; }
+                if (nota && g && buscando) { if (gruposMostrados[g]) nota = 0; else gruposMostrados[g] = true; }
+                card.style.display = nota ? "flex" : "none";
+                card.style.order = buscando && nota ? String(-nota) : '';
+                if (nota) { subHasVisible = true; catHasVisible = true; achados.push(card); }
             });
             sub.style.display = subHasVisible ? "" : "none"; // "" mantém a grade de cards do Layout B
         });
         cat.style.display = catHasVisible ? "" : "none";
     });
+    if (!container) return;
+    container.classList.toggle('buscando', buscando);
+    let aviso = document.getElementById('buscaResumo');
+    if (!aviso) {
+        aviso = document.createElement('div');
+        aviso.id = 'buscaResumo'; aviso.className = 'busca-resumo'; aviso.setAttribute('aria-live', 'polite');
+        container.insertBefore(aviso, container.firstChild);
+    }
+    aviso.textContent = !buscando ? '' : achados.length
+        ? `${achados.length} ${achados.length === 1 ? 'resultado' : 'resultados'}, do mais parecido para o menos parecido`
+        : 'Nenhum remédio encontrado. Confira a grafia ou busque pela doença ou pelo sintoma.';
+    /* volta para o topo dos resultados (antes a tela ficava onde estava e mostrava os últimos da lista) */
+    if (buscando && filtrarMedicas._ultima !== q) {
+        let topo = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--altura-topo')) || 0;
+        let chips = document.getElementById('bottom-menu'); /* celular: a fileira de categorias fica presa no topo */
+        if (chips && chips.offsetHeight && getComputedStyle(chips).position === 'sticky') topo += chips.offsetHeight;
+        let y = container.getBoundingClientRect().top + window.scrollY - topo - 12;
+        if (Math.abs(window.scrollY - y) > 4) window.scrollTo(0, Math.max(0, y));
+    }
+    filtrarMedicas._ultima = q;
 }
 
 // ===================================================== 

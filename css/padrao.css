@@ -292,3 +292,16 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #aplicativo-principal #area-condutas .cond-bloco { text-transform: none !important; border-bottom: 2px solid var(--p-linha-secao) !important; padding-bottom: 8px !important; margin: 28px 0 12px !important; background: transparent !important; }
 #aplicativo-principal #area-condutas .cond-bloco small { color: var(--p-legenda) !important; font-size: 13px !important; }
 #aplicativo-principal #app-container .sub-type-title .link-conduta { margin-left: 10px !important; vertical-align: 2px; }
+
+/* ---------- 12. Busca da Prescrição: resultados numa lista só, do mais parecido para o menos (js/app.js, filtrarMedicas) ---------- */
+#aplicativo-principal #app-container.buscando { display: flex !important; flex-direction: column; gap: 12px; }
+#aplicativo-principal #app-container.buscando .category-group, #aplicativo-principal #app-container.buscando .subtype-group { display: contents !important; }
+#aplicativo-principal #app-container.buscando .category-group[style*="none"], #aplicativo-principal #app-container.buscando .subtype-group[style*="none"] { display: none !important; }
+#aplicativo-principal #app-container.buscando .section-header, #aplicativo-principal #app-container.buscando .sub-type-title { display: none !important; }
+#aplicativo-principal #app-container.buscando .med-card { margin: 0 !important; }
+#aplicativo-principal #app-container.buscando .med-card::before {
+    content: attr(data-onde); display: block; order: -1; margin: -4px 0 8px; color: var(--p-legenda);
+    font: 600 12px var(--p-fonte); letter-spacing: 0;
+}
+#aplicativo-principal #app-container .busca-resumo { display: none; }
+#aplicativo-principal #app-container.buscando .busca-resumo { display: block; order: -100000; color: var(--p-legenda); font: 500 14px var(--p-fonte); padding: 4px 2px; }
