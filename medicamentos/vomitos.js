@@ -71,12 +71,12 @@ registrarMedicamentos({
     },
     "ondan_ev": {
         cat: "cat-vomitos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)", 
-        kw: "ondansetrona ev vomito nausea hospitalar injetavel", nome: "Ondansetrona EV", apres: "Ampola 2 mg / mL",
-        info: "<strong>Conduta:</strong> 0,075 x Peso em mL. Diluir em 50 mL de SF 0,9% EV lento.", badge: "Teto Máx: 8 mg (4 mL)", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => { let v = Math.min(p * 0.075, 4).toFixed(2); /* 0,15 mg/kg/dose, teto de 8 mg (4 mL a 2 mg/mL) */ return { v: v + " mL", r: `VIA ENDOVENOSA (ANTIEMÉTICO)\n\n Aspirar ${v} mL de Ondansetrona (2 mg/mL). Diluir em 50 mL de SF 0,9% e infundir por via EV lenta agora.` }; },
+        kw: "ondansetrona ev im endovenosa intramuscular vomito nausea hospitalar injetavel", nome: "Ondansetrona Injetável (EV ou IM)", apres: "Ampola 2 mg / mL",
+        info: "<strong>Conduta:</strong> 0,075 x Peso em mL. EV: diluir em 50 mL de SF 0,9% e correr lento. IM: pura, profunda.", badge: "Teto Máx: 8 mg (4 mL)", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => { let v = Math.min(p * 0.075, 4).toFixed(2); /* 0,15 mg/kg/dose, teto de 8 mg (4 mL a 2 mg/mL); EV ou IM (pedido do Dr. Jonas, 12/2026) */ return { v: v + " mL", r: `VIA ENDOVENOSA OU INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar ${v} mL de Ondansetrona (2 mg/mL).\n EV: diluir em 50 mL de SF 0,9% e infundir por via EV lenta agora.\n OU IM: aplicar pura, por via intramuscular profunda, agora.` }; },
         detalhes: {
             indicacao: "Náuseas e vômitos em ambiente hospitalar.",
-            dose: "0,15 mg/kg/dose (Peso x 0,075 mL) EV.",
+            dose: "0,15 mg/kg/dose (Peso x 0,075 mL), EV ou IM.",
             atencao: "Máximo 8 mg (4 mL) por dose. Cautela em QT longo e distúrbios eletrolíticos."
         }
     },
