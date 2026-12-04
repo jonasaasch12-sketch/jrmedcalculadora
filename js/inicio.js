@@ -296,7 +296,7 @@ function instalarBotoesInicio() {
     if (drawer && !document.getElementById("btnInicioCfg")) {
         let sec = document.createElement("div");
         sec.className = "config-secao";
-        sec.innerHTML = '<button type="button" id="btnInicioCfg" class="config-acao" title="Voltar à tela inicial"><span>🏠</span> Tela inicial</button>';
+        sec.innerHTML = '<button type="button" id="btnInicioCfg" class="config-acao" title="Voltar à tela inicial">' + inIcone("casa") + ' Tela inicial</button>';
         drawer.parentNode.insertBefore(sec, drawer.nextSibling);
         sec.querySelector("button").addEventListener("click", () => mostrarInicio());
     }

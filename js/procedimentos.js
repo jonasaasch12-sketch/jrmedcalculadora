@@ -213,7 +213,7 @@ function procDesenhar() {
     let p = PROCEDIMENTOS.find(x => x.id === procAtual);
     procModoPagina();
     /* "🏠 Início" no mesmo estilo das Condutas; dentro de um procedimento, "‹ Procedimentos" volta à lista */
-    let inicio = `<div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-acao="fechar" title="Voltar à tela inicial"><span aria-hidden="true">🏠</span>Início</button></div>`;
+    let inicio = `<div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-acao="fechar" title="Voltar à tela inicial">${typeof inIcone === "function" ? inIcone("casa") : ""}Início</button></div>`;
     let topo = inicio + (p ? `<button type="button" class="proc-voltar" data-acao="lista">‹ Procedimentos</button>` : "") + `<h1>${p ? e(p.nome) : "Descrição de procedimentos"}</h1>`;
     if (!p) {
         /* lista igual à da tela inicial: quadradinho colorido com ícone, nome e › */

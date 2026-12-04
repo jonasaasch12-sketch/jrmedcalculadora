@@ -204,3 +204,55 @@ html body { background: var(--p-fundo) !important; color: var(--p-texto); font-f
 #aplicativo-principal #app-container .prescription-label { color: var(--p-legenda) !important; font: 600 12px var(--p-fonte) !important; letter-spacing: 0 !important; text-transform: none !important; }
 #aplicativo-principal .clinical-disclaimer { background: var(--p-atencao-claro) !important; color: var(--p-atencao-texto) !important; border: 0 !important; border-radius: var(--p-r-cartao) !important; font-size: 13px !important; }
 #aplicativo-principal .cart-fab { background: var(--p-botao) !important; color: #fff !important; border-radius: 999px !important; font: 600 15px var(--p-fonte) !important; box-shadow: var(--p-sombra-alta) !important; }
+
+/* ---------- 7. Condutas: lista, trilha e página ---------- */
+#aplicativo-principal #area-condutas .cond-inicio-linha { display: none !important; } /* Início fica na trilha e na barra de baixo */
+#aplicativo-principal #area-condutas .cond-intro { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 8px 0 !important; color: var(--p-legenda) !important; font-size: 15px !important; }
+#aplicativo-principal #area-condutas .cond-intro strong { color: var(--p-texto); }
+#aplicativo-principal #area-condutas .cond-cat-titulo { color: var(--p-legenda) !important; font: 600 13px var(--p-fonte) !important; letter-spacing: 0 !important; text-transform: none !important; margin: 20px 0 8px !important; }
+#aplicativo-principal #area-condutas .cond-grade { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)) !important; gap: 10px !important; }
+#aplicativo-principal #area-condutas .cond-item, #aplicativo-principal #area-condutas .cond-item.cond-item-destaque, html[data-theme="dark"] #aplicativo-principal #area-condutas .cond-item {
+    background: var(--p-cartao) !important; border: 1px solid var(--p-borda) !important; border-left: 1px solid var(--p-borda) !important;
+    border-radius: var(--p-r-cartao) !important; box-shadow: var(--p-sombra) !important; padding: 14px 40px 14px 16px !important; min-height: 0 !important;
+}
+#aplicativo-principal #area-condutas .cond-item:hover { border-color: var(--p-azul) !important; }
+#aplicativo-principal #area-condutas .cond-item-nome { color: var(--p-texto) !important; font: 600 16px var(--p-fonte) !important; }
+#aplicativo-principal #area-condutas .cond-item-resumo { color: var(--p-legenda) !important; font-size: 13px !important; }
+#aplicativo-principal #area-condutas .cond-item-seta { color: #9aa5ae !important; }
+#aplicativo-principal #area-condutas .cond-barra, html[data-theme="dark"] #aplicativo-principal #area-condutas .cond-barra {
+    background: var(--p-fundo) !important; border: 0 !important; border-bottom: 1px solid var(--p-borda) !important; box-shadow: none !important; backdrop-filter: none !important;
+}
+#aplicativo-principal #area-condutas .cond-voltar { background: transparent !important; border: 0 !important; color: var(--p-azul-texto) !important; font: 600 15px var(--p-fonte) !important; box-shadow: none !important; padding: 8px 4px !important; }
+#aplicativo-principal #area-condutas .cond-caminho { color: var(--p-legenda) !important; font-size: 13px !important; }
+#aplicativo-principal #area-condutas .cond-caminho b { color: var(--p-texto) !important; }
+#aplicativo-principal #area-condutas .cond-caminho-inicio { color: var(--p-azul-texto); font-weight: 600; text-decoration: none; }
+#aplicativo-principal #area-condutas .cond-cabecalho, html[data-theme="dark"] #aplicativo-principal #area-condutas .cond-cabecalho { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 12px 0 !important; }
+#aplicativo-principal #area-condutas .cond-cabecalho h2 { color: var(--p-texto) !important; font: 800 28px/1.15 var(--p-fonte) !important; letter-spacing: -.02em !important; }
+#aplicativo-principal #area-condutas .cond-cabecalho-cat { color: var(--p-legenda) !important; font: 600 13px var(--p-fonte) !important; letter-spacing: 0 !important; text-transform: none !important; }
+#aplicativo-principal #area-condutas .cond-cabecalho-resumo { color: var(--p-legenda) !important; font-size: 15px !important; }
+#aplicativo-principal #area-condutas .cond-secao, html[data-theme="dark"] #aplicativo-principal #area-condutas .cond-secao { background: var(--p-cartao) !important; border-color: var(--p-borda) !important; }
+#aplicativo-principal #area-condutas .cond-secao > summary h3, #aplicativo-principal #area-condutas .cond-secao > summary, #aplicativo-principal #area-condutas h3, #aplicativo-principal #area-condutas h4 { color: var(--p-texto) !important; }
+#aplicativo-principal #area-condutas .cond-secao > summary h3 { font: 600 16px var(--p-fonte) !important; }
+html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="dark"] #aplicativo-principal #area-condutas li, html[data-theme="dark"] #aplicativo-principal #area-condutas p { color: var(--p-texto); }
+#aplicativo-principal #area-condutas .cond-bloco-titulo { color: var(--p-legenda) !important; font: 600 13px var(--p-fonte) !important; letter-spacing: 0 !important; text-transform: none !important; }
+
+/* ---------- 8. Páginas abertas pelo Início (Procedimentos, Calculadoras, Sala vermelha, Calendário vacinal) ---------- */
+#tela-inicio .proc-corpo:not(.vac-corpo) { max-width: 1200px !important; margin-left: auto !important; margin-right: auto !important; width: 100% !important; box-sizing: border-box; }
+#tela-inicio .proc-corpo h1, #tela-inicio main > h1 { font: 800 28px/1.15 var(--p-fonte) !important; letter-spacing: -.02em !important; color: var(--p-texto) !important; }
+#tela-inicio .cond-btn-inicio, #aplicativo-principal .cond-btn-inicio, #tela-inicio .proc-voltar {
+    display: inline-flex !important; align-items: center; gap: 6px; min-height: 40px; padding: 0 4px !important;
+    background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--p-azul-texto) !important; font: 600 15px var(--p-fonte) !important;
+}
+#tela-inicio .cond-btn-inicio .in-i, #aplicativo-principal .cond-btn-inicio .in-i { width: 20px; height: 20px; }
+#tela-inicio { background: var(--p-fundo) !important; }
+#tela-inicio .in-band .in-menu { display: inline-flex !important; }
+#tela-inicio .in-area { border: 1px solid var(--p-borda) !important; border-top: 1px solid var(--p-borda) !important; box-shadow: var(--p-sombra) !important; border-radius: 14px !important; }
+/* Campos de peso e idade das páginas: uma linha, mesmo campo da Prescrição */
+#tela-inicio .calc-paciente { display: grid !important; grid-template-columns: repeat(3, minmax(0, 150px)) !important; gap: 8px !important; align-items: end; }
+#tela-inicio .calc-paciente label { display: flex !important; flex-direction: column; gap: 4px; font: 600 12px var(--p-fonte) !important; color: var(--p-legenda) !important; min-width: 0; }
+#tela-inicio .calc-paciente input, #tela-inicio .calc-paciente select {
+    height: 44px !important; width: 100% !important; box-sizing: border-box; padding: 0 12px !important; border: 1px solid var(--p-campo) !important;
+    border-radius: var(--p-r-campo) !important; background: var(--p-cartao) !important; color: var(--p-texto) !important; font: 600 17px var(--p-fonte) !important; box-shadow: none !important;
+}
+#tela-inicio .calc-paciente select { font-weight: 500 !important; font-size: 15px !important; }
+#tela-inicio .calc-paciente input:focus, #tela-inicio .calc-paciente select:focus { border: 2px solid var(--p-azul) !important; padding: 0 11px !important; box-shadow: 0 0 0 3px var(--p-azul-claro) !important; outline: 0 !important; }
