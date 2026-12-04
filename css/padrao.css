@@ -309,3 +309,13 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 }
 #aplicativo-principal #app-container .busca-resumo { display: none; }
 #aplicativo-principal #app-container.buscando .busca-resumo { display: block; order: -100000; color: var(--p-legenda); font: 500 14px var(--p-fonte); padding: 4px 2px; }
+
+/* ---------- 13. Resultado dos escores clicáveis: texto com largura toda; orientações para a família (condutas.js, atualizarEscore) ---------- */
+#aplicativo-principal #area-condutas .escore-resultado, #tela-inicio .escore-resultado { flex-wrap: wrap !important; align-items: flex-start !important; gap: 10px !important; }
+#aplicativo-principal #area-condutas .escore-resultado .escore-classe, #tela-inicio .escore-resultado .escore-classe { flex: 1 1 200px !important; min-width: 0 !important; }
+#aplicativo-principal #area-condutas .escore-resultado .escore-limpar, #tela-inicio .escore-resultado .escore-limpar { margin-left: auto; }
+.escore-orientacoes { margin-top: 12px; background: var(--p-cartao); border: 1px solid var(--p-borda); border-radius: var(--p-r-cartao); padding: 14px 16px; }
+.escore-orientacoes-titulo { color: var(--p-azul-texto); font: 700 16px var(--p-fonte); margin-bottom: 6px; }
+.escore-orientacoes ul { margin: 0 0 12px; padding-left: 20px; color: var(--p-texto); font-size: 15px; line-height: 1.5; }
+.escore-orientacoes li { margin-bottom: 6px; }
+.escore-orientacoes .cond-btn-copiar { min-height: 44px; padding: 0 16px; border-radius: var(--p-r-campo); border: 1px solid var(--p-campo); background: var(--p-cartao); color: var(--p-azul-texto); font: 600 15px var(--p-fonte); cursor: pointer; }

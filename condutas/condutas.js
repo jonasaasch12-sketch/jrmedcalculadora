@@ -522,7 +522,7 @@ function htmlEscore(e) {
         });
         html += `</div></div>`;
     });
-    html += `<div class="escore-resultado" id="escore-res-${e.id}"></div></div>`;
+    html += `<div class="escore-resultado" id="escore-res-${e.id}"></div><div class="escore-extra" id="escore-extra-${e.id}"></div></div>`;
     if (e.nota) html += `<div class="cond-nota">${e.nota}</div>`;
     setTimeout(() => atualizarEscore(e.id), 0);
     return html;
@@ -561,6 +561,7 @@ function atualizarEscore(id) {
     }
     // checklist: só se marca o que está presente; o resultado sai já com o 1º item marcado
     let completo = e.checklist ? feitos > 0 : feitos === e.itens.length;
+    if (faixa && faixa.final) completo = true; /* classificar decidiu antes de todos os itens (ex.: raiva com roedor urbano) */
     let cor = faixa && completo ? faixa.cor : '#64748b';
     res.style.setProperty('--cor-escore', cor);
     res.innerHTML = `
@@ -570,6 +571,31 @@ function atualizarEscore(id) {
             ${completo && faixa ? (faixa.texto ? `<span>${faixa.texto}</span>` : '') : feitos ? `<span>${faixa && faixa.rotulo ? 'até agora: ' + faixa.rotulo : ''}</span>` : ''}
         </div>
         ${feitos ? `<button type="button" class="escore-limpar" onclick="limparEscore('${id}')">Limpar</button>` : ''}`;
+    /* Resultado que pede cards e/ou orientações (classificar devolve remedios: [ids] e orientacoes: [textos]).
+       Os cards só aparecem quando o resultado indica (pedido do Dr. Jonas, 12/2026: raiva). */
+    let extra = document.getElementById('escore-extra-' + id);
+    if (extra) {
+        let rem = completo && faixa && faixa.remedios ? faixa.remedios : [];
+        let ori = completo && faixa && faixa.orientacoes ? faixa.orientacoes : [];
+        let chave = JSON.stringify([rem, ori]);
+        if (extra.dataset.chave !== chave) {
+            extra.dataset.chave = chave;
+            let h = '';
+            if (ori.length) h += `<div class="escore-orientacoes"><div class="escore-orientacoes-titulo">Orientações para a família</div><ul>${ori.map(t => `<li>${escCond(t)}</li>`).join('')}</ul><button type="button" class="cond-btn-copiar" onclick="copiarOrientacoesEscore(this)">Copiar orientações</button></div>`;
+            if (rem.length) h += `<div class="cond-meds-titulo">Medicações indicadas</div><div class="cond-meds">${rem.map(htmlMedConduta).join('')}</div>`;
+            extra.innerHTML = h;
+            if (rem.length) atualizarDosesConduta();
+        }
+    }
+}
+
+function copiarOrientacoesEscore(botao) {
+    let itens = [...botao.parentElement.querySelectorAll('li')].map(li => '- ' + li.textContent.trim().toUpperCase());
+    let texto = 'ORIENTAÇÕES\n\n' + itens.join('\n');
+    navigator.clipboard?.writeText(texto);
+    let original = botao.innerHTML;
+    botao.innerHTML = '✓ Copiado';
+    setTimeout(() => { botao.innerHTML = original; }, 1200);
 }
 
 montarEstruturaCondutas();
