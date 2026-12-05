@@ -217,10 +217,10 @@ registrarMedicamentos({
             if (i === "") return { v: "—", r: "Insira a idade: a budesonida nasal é a partir de 6 anos." };
             let id = parseFloat(String(i).replace(',', '.'));
             if (id < 6) return { v: "< 6 anos", r: "ATENÇÃO: budesonida nasal 32 mcg é a partir de 6 anos (bula). Abaixo de 6 anos, eficácia e segurança não estabelecidas." };
-            return { v: "4 jatos", r: `USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 32 MCG/JATO ---------- 1 FR\nAPLICAR 4 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ (OU 2 JATOS EM CADA NARINA DE 12/12 HORAS). APÓS O CONTROLE DOS SINTOMAS, REDUZIR PARA A MENOR DOSE EFICAZ.` };
+            return { v: "4 jatos", r: `USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 32 MCG/JATO ---------- 1 FR\nAPLICAR 4 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ (OU 2 JATOS EM CADA NARINA DE 12/12 HORAS). AGITAR ANTES DE USAR. APÓS O CONTROLE DOS SINTOMAS, REDUZIR PARA A MENOR DOSE EFICAZ.` };
         },
         detalhes: {
-            indicacao: "Rinite alérgica (sazonal e perene) e rinite não alérgica.",
+            indicacao: "Rinite alérgica (sazonal e perene) e não alérgica; tratamento e prevenção de pólipo nasal após polipectomia.",
             dose: "≥ 6 anos: 256 mcg/dia = 4 jatos em cada narina 1x/dia pela manhã, ou 2 jatos em cada narina de 12/12h. Após controle (1 a 2 semanas), reduzir para a menor dose eficaz.",
             atencao: "A partir de 6 anos (idade em branco: o card pede a idade). Efeito em 1 a 2 semanas; depois, reduzir para a menor dose que controle os sintomas. Criança aplica com supervisão de um adulto. Uso prolongado: acompanhar o crescimento."
         }
@@ -233,10 +233,10 @@ registrarMedicamentos({
             if (i === "") return { v: "—", r: "Insira a idade: a budesonida nasal é a partir de 6 anos." };
             let id = parseFloat(String(i).replace(',', '.'));
             if (id < 6) return { v: "< 6 anos", r: "ATENÇÃO: budesonida nasal 50 mcg é a partir de 6 anos (bula). Abaixo de 6 anos, eficácia e segurança não estabelecidas." };
-            return { v: "2 jatos", r: `USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 50 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, DE 12/12 HORAS (OU 4 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ). APÓS O CONTROLE DOS SINTOMAS, REDUZIR PARA A MENOR DOSE EFICAZ.` };
+            return { v: "2 jatos", r: `USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 50 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, DE 12/12 HORAS (OU 4 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ). AGITAR ANTES DE USAR. APÓS O CONTROLE DOS SINTOMAS, REDUZIR PARA A MENOR DOSE EFICAZ.` };
         },
         detalhes: {
-            indicacao: "Rinite alérgica (sazonal e perene) e rinite não alérgica.",
+            indicacao: "Rinite alérgica (sazonal e perene) e não alérgica; tratamento e prevenção de pólipo nasal após polipectomia.",
             dose: "≥ 6 anos: 400 mcg/dia = 2 jatos em cada narina de 12/12h, ou 4 jatos em cada narina 1x/dia pela manhã. Máximo 4 jatos por narina ao dia. Após controle, reduzir para a menor dose eficaz.",
             atencao: "A partir de 6 anos (idade em branco: o card pede a idade). Efeito em 1 a 2 semanas; depois, reduzir para a menor dose que controle os sintomas. Criança aplica com supervisão de um adulto. Uso prolongado: acompanhar o crescimento."
         }
@@ -249,10 +249,10 @@ registrarMedicamentos({
             if (i === "") return { v: "—", r: "Insira a idade: a budesonida nasal é a partir de 6 anos." };
             let id = parseFloat(String(i).replace(',', '.'));
             if (id < 6) return { v: "< 6 anos", r: "ATENÇÃO: budesonida nasal 64 mcg é a partir de 6 anos (bula). Abaixo de 6 anos, eficácia e segurança não estabelecidas." };
-            return { v: "2 jatos", r: `USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 64 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ (OU 1 JATO EM CADA NARINA DE 12/12 HORAS). APÓS O CONTROLE DOS SINTOMAS, REDUZIR PARA A MENOR DOSE EFICAZ.` };
+            return { v: "2 jatos", r: `USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 64 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ (OU 1 JATO EM CADA NARINA DE 12/12 HORAS). AGITAR ANTES DE USAR. APÓS O CONTROLE DOS SINTOMAS, REDUZIR PARA A MENOR DOSE EFICAZ.` };
         },
         detalhes: {
-            indicacao: "Rinite alérgica (sazonal e perene) e rinite não alérgica.",
+            indicacao: "Rinite alérgica (sazonal e perene) e não alérgica; tratamento e prevenção de pólipo nasal após polipectomia.",
             dose: "≥ 6 anos: 256 mcg/dia = 2 jatos em cada narina 1x/dia pela manhã, ou 1 jato em cada narina de 12/12h. Após controle (1 a 2 semanas), reduzir para a menor dose eficaz.",
             atencao: "A partir de 6 anos (idade em branco: o card pede a idade). Efeito em 1 a 2 semanas; depois, reduzir para a menor dose que controle os sintomas. Criança aplica com supervisão de um adulto. Uso prolongado: acompanhar o crescimento."
         }
@@ -260,17 +260,17 @@ registrarMedicamentos({
     "bud_nasal_100": {
         cat: "cat-antialergicos", sub: "🏠 Uso Ambulatorial (Spray Nasal)", 
         kw: "budesonida spray nasal rinite alergica corticoide nasal budecort aqua busonid noex  100 mcg", nome: "Budesonida Spray Nasal 100 mcg", apres: "100 mcg / jato",
-        info: "<strong>Posologia (bula):</strong> ≥ 12 anos: 400 mcg/dia = 1 jato em cada narina de 12/12h, ou 2 jatos em cada narina 1x/dia pela manhã. Após controle, reduzir para a menor dose eficaz.", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        info: "<strong>Posologia (bula):</strong> ≥ 6 anos: 400 mcg/dia = 1 jato em cada narina de 12/12h, ou 2 jatos em cada narina 1x/dia pela manhã. Após controle, reduzir para a menor dose eficaz.", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
         calc: (p, i) => {
-            if (i === "") return { v: "—", r: "Insira a idade: a budesonida nasal é a partir de 12 anos." };
+            if (i === "") return { v: "—", r: "Insira a idade: a budesonida nasal é a partir de 6 anos." };
             let id = parseFloat(String(i).replace(',', '.'));
-            if (id < 12) return { v: "< 12 anos", r: "ATENÇÃO: budesonida nasal 100 mcg é a partir de 12 anos (bula). Entre 6 e 11 anos, usar a de 32, 50 ou 64 mcg." };
-            return { v: "1 jato", r: `USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 100 MCG/JATO ---------- 1 FR\nAPLICAR 1 JATO EM CADA NARINA, DE 12/12 HORAS (OU 2 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ). APÓS O CONTROLE DOS SINTOMAS, REDUZIR PARA A MENOR DOSE EFICAZ.` };
+            if (id < 6) return { v: "< 6 anos", r: "ATENÇÃO: budesonida nasal 100 mcg é a partir de 6 anos (bula). Abaixo de 6 anos, eficácia e segurança não estabelecidas." };
+            return { v: "1 jato", r: `USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 100 MCG/JATO ---------- 1 FR\nAPLICAR 1 JATO EM CADA NARINA, DE 12/12 HORAS (OU 2 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ). AGITAR ANTES DE USAR. APÓS O CONTROLE DOS SINTOMAS, REDUZIR PARA A MENOR DOSE EFICAZ.` };
         },
         detalhes: {
-            indicacao: "Rinite alérgica (sazonal e perene) e rinite não alérgica.",
-            dose: "≥ 12 anos: 400 mcg/dia = 1 jato em cada narina de 12/12h, ou 2 jatos em cada narina 1x/dia pela manhã. Após controle, reduzir para a menor dose eficaz.",
-            atencao: "A partir de 12 anos (idade em branco: o card pede a idade). Efeito em 1 a 2 semanas; depois, reduzir para a menor dose que controle os sintomas. Criança aplica com supervisão de um adulto. Uso prolongado: acompanhar o crescimento."
+            indicacao: "Rinite alérgica (sazonal e perene) e não alérgica; tratamento e prevenção de pólipo nasal após polipectomia.",
+            dose: "≥ 6 anos: 400 mcg/dia = 1 jato em cada narina de 12/12h, ou 2 jatos em cada narina 1x/dia pela manhã. Após controle, reduzir para a menor dose eficaz.",
+            atencao: "A partir de 6 anos (idade em branco: o card pede a idade). Efeito em 1 a 2 semanas; depois, reduzir para a menor dose que controle os sintomas. Criança aplica com supervisão de um adulto. Uso prolongado: acompanhar o crescimento."
         }
     }
 });
