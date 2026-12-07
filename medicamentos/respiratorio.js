@@ -79,6 +79,42 @@ registrarMedicamentos({
             atencao: "Máximo por dia: <2 anos 20 mg (6,5 mL) | 2-5 anos 30 mg (10 mL) | 6-11 anos 40 mg (13 mL) | ≥12 anos 50 mg (16,5 mL)."
         }
     },
+    "flixotide": {
+        cat: "cat-respiratorio", sub: "🏠 Uso Ambulatorial (Vias Orais / Inalatórios)",
+        kw: "flixotide fluticasona propionato bombinha corticoide inalatorio asma manutencao spray aerossol espacador",
+        nome: "Flixotide Spray (Fluticasona inalatória)", apres: "50 mcg / dose (aerossol)",
+        info: "<strong>Posologia (bula):</strong> 1 a 4 anos: 100 mcg (2 jatos) 2x/dia com espaçador e máscara. Maiores de 4 anos: 50 a 200 mcg 2x/dia; em muitas crianças, 50 a 100 mcg (1 a 2 jatos) 2x/dia controlam.", badge: "Máx. > 4 anos: 200 mcg 2x/dia", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a dose do Flixotide (bula) é por idade." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            if (id < 1) return { v: "< 1 ano", r: "ATENÇÃO: Flixotide Spray é a partir de 1 ano (bula)." };
+            /* bula: "1 a 4 anos" = até 4 anos e 11 meses; "maiores de 4 anos" = a partir de 5 */
+            if (id < 5) return { v: "2 jatos 12/12h", r: `USO INALATÓRIO (MANUTENÇÃO)\n\n1) PROPIONATO DE FLUTICASONA 50 MCG/DOSE AEROSSOL (FLIXOTIDE SPRAY) ---------- 1 FRASCO\nAPLICAR 2 JATOS (100 MCG) COM ESPAÇADOR E MÁSCARA, DE 12/12 HORAS. AGITAR ANTES DE USAR. LAVAR A BOCA COM ÁGUA APÓS O USO.` };
+            if (id >= 16) return { v: "Adulto", r: "ATENÇÃO: a partir de 16 anos a dose do Flixotide é a de adulto (100 a 1.000 mcg 2x/dia, conforme a gravidade da asma; bula). Prescrever conforme a gravidade." };
+            return { v: "1 a 2 jatos 12/12h", r: `USO INALATÓRIO (MANUTENÇÃO)\n\n1) PROPIONATO DE FLUTICASONA 50 MCG/DOSE AEROSSOL (FLIXOTIDE SPRAY) ---------- 1 FRASCO\nAPLICAR 1 A 2 JATOS (50 A 100 MCG) COM ESPAÇADOR, DE 12/12 HORAS. AGITAR ANTES DE USAR. LAVAR A BOCA COM ÁGUA APÓS O USO.` };
+        },
+        detalhes: {
+            indicacao: "Manutenção (prevenção) da asma, a partir de 1 ano. Não trata a crise.",
+            dose: "1 a 4 anos: 100 mcg 2x/dia com espaçador e máscara. Maiores de 4 anos: 50 a 200 mcg 2x/dia (a receita sai com 1 a 2 jatos de 50 mcg). Máximo 200 mcg 2x/dia.",
+            atencao: "Abaixo de 1 ano: não indicado. Idade em branco: o card pede a idade. A partir de 16 anos: dose de adulto, prescrever conforme a gravidade. Lavar a boca após o uso (candidíase, rouquidão). Uso prolongado: acompanhar o crescimento."
+        },
+        ficha: {
+            apresentacoes: "Aerossol (inalador pressurizado HFA) 50 mcg/dose, 120 doses; e 250 mcg/dose, 60 doses. Para criança, só o de 50 mcg é adequado.",
+            indicacoes: "Prevenção (manutenção) da asma, a partir de 1 ano de idade, inclusive em quem não está controlado com outra terapia preventiva. Não serve para a crise aguda.",
+            dose: "1 a 4 anos: 100 mcg (2 jatos de 50 mcg) 2x/dia, com espaçador e máscara. Maiores de 4 anos: 50 a 200 mcg 2x/dia (muitas crianças controlam com 50 a 100 mcg 2x/dia); ajustar até o controle e reduzir à menor dose eficaz. Maiores de 16 anos: 100 a 1.000 mcg 2x/dia conforme a gravidade.",
+            doseMaxima: "Crianças maiores de 4 anos: 200 mcg 2x/dia (400 mcg/dia).",
+            via: "Inalatória oral. Agitar antes de usar; usar espaçador (com máscara nos menores). Lavar a boca com água após cada uso.",
+            intervalo: "12/12 horas.",
+            alertasPediatricos: "Abaixo de 1 ano: não indicado. Resposta em 4 a 7 dias. Uso prolongado: acompanhar a altura (retardo do crescimento) e usar a menor dose que mantenha o controle. Pode causar ansiedade, alteração do sono, hiperatividade e irritabilidade.",
+            contraindicacoes: "Hipersensibilidade a qualquer componente da fórmula.",
+            efeitosAdversos: "Muito comum: candidíase oral e de garganta (lavar a boca). Comuns: rouquidão, equimose. Raras: candidíase esofágica. Muito raras: anafilaxia, broncoespasmo paradoxal, Cushing, supressão adrenal, retardo do crescimento, catarata, glaucoma, hiperglicemia.",
+            interacoes: "Ritonavir (inibidor potente da CYP3A4): evitar a associação (Cushing e supressão adrenal). Cuidado com outros inibidores da CYP3A4 (cetoconazol).",
+            ajusteRenal: "Não é necessário.",
+            ajusteHepatico: "Não é necessário.",
+            conservacao: "Temperatura ambiente (15 a 30 °C). Lata pressurizada: não expor acima de 50 °C nem perfurar.",
+            fonteRevisao: "Bula Flixotide® Spray (propionato de fluticasona), GSK, bula do profissional de saúde, enviada pelo Dr. Jonas em 12/2026."
+        }
+    },
     "clenil_hfa": {
         cat: "cat-respiratorio", sub: "🏠 Uso Ambulatorial (Vias Orais / Inalatórios)", 
         kw: "clenil hfa beclometasona corticoide inalatorio asma manutenção",
