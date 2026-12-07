@@ -71,7 +71,7 @@ const FONTES_CARDS = {
     bud_nasal_64: "Bula Noex® (budesonida spray nasal; ANVISA 31/08/2016): a partir de 6 anos, 32 e 64 mcg/dose: iniciar com 256 mcg/dia (64 mcg: 2 aplicações em cada narina), 1x/dia pela manhã ou dividida manhã e noite; depois, a menor dose que controle os sintomas.",
     bud_nasal_50: "Bula Noex® (budesonida spray nasal; ANVISA 31/08/2016): a partir de 6 anos, 50 e 100 mcg/dose: 400 mcg/dia (50 mcg: 2 aplicações em cada narina 2x/dia ou 4 aplicações em cada narina pela manhã); depois, a menor dose que controle os sintomas.",
     bud_nasal_100: "Bula Noex® (budesonida spray nasal; ANVISA 31/08/2016): a partir de 6 anos, 50 e 100 mcg/dose: 400 mcg/dia (100 mcg: 1 aplicação em cada narina 2x/dia ou 2 aplicações em cada narina 1x/dia); depois, a menor dose que controle os sintomas.",
-    pyverm: "Bula Pyverm® (embonato/pamoato de pirvínio 10 mg/mL): 1 mL/kg (10 mg/kg) VO em dose única; máximo 600 mg (60 mL).",
+    pyverm: "Bula Pyverm® (embonato/pamoato de pirvínio 10 mg/mL): 1 mL/kg (10 mg/kg) VO em dose única; máximo 600 mg (60 mL). Repetição após 2 semanas: decisão do Dr. Jonas (12/2026), como no mebendazol.",
     tgi_meben: REF.parasitoses + " Enterobíase: mebendazol 100 mg VO dose única.",
     nitazoxanida: REF.parasitoses + " Nitazoxanida 7,5 mg/kg/dose (máx. 500 mg) de 12/12h por 3 dias.",
     pred_sol: REF.gina + " Prednisolona 1–2 mg/kg/dia por 3 a 5 dias.",

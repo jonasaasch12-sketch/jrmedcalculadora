@@ -165,11 +165,11 @@ registrarMedicamentos({
     "pyverm": {
         cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "pyverm pyr-pam pirvinio pamoato embonato oxiuro oxiuriase enterobius enterobiase verme vermifugo parasitose oral ambulatorial", nome: "Pamoato de Pirvínio Suspensão (Pyverm)", apres: "10 mg / mL",
-        info: "<strong>Conduta:</strong> 1 mL por kg (10 mg/kg), dose única. Máximo 60 mL (600 mg).", badge: "Teto Máx: 60 mL (600 mg)", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => { let v = Math.min(Math.round(p), 60); /* 10 mg/kg = 1 mL/kg, dose única, teto 600 mg (bula) */ return { v: v + " mL", r: `${recHead}1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR ${v} ML VIA ORAL, EM DOSE ÚNICA.` }; },
+        info: "<strong>Conduta:</strong> 1 mL por kg (10 mg/kg), dose única. Máximo 60 mL (600 mg). Repetir em 2 semanas.", badge: "Teto Máx: 60 mL (600 mg)", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => { let v = Math.min(Math.round(p), 60), fr = Math.ceil(v * 2 / 40); /* 10 mg/kg = 1 mL/kg, dose única, teto 600 mg (bula); repetir em 2 semanas (pedido do Dr. Jonas, 12/2026); frasco de 40 mL */ return { v: v + " mL", r: `${recHead}1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ ${fr} FR\nDAR ${v} ML VIA ORAL, EM DOSE ÚNICA. REPETIR A MESMA DOSE APÓS 2 SEMANAS.` }; },
         detalhes: {
             indicacao: "Enterobíase (oxiúro).",
-            dose: "10 mg/kg (1 mL/kg) VO em dose única.",
+            dose: "10 mg/kg (1 mL/kg) VO em dose única. Repetir a mesma dose após 2 semanas.",
             atencao: "Máximo 600 mg (60 mL). Não recomendado abaixo de 10 kg. Deixa as fezes vermelhas (avisar a família)."
         }
     },
