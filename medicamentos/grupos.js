@@ -114,6 +114,17 @@ GRUPOS_CARDS.budesonida_nasal = {
     ]
 };
 
+// Fluticasona spray nasal: dois sais com doses diferentes; o botão escolhe o frasco (pedido do Dr. Jonas, 12/2026).
+GRUPOS_CARDS.fluticasona_nasal = {
+    nome: "Fluticasona Spray Nasal",
+    apres: "Furoato 27,5 mcg · Propionato 50 mcg / jato",
+    vias: [{ via: "FUR", rotulo: "Furoato 27,5 mcg" }, { via: "PRO", rotulo: "Propionato 50 mcg" }],
+    opcoes: [
+        { via: "FUR", rotulo: "Rinite", id: "flutic_furoato" },
+        { via: "PRO", rotulo: "Rinite", id: "flutic_propionato" }
+    ]
+};
+
 // Cada doença ganha uma chave (o id do card, ou "v<n>" quando tem variantes).
 Object.keys(GRUPOS_CARDS).forEach(g => GRUPOS_CARDS[g].opcoes.forEach((o, n) => { o.chave = o.id || ('v' + n); }));
 

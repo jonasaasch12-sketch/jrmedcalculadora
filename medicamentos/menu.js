@@ -41,7 +41,7 @@ const categorias = [
         id: "cat-antialergicos", titulo: "Antialérgicos", dotClass: "dot-alergias", cor: "tarja-alergias", nome: "Antialérgicos", icone: "🤧 Alerg.",
         patologias: [
             { nome: "Prurido e Rinite (Vias Orais)", remedios: ["hixizine", "dexclor", "deslo", "fexofenadina", "loratadina", "bilastina", "dexa_elixir"] },
-            { nome: "Rinite: Corticoide Nasal (Spray)", remedios: ["bud_nasal_32", "bud_nasal_50", "bud_nasal_64", "bud_nasal_100"] },
+            { nome: "Rinite: Corticoide Nasal (Spray)", remedios: ["bud_nasal_32", "bud_nasal_50", "bud_nasal_64", "bud_nasal_100", "mometasona_nasal", "flutic_furoato", "flutic_propionato"] },
             { nome: "Anafilaxia (Emergência)", conduta: "anafilaxia", condutaNome: "Anafilaxia", remedios: ["adrenalina_im", "anaf_expansao"] },
             { nome: "Urticária / Reação Alérgica (Hospitalar)", remedios: ["prometa"] }
         ]
