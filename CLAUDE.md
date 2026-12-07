@@ -254,6 +254,8 @@ funcionar na raiz e em `/teste/`. `js/modo-teste.js` detecta `/teste/` (constant
   ex.: HCO₃ da gasometria no `cad_bicarbonato`. O valor chega como 3º argumento do `calc(p, i, extra)` (texto; vazio = o card só pede o valor).
   Vale também no card dentro das condutas (htmlMedConduta). Os testes (verificar.js e conferir-padroes.js) usam o `exemplo` (padrão "4"). Pedido do Dr. Jonas, 11/2026.
 - Comentários dentro de `calc` de uma linha: usar `/* */`, nunca `//`.
+- **Card novo SEMPRE com ficha completa** (`ficha`; pedido do Dr. Jonas, 12/2026): preencher pela bula ou fonte lida, só com os campos que ela traz
+  (nada inventado), e `fonteRevisao` com o nome da bula/diretriz e a data. Sem a bula completa, avisar o Dr. Jonas e pedir o PDF.
 - Ficha completa: ordem de exibição fixa (em `renderizarBlocoFicha`), **fonte sempre por último**.
   Se o card tem ficha com dose, o texto abaixo do nome mostra "Ver 📋 Ficha completa".
   Fichas da equipe (Firestore `fichas_medicamentos`) têm prioridade sobre `ficha`.

@@ -48,7 +48,7 @@ mais importante vem antes do código.
 }
 ```
 
-O campo `ficha` (ficha completa) é opcional: `apresentacoes, indicacoes, dose, doseMaxima, via, intervalo,
+**Todo card novo leva o campo `ficha` (ficha completa)** (pedido do Dr. Jonas, 12/2026), preenchido pela bula ou fonte lida, só com o que ela traz (campo sem informação fica fora; nada inventado). Sem a bula completa: fazer o card, avisar e pedir o PDF. Campos: `apresentacoes, indicacoes, dose, doseMaxima, via, intervalo,
 reconstituicao, diluicao, infusao, alertasPediatricos, contraindicacoes, efeitosAdversos, interacoes,
 ajusteRenal, ajusteHepatico, conservacao, fonteRevisao`. A ordem de exibição é fixa e a fonte vem por último.
 
@@ -118,7 +118,8 @@ com `<em>App: dose média de 18,75 mg/kg/dose.</em>`: o card mostra "O app usa a
    comentário da conta (`amox_oma: 25, // mL de 400 mg/5 mL = 2 g/dose (AAP)`).
 4. **Card agrupado:** o mesmo remédio em várias doenças vira um card só em `medicamentos/grupos.js`
    (`GRUPOS_CARDS`). Injetável leva a linha `DOSE:`; via oral não leva.
-5. **Categoria nova (arquivo novo):** `index.html`, `ARQUIVOS_ESSENCIAIS` do `sw.js` e subir `CACHE_NOME`.
+5. **Ficha completa:** conferir que o card novo tem `ficha` com `fonteRevisao` (bula e data).
+6. **Categoria nova (arquivo novo):** `index.html`, `ARQUIVOS_ESSENCIAIS` do `sw.js` e subir `CACHE_NOME`.
 
 ## 7. Conferir
 
