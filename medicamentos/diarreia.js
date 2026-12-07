@@ -376,6 +376,57 @@ registrarMedicamentos({
             atencao: "Não usar em menores de 4 anos nem com risco de aspiração. Máximo 50 mL por dose."
         }
     },
+    "sucra_susp": {
+        cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "sucralfato sucrafilm refluxo drge esofagite gastrite ulcera protetor de mucosa citoprotetor", nome: "Sucralfato Suspensão (Sucrafilm)", apres: "200 mg / mL (frasco)",
+        info: "<strong>Posologia (SBP 2022-2024, DRGE):</strong> lactentes e menores de 6 anos: 2,5 mL (500 mg) 4x ao dia; maiores de 6 anos: 5 mL (1 g) 4x ao dia.", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a dose do sucralfato (SBP) é por idade (menor ou maior de 6 anos)." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            /* SBP: menores de 6 anos x maiores de 6 anos; 6 anos completos = dose de maior de 6 */
+            if (id < 6) return { v: "2,5 mL", r: `USO ORAL\n\n1) SUCRALFATO SUSPENSÃO 200 MG/ML (SUCRAFILM) ---------- 1 FR\nDAR 2,5 ML VIA ORAL, 4 VEZES AO DIA, 1 HORA ANTES DAS REFEIÇÕES E AO DEITAR (ESTÔMAGO VAZIO). AGITAR ANTES DE USAR.` };
+            return { v: "5 mL", r: `USO ORAL\n\n1) SUCRALFATO SUSPENSÃO 200 MG/ML (SUCRAFILM) ---------- 1 FR\nDAR 5 ML VIA ORAL, 4 VEZES AO DIA, 1 HORA ANTES DAS REFEIÇÕES E AO DEITAR (ESTÔMAGO VAZIO). AGITAR ANTES DE USAR.` };
+        },
+        detalhes: {
+            indicacao: "Protetor de mucosa (citoprotetor): DRGE (refluxos ácidos e não ácidos), esofagite, gastrite e úlcera.",
+            dose: "lactentes e menores de 6 anos: 2,5 mL (500 mg) 4x ao dia; maiores de 6 anos: 5 mL (1 g) 4x ao dia.",
+            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: definir na receita (a SBP não fixa)."
+        }
+    },
+    "sucra_flaconete": {
+        cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "sucralfato sucrafilm refluxo drge esofagite gastrite ulcera protetor de mucosa citoprotetor", nome: "Sucralfato Flaconete (Sucrafilm)", apres: "2 g / 10 mL (flaconete)",
+        info: "<strong>Posologia (SBP 2022-2024, DRGE):</strong> lactentes e menores de 6 anos: 2,5 mL (500 mg) 4x ao dia; maiores de 6 anos: 5 mL (1 g) 4x ao dia (flaconete de 2 g = 10 mL).", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a dose do sucralfato (SBP) é por idade (menor ou maior de 6 anos)." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            /* SBP: menores de 6 anos x maiores de 6 anos; 6 anos completos = dose de maior de 6 */
+            if (id < 6) return { v: "2,5 mL", r: `USO ORAL\n\n1) SUCRALFATO 2 G/10 ML FLACONETE (SUCRAFILM) ---------- 1 CX\nDAR 2,5 ML (1/4 DO FLACONETE) VIA ORAL, 4 VEZES AO DIA, 1 HORA ANTES DAS REFEIÇÕES E AO DEITAR (ESTÔMAGO VAZIO). AGITAR ANTES DE USAR.` };
+            return { v: "5 mL", r: `USO ORAL\n\n1) SUCRALFATO 2 G/10 ML FLACONETE (SUCRAFILM) ---------- 1 CX\nDAR 5 ML (MEIO FLACONETE) VIA ORAL, 4 VEZES AO DIA, 1 HORA ANTES DAS REFEIÇÕES E AO DEITAR (ESTÔMAGO VAZIO). AGITAR ANTES DE USAR.` };
+        },
+        detalhes: {
+            indicacao: "Protetor de mucosa (citoprotetor): DRGE (refluxos ácidos e não ácidos), esofagite, gastrite e úlcera.",
+            dose: "lactentes e menores de 6 anos: 2,5 mL (500 mg) 4x ao dia; maiores de 6 anos: 5 mL (1 g) 4x ao dia (flaconete de 2 g = 10 mL).",
+            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: definir na receita (a SBP não fixa). Com o flaconete sobra parte de cada um: para doses fracionadas, a suspensão em frasco é mais prática."
+        }
+    },
+    "sucra_cp": {
+        cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "sucralfato sucrafilm refluxo drge esofagite gastrite ulcera protetor de mucosa citoprotetor", nome: "Sucralfato Comprimido (Sucrafilm)", apres: "1 g (mastigável)",
+        info: "<strong>Posologia (SBP 2022-2024, DRGE):</strong> maiores de 6 anos: 1 g (1 comprimido) 4x ao dia.", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a dose do sucralfato (SBP) é por idade (menor ou maior de 6 anos)." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            /* SBP: menores de 6 anos x maiores de 6 anos; 6 anos completos = dose de maior de 6 */
+            if (id < 6) return { v: "< 6 anos", r: "ATENÇÃO: o comprimido de 1 g é para maiores de 6 anos (SBP). Abaixo de 6 anos, usar a suspensão 200 mg/mL (2,5 mL 4x ao dia)." };
+            return { v: "1 cp", r: `USO ORAL\n\n1) SUCRALFATO 1 G COMPRIMIDO MASTIGÁVEL (SUCRAFILM) ---------- 1 CX\nMASTIGAR 1 COMPRIMIDO, 4 VEZES AO DIA, 1 HORA ANTES DAS REFEIÇÕES E AO DEITAR (ESTÔMAGO VAZIO).` };
+        },
+        detalhes: {
+            indicacao: "Protetor de mucosa (citoprotetor): DRGE (refluxos ácidos e não ácidos), esofagite, gastrite e úlcera.",
+            dose: "maiores de 6 anos: 1 g (1 comprimido) 4x ao dia.",
+            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: definir na receita (a SBP não fixa)."
+        }
+    },
     "solucao_mucosite": {
         cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
         kw: "solucao mucosite boca xilocaina nistatina eritromicina hidroxido aluminio bochecho", nome: "Solução para Mucosite (Bochecho)", apres: "Fórmula manipulada",
