@@ -249,6 +249,9 @@ funcionar na raiz e em `/teste/`. `js/modo-teste.js` detecta `/teste/` (constant
   é por ela que a receita copiada agrupa os itens. **Nada antes da via** (nem emoji, nem título): sem ela, a receita
   completa põe o item em "USO ORAL". Receita de casa: em MAIÚSCULAS, padrão `1) NOME CONC ---- QTD`.
   Prescrição hospitalar: a via na 1ª linha e o preparo em frases.
+- **Card que não prescreve** (idade/peso fora da indicação): `r` começa com `ATENÇÃO:` (falta dado: `Insira`/`Digite`) e sem linha de via.
+  O app então desliga Copiar e + Receita e o texto fica fora das prescrições prontas e da receita (`textoNaoPrescreve`/`travarBotoesCard` em js/base.js;
+  pedido do Dr. Jonas, 12/2026). Nunca aviso de contraindicação + receita no mesmo texto.
 - `badgeSt` (selo fixo): **só em card de dose fixa**. Com ele o quadro azul não é recalculado.
 - `campoExtra: { rotulo, unidade, placeholder, exemplo }`: caixinha própria no card, **no cabeçalho, ao lado do nome** (no lugar do quadro azul),
   ex.: HCO₃ da gasometria no `cad_bicarbonato`. O valor chega como 3º argumento do `calc(p, i, extra)` (texto; vazio = o card só pede o valor).

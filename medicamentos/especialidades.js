@@ -120,8 +120,9 @@ registrarMedicamentos({
         nome: "Hexomedine Colutório Spray", apres: "Hexamidina 1 mg/mL + Tetracaína 0,5 mg/mL",
         info: "<strong>Conduta:</strong> 3 jatos do spray na orofaringe de 4/4h, por no máximo 5 dias. Contraindicado < 3 anos.", badgeSt: "static-blue", badge: "3 Jatos", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
         calc: (p, i) => {
-            let alerta = (i !== "" && parseFloat(i) < 3) ? "ATENÇÃO: MEDICAMENTO CONTRAINDICADO PARA MENORES DE 3 ANOS.\n\n" : "";
-            return { v: "3 Jatos", r: `${alerta}USO TÓPICO ORAL\n\n1) HEXOMEDINE COLUTÓRIO SPRAY ----------------------- 1 FR\nAPLICAR 3 JATOS NA CAVIDADE BUCAL, DIRECIONANDO O APLICADOR PARA A OROFARINGE, DE 4/4 HORAS, POR ATÉ 5 DIAS. NÃO USAR ANTES DE SE ALIMENTAR OU DE INGERIR BEBIDAS.` };
+            /* contraindicado < 3 anos: não prescreve (pedido do Dr. Jonas, 12/2026: aviso não pode ir para a receita) */
+            if (i !== "" && parseFloat(i) < 3) return { v: "Contraind.", r: "ATENÇÃO: Hexomedine é contraindicado para menores de 3 anos." };
+            return { v: "3 Jatos", r: `USO TÓPICO ORAL\n\n1) HEXOMEDINE COLUTÓRIO SPRAY ----------------------- 1 FR\nAPLICAR 3 JATOS NA CAVIDADE BUCAL, DIRECIONANDO O APLICADOR PARA A OROFARINGE, DE 4/4 HORAS, POR ATÉ 5 DIAS. NÃO USAR ANTES DE SE ALIMENTAR OU DE INGERIR BEBIDAS.` };
         },
         detalhes: {
             indicacao: "Antisséptico e anestésico local da orofaringe.",

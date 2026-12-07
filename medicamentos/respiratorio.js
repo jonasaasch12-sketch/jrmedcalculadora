@@ -696,7 +696,7 @@ registrarMedicamentos({
         calc: (p, i) => {
             let id = parseFloat(i);
             if (isNaN(id)) return { v: "Digite a idade", r: "Digite a idade: 2-3 anos: 2,5 a 5 mL de 6/6 a 8/8 horas; > 3 anos: 10 mL de 6/6 horas." };
-            if (id < 2) return { v: "< 2 anos", r: "Sem dose definida para menores de 2 anos." };
+            if (id < 2) return { v: "< 2 anos", r: "ATENÇÃO: sem dose definida para menores de 2 anos." };
             let txt = id <= 3 ? "TOMAR 2,5 A 5 ML A CADA 6 A 8 HORAS SE TOSSE." : "TOMAR 10 ML DE 6/6 HORAS SE TOSSE.";
             return { v: id <= 3 ? "2,5-5 mL" : "10 mL", r: `${recHead}1) ANTUX XAROPE 1,5 MG/ML ---------------------------- 1 FR\n${txt}` };
         },
@@ -713,7 +713,7 @@ registrarMedicamentos({
         calc: (p, i) => {
             let id = parseFloat(i);
             if (isNaN(id)) return { v: "Digite a idade", r: "Digite a idade: 2-3 anos: 4 a 8 gotas; > 3 anos: 15 gotas; adolescente: 30 gotas, de 6/6 horas." };
-            if (id < 2) return { v: "< 2 anos", r: "Sem dose definida para menores de 2 anos." };
+            if (id < 2) return { v: "< 2 anos", r: "ATENÇÃO: sem dose definida para menores de 2 anos." };
             let g = id <= 3 ? "4 A 8" : id < 12 ? "15" : "30";
             return { v: `${g.replace(' A ', '-')} gts`, r: `${recHead}1) ANTUX GOTAS 30 MG/ML ------------------------------ 1 FR\nTOMAR ${g} GOTAS DE 6/6 HORAS SE TOSSE.` };
         },

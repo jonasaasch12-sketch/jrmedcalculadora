@@ -307,7 +307,7 @@ registrarMedicamentos({
         info: "<strong>Posologia:</strong> a partir de 40 kg: 1 comprimido de 6/6h se dor ou febre.", badge: "Só a partir de 40 kg", recLabel: "Texto para selecionar e copiar:",
         calc: (p) => {
             /* 500 mg só cabe na faixa de 10-16 mg/kg/dose (SBP) a partir de 40 kg (500/40 = 12,5 mg/kg) */
-            if (p < 40) return { v: "< 40 kg", r: `PESO ABAIXO DE 40 KG: NÃO PRESCREVER O COMPRIMIDO DE 500 MG.\nUsar dipirona gotas ou solução (dose por kg).` };
+            if (p < 40) return { v: "< 40 kg", r: `ATENÇÃO: peso abaixo de 40 kg, não prescrever o comprimido de 500 mg.\nUsar dipirona gotas ou solução (dose por kg).` };
             return { v: "1 Comprimido", r: `${recHead}1) DIPIRONA 500 MG ------------------------------------ 1 CX\nTOMAR 01 COMPRIMIDO DE 6/6 HORAS SE DOR OU FEBRE.` };
         },
         detalhes: {
@@ -322,7 +322,7 @@ registrarMedicamentos({
         info: "<strong>Posologia:</strong> a partir de 40 kg: 1 comprimido de 6/6h se dor ou febre.", badge: "Só a partir de 40 kg", recLabel: "Texto para selecionar e copiar:",
         calc: (p) => {
             /* 500 mg só cabe na faixa de 10-15 mg/kg/dose (SBP) a partir de 40 kg (500/40 = 12,5 mg/kg) */
-            if (p < 40) return { v: "< 40 kg", r: `PESO ABAIXO DE 40 KG: NÃO PRESCREVER O COMPRIMIDO DE 500 MG.\nUsar paracetamol gotas (dose por kg).` };
+            if (p < 40) return { v: "< 40 kg", r: `ATENÇÃO: peso abaixo de 40 kg, não prescrever o comprimido de 500 mg.\nUsar paracetamol gotas (dose por kg).` };
             return { v: "1 Comprimido", r: `${recHead}1) PARACETAMOL 500 MG --------------------------------- 1 CX\nTOMAR 01 COMPRIMIDO DE 6/6 HORAS SE DOR OU FEBRE.` };
         },
         detalhes: {
@@ -337,7 +337,7 @@ registrarMedicamentos({
         info: "<strong>Posologia:</strong> a partir de 12 anos: 1 gota/kg/dose de 12/12h por 2 a 5 dias.", badge: "≥ 12 anos | Máx: 40 gotas/dose", recLabel: "Texto para selecionar e copiar:",
         calc: (p, i) => {
             let id = parseFloat(i);
-            if (isNaN(id)) return { v: "Digite a idade", r: "Nimesulida: somente a partir de 12 anos. Digite a idade do paciente." };
+            if (isNaN(id)) return { v: "Digite a idade", r: "Digite a idade do paciente: nimesulida somente a partir de 12 anos." };
             if (id < 12) return { v: "< 12 anos", r: "ATENÇÃO: NIMESULIDA CONTRAINDICADA PARA MENORES DE 12 ANOS." };
             let gts = Math.min(Math.round(p * 1), 40);
             return { v: gts + " gts", r: `${recHead}1) NIMESULIDA GOTAS 50 MG/ML -------------------------- 1 FR\nTOMAR ${gts} GOTAS DE 12/12 HORAS POR 2 A 5 DIAS.` };

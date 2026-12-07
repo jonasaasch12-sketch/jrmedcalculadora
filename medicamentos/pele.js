@@ -579,7 +579,7 @@ registrarMedicamentos({
             /* MS (NT Conjunta 02/2025): até 59 meses com suspeita de sarampo, independentemente da vacinação: < 6 m 50.000; 6-11 m 100.000; 12-59 m 200.000 UI; 2 doses em dias seguidos */
             if (i === "") return { v: "—", r: "Insira a idade acima." };
             let id = parseFloat(String(i).replace(',', '.'));
-            if (id >= 5) return { v: "Avaliar", r: "VITAMINA A NO SARAMPO: INDICAÇÃO DO MINISTÉRIO DA SAÚDE ATÉ 59 MESES. ACIMA DISSO, AVALIAR CONFORME O ESTADO NUTRICIONAL." };
+            if (id >= 5) return { v: "Avaliar", r: "ATENÇÃO: vitamina A no sarampo tem indicação do Ministério da Saúde até 59 meses. Acima disso, avaliar conforme o estado nutricional." };
             let ui = id < 0.5 ? "50.000" : id < 1 ? "100.000" : "200.000";
             return { v: `${ui} UI x 2`, r: `${recHead}1) VITAMINA A ${ui} UI\nADMINISTRAR ${ui} UI, VIA ORAL, NO DIA DO DIAGNÓSTICO E REPETIR A MESMA DOSE NO DIA SEGUINTE (2 DOSES).` };
         },

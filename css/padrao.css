@@ -319,3 +319,10 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 .escore-orientacoes ul { margin: 0 0 12px; padding-left: 20px; color: var(--p-texto); font-size: 15px; line-height: 1.5; }
 .escore-orientacoes li { margin-bottom: 6px; }
 .escore-orientacoes .cond-btn-copiar { min-height: 44px; padding: 0 16px; border-radius: var(--p-r-campo); border: 1px solid var(--p-campo); background: var(--p-cartao); color: var(--p-azul-texto); font: 600 15px var(--p-fonte); cursor: pointer; }
+
+/* ---------- 14. Card que não prescreve (idade/peso fora da indicação ou falta dado): Copiar e + Receita desligados (travarBotoesCard, js/base.js) ---------- */
+.nao-prescreve .btn-copiar:disabled, .nao-prescreve .btn-add-carrinho:disabled, .nao-prescreve .cond-btn-receita:disabled, .nao-prescreve .cond-btn-copiar:disabled {
+    opacity: .4 !important; cursor: not-allowed !important; box-shadow: none !important; pointer-events: none;
+}
+/* o aviso também não dá para selecionar e copiar à mão */
+.nao-prescreve .prescription-text-box, .nao-prescreve [data-texto] { -webkit-user-select: none !important; user-select: none !important; }

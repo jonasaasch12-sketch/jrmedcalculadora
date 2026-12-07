@@ -264,6 +264,7 @@ function svClique(ev) {
     if (b.dataset.svAcao === "fechar") { if (typeof voltarDaPagina === "function") voltarDaPagina(); return; }
     if (b.dataset.svCopiar) {
         let t = (document.getElementById("sv-r-" + b.dataset.svCopiar) || {}).textContent || "";
+        if (textoNaoPrescreve(t)) { alert(AVISO_NAO_PRESCREVE); return; }
         let ok = () => { b.textContent = "✓ Copiado"; setTimeout(() => { b.textContent = "Copiar"; }, 1500); };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok).catch(() => { if (typeof procCopiarAntigo === "function") procCopiarAntigo(t, ok); });
         else if (typeof procCopiarAntigo === "function") procCopiarAntigo(t, ok);

@@ -120,7 +120,7 @@ registrarMedicamentos({
         nome: "Culturelle Júnior (Lactobacillus rhamnosus GG)", apres: "Sachê 5 bilhões UFC",
         info: "<strong>Conduta:</strong> 1 sachê de 12/12h por 5 dias (10¹⁰ UFC/dia). A partir de 1 ano.", badge: "1 Sachê 12/12h", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
         calc: (p, i) => {
-            if (i !== "" && parseFloat(i) < 1) return { v: "≥ 1 ano", r: "CULTURELLE JÚNIOR: USO A PARTIR DE 1 ANO (FABRICANTE)." };
+            if (i !== "" && parseFloat(i) < 1) return { v: "≥ 1 ano", r: "ATENÇÃO: Culturelle Júnior só a partir de 1 ano (fabricante)." };
             return { v: "1 Sachê 12/12h", r: `${recHead}1) CULTURELLE JÚNIOR (LACTOBACILLUS RHAMNOSUS GG 5 BILHÕES UFC) SACHÊ ---- 2 CAIXAS\nDILUIR 1 SACHÊ EM ALIMENTO OU BEBIDA FRIA E TOMAR DE 12/12 HORAS POR 5 DIAS.` };
         },
         detalhes: {

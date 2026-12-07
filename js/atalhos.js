@@ -271,7 +271,7 @@ function atalhosResultados(doc) {
     caixa.innerHTML = achados.map((id) => {
         let m = buscarMed(id), d = "", pode = true;
         if (semPeso && !m.ignoraPeso) { d = "Digite o peso"; pode = false; }
-        else { try { d = m.calc(p, idade).v; } catch (e) { d = "Erro no cálculo"; pode = false; } }
+        else { try { let res = m.calc(p, idade); d = res.v; if (textoNaoPrescreve(res.r)) { d = String(res.r).split("\n")[0]; pode = false; } } catch (e) { d = "Erro no cálculo"; pode = false; } }
         return `<div class="item"><div class="n">${escaparHtml(m.nome)}</div><div class="a">${escaparHtml(m.apres || "")}</div>
 <div class="d">${escaparHtml(String(d))}</div>${pode ? `<div class="btns"><button class="b forte" data-add="${escaparHtml(id)}">+ Receita</button><button class="b" data-receita="${escaparHtml(id)}">Copiar só este</button></div>` : ""}</div>`;
     }).join("");
@@ -293,7 +293,7 @@ function atalhosAtualizarReceita() {
 function atalhosAdicionar(id, p, idade) {
     let med = buscarMed(id); if (!med) return false;
     let texto = String(med.calc(p, idade).r || "").trim();
-    if (!texto) return false;
+    if (!texto || textoNaoPrescreve(texto)) { if (texto && janelaAtalhos && !janelaAtalhos.closed) janelaAtalhos.alert(AVISO_NAO_PRESCREVE.replace("copiado", "posto na receita")); return false; }
     carrinhoPrescricao.push({ nome: med.nome, apres: med.apres, texto, via: viaDaReceita(texto, med) });
     atualizarCarrinhoUI();
     return true;
@@ -354,7 +354,7 @@ function atalhosKitHtml(doc) {
 
 // Texto da prescrição pronta com o peso e a idade (mesmo formato da "Copiar receita completa").
 function textoKitAtalho(a, p, idade) {
-    let itens = [], faltam = [], erros = [];
+    let itens = [], faltam = [], erros = [], bloqueados = [];
     a.ids.forEach((id) => {
         let m = buscarMed(id);
         if (!m) { faltam.push(id); return; }
@@ -362,10 +362,12 @@ function textoKitAtalho(a, p, idade) {
         try {
             let res = m.calc(p, idade) || {};
             let texto = String(res.r || "").trim();
-            if (texto) itens.push({ texto, via: viaDaReceita(texto, m) });
+            /* não indicado para a idade/peso: fica FORA da prescrição pronta, com aviso (pedido do Dr. Jonas, 12/2026) */
+            if (texto && textoNaoPrescreve(texto)) bloqueados.push(m.nome || id);
+            else if (texto) itens.push({ texto, via: viaDaReceita(texto, m) });
         } catch (e) { erros.push(m.nome || id); console.warn("Atalho: erro no card", id, e); }
     });
-    return { texto: itens.length ? textoReceitaDeItens(itens) : "", faltam, erros };
+    return { texto: itens.length ? textoReceitaDeItens(itens) : "", faltam, erros, bloqueados };
 }
 
 // Diminuir / aumentar a janela de atalhos. Vale para o botão "Diminuir" e, quando está minimizada,
@@ -403,7 +405,7 @@ function montarAtalhos(win) {
             let m = buscarMed(b.dataset.copiarCard); if (m) atalhosCopiar(doc, m.calc().r, b);
         } else if (b.dataset.receita) {
             let m = buscarMed(b.dataset.receita), p = parseFloat($("at-peso").value);
-            try { atalhosCopiar(doc, m.calc(p, idadeJanela()).r, b); } catch (e) {}
+            try { let t = m.calc(p, idadeJanela()).r; if (textoNaoPrescreve(t)) { win.alert(AVISO_NAO_PRESCREVE); return; } atalhosCopiar(doc, t, b); } catch (e) {}
         } else if (b.dataset.add) {
             try {
                 if (atalhosAdicionar(b.dataset.add, parseFloat($("at-peso").value), idadeJanela())) {
@@ -432,11 +434,13 @@ function montarAtalhos(win) {
                     win.alert("O JR MED foi atualizado. Feche e abra de novo a página para usar a prescrição pronta."); return;
                 }
                 let r; try { r = textoKitAtalho(a, p, idade); } catch (e) { console.warn(e); win.alert("Não foi possível calcular esta prescrição (" + (e && e.message || e) + ")."); return; }
+                if (!r.texto && r.bloqueados.length) { win.alert("Nada foi copiado: nenhum item desta prescrição está indicado para esta idade ou peso (" + r.bloqueados.join(", ") + ")."); return; }
                 if (!r.texto) { win.alert(r.erros.length ? "Não foi possível calcular: " + r.erros.join(", ") + "." : "Os itens desta prescrição não existem mais no JR MED. Apague e crie de novo."); return; }
                 atalhosCopiar(doc, r.texto, b);
                 let avisos = [];
                 if (r.faltam.length) avisos.push(`${r.faltam.length} item(ns) não existem mais no JR MED`);
                 if (r.erros.length) avisos.push(`não foi possível calcular: ${r.erros.join(", ")}`);
+                if (r.bloqueados.length) avisos.push(`não indicado(s) para esta idade ou peso, NÃO entrou na receita: ${r.bloqueados.join(", ")}`);
                 if (avisos.length) win.alert("Copiado, mas atenção: " + avisos.join("; ") + ". Esses itens ficaram de fora.");
                 return;
             }
