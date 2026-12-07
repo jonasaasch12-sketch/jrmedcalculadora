@@ -208,5 +208,69 @@ registrarMedicamentos({
             dose: "Peso/3 mL por dose (≈ 0,033 mg/kg/dose) de 8/8h, por 3 a 5 dias.",
             atencao: "—"
         }
+    },
+    "bud_nasal_32": {
+        cat: "cat-antialergicos", sub: "🏠 Uso Ambulatorial (Spray Nasal)", 
+        kw: "budesonida spray nasal rinite alergica corticoide nasal budecort aqua busonid noex budesonida ems generico 32 mcg", nome: "Budesonida Spray Nasal 32 mcg", apres: "32 mcg / jato",
+        info: "<strong>Posologia (bula):</strong> ≥ 6 anos: 256 mcg/dia = 4 jatos em cada narina 1x/dia pela manhã, ou 2 jatos em cada narina de 12/12h. Após controle (1 a 2 semanas), reduzir para a menor dose eficaz.", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a budesonida nasal é a partir de 6 anos." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            if (id < 6) return { v: "< 6 anos", r: "ATENÇÃO: budesonida nasal 32 mcg é a partir de 6 anos (bula). Abaixo de 6 anos, eficácia e segurança não estabelecidas." };
+            return { v: "4 jatos", r: `USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 32 MCG/JATO ---------- 1 FR\nAPLICAR 4 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ (OU 2 JATOS EM CADA NARINA DE 12/12 HORAS). AGITAR ANTES DE USAR. APÓS O CONTROLE DOS SINTOMAS, REDUZIR PARA A MENOR DOSE EFICAZ.` };
+        },
+        detalhes: {
+            indicacao: "Rinite alérgica (sazonal e perene) e não alérgica; tratamento e prevenção de pólipo nasal após polipectomia.",
+            dose: "≥ 6 anos: 256 mcg/dia = 4 jatos em cada narina 1x/dia pela manhã, ou 2 jatos em cada narina de 12/12h. Após controle (1 a 2 semanas), reduzir para a menor dose eficaz.",
+            atencao: "A partir de 6 anos (idade em branco: o card pede a idade). Efeito em 1 a 2 semanas; depois, reduzir para a menor dose que controle os sintomas. Criança aplica com supervisão de um adulto. Uso prolongado: acompanhar o crescimento."
+        }
+    },
+    "bud_nasal_50": {
+        cat: "cat-antialergicos", sub: "🏠 Uso Ambulatorial (Spray Nasal)", 
+        kw: "budesonida spray nasal rinite alergica corticoide nasal budecort aqua busonid noex  50 mcg", nome: "Budesonida Spray Nasal 50 mcg", apres: "50 mcg / jato",
+        info: "<strong>Posologia (bula):</strong> ≥ 6 anos: 400 mcg/dia = 2 jatos em cada narina de 12/12h, ou 4 jatos em cada narina 1x/dia pela manhã. Máximo 4 jatos por narina ao dia. Após controle, reduzir para a menor dose eficaz.", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a budesonida nasal é a partir de 6 anos." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            if (id < 6) return { v: "< 6 anos", r: "ATENÇÃO: budesonida nasal 50 mcg é a partir de 6 anos (bula). Abaixo de 6 anos, eficácia e segurança não estabelecidas." };
+            return { v: "2 jatos", r: `USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 50 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, DE 12/12 HORAS (OU 4 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ). AGITAR ANTES DE USAR. APÓS O CONTROLE DOS SINTOMAS, REDUZIR PARA A MENOR DOSE EFICAZ.` };
+        },
+        detalhes: {
+            indicacao: "Rinite alérgica (sazonal e perene) e não alérgica; tratamento e prevenção de pólipo nasal após polipectomia.",
+            dose: "≥ 6 anos: 400 mcg/dia = 2 jatos em cada narina de 12/12h, ou 4 jatos em cada narina 1x/dia pela manhã. Máximo 4 jatos por narina ao dia. Após controle, reduzir para a menor dose eficaz.",
+            atencao: "A partir de 6 anos (idade em branco: o card pede a idade). Efeito em 1 a 2 semanas; depois, reduzir para a menor dose que controle os sintomas. Criança aplica com supervisão de um adulto. Uso prolongado: acompanhar o crescimento."
+        }
+    },
+    "bud_nasal_64": {
+        cat: "cat-antialergicos", sub: "🏠 Uso Ambulatorial (Spray Nasal)", 
+        kw: "budesonida spray nasal rinite alergica corticoide nasal budecort aqua busonid noex budesonida ems generico 64 mcg", nome: "Budesonida Spray Nasal 64 mcg", apres: "64 mcg / jato",
+        info: "<strong>Posologia (bula):</strong> ≥ 6 anos: 256 mcg/dia = 2 jatos em cada narina 1x/dia pela manhã, ou 1 jato em cada narina de 12/12h. Após controle (1 a 2 semanas), reduzir para a menor dose eficaz.", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a budesonida nasal é a partir de 6 anos." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            if (id < 6) return { v: "< 6 anos", r: "ATENÇÃO: budesonida nasal 64 mcg é a partir de 6 anos (bula). Abaixo de 6 anos, eficácia e segurança não estabelecidas." };
+            return { v: "2 jatos", r: `USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 64 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ (OU 1 JATO EM CADA NARINA DE 12/12 HORAS). AGITAR ANTES DE USAR. APÓS O CONTROLE DOS SINTOMAS, REDUZIR PARA A MENOR DOSE EFICAZ.` };
+        },
+        detalhes: {
+            indicacao: "Rinite alérgica (sazonal e perene) e não alérgica; tratamento e prevenção de pólipo nasal após polipectomia.",
+            dose: "≥ 6 anos: 256 mcg/dia = 2 jatos em cada narina 1x/dia pela manhã, ou 1 jato em cada narina de 12/12h. Após controle (1 a 2 semanas), reduzir para a menor dose eficaz.",
+            atencao: "A partir de 6 anos (idade em branco: o card pede a idade). Efeito em 1 a 2 semanas; depois, reduzir para a menor dose que controle os sintomas. Criança aplica com supervisão de um adulto. Uso prolongado: acompanhar o crescimento."
+        }
+    },
+    "bud_nasal_100": {
+        cat: "cat-antialergicos", sub: "🏠 Uso Ambulatorial (Spray Nasal)", 
+        kw: "budesonida spray nasal rinite alergica corticoide nasal budecort aqua busonid noex  100 mcg", nome: "Budesonida Spray Nasal 100 mcg", apres: "100 mcg / jato",
+        info: "<strong>Posologia (bula):</strong> ≥ 6 anos: 400 mcg/dia = 1 jato em cada narina de 12/12h, ou 2 jatos em cada narina 1x/dia pela manhã. Após controle, reduzir para a menor dose eficaz.", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a budesonida nasal é a partir de 6 anos." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            if (id < 6) return { v: "< 6 anos", r: "ATENÇÃO: budesonida nasal 100 mcg é a partir de 6 anos (bula). Abaixo de 6 anos, eficácia e segurança não estabelecidas." };
+            return { v: "1 jato", r: `USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 100 MCG/JATO ---------- 1 FR\nAPLICAR 1 JATO EM CADA NARINA, DE 12/12 HORAS (OU 2 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ). AGITAR ANTES DE USAR. APÓS O CONTROLE DOS SINTOMAS, REDUZIR PARA A MENOR DOSE EFICAZ.` };
+        },
+        detalhes: {
+            indicacao: "Rinite alérgica (sazonal e perene) e não alérgica; tratamento e prevenção de pólipo nasal após polipectomia.",
+            dose: "≥ 6 anos: 400 mcg/dia = 1 jato em cada narina de 12/12h, ou 2 jatos em cada narina 1x/dia pela manhã. Após controle, reduzir para a menor dose eficaz.",
+            atencao: "A partir de 6 anos (idade em branco: o card pede a idade). Efeito em 1 a 2 semanas; depois, reduzir para a menor dose que controle os sintomas. Criança aplica com supervisão de um adulto. Uso prolongado: acompanhar o crescimento."
+        }
     }
 });

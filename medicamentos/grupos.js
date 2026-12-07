@@ -101,6 +101,19 @@ GRUPOS_CARDS.ondansetrona = {
     ]
 };
 
+// Budesonida spray nasal: um card só; o botão escolhe a apresentação (32, 50, 64 ou 100 mcg/jato) e a receita muda junto (pedido do Dr. Jonas, 12/2026).
+GRUPOS_CARDS.budesonida_nasal = {
+    nome: "Budesonida Spray Nasal",
+    apres: "32 · 50 · 64 · 100 mcg / jato",
+    vias: [{ via: "32", rotulo: "32 mcg" }, { via: "50", rotulo: "50 mcg" }, { via: "64", rotulo: "64 mcg" }, { via: "100", rotulo: "100 mcg" }],
+    opcoes: [
+        { via: "32", rotulo: "Rinite", id: "bud_nasal_32" },
+        { via: "50", rotulo: "Rinite", id: "bud_nasal_50" },
+        { via: "64", rotulo: "Rinite", id: "bud_nasal_64" },
+        { via: "100", rotulo: "Rinite", id: "bud_nasal_100" }
+    ]
+};
+
 // Cada doença ganha uma chave (o id do card, ou "v<n>" quando tem variantes).
 Object.keys(GRUPOS_CARDS).forEach(g => GRUPOS_CARDS[g].opcoes.forEach((o, n) => { o.chave = o.id || ('v' + n); }));
 
