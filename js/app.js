@@ -833,6 +833,11 @@ function idadeComoAnos() {
 function ajustarUnidadeIdade() { calcularTudo(); }
 
 function calcularTudo() {
+    calcularTudoSemTrava();
+    /* trava os botões de todo card cujo texto não é receita (aviso de idade/peso ou falta de dado) */
+    instanciasRenderizadas.forEach(inst => travarBotoesCard(document.getElementById('card-' + inst.instanceId), (document.getElementById('rec-' + inst.instanceId) || {}).innerText));
+}
+function calcularTudoSemTrava() {
     let pRaw = document.getElementById('pesoInput').value;
     let p = parseFloat(pRaw);
     let iRaw = idadeComoAnos();
@@ -947,6 +952,7 @@ function viaDaReceita(textoCompleto, med) {
 
     // Extrai o texto gerado
     let textoCompleto = textoDaCaixa(recBox).trim();
+    if (textoNaoPrescreve(textoCompleto)) { alert(AVISO_NAO_PRESCREVE.replace("copiado", "posto na receita")); return; }
     let cabecalhoVia = viaDaReceita(textoCompleto, med);
 
     let nomeItem = med.nome;

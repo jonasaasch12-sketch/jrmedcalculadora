@@ -244,8 +244,9 @@ registrarMedicamentos({
         kw: "monuril fosfomicina sache cistite itu infeccao urinaria dose unica", nome: "Monuril (Fosfomicina) Sachê", apres: "Envelope 3 g",
         info: "<strong>Conduta:</strong> > 12 anos: 1 envelope diluído em 1 copo de água, à noite, dose única.", badgeSt: "static-blue", badge: "1 Envelope", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
         calc: (p, i) => {
-            let alerta = (i !== "" && parseFloat(i) <= 12) ? "ATENÇÃO: indicado para maiores de 12 anos.\n\n" : "";
-            return { v: "1 Envelope", r: `${alerta}${recHead}1) MONURIL ---------------------------------------- 01 SACHÊ\nDILUIR 01 ENVELOPE EM 01 COPO DE ÁGUA E TOMAR À NOITE, DOSE ÚNICA.` };
+            /* só para maiores de 12 anos: abaixo disso não prescreve (pedido do Dr. Jonas, 12/2026) */
+            if (i !== "" && parseFloat(i) <= 12) return { v: "> 12 anos", r: "ATENÇÃO: Monuril indicado só para maiores de 12 anos." };
+            return { v: "1 Envelope", r: `${recHead}1) MONURIL ---------------------------------------- 01 SACHÊ\nDILUIR 01 ENVELOPE EM 01 COPO DE ÁGUA E TOMAR À NOITE, DOSE ÚNICA.` };
         },
         detalhes: {
             indicacao: "Cistite (maiores de 12 anos).",

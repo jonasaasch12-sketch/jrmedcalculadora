@@ -114,6 +114,9 @@ let falhas = 0, avisos = 0;
 const falha = msg => { falhas++; console.log('  ❌ ' + msg); };
 const aviso = msg => { avisos++; console.log('  ⚠️  ' + msg); };
 
+// Cards que mostram um aviso e AINDA prescrevem (decisão clínica do Dr. Jonas): o aviso vai junto na receita.
+const AVISO_COM_RECEITA = ['domperidona'];
+
 // ---------- carrega os arquivos na mesma ordem do index.html ----------
 const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
 const locais = [...html.matchAll(/<(?:script[^>]*\bsrc|link[^>]*\bhref)="([^"]+)"/g)].map(m => m[1]).filter(u => !/^(https?:)?\/\//.test(u));
@@ -136,6 +139,11 @@ for (const id of ids) {
         try { r = med.calc(p, i, extraDe(med)); } catch (e) { falha(`${id} (${p} kg, ${i || 'sem'} idade): erro "${e.message}"`); continue; }
         if (!r || typeof r.v === 'undefined' || typeof r.r !== 'string') { falha(`${id} (${p} kg): resultado sem {v, r}`); continue; }
         if (ruim.test(String(r.v)) || ruim.test(r.r)) falha(`${id} (${p} kg, ${i || 'sem'} idade): texto com valor inválido → ${String(r.v).slice(0, 40)}`);
+        /* aviso de contraindicação junto com receita: o aviso iria para a receita copiada (pedido do Dr. Jonas, 12/2026).
+           Card que não prescreve: texto começa com ATENÇÃO/Insira/Digite e sem linha de via (textoNaoPrescreve, js/base.js). */
+        const linhasR = r.r.split('\n').map(l => l.trim()).filter(Boolean);
+        if (/^ATENÇÃO/i.test(linhasR[0] || '') && linhasR.some(l => /^(USO |VIA |NEBULIZA)/i.test(l)) && !AVISO_COM_RECEITA.includes(id))
+            falha(`${id} (${p} kg, ${i || 'sem'} idade): aviso "ATENÇÃO" junto com a receita; se não é indicado, devolver só o aviso (sem a receita)`);
         if (TETOS[id] !== undefined) {
             // 1º número seguido de unidade (ex.: "24/24h: 20.0 mL" → 20)
             const m = String(r.v).match(/(\d+(?:[.,]\d+)?)\s*(mL|ml|gts|gotas|mg)\b/);

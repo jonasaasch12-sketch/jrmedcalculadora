@@ -15,7 +15,7 @@ registrarMedicamentos({
             let id = i !== "" ? parseFloat(i) : null;
             if (id === null && !(p > 30)) return { v: "—", r: "Insira a idade acima para calcular a dose." };
             if (id !== null && id < 0.5) return { v: "Contraind.", r: "ATENÇÃO: Ondansetrona não recomendada em menores de 6 meses." };
-            if (id !== null && id <= 2) return { v: "2 mg", r: "6 MESES A 2 ANOS: DOSE DE 2 MG. O FILME TEM 4 MG: USAR A ONDANSETRONA SOLUÇÃO ORAL 4 MG/5 ML (2,5 ML)." };
+            if (id !== null && id <= 2) return { v: "2 mg", r: "ATENÇÃO: de 6 meses a 2 anos a dose é de 2 mg e o filme tem 4 mg. Usar a ondansetrona solução oral 4 mg/5 mL (2,5 mL)." };
             let oito = (id !== null && id > 10) || p > 30;
             return {
                 v: oito ? "8 mg" : "4 mg",

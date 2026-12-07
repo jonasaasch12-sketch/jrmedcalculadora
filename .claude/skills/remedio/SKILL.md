@@ -67,6 +67,9 @@ ajusteRenal, ajusteHepatico, conservacao, fonteRevisao`. A ordem de exibição �
   comportamento com a idade em branco. Hoje vários cards antigos prescrevem normalmente nesse caso.
 - **Recusa.** Quando o card não deve prescrever (idade ou peso fora da faixa):
   `return { v: "Contraind.", r: "ATENÇÃO: ... (motivo e o que usar no lugar)." }`.
+  **O texto começa com `ATENÇÃO:`** (ou `Insira`/`Digite` quando falta dado) **e não leva a linha da via**: assim o app trava o
+  Copiar e o + Receita, e o texto não entra nas prescrições prontas dos atalhos (`textoNaoPrescreve`, js/base.js; pedido do Dr. Jonas, 12/2026).
+  Nunca juntar aviso de contraindicação + receita no mesmo texto: o aviso iria para a receita.
 - **Sem peso.** O app só chama o `calc` sem peso se o card tiver `ignoraPeso: true`. Nesse caso o
   peso chega como `NaN`, e o cálculo tem de tratar isso. Usar só em card de dose fixa.
 - `badgeSt` (selo fixo no lugar do quadro azul): só em card de dose fixa. Com ele o quadro azul não é recalculado.
