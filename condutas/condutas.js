@@ -464,6 +464,7 @@ function atualizarDosesConduta() {
         let c = calcCondutaMed(med, box);
         box.querySelector('[data-dose]').innerText = med.badgeSt ? (med.badge || c.v) : c.v;
         box.querySelector('[data-texto]').innerText = c.r;
+        travarBotoesCard(box, c.r);
         box.classList.toggle('sem-peso', c.v === '—');
     });
 }
@@ -486,6 +487,7 @@ function addCondutaReceita(rid, botao) {
         alert(caixa && !caixa.value && document.getElementById('pesoInput').value ? `Digite o ${med.campoExtra.rotulo} no card antes de adicionar à receita.` : "Digite o peso (ou a idade) do paciente no topo antes de adicionar à receita.");
         return;
     }
+    if (textoNaoPrescreve(texto)) { alert(AVISO_NAO_PRESCREVE.replace("copiado", "posto na receita")); return; }
     carrinhoPrescricao.push({ nome: med.nome, apres: med.apres, texto, via: viaDoTextoConduta(texto, med) });
     manterNaTela(box, atualizarCarrinhoUI); /* a receita aparecendo à direita não muda o ponto da tela */
     let original = botao.innerHTML;
@@ -496,6 +498,7 @@ function addCondutaReceita(rid, botao) {
 
 function copiarCondutaMed(botao) {
     let texto = botao.closest('.cond-med').querySelector('[data-texto]').innerText;
+    if (textoNaoPrescreve(texto)) { alert(AVISO_NAO_PRESCREVE); return; }
     navigator.clipboard?.writeText(texto);
     let original = botao.innerHTML;
     botao.innerHTML = "✓ Copiado";

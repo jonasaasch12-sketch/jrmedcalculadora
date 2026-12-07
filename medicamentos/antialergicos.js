@@ -223,6 +223,21 @@ registrarMedicamentos({
             indicacao: "Rinite alérgica (sazonal e perene) e não alérgica; tratamento e prevenção de pólipo nasal após polipectomia.",
             dose: "≥ 6 anos: 256 mcg/dia = 4 jatos em cada narina 1x/dia pela manhã, ou 2 jatos em cada narina de 12/12h. Após controle (1 a 2 semanas), reduzir para a menor dose eficaz.",
             atencao: "A partir de 6 anos (idade em branco: o card pede a idade). Efeito em 1 a 2 semanas; depois, reduzir para a menor dose que controle os sintomas. Criança aplica com supervisão de um adulto. Uso prolongado: acompanhar o crescimento."
+        },
+        ficha: {
+            apresentacoes: "Suspensão spray nasal 32 mcg/dose, frasco com 120 doses.",
+            indicacoes: "Rinite alérgica sazonal e perene e rinite não alérgica perene; tratamento de pólipo nasal e prevenção após polipectomia. A partir de 6 anos.",
+            dose: "A partir de 6 anos: iniciar com 256 mcg/dia = 4 jatos em cada narina 1x/dia pela manhã, ou 2 jatos em cada narina pela manhã e à noite. Controlado, reduzir para a menor dose eficaz.",
+            doseMaxima: "256 mcg/dia.",
+            via: "Intranasal. Agitar antes de usar. Na primeira vez (ou após 24 h sem uso), carregar a válvula com 8 acionamentos. Não inclinar a cabeça para trás.",
+            intervalo: "1x/dia pela manhã ou dividida em 2 tomadas (manhã e noite).",
+            alertasPediatricos: "A partir de 6 anos, com supervisão de um adulto. Uso prolongado ou dose excessiva: risco de supressão do eixo hipotálamo-hipófise-adrenal e de redução do crescimento; acompanhar o crescimento.",
+            contraindicacoes: "Hipersensibilidade à budesonida ou a qualquer componente.",
+            efeitosAdversos: "Comuns: secreção nasal com sangue, epistaxe, irritação nasal. Incomuns: urticária, exantema, dermatite, angioedema, prurido. Muito raras: ulceração da mucosa, perfuração do septo, anafilaxia.",
+            interacoes: "Cetoconazol (e outros antifúngicos azólicos) aumenta o nível da budesonida. Cimetidina: efeito discreto, sem importância clínica.",
+            ajusteHepatico: "Doença hepática pode reduzir a eliminação, com importância clínica limitada.",
+            conservacao: "Temperatura ambiente (15 a 30 °C), protegido da luz. Recolocar a tampa após o uso.",
+            fonteRevisao: "Bula Noex® (budesonida spray nasal), Eurofarma, bula para paciente aprovada pela Anvisa em 31/08/2016, enviada pelo Dr. Jonas em 12/2026."
         }
     },
     "bud_nasal_50": {
@@ -239,6 +254,21 @@ registrarMedicamentos({
             indicacao: "Rinite alérgica (sazonal e perene) e não alérgica; tratamento e prevenção de pólipo nasal após polipectomia.",
             dose: "≥ 6 anos: 400 mcg/dia = 2 jatos em cada narina de 12/12h, ou 4 jatos em cada narina 1x/dia pela manhã. Máximo 4 jatos por narina ao dia. Após controle, reduzir para a menor dose eficaz.",
             atencao: "A partir de 6 anos (idade em branco: o card pede a idade). Efeito em 1 a 2 semanas; depois, reduzir para a menor dose que controle os sintomas. Criança aplica com supervisão de um adulto. Uso prolongado: acompanhar o crescimento."
+        },
+        ficha: {
+            apresentacoes: "Suspensão spray nasal 50 mcg/dose, frasco com 200 doses (Noex).",
+            indicacoes: "Rinite alérgica sazonal e perene e rinite não alérgica perene; tratamento de pólipo nasal e prevenção após polipectomia. A partir de 6 anos.",
+            dose: "A partir de 6 anos: 400 mcg/dia = 2 jatos em cada narina 2x/dia, ou 4 jatos em cada narina pela manhã. Controlado, reduzir para a menor dose eficaz.",
+            doseMaxima: "400 mcg/dia.",
+            via: "Intranasal. Agitar antes de usar. Na primeira vez (ou após 24 h sem uso), carregar a válvula com 8 acionamentos. Não inclinar a cabeça para trás.",
+            intervalo: "1x/dia pela manhã ou dividida em 2 tomadas (manhã e noite).",
+            alertasPediatricos: "A partir de 6 anos, com supervisão de um adulto. Uso prolongado ou dose excessiva: risco de supressão do eixo hipotálamo-hipófise-adrenal e de redução do crescimento; acompanhar o crescimento.",
+            contraindicacoes: "Hipersensibilidade à budesonida ou a qualquer componente.",
+            efeitosAdversos: "Comuns: secreção nasal com sangue, epistaxe, irritação nasal. Incomuns: urticária, exantema, dermatite, angioedema, prurido. Muito raras: ulceração da mucosa, perfuração do septo, anafilaxia.",
+            interacoes: "Cetoconazol (e outros antifúngicos azólicos) aumenta o nível da budesonida. Cimetidina: efeito discreto, sem importância clínica.",
+            ajusteHepatico: "Doença hepática pode reduzir a eliminação, com importância clínica limitada.",
+            conservacao: "Temperatura ambiente (15 a 30 °C), protegido da luz. Recolocar a tampa após o uso.",
+            fonteRevisao: "Bula Noex® (budesonida spray nasal), Eurofarma, bula para paciente aprovada pela Anvisa em 31/08/2016, enviada pelo Dr. Jonas em 12/2026."
         }
     },
     "bud_nasal_64": {
@@ -255,6 +285,21 @@ registrarMedicamentos({
             indicacao: "Rinite alérgica (sazonal e perene) e não alérgica; tratamento e prevenção de pólipo nasal após polipectomia.",
             dose: "≥ 6 anos: 256 mcg/dia = 2 jatos em cada narina 1x/dia pela manhã, ou 1 jato em cada narina de 12/12h. Após controle (1 a 2 semanas), reduzir para a menor dose eficaz.",
             atencao: "A partir de 6 anos (idade em branco: o card pede a idade). Efeito em 1 a 2 semanas; depois, reduzir para a menor dose que controle os sintomas. Criança aplica com supervisão de um adulto. Uso prolongado: acompanhar o crescimento."
+        },
+        ficha: {
+            apresentacoes: "Suspensão spray nasal 64 mcg/dose, frasco com 120 doses.",
+            indicacoes: "Rinite alérgica sazonal e perene e rinite não alérgica perene; tratamento de pólipo nasal e prevenção após polipectomia. A partir de 6 anos.",
+            dose: "A partir de 6 anos: iniciar com 256 mcg/dia = 2 jatos em cada narina 1x/dia pela manhã, ou 1 jato em cada narina pela manhã e à noite. Controlado, reduzir para a menor dose eficaz.",
+            doseMaxima: "256 mcg/dia.",
+            via: "Intranasal. Agitar antes de usar. Na primeira vez (ou após 24 h sem uso), carregar a válvula com 8 acionamentos. Não inclinar a cabeça para trás.",
+            intervalo: "1x/dia pela manhã ou dividida em 2 tomadas (manhã e noite).",
+            alertasPediatricos: "A partir de 6 anos, com supervisão de um adulto. Uso prolongado ou dose excessiva: risco de supressão do eixo hipotálamo-hipófise-adrenal e de redução do crescimento; acompanhar o crescimento.",
+            contraindicacoes: "Hipersensibilidade à budesonida ou a qualquer componente.",
+            efeitosAdversos: "Comuns: secreção nasal com sangue, epistaxe, irritação nasal. Incomuns: urticária, exantema, dermatite, angioedema, prurido. Muito raras: ulceração da mucosa, perfuração do septo, anafilaxia.",
+            interacoes: "Cetoconazol (e outros antifúngicos azólicos) aumenta o nível da budesonida. Cimetidina: efeito discreto, sem importância clínica.",
+            ajusteHepatico: "Doença hepática pode reduzir a eliminação, com importância clínica limitada.",
+            conservacao: "Temperatura ambiente (15 a 30 °C), protegido da luz. Recolocar a tampa após o uso.",
+            fonteRevisao: "Bula Noex® (budesonida spray nasal), Eurofarma, bula para paciente aprovada pela Anvisa em 31/08/2016, enviada pelo Dr. Jonas em 12/2026."
         }
     },
     "bud_nasal_100": {
@@ -271,6 +316,21 @@ registrarMedicamentos({
             indicacao: "Rinite alérgica (sazonal e perene) e não alérgica; tratamento e prevenção de pólipo nasal após polipectomia.",
             dose: "≥ 6 anos: 400 mcg/dia = 1 jato em cada narina de 12/12h, ou 2 jatos em cada narina 1x/dia pela manhã. Após controle, reduzir para a menor dose eficaz.",
             atencao: "A partir de 6 anos (idade em branco: o card pede a idade). Efeito em 1 a 2 semanas; depois, reduzir para a menor dose que controle os sintomas. Criança aplica com supervisão de um adulto. Uso prolongado: acompanhar o crescimento."
+        },
+        ficha: {
+            apresentacoes: "Suspensão spray nasal 100 mcg/dose, frasco com 100 doses (Noex).",
+            indicacoes: "Rinite alérgica sazonal e perene e rinite não alérgica perene; tratamento de pólipo nasal e prevenção após polipectomia. A partir de 6 anos.",
+            dose: "A partir de 6 anos: 400 mcg/dia = 1 jato em cada narina 2x/dia, ou 2 jatos em cada narina 1x/dia. Controlado, reduzir para a menor dose eficaz.",
+            doseMaxima: "400 mcg/dia.",
+            via: "Intranasal. Agitar antes de usar. Na primeira vez (ou após 24 h sem uso), carregar a válvula com 8 acionamentos. Não inclinar a cabeça para trás.",
+            intervalo: "1x/dia pela manhã ou dividida em 2 tomadas (manhã e noite).",
+            alertasPediatricos: "A partir de 6 anos, com supervisão de um adulto. Uso prolongado ou dose excessiva: risco de supressão do eixo hipotálamo-hipófise-adrenal e de redução do crescimento; acompanhar o crescimento.",
+            contraindicacoes: "Hipersensibilidade à budesonida ou a qualquer componente.",
+            efeitosAdversos: "Comuns: secreção nasal com sangue, epistaxe, irritação nasal. Incomuns: urticária, exantema, dermatite, angioedema, prurido. Muito raras: ulceração da mucosa, perfuração do septo, anafilaxia.",
+            interacoes: "Cetoconazol (e outros antifúngicos azólicos) aumenta o nível da budesonida. Cimetidina: efeito discreto, sem importância clínica.",
+            ajusteHepatico: "Doença hepática pode reduzir a eliminação, com importância clínica limitada.",
+            conservacao: "Temperatura ambiente (15 a 30 °C), protegido da luz. Recolocar a tampa após o uso.",
+            fonteRevisao: "Bula Noex® (budesonida spray nasal), Eurofarma, bula para paciente aprovada pela Anvisa em 31/08/2016, enviada pelo Dr. Jonas em 12/2026."
         }
     },
     "mometasona_nasal": {
@@ -288,6 +348,20 @@ registrarMedicamentos({
             indicacao: "Rinite alérgica sazonal e perene (a partir de 2 anos). Rinossinusite aguda e complemento ao antibiótico na rinossinusite: só a partir de 12 anos.",
             dose: "2 a 11 anos: 1 jato (50 mcg) em cada narina 1x/dia (100 mcg/dia). ≥ 12 anos: 2 jatos em cada narina 1x/dia (200 mcg/dia); máximo 4 jatos em cada narina (400 mcg/dia); controlado, reduzir para 1 jato em cada narina.",
             atencao: "Contraindicada abaixo de 2 anos (idade em branco: o card pede a idade). Início de ação em 7 a 12 h; efeito máximo em 1 a 2 semanas. Não aumentar a dose nem usar mais de 1 vez ao dia para tentar acelerar o efeito. Criança aplica com ajuda de um adulto."
+        },
+        ficha: {
+            apresentacoes: "Suspensão spray nasal 50 mcg/acionamento: frasco com 60 acionamentos (9 mL) ou 120 acionamentos (17,5 mL).",
+            indicacoes: "Rinite alérgica sazonal e perene (a partir de 2 anos); profilaxia da rinite sazonal (a partir de 12 anos, iniciar 2 a 4 semanas antes da estação). Rinossinusite aguda e complemento ao antibiótico na rinossinusite: a partir de 12 anos. Pólipos nasais: a partir de 18 anos.",
+            dose: "Rinite, 2 a 11 anos: 1 jato em cada narina 1x/dia (100 mcg/dia). A partir de 12 anos: 2 jatos em cada narina 1x/dia (200 mcg/dia); controlado, 1 jato em cada narina (100 mcg). Rinossinusite (≥ 12 anos): 2 jatos em cada narina 2x/dia (400 mcg/dia).",
+            doseMaxima: "Rinite a partir de 12 anos: 4 jatos em cada narina 1x/dia (400 mcg/dia). Na rinossinusite, até 800 mcg/dia (4 jatos em cada narina 2x/dia).",
+            via: "Intranasal. Agitar bem por pelo menos 10 segundos antes de cada aplicação. Na primeira vez, carregar a válvula com 10 acionamentos; após 14 dias sem uso, 2 acionamentos.",
+            intervalo: "24/24 horas na rinite.",
+            alertasPediatricos: "Contraindicado abaixo de 2 anos. A aplicação em crianças deve ser auxiliada por um adulto. Não aumentar a dose nem usar mais de 1x/dia para acelerar o efeito (início em 7 a 12 h; efeito máximo em 1 a 2 semanas).",
+            contraindicacoes: "Hipersensibilidade ao furoato de mometasona ou a qualquer componente. Menores de 2 anos.",
+            efeitosAdversos: "Cefaleia, epistaxe, ardor ou irritação nasal, dor de garganta, visão turva. Raramente, reações alérgicas.",
+            interacoes: "Bem tolerado junto com loratadina. Cuidado ao trocar corticoide sistêmico de uso prolongado por mometasona nasal (risco de insuficiência adrenal).",
+            conservacao: "Temperatura ambiente (15 a 30 °C). Não congelar. Depois de aberto, validade de 3 meses.",
+            fonteRevisao: "Bula do furoato de mometasona spray nasal 50 mcg, Eurofarma (genérico), bula para paciente do bulário da Anvisa, lida em 12/2026."
         }
     },
     "flutic_furoato": {
@@ -305,6 +379,22 @@ registrarMedicamentos({
             indicacao: "Rinite alérgica sazonal e perene.",
             dose: "2 a 11 anos: 1 jato (27,5 mcg) em cada narina 1x/dia (55 mcg/dia); se resposta insuficiente, 2 jatos em cada narina (110 mcg/dia) e, controlado, voltar a 1 jato. ≥ 12 anos: 2 jatos em cada narina 1x/dia (110 mcg/dia); controlado, 1 jato em cada narina.",
             atencao: "Contraindicado abaixo de 2 anos (idade em branco: o card pede a idade). Usar a menor dose que controle os sintomas, pelo menor tempo possível; uso prolongado: acompanhar o crescimento."
+        },
+        ficha: {
+            apresentacoes: "Suspensão spray nasal 27,5 mcg/jato, frasco de vidro âmbar em dispositivo plástico com 120 doses.",
+            indicacoes: "2 a 11 anos: sintomas nasais da rinite alérgica sazonal e perene. A partir de 12 anos: sintomas nasais e oculares da rinite alérgica sazonal e sintomas nasais da rinite alérgica perene.",
+            dose: "2 a 11 anos: 1 jato em cada narina 1x/dia (55 mcg/dia); sem resposta, 2 jatos em cada narina 1x/dia (110 mcg/dia) e, controlado, voltar a 1 jato. A partir de 12 anos: 2 jatos em cada narina 1x/dia (110 mcg/dia); controlado, 1 jato em cada narina (55 mcg/dia).",
+            doseMaxima: "110 mcg/dia (2 jatos em cada narina 1x/dia).",
+            via: "Intranasal. Agitar vigorosamente antes de cada aplicação. Na primeira vez (ou se parecer não funcionar), preparar o dispositivo antes.",
+            intervalo: "24/24 horas.",
+            alertasPediatricos: "Contraindicado abaixo de 2 anos. Redução da velocidade de crescimento com 110 mcg/dia por 1 ano (−0,27 cm/ano): usar a menor dose que controle os sintomas e acompanhar o crescimento. Atenção a efeitos sistêmicos (incluindo alterações oculares, como coriorretinopatia serosa central).",
+            contraindicacoes: "Hipersensibilidade a qualquer componente. Menores de 2 anos.",
+            efeitosAdversos: "Muito comum: epistaxe (mais no uso por mais de 6 semanas). Comum: ulceração nasal, cefaleia. Incomuns: dor, queimação, irritação e ressecamento nasal. Raras: anafilaxia, angioedema, urticária. Muito rara: perfuração do septo nasal. Crianças: retardo do crescimento.",
+            interacoes: "Metabolizado pela CYP3A4: não associar com ritonavir (aumenta a exposição sistêmica). Cetoconazol aumentou pouco o nível, sem alterar o cortisol.",
+            ajusteRenal: "Não é necessário.",
+            ajusteHepatico: "Não é necessário.",
+            conservacao: "Temperatura ambiente (15 a 30 °C). Não refrigerar nem congelar. Validade de 36 meses.",
+            fonteRevisao: "Bula Avamys® (furoato de fluticasona), GSK, bula do profissional de saúde aprovada pela Anvisa em 06/05/2025 (registro 1.0107.0271), enviada pelo Dr. Jonas em 12/2026."
         }
     },
     "flutic_propionato": {

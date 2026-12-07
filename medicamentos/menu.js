@@ -57,7 +57,7 @@ const categorias = [
                     // Ordem pedida pelo Dr. Jonas (12/2026): emergência primeiro, na sequência do atendimento
                     "salb_crise", "pred_sol", "ipra", "metil", "magnesio_ev",
                     // Depois, na ordem de antes: ambulatorial e manual HIAS
-                    "clenil_hfa", "bud_formoterol", "predsin_cp", "salb_spray",
+                    "clenil_hfa", "flixotide", "bud_formoterol", "predsin_cp", "salb_spray",
                     "fenoterol_spray", "fenoterol_gts"
                 ] 
             },

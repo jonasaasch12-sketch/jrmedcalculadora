@@ -45,9 +45,27 @@ function textoDaCaixa(el) {
     return Array.from(el.childNodes).map(n => n.nodeName === 'BR' ? '\n' : n.textContent).join('');
 }
 
+// Card que NÃO prescreve (idade ou peso fora da indicação, ou falta dado): o texto começa com "ATENÇÃO:", "Insira", "Digite",
+// "Escolha" ou "Erro" e não traz a linha da via (USO/VIA/NEBULIZAÇÃO). Esse texto nunca é copiado nem vai para a receita,
+// nem pelos atalhos e prescrições prontas (pedido do Dr. Jonas, 12/2026: um aviso não pode entrar na receita sem querer).
+function textoNaoPrescreve(texto) {
+    let linhas = String(texto || "").split("\n").map(l => l.trim()).filter(Boolean);
+    if (!linhas.length) return true;
+    return /^(ATENÇÃO|Insira|Digite|Escolha|Erro)/i.test(linhas[0]) && !linhas.some(l => /^(USO |VIA |NEBULIZA)/i.test(l));
+}
+const AVISO_NAO_PRESCREVE = "Este remédio não está indicado para a idade ou o peso informados (ou falta um dado). Nada foi copiado.";
+// Liga ou desliga os botões Copiar e + Receita de um card conforme o texto da receita.
+function travarBotoesCard(card, texto) {
+    if (!card) return;
+    let trava = textoNaoPrescreve(texto);
+    card.classList.toggle('nao-prescreve', trava);
+    card.querySelectorAll('.btn-copiar, .btn-add-carrinho, .cond-btn-receita, .cond-btn-copiar').forEach(b => { b.disabled = trava; b.title = trava ? "Não indicado para esta idade ou peso: não copia" : ""; });
+}
+
 function copiarTexto(idBtn, idBox) {
     const caixaTexto = document.getElementById('rec-' + idBox);
     const textoParaCopiar = textoDaCaixa(caixaTexto);
+    if (textoNaoPrescreve(textoParaCopiar)) { alert(AVISO_NAO_PRESCREVE); return; }
     const botao = document.getElementById(idBtn);
 
     navigator.clipboard.writeText(textoParaCopiar).then(() => {

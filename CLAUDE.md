@@ -249,11 +249,16 @@ funcionar na raiz e em `/teste/`. `js/modo-teste.js` detecta `/teste/` (constant
   é por ela que a receita copiada agrupa os itens. **Nada antes da via** (nem emoji, nem título): sem ela, a receita
   completa põe o item em "USO ORAL". Receita de casa: em MAIÚSCULAS, padrão `1) NOME CONC ---- QTD`.
   Prescrição hospitalar: a via na 1ª linha e o preparo em frases.
+- **Card que não prescreve** (idade/peso fora da indicação): `r` começa com `ATENÇÃO:` (falta dado: `Insira`/`Digite`) e sem linha de via.
+  O app então desliga Copiar e + Receita e o texto fica fora das prescrições prontas e da receita (`textoNaoPrescreve`/`travarBotoesCard` em js/base.js;
+  pedido do Dr. Jonas, 12/2026). Nunca aviso de contraindicação + receita no mesmo texto.
 - `badgeSt` (selo fixo): **só em card de dose fixa**. Com ele o quadro azul não é recalculado.
 - `campoExtra: { rotulo, unidade, placeholder, exemplo }`: caixinha própria no card, **no cabeçalho, ao lado do nome** (no lugar do quadro azul),
   ex.: HCO₃ da gasometria no `cad_bicarbonato`. O valor chega como 3º argumento do `calc(p, i, extra)` (texto; vazio = o card só pede o valor).
   Vale também no card dentro das condutas (htmlMedConduta). Os testes (verificar.js e conferir-padroes.js) usam o `exemplo` (padrão "4"). Pedido do Dr. Jonas, 11/2026.
 - Comentários dentro de `calc` de uma linha: usar `/* */`, nunca `//`.
+- **Card novo SEMPRE com ficha completa** (`ficha`; pedido do Dr. Jonas, 12/2026): preencher pela bula ou fonte lida, só com os campos que ela traz
+  (nada inventado), e `fonteRevisao` com o nome da bula/diretriz e a data. Sem a bula completa, avisar o Dr. Jonas e pedir o PDF.
 - Ficha completa: ordem de exibição fixa (em `renderizarBlocoFicha`), **fonte sempre por último**.
   Se o card tem ficha com dose, o texto abaixo do nome mostra "Ver 📋 Ficha completa".
   Fichas da equipe (Firestore `fichas_medicamentos`) têm prioridade sobre `ficha`.

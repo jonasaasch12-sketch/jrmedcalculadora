@@ -48,7 +48,7 @@ mais importante vem antes do código.
 }
 ```
 
-O campo `ficha` (ficha completa) é opcional: `apresentacoes, indicacoes, dose, doseMaxima, via, intervalo,
+**Todo card novo leva o campo `ficha` (ficha completa)** (pedido do Dr. Jonas, 12/2026), preenchido pela bula ou fonte lida, só com o que ela traz (campo sem informação fica fora; nada inventado). Sem a bula completa: fazer o card, avisar e pedir o PDF. Campos: `apresentacoes, indicacoes, dose, doseMaxima, via, intervalo,
 reconstituicao, diluicao, infusao, alertasPediatricos, contraindicacoes, efeitosAdversos, interacoes,
 ajusteRenal, ajusteHepatico, conservacao, fonteRevisao`. A ordem de exibição é fixa e a fonte vem por último.
 
@@ -67,6 +67,9 @@ ajusteRenal, ajusteHepatico, conservacao, fonteRevisao`. A ordem de exibição �
   comportamento com a idade em branco. Hoje vários cards antigos prescrevem normalmente nesse caso.
 - **Recusa.** Quando o card não deve prescrever (idade ou peso fora da faixa):
   `return { v: "Contraind.", r: "ATENÇÃO: ... (motivo e o que usar no lugar)." }`.
+  **O texto começa com `ATENÇÃO:`** (ou `Insira`/`Digite` quando falta dado) **e não leva a linha da via**: assim o app trava o
+  Copiar e o + Receita, e o texto não entra nas prescrições prontas dos atalhos (`textoNaoPrescreve`, js/base.js; pedido do Dr. Jonas, 12/2026).
+  Nunca juntar aviso de contraindicação + receita no mesmo texto: o aviso iria para a receita.
 - **Sem peso.** O app só chama o `calc` sem peso se o card tiver `ignoraPeso: true`. Nesse caso o
   peso chega como `NaN`, e o cálculo tem de tratar isso. Usar só em card de dose fixa.
 - `badgeSt` (selo fixo no lugar do quadro azul): só em card de dose fixa. Com ele o quadro azul não é recalculado.
@@ -118,7 +121,8 @@ com `<em>App: dose média de 18,75 mg/kg/dose.</em>`: o card mostra "O app usa a
    comentário da conta (`amox_oma: 25, // mL de 400 mg/5 mL = 2 g/dose (AAP)`).
 4. **Card agrupado:** o mesmo remédio em várias doenças vira um card só em `medicamentos/grupos.js`
    (`GRUPOS_CARDS`). Injetável leva a linha `DOSE:`; via oral não leva.
-5. **Categoria nova (arquivo novo):** `index.html`, `ARQUIVOS_ESSENCIAIS` do `sw.js` e subir `CACHE_NOME`.
+5. **Ficha completa:** conferir que o card novo tem `ficha` com `fonteRevisao` (bula e data).
+6. **Categoria nova (arquivo novo):** `index.html`, `ARQUIVOS_ESSENCIAIS` do `sw.js` e subir `CACHE_NOME`.
 
 ## 7. Conferir
 
