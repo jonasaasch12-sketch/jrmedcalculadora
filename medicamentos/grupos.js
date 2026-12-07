@@ -114,6 +114,29 @@ GRUPOS_CARDS.budesonida_nasal = {
     ]
 };
 
+// Fluticasona spray nasal: dois sais com doses diferentes; o botão escolhe o frasco (pedido do Dr. Jonas, 12/2026).
+GRUPOS_CARDS.fluticasona_nasal = {
+    nome: "Fluticasona Spray Nasal",
+    apres: "Furoato 27,5 mcg · Propionato 50 mcg / jato",
+    vias: [{ via: "FUR", rotulo: "Furoato 27,5 mcg" }, { via: "PRO", rotulo: "Propionato 50 mcg" }],
+    opcoes: [
+        { via: "FUR", rotulo: "Rinite", id: "flutic_furoato" },
+        { via: "PRO", rotulo: "Rinite", id: "flutic_propionato" }
+    ]
+};
+
+// Sucralfato (Sucrafilm): o botão escolhe a apresentação; a dose é a da SBP por idade (pedido do Dr. Jonas, 12/2026).
+GRUPOS_CARDS.sucralfato = {
+    nome: "Sucralfato (Sucrafilm)",
+    apres: "Suspensão 200 mg/mL · Flaconete 2 g · Comprimido 1 g",
+    vias: [{ via: "SUSP", rotulo: "Suspensão 200 mg/mL" }, { via: "FLAC", rotulo: "Flaconete 2 g/10 mL" }, { via: "CP", rotulo: "Comprimido 1 g" }],
+    opcoes: [
+        { via: "SUSP", rotulo: "Refluxo / mucosa", id: "sucra_susp" },
+        { via: "FLAC", rotulo: "Refluxo / mucosa", id: "sucra_flaconete" },
+        { via: "CP", rotulo: "Refluxo / mucosa", id: "sucra_cp" }
+    ]
+};
+
 // Cada doença ganha uma chave (o id do card, ou "v<n>" quando tem variantes).
 Object.keys(GRUPOS_CARDS).forEach(g => GRUPOS_CARDS[g].opcoes.forEach((o, n) => { o.chave = o.id || ('v' + n); }));
 

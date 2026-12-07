@@ -272,5 +272,56 @@ registrarMedicamentos({
             dose: "≥ 6 anos: 400 mcg/dia = 1 jato em cada narina de 12/12h, ou 2 jatos em cada narina 1x/dia pela manhã. Após controle, reduzir para a menor dose eficaz.",
             atencao: "A partir de 6 anos (idade em branco: o card pede a idade). Efeito em 1 a 2 semanas; depois, reduzir para a menor dose que controle os sintomas. Criança aplica com supervisão de um adulto. Uso prolongado: acompanhar o crescimento."
         }
+    },
+    "mometasona_nasal": {
+        cat: "cat-antialergicos", sub: "🏠 Uso Ambulatorial (Spray Nasal)", 
+        kw: "mometasona furoato spray nasal rinite alergica corticoide nasal nasonex monax nasomet", nome: "Mometasona Spray Nasal", apres: "50 mcg / jato",
+        info: "<strong>Posologia (bula):</strong> 2 a 11 anos: 1 jato em cada narina 1x/dia (100 mcg/dia). ≥ 12 anos: 2 jatos em cada narina 1x/dia (200 mcg/dia); controlado, 1 jato em cada narina.", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: mometasona spray nasal é a partir de 2 anos." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            if (id < 2) return { v: "< 2 anos", r: "ATENÇÃO: mometasona nasal é contraindicada em menores de 2 anos (bula)." };
+            if (id < 12) return { v: "1 jato", r: `USO NASAL\n\n1) FUROATO DE MOMETASONA SPRAY NASAL 50 MCG/JATO ---------- 1 FR\nAPLICAR 1 JATO EM CADA NARINA, 1 VEZ AO DIA. AGITAR BEM ANTES DE USAR.` };
+            return { v: "2 jatos", r: `USO NASAL\n\n1) FUROATO DE MOMETASONA SPRAY NASAL 50 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, 1 VEZ AO DIA. AGITAR BEM ANTES DE USAR. APÓS O CONTROLE DOS SINTOMAS, REDUZIR PARA 1 JATO EM CADA NARINA, 1 VEZ AO DIA.` };
+        },
+        detalhes: {
+            indicacao: "Rinite alérgica sazonal e perene (a partir de 2 anos). Rinossinusite aguda e complemento ao antibiótico na rinossinusite: só a partir de 12 anos.",
+            dose: "2 a 11 anos: 1 jato (50 mcg) em cada narina 1x/dia (100 mcg/dia). ≥ 12 anos: 2 jatos em cada narina 1x/dia (200 mcg/dia); máximo 4 jatos em cada narina (400 mcg/dia); controlado, reduzir para 1 jato em cada narina.",
+            atencao: "Contraindicada abaixo de 2 anos (idade em branco: o card pede a idade). Início de ação em 7 a 12 h; efeito máximo em 1 a 2 semanas. Não aumentar a dose nem usar mais de 1 vez ao dia para tentar acelerar o efeito. Criança aplica com ajuda de um adulto."
+        }
+    },
+    "flutic_furoato": {
+        cat: "cat-antialergicos", sub: "🏠 Uso Ambulatorial (Spray Nasal)", 
+        kw: "fluticasona furoato avamys spray nasal rinite alergica corticoide nasal 27,5", nome: "Fluticasona Spray Nasal: Furoato (Avamys)", apres: "27,5 mcg / jato",
+        info: "<strong>Posologia (bula):</strong> 2 a 11 anos: 1 jato em cada narina 1x/dia (55 mcg/dia); sem resposta, 2 jatos. ≥ 12 anos: 2 jatos em cada narina 1x/dia (110 mcg/dia); controlado, 1 jato.", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: fluticasona spray nasal é a partir de 2 anos." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            if (id < 2) return { v: "< 2 anos", r: "ATENÇÃO: furoato de fluticasona nasal é contraindicado em menores de 2 anos (bula)." };
+            if (id < 12) return { v: "1 jato", r: `USO NASAL\n\n1) FUROATO DE FLUTICASONA SPRAY NASAL 27,5 MCG/JATO (AVAMYS) ---------- 1 FR\nAPLICAR 1 JATO EM CADA NARINA, 1 VEZ AO DIA. AGITAR BEM ANTES DE USAR.` };
+            return { v: "2 jatos", r: `USO NASAL\n\n1) FUROATO DE FLUTICASONA SPRAY NASAL 27,5 MCG/JATO (AVAMYS) ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, 1 VEZ AO DIA. AGITAR BEM ANTES DE USAR. APÓS O CONTROLE DOS SINTOMAS, REDUZIR PARA 1 JATO EM CADA NARINA, 1 VEZ AO DIA.` };
+        },
+        detalhes: {
+            indicacao: "Rinite alérgica sazonal e perene.",
+            dose: "2 a 11 anos: 1 jato (27,5 mcg) em cada narina 1x/dia (55 mcg/dia); se resposta insuficiente, 2 jatos em cada narina (110 mcg/dia) e, controlado, voltar a 1 jato. ≥ 12 anos: 2 jatos em cada narina 1x/dia (110 mcg/dia); controlado, 1 jato em cada narina.",
+            atencao: "Contraindicado abaixo de 2 anos (idade em branco: o card pede a idade). Usar a menor dose que controle os sintomas, pelo menor tempo possível; uso prolongado: acompanhar o crescimento."
+        }
+    },
+    "flutic_propionato": {
+        cat: "cat-antialergicos", sub: "🏠 Uso Ambulatorial (Spray Nasal)", 
+        kw: "fluticasona propionato flixonase plurair spray nasal rinite alergica corticoide nasal 50", nome: "Fluticasona Spray Nasal: Propionato (Flixonase)", apres: "50 mcg / jato",
+        info: "<strong>Posologia (bula):</strong> 4 a 11 anos: 1 jato em cada narina 1x/dia (100 mcg/dia). ≥ 12 anos: 2 jatos em cada narina 1x/dia (200 mcg/dia); controlado, 1 jato.", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: fluticasona spray nasal é a partir de 4 anos." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            if (id < 4) return { v: "< 4 anos", r: "ATENÇÃO: propionato de fluticasona nasal é a partir de 4 anos. Entre 2 e 3 anos, usar o furoato de fluticasona (Avamys) ou a mometasona." };
+            if (id < 12) return { v: "1 jato", r: `USO NASAL\n\n1) PROPIONATO DE FLUTICASONA SPRAY NASAL 50 MCG/JATO (FLIXONASE) ---------- 1 FR\nAPLICAR 1 JATO EM CADA NARINA, 1 VEZ AO DIA. AGITAR BEM ANTES DE USAR.` };
+            return { v: "2 jatos", r: `USO NASAL\n\n1) PROPIONATO DE FLUTICASONA SPRAY NASAL 50 MCG/JATO (FLIXONASE) ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, 1 VEZ AO DIA. AGITAR BEM ANTES DE USAR. APÓS O CONTROLE DOS SINTOMAS, REDUZIR PARA 1 JATO EM CADA NARINA, 1 VEZ AO DIA.` };
+        },
+        detalhes: {
+            indicacao: "Rinite alérgica sazonal e perene.",
+            dose: "4 a 11 anos: 1 jato (50 mcg) em cada narina 1x/dia (100 mcg/dia). ≥ 12 anos: 2 jatos em cada narina 1x/dia (200 mcg/dia); controlado, 1 jato em cada narina.",
+            atencao: "A partir de 4 anos (idade em branco: o card pede a idade). Usar a menor dose que controle os sintomas; uso prolongado: acompanhar o crescimento."
+        }
     }
 });

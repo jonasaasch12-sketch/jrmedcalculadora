@@ -41,7 +41,7 @@ const categorias = [
         id: "cat-antialergicos", titulo: "Antialérgicos", dotClass: "dot-alergias", cor: "tarja-alergias", nome: "Antialérgicos", icone: "🤧 Alerg.",
         patologias: [
             { nome: "Prurido e Rinite (Vias Orais)", remedios: ["hixizine", "dexclor", "deslo", "fexofenadina", "loratadina", "bilastina", "dexa_elixir"] },
-            { nome: "Rinite: Corticoide Nasal (Spray)", remedios: ["bud_nasal_32", "bud_nasal_50", "bud_nasal_64", "bud_nasal_100"] },
+            { nome: "Rinite: Corticoide Nasal (Spray)", remedios: ["bud_nasal_32", "bud_nasal_50", "bud_nasal_64", "bud_nasal_100", "mometasona_nasal", "flutic_furoato", "flutic_propionato"] },
             { nome: "Anafilaxia (Emergência)", conduta: "anafilaxia", condutaNome: "Anafilaxia", remedios: ["adrenalina_im", "anaf_expansao"] },
             { nome: "Urticária / Reação Alérgica (Hospitalar)", remedios: ["prometa"] }
         ]
@@ -130,7 +130,7 @@ const categorias = [
             { nome: "Disenteria: Antibiótico Hospitalar", remedios: ["cef_disenteria", "cefotax_pac"] },
             { nome: "Correção de Potássio e Sódio", remedios: ["kcl_ev", "kcl_xarope", "nacl3_hiponatremia"] },
             { nome: "Parasitoses Intestinais (Verminoses)", conduta: "parasitoses", condutaNome: "Parasitoses intestinais", remedios: ["tgi_alben", "tgi_meben", "pyverm", "nitazoxanida", "metro_parasitas", "pele_iver", "smx_tmp"] },
-            { nome: "Constipação, Refluxo e Mucosite", remedios: ["lactulose", "oleo_mineral", "domperidona", "omeprazol", "pantoprazol", "solucao_mucosite", "omeprazol_ev", "leite_magnesia", "muvinlax", "fleet"] }
+            { nome: "Constipação, Refluxo e Mucosite", remedios: ["lactulose", "oleo_mineral", "domperidona", "omeprazol", "sucra_susp", "sucra_flaconete", "sucra_cp", "pantoprazol", "solucao_mucosite", "omeprazol_ev", "leite_magnesia", "muvinlax", "fleet"] }
         ]
     },
     { 

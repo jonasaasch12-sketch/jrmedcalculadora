@@ -165,11 +165,11 @@ registrarMedicamentos({
     "pyverm": {
         cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "pyverm pyr-pam pirvinio pamoato embonato oxiuro oxiuriase enterobius enterobiase verme vermifugo parasitose oral ambulatorial", nome: "Pamoato de Pirvínio Suspensão (Pyverm)", apres: "10 mg / mL",
-        info: "<strong>Conduta:</strong> 1 mL por kg (10 mg/kg), dose única. Máximo 60 mL (600 mg).", badge: "Teto Máx: 60 mL (600 mg)", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => { let v = Math.min(Math.round(p), 60); /* 10 mg/kg = 1 mL/kg, dose única, teto 600 mg (bula) */ return { v: v + " mL", r: `${recHead}1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ 1 FR\nDAR ${v} ML VIA ORAL, EM DOSE ÚNICA.` }; },
+        info: "<strong>Conduta:</strong> 1 mL por kg (10 mg/kg), dose única. Máximo 60 mL (600 mg). Repetir em 2 semanas.", badge: "Teto Máx: 60 mL (600 mg)", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => { let v = Math.min(Math.round(p), 60), fr = Math.ceil(v * 2 / 40); /* 10 mg/kg = 1 mL/kg, dose única, teto 600 mg (bula); repetir em 2 semanas (pedido do Dr. Jonas, 12/2026); frasco de 40 mL */ return { v: v + " mL", r: `${recHead}1) PAMOATO DE PIRVÍNIO 10 MG/ML (PYVERM) ------ ${fr} FR\nDAR ${v} ML VIA ORAL, EM DOSE ÚNICA. REPETIR A MESMA DOSE APÓS 2 SEMANAS.` }; },
         detalhes: {
             indicacao: "Enterobíase (oxiúro).",
-            dose: "10 mg/kg (1 mL/kg) VO em dose única.",
+            dose: "10 mg/kg (1 mL/kg) VO em dose única. Repetir a mesma dose após 2 semanas.",
             atencao: "Máximo 600 mg (60 mL). Não recomendado abaixo de 10 kg. Deixa as fezes vermelhas (avisar a família)."
         }
     },
@@ -374,6 +374,57 @@ registrarMedicamentos({
             indicacao: "Constipação intestinal.",
             dose: "1-3 mL/kg/dia VO em 1 ou 2 doses (app calcula 1 mL/kg).",
             atencao: "Não usar em menores de 4 anos nem com risco de aspiração. Máximo 50 mL por dose."
+        }
+    },
+    "sucra_susp": {
+        cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "sucralfato sucrafilm refluxo drge esofagite gastrite ulcera protetor de mucosa citoprotetor", nome: "Sucralfato Suspensão (Sucrafilm)", apres: "200 mg / mL (frasco)",
+        info: "<strong>Posologia (SBP 2022-2024, DRGE):</strong> lactentes e menores de 6 anos: 2,5 mL (500 mg) 4x ao dia; maiores de 6 anos: 5 mL (1 g) 4x ao dia.", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a dose do sucralfato (SBP) é por idade (menor ou maior de 6 anos)." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            /* SBP: menores de 6 anos x maiores de 6 anos; 6 anos completos = dose de maior de 6 */
+            if (id < 6) return { v: "2,5 mL", r: `USO ORAL\n\n1) SUCRALFATO SUSPENSÃO 200 MG/ML (SUCRAFILM) ---------- 1 FR\nDAR 2,5 ML VIA ORAL, 4 VEZES AO DIA, 1 HORA ANTES DAS REFEIÇÕES E AO DEITAR (ESTÔMAGO VAZIO). AGITAR ANTES DE USAR.` };
+            return { v: "5 mL", r: `USO ORAL\n\n1) SUCRALFATO SUSPENSÃO 200 MG/ML (SUCRAFILM) ---------- 1 FR\nDAR 5 ML VIA ORAL, 4 VEZES AO DIA, 1 HORA ANTES DAS REFEIÇÕES E AO DEITAR (ESTÔMAGO VAZIO). AGITAR ANTES DE USAR.` };
+        },
+        detalhes: {
+            indicacao: "Protetor de mucosa (citoprotetor): DRGE (refluxos ácidos e não ácidos), esofagite, gastrite e úlcera.",
+            dose: "lactentes e menores de 6 anos: 2,5 mL (500 mg) 4x ao dia; maiores de 6 anos: 5 mL (1 g) 4x ao dia.",
+            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: definir na receita (a SBP não fixa)."
+        }
+    },
+    "sucra_flaconete": {
+        cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "sucralfato sucrafilm refluxo drge esofagite gastrite ulcera protetor de mucosa citoprotetor", nome: "Sucralfato Flaconete (Sucrafilm)", apres: "2 g / 10 mL (flaconete)",
+        info: "<strong>Posologia (SBP 2022-2024, DRGE):</strong> lactentes e menores de 6 anos: 2,5 mL (500 mg) 4x ao dia; maiores de 6 anos: 5 mL (1 g) 4x ao dia (flaconete de 2 g = 10 mL).", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a dose do sucralfato (SBP) é por idade (menor ou maior de 6 anos)." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            /* SBP: menores de 6 anos x maiores de 6 anos; 6 anos completos = dose de maior de 6 */
+            if (id < 6) return { v: "2,5 mL", r: `USO ORAL\n\n1) SUCRALFATO 2 G/10 ML FLACONETE (SUCRAFILM) ---------- 1 CX\nDAR 2,5 ML (1/4 DO FLACONETE) VIA ORAL, 4 VEZES AO DIA, 1 HORA ANTES DAS REFEIÇÕES E AO DEITAR (ESTÔMAGO VAZIO). AGITAR ANTES DE USAR.` };
+            return { v: "5 mL", r: `USO ORAL\n\n1) SUCRALFATO 2 G/10 ML FLACONETE (SUCRAFILM) ---------- 1 CX\nDAR 5 ML (MEIO FLACONETE) VIA ORAL, 4 VEZES AO DIA, 1 HORA ANTES DAS REFEIÇÕES E AO DEITAR (ESTÔMAGO VAZIO). AGITAR ANTES DE USAR.` };
+        },
+        detalhes: {
+            indicacao: "Protetor de mucosa (citoprotetor): DRGE (refluxos ácidos e não ácidos), esofagite, gastrite e úlcera.",
+            dose: "lactentes e menores de 6 anos: 2,5 mL (500 mg) 4x ao dia; maiores de 6 anos: 5 mL (1 g) 4x ao dia (flaconete de 2 g = 10 mL).",
+            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: definir na receita (a SBP não fixa). Com o flaconete sobra parte de cada um: para doses fracionadas, a suspensão em frasco é mais prática."
+        }
+    },
+    "sucra_cp": {
+        cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "sucralfato sucrafilm refluxo drge esofagite gastrite ulcera protetor de mucosa citoprotetor", nome: "Sucralfato Comprimido (Sucrafilm)", apres: "1 g (mastigável)",
+        info: "<strong>Posologia (SBP 2022-2024, DRGE):</strong> maiores de 6 anos: 1 g (1 comprimido) 4x ao dia.", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a dose do sucralfato (SBP) é por idade (menor ou maior de 6 anos)." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            /* SBP: menores de 6 anos x maiores de 6 anos; 6 anos completos = dose de maior de 6 */
+            if (id < 6) return { v: "< 6 anos", r: "ATENÇÃO: o comprimido de 1 g é para maiores de 6 anos (SBP). Abaixo de 6 anos, usar a suspensão 200 mg/mL (2,5 mL 4x ao dia)." };
+            return { v: "1 cp", r: `USO ORAL\n\n1) SUCRALFATO 1 G COMPRIMIDO MASTIGÁVEL (SUCRAFILM) ---------- 1 CX\nMASTIGAR 1 COMPRIMIDO, 4 VEZES AO DIA, 1 HORA ANTES DAS REFEIÇÕES E AO DEITAR (ESTÔMAGO VAZIO).` };
+        },
+        detalhes: {
+            indicacao: "Protetor de mucosa (citoprotetor): DRGE (refluxos ácidos e não ácidos), esofagite, gastrite e úlcera.",
+            dose: "maiores de 6 anos: 1 g (1 comprimido) 4x ao dia.",
+            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: definir na receita (a SBP não fixa)."
         }
     },
     "solucao_mucosite": {
