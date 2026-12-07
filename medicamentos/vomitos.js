@@ -9,13 +9,14 @@ registrarMedicamentos({
     "ondif_cp": {
         cat: "cat-vomitos", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "ondif ondansetrona filme orodispersivel vomito nausea antiemetico oral ambulatorial", nome: "Ondif Filme (Ondansetrona 4mg)", apres: "4 mg",
-        info: "<strong>Posologia (SBP/MS):</strong> 6 meses a 2 anos: 2 mg (usar a solução oral) | > 2 a 10 anos (até 30 kg): 4 mg (1 filme) | > 10 anos ou > 30 kg: 8 mg (2 filmes).", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        info: "<strong>Posologia (SBP/MS):</strong> 6 meses a 1 ano e 11 meses: 2 mg (usar a solução oral) | 2 a 10 anos (até 30 kg): 4 mg (1 filme) | > 10 anos ou > 30 kg: 8 mg (2 filmes).", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
         calc: (p, i) => {
             /* SBP (Diarreia Aguda Infecciosa 2023, Quadro 5) / MS 2023: 6 m-2 anos 2 mg; > 2-10 anos (até 30 kg) 4 mg; > 10 anos (> 30 kg) 8 mg. */
             let id = i !== "" ? parseFloat(i) : null;
             if (id === null && !(p > 30)) return { v: "—", r: "Insira a idade acima para calcular a dose." };
             if (id !== null && id < 0.5) return { v: "Contraind.", r: "ATENÇÃO: Ondansetrona não recomendada em menores de 6 meses." };
-            if (id !== null && id <= 2) return { v: "2 mg", r: "ATENÇÃO: de 6 meses a 2 anos a dose é de 2 mg e o filme tem 4 mg. Usar a ondansetrona solução oral 4 mg/5 mL (2,5 mL)." };
+            /* trava só abaixo de 2 anos (até 1 ano e 11 meses); com 2 anos completos, 1 filme (pedido do Dr. Jonas, 12/2026) */
+            if (id !== null && id < 2) return { v: "2 mg", r: "ATENÇÃO: abaixo de 2 anos a dose é de 2 mg e o filme tem 4 mg. Usar a ondansetrona solução oral 4 mg/5 mL (2,5 mL)." };
             let oito = (id !== null && id > 10) || p > 30;
             return {
                 v: oito ? "8 mg" : "4 mg",
@@ -24,7 +25,7 @@ registrarMedicamentos({
         },
         detalhes: {
             indicacao: "Náuseas e vômitos (ex.: gastroenterite).",
-            dose: "6 meses a 2 anos: 2 mg (solução oral) | > 2 a 10 anos (até 30 kg): 4 mg (1 filme) | > 10 anos ou > 30 kg: 8 mg (2 filmes). De 8/8h, se náuseas ou vômitos (SBP/MS 2023).",
+            dose: "6 meses a 1 ano e 11 meses: 2 mg (solução oral) | 2 a 10 anos (até 30 kg): 4 mg (1 filme) | > 10 anos ou > 30 kg: 8 mg (2 filmes). De 8/8h, se náuseas ou vômitos (SBP/MS 2023).",
             atencao: "Não recomendada em menores de 6 meses. Cautela em QT longo."
         }
     },
