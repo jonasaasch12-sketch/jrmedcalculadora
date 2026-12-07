@@ -2357,6 +2357,24 @@
   "70 kg | idade 4": "[175 mL] VIA RETAL\n\n1) FLEET ENEMA: aplicar 175 mL (2,5 mL/kg) via retal.",
   "70 kg | idade 13": "[175 mL] VIA RETAL\n\n1) FLEET ENEMA: aplicar 175 mL (2,5 mL/kg) via retal."
  },
+ "flixotide": {
+  "3 kg | idade -": "[—] Insira a idade: a dose do Flixotide (bula) é por idade.",
+  "3 kg | idade 0.5": "[< 1 ano] ATENÇÃO: Flixotide Spray é a partir de 1 ano (bula).",
+  "3 kg | idade 4": "[2 jatos 12/12h] USO INALATÓRIO (MANUTENÇÃO)\n\n1) PROPIONATO DE FLUTICASONA 50 MCG/DOSE AEROSSOL (FLIXOTIDE SPRAY) ---------- 1 FRASCO\nAPLICAR 2 JATOS (100 MCG) COM ESPAÇADOR E MÁSCARA, DE 12/12 HORAS. AGITAR ANTES DE USAR. LAVAR A BOCA COM ÁGUA APÓS O USO.",
+  "3 kg | idade 13": "[1 a 2 jatos 12/12h] USO INALATÓRIO (MANUTENÇÃO)\n\n1) PROPIONATO DE FLUTICASONA 50 MCG/DOSE AEROSSOL (FLIXOTIDE SPRAY) ---------- 1 FRASCO\nAPLICAR 1 A 2 JATOS (50 A 100 MCG) COM ESPAÇADOR, DE 12/12 HORAS. AGITAR ANTES DE USAR. LAVAR A BOCA COM ÁGUA APÓS O USO.",
+  "10 kg | idade -": "[—] Insira a idade: a dose do Flixotide (bula) é por idade.",
+  "10 kg | idade 0.5": "[< 1 ano] ATENÇÃO: Flixotide Spray é a partir de 1 ano (bula).",
+  "10 kg | idade 4": "[2 jatos 12/12h] USO INALATÓRIO (MANUTENÇÃO)\n\n1) PROPIONATO DE FLUTICASONA 50 MCG/DOSE AEROSSOL (FLIXOTIDE SPRAY) ---------- 1 FRASCO\nAPLICAR 2 JATOS (100 MCG) COM ESPAÇADOR E MÁSCARA, DE 12/12 HORAS. AGITAR ANTES DE USAR. LAVAR A BOCA COM ÁGUA APÓS O USO.",
+  "10 kg | idade 13": "[1 a 2 jatos 12/12h] USO INALATÓRIO (MANUTENÇÃO)\n\n1) PROPIONATO DE FLUTICASONA 50 MCG/DOSE AEROSSOL (FLIXOTIDE SPRAY) ---------- 1 FRASCO\nAPLICAR 1 A 2 JATOS (50 A 100 MCG) COM ESPAÇADOR, DE 12/12 HORAS. AGITAR ANTES DE USAR. LAVAR A BOCA COM ÁGUA APÓS O USO.",
+  "25 kg | idade -": "[—] Insira a idade: a dose do Flixotide (bula) é por idade.",
+  "25 kg | idade 0.5": "[< 1 ano] ATENÇÃO: Flixotide Spray é a partir de 1 ano (bula).",
+  "25 kg | idade 4": "[2 jatos 12/12h] USO INALATÓRIO (MANUTENÇÃO)\n\n1) PROPIONATO DE FLUTICASONA 50 MCG/DOSE AEROSSOL (FLIXOTIDE SPRAY) ---------- 1 FRASCO\nAPLICAR 2 JATOS (100 MCG) COM ESPAÇADOR E MÁSCARA, DE 12/12 HORAS. AGITAR ANTES DE USAR. LAVAR A BOCA COM ÁGUA APÓS O USO.",
+  "25 kg | idade 13": "[1 a 2 jatos 12/12h] USO INALATÓRIO (MANUTENÇÃO)\n\n1) PROPIONATO DE FLUTICASONA 50 MCG/DOSE AEROSSOL (FLIXOTIDE SPRAY) ---------- 1 FRASCO\nAPLICAR 1 A 2 JATOS (50 A 100 MCG) COM ESPAÇADOR, DE 12/12 HORAS. AGITAR ANTES DE USAR. LAVAR A BOCA COM ÁGUA APÓS O USO.",
+  "70 kg | idade -": "[—] Insira a idade: a dose do Flixotide (bula) é por idade.",
+  "70 kg | idade 0.5": "[< 1 ano] ATENÇÃO: Flixotide Spray é a partir de 1 ano (bula).",
+  "70 kg | idade 4": "[2 jatos 12/12h] USO INALATÓRIO (MANUTENÇÃO)\n\n1) PROPIONATO DE FLUTICASONA 50 MCG/DOSE AEROSSOL (FLIXOTIDE SPRAY) ---------- 1 FRASCO\nAPLICAR 2 JATOS (100 MCG) COM ESPAÇADOR E MÁSCARA, DE 12/12 HORAS. AGITAR ANTES DE USAR. LAVAR A BOCA COM ÁGUA APÓS O USO.",
+  "70 kg | idade 13": "[1 a 2 jatos 12/12h] USO INALATÓRIO (MANUTENÇÃO)\n\n1) PROPIONATO DE FLUTICASONA 50 MCG/DOSE AEROSSOL (FLIXOTIDE SPRAY) ---------- 1 FRASCO\nAPLICAR 1 A 2 JATOS (50 A 100 MCG) COM ESPAÇADOR, DE 12/12 HORAS. AGITAR ANTES DE USAR. LAVAR A BOCA COM ÁGUA APÓS O USO."
+ },
  "flogo_rosa": {
   "3 kg | idade -": "[1 Sachê] USO TÓPICO\n\n1) FLOGO-ROSA ------------------------------- 10 SACHÊS\nDILUIR 01 SACHÊ EM 1 LITRO DE ÁGUA MORNA E FAZER BANHO DE ASSENTO 2 VEZES AO DIA POR 5 DIAS.",
   "3 kg | idade 0.5": "[1 Sachê] USO TÓPICO\n\n1) FLOGO-ROSA ------------------------------- 10 SACHÊS\nDILUIR 01 SACHÊ EM 1 LITRO DE ÁGUA MORNA E FAZER BANHO DE ASSENTO 2 VEZES AO DIA POR 5 DIAS.",
