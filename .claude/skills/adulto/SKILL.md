@@ -62,3 +62,6 @@ O Dr. Jonas não deve precisar ditar padrão de tela de novo.
 3. `node testes/conferir-padroes.js`: sem desvio novo.
 4. Fotos (skill `testar-tela`) do Início e da Prescrição da pediatria, para ver que nada mudou, e da tela do adulto.
 5. Publicar pela skill `publicar` (teste primeiro).
+
+- **Escolha de via no card (EV | IM):** `opcoes: [{ id, rotulo }]` no card → `calc(paciente, opcao)`. Os botões são os MESMOS da pediatria (card agrupado:
+  `.med-card-grupo .grupo-vias` / `.grupo-via`, dois botões largos logo abaixo do nome; pedido do Dr. Jonas, 12/2026).

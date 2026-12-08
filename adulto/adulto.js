@@ -249,18 +249,19 @@ function adultoHtmlCard(id) {
     let inj = /^VIA (ENDOVENOSA|INTRAMUSCULAR|SUBCUT)/i.test(o.r.trim()) && typeof ICONE_SERINGA !== "undefined" ? ICONE_SERINGA : "";
     let d = m.detalhes || {}, ficha = m.ficha || {};
     let escolhida = m.opcoes && m.opcoes.length ? (adultoEscolhas[id] || m.opcoes[0].id) : null;
-    let chips = escolhida ? `<div class="grupo-chips" role="group" aria-label="Via">${m.opcoes.map(op =>
-        `<button type="button" class="grupo-chip${op.id === escolhida ? " on" : ""}" data-ad-acao="opcao" data-ad-opcao="${e(op.id)}">${e(op.rotulo)}</button>`).join("")}</div>` : "";
+    /* Botões de via (EV | IM): os mesmos do card agrupado da pediatria (.med-card-grupo .grupo-vias), logo abaixo do nome. */
+    let chips = escolhida ? `<div class="grupo-vias" role="group" aria-label="Via">${m.opcoes.map(op =>
+        `<button type="button" class="grupo-via${op.id === escolhida ? " on" : ""}" data-ad-acao="opcao" data-ad-opcao="${e(op.id)}">${e(op.rotulo)}</button>`).join("")}</div>` : "";
     let quadro = d.dose ? `<div class="dose-fonte">📚 <b>Dose preconizada:</b> ${e(d.dose)}${ficha.fonteRevisao ? `<div class="dose-fonte-ref"><b>Fonte:</b> ${e(ficha.fonteRevisao)}</div>` : ""}</div>` : "";
     let info = (d.indicacao || d.atencao) ? `<dl class="med-detalhes">${d.indicacao ? `<dt>Indicação</dt><dd>${e(d.indicacao)}</dd>` : ""}${d.atencao ? `<dt class="det-atencao">⚠️ Atenção</dt><dd class="det-atencao">${e(d.atencao)}</dd>` : ""}</dl>` : "";
     let linhas = ADULTO_FICHA_CAMPOS.filter(([k]) => ficha[k]).map(([k, t]) => `<div class="ficha-campo"><strong>${t}:</strong> ${e(ficha[k])}</div>`).join("");
     let aberta = adultoFichasAbertas.has(id);
     let blocoFicha = linhas ? `<div class="ficha-completa-area"><button type="button" class="btn-toggle-ficha" data-ad-acao="ficha">Ficha completa <span>${aberta ? "▴" : "▾"}</span></button>
         <div class="ficha-conteudo" style="display:${aberta ? "block" : "none"};">${linhas}</div></div>` : "";
-    return `<div id="ad-card-${e(id)}" class="med-card" data-ad-id="${e(id)}" data-keywords="${e(m.kw || "")}" data-nome="${e(m.nome)}">
+    return `<div id="ad-card-${e(id)}" class="med-card${escolhida ? " med-card-grupo" : ""}" data-ad-id="${e(id)}" data-keywords="${e(m.kw || "")}" data-nome="${e(m.nome)}">
         <div class="med-header"><div><span class="med-name">${inj}${e(m.nome)}</span><span class="med-presentation">${e(m.apres || "")}</span></div>
             <div class="result-box">${e(o.v || "—")}</div></div>
-        ${info}${quadro}${chips}
+        ${chips}${info}${quadro}
         <div style="display:none;" class="tarja-alergia">⚠️ Paciente referiu alergia compatível — confira antes de prescrever</div>
         <div class="prescription-header-row"><div class="prescription-label">Texto para selecionar e copiar:</div>
             <div class="card-actions-row"><button type="button" class="btn-add-carrinho" data-ad-acao="receita">+ Receita</button>

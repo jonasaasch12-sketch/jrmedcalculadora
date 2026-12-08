@@ -2,7 +2,7 @@
 // ADULTO · ANTIEMÉTICOS (náuseas e vômitos) — cat: "ad-cat-antiemeticos" (12/2026, pedido do Dr. Jonas).
 // Fonte de cada card: bula do fabricante lida no Consulta Remédios (consultaremedios.com.br), consultada em 12/2026.
 // Dose de casa: 1 unidade por vez (padrão JR MED); a faixa da bula fica na ficha. Injetáveis com escolha EV ou IM quando a bula permite.
-// Preparo dos injetáveis no padrão da pediatria (medicamentos/vomitos.js): ondansetrona em 50 mL, bromoprida em 20 mL.
+// Preparo dos injetáveis no padrão da pediatria (medicamentos/vomitos.js): ondansetrona em 100 mL de SF 0,9%, bromoprida em 20 mL.
 // =====================================================
 const AD_UO = "USO ORAL\n\n";
 const AD_CR = "via Consulta Remédios, consultada em 12/2026";
@@ -146,7 +146,7 @@ registrarMedicamentosAdulto({
         opcoes: AD_EV_IM,
         calc: (pac, opcao) => opcao === "im"
             ? { v: "4 mL IM", r: `VIA INTRAMUSCULAR\n\n1) ONDANSETRONA 2 MG/ML: 4 ML (8 MG), IM PROFUNDO, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.` }
-            : { v: "4 mL EV", r: `VIA ENDOVENOSA\n\n1) ONDANSETRONA 2 MG/ML: 4 ML (8 MG) + 50 ML DE SF 0,9%, EV EM 15 MINUTOS, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.` },
+            : { v: "4 mL EV", r: `VIA ENDOVENOSA\n\n1) ONDANSETRONA 2 MG/ML: 4 ML (8 MG) + 100 ML DE SF 0,9%, EV EM 15 MINUTOS, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.` },
         detalhes: { indicacao: "Náuseas e vômitos.", dose: "8 mg (4 mL) por dose, EV ou IM.", atencao: "Dose EV única máxima de 16 mg (a partir de 75 anos, 8 mg). Hepatopatia moderada/grave: no máximo 8 mg por dia. Prolonga o QT." },
         ficha: {
             apresentacoes: "Solução injetável 2 mg/mL: ampolas de 2 mL (4 mg) e 4 mL (8 mg).",
@@ -154,7 +154,7 @@ registrarMedicamentosAdulto({
             dose: "Quimio/radioterapia: 8 mg EV ou IM antes; depois 2 doses de 8 mg com 2 a 4 horas de intervalo (ou 1 mg/h por até 24 h). Quimioterapia muito emetogênica: até 16 mg EV. Pós-operatório: 4 mg em dose única.",
             doseMaxima: "Dose EV única de no máximo 16 mg; a partir de 75 anos, dose inicial de no máximo 8 mg.",
             via: "Intravenosa ou intramuscular (escolha no card).",
-            diluicao: "Até 8 mg pode ir sem diluir (EV lento em pelo menos 30 segundos ou IM). Acima de 8 mg: diluir em 50 a 100 mL de SF 0,9% ou SG 5%. Idosos: diluir sempre. O app dilui em 50 mL (mesmo padrão da pediatria).",
+            diluicao: "Até 8 mg pode ir sem diluir (EV lento em pelo menos 30 segundos ou IM). Acima de 8 mg: diluir em 50 a 100 mL de SF 0,9% ou SG 5%. Idosos: diluir sempre. O app dilui em 100 mL de SF 0,9% (padrão do Dr. Jonas).",
             infusao: "Diluída: em pelo menos 15 minutos.",
             intervalo: "O app prescreve de 8/8 horas, se náuseas ou vômitos.",
             contraindicacoes: "Alergia à ondansetrona; uso junto com apomorfina.",
