@@ -242,20 +242,27 @@ registrarMedicamentosAdulto({
         }
     },
     "ad_simeticona_40_cp": {
-        cat: "ad-cat-sintomaticos", nome: "Simeticona 40 mg Comprimido (Luftal)", apres: "Comprimido 40 mg",
-        kw: "simeticona luftal comprimido 40 mg gases distensao abdominal flatulencia",
-        calc: () => ({ v: "1 cp", r: `${AD_USO_ORAL}1) SIMETICONA 40 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, JUNTO DAS REFEIÇÕES, SE GASES.` }),
-        detalhes: { indicacao: "Gases e distensão abdominal.", dose: "1 comprimido, 3 vezes ao dia, junto das refeições.", atencao: "Máximo 500 mg (12 comprimidos) por dia." },
+        cat: "ad-cat-sintomaticos", nome: "Simeticona (Luftal)", apres: "Comprimido 40 mg, cápsula 125 mg ou gotas 75 mg/mL",
+        kw: "simeticona luftal luftal gel luftal max dimeftal flatol comprimido 40 mg capsula 125 mg gotas gases distensao abdominal flatulencia meteorismo",
+        opcoes: [{ id: "cp40", rotulo: "Comprimido 40 mg" }, { id: "cap125", rotulo: "Cápsula 125 mg" }, { id: "gts", rotulo: "Gotas 75 mg/mL" }],
+        calc: (pac, opcao) => {
+            if (opcao === "cap125") return { v: "1 cáps", r: `${AD_USO_ORAL}1) SIMETICONA 125 MG (CÁPSULA) -------------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, APÓS AS REFEIÇÕES E AO DEITAR (ATÉ 4 VEZES AO DIA), SE GASES.` };
+            if (opcao === "gts") return { v: "13 gts", r: `${AD_USO_ORAL}1) SIMETICONA 75 MG/ML GOTAS (LUFTAL) -------- 1 FR\nTOMAR 13 GOTAS (40 MG), VIA ORAL, 3 VEZES AO DIA, JUNTO DAS REFEIÇÕES, SE GASES.` };
+            return { v: "1 cp", r: `${AD_USO_ORAL}1) SIMETICONA 40 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, JUNTO DAS REFEIÇÕES, SE GASES.` };
+        },
+        detalhes: { indicacao: "Gases, distensão abdominal e desconforto na diarreia e na dispepsia.", dose: "Escolha no card: comprimido 40 mg 3 vezes ao dia; cápsula 125 mg após as refeições e ao deitar, até 4 vezes ao dia (o manual do PS usa 125 mg 1 vez ao dia por 5 dias); gotas 75 mg/mL: 13 gotas (40 mg) 3 vezes ao dia.", atencao: "Máximo 500 mg por dia. Gotas: o número de gotas muda com a marca (genéricos EMS e Medley 75 mg/mL: 16 gotas = 40 mg; Luftal Max 150 mg/mL: 7 gotas = 40 mg). Cápsula não pode ser triturada para sonda." },
         ficha: {
-            apresentacoes: "Comprimido 40 mg.",
-            indicacoes: "Excesso de gases no trato gastrintestinal.",
-            dose: "1 comprimido, 3 vezes ao dia, junto das refeições.",
-            doseMaxima: "500 mg por dia (12 comprimidos).",
-            via: "Oral, com um pouco de água.",
-            intervalo: "Às refeições (3 vezes ao dia).",
+            apresentacoes: "Comprimido 40 mg; comprimido mastigável 125 mg; cápsula 125 mg (Luftal Gel, Luftal Max) e 250 mg; gotas 75 mg/mL (Luftal) e 150 mg/mL (Luftal Max).",
+            indicacoes: "Excesso de gases no trato gastrintestinal (meteorismo, flatulência, distensão, aerofagia).",
+            dose: "40 a 125 mg por dose, 1 a 4 vezes ao dia. Comprimido 40 mg: 1, 3 a 4 vezes ao dia. Cápsula 125 mg: 1 após as refeições e ao deitar. Gotas 75 mg/mL (Luftal): 13 gotas = 40 mg, 3 vezes ao dia.",
+            doseMaxima: "500 mg por dia.",
+            via: "Oral.",
+            intervalo: "Às refeições e ao deitar, se necessário.",
             contraindicacoes: "Alergia aos componentes; suspeita ou diagnóstico de perfuração ou obstrução intestinal; distensão ou cólica grave, dor persistente (mais de 36 horas) ou massa abdominal palpável.",
+            gestacao: "Categoria C; liberada na amamentação.",
+            idosos: "Sem restrição.",
             interacoes: "Levotiroxina: a simeticona pode reduzir a absorção.",
-            fonteRevisao: `Bula Luftal e Simeticona (comprimido 40 mg), ${AD_FONTE_CR}.`
+            fonteRevisao: `Bula Luftal e Simeticona (comprimido 40 mg), ${AD_FONTE_CR}. Cápsula 125 mg e gotas: Whitebook, telas enviadas pelo Dr. Jonas em 12/2026.`
         }
     },
 

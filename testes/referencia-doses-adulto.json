@@ -947,7 +947,15 @@
   "sem dados": "[1 cp] USO ORAL\n\n1) SIMETICONA 40 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, JUNTO DAS REFEIÇÕES, SE GASES.",
   "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) SIMETICONA 40 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, JUNTO DAS REFEIÇÕES, SE GASES.",
   "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) SIMETICONA 40 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, JUNTO DAS REFEIÇÕES, SE GASES.",
-  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) SIMETICONA 40 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, JUNTO DAS REFEIÇÕES, SE GASES."
+  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) SIMETICONA 40 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, JUNTO DAS REFEIÇÕES, SE GASES.",
+  "sem dados [cap125]": "[1 cáps] USO ORAL\n\n1) SIMETICONA 125 MG (CÁPSULA) -------------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, APÓS AS REFEIÇÕES E AO DEITAR (ATÉ 4 VEZES AO DIA), SE GASES.",
+  "peso 70, idade 40 [cap125]": "[1 cáps] USO ORAL\n\n1) SIMETICONA 125 MG (CÁPSULA) -------------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, APÓS AS REFEIÇÕES E AO DEITAR (ATÉ 4 VEZES AO DIA), SE GASES.",
+  "peso 60, idade 80, clcr 25 [cap125]": "[1 cáps] USO ORAL\n\n1) SIMETICONA 125 MG (CÁPSULA) -------------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, APÓS AS REFEIÇÕES E AO DEITAR (ATÉ 4 VEZES AO DIA), SE GASES.",
+  "peso 65, idade 28, gestante true [cap125]": "[1 cáps] USO ORAL\n\n1) SIMETICONA 125 MG (CÁPSULA) -------------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, APÓS AS REFEIÇÕES E AO DEITAR (ATÉ 4 VEZES AO DIA), SE GASES.",
+  "sem dados [gts]": "[13 gts] USO ORAL\n\n1) SIMETICONA 75 MG/ML GOTAS (LUFTAL) -------- 1 FR\nTOMAR 13 GOTAS (40 MG), VIA ORAL, 3 VEZES AO DIA, JUNTO DAS REFEIÇÕES, SE GASES.",
+  "peso 70, idade 40 [gts]": "[13 gts] USO ORAL\n\n1) SIMETICONA 75 MG/ML GOTAS (LUFTAL) -------- 1 FR\nTOMAR 13 GOTAS (40 MG), VIA ORAL, 3 VEZES AO DIA, JUNTO DAS REFEIÇÕES, SE GASES.",
+  "peso 60, idade 80, clcr 25 [gts]": "[13 gts] USO ORAL\n\n1) SIMETICONA 75 MG/ML GOTAS (LUFTAL) -------- 1 FR\nTOMAR 13 GOTAS (40 MG), VIA ORAL, 3 VEZES AO DIA, JUNTO DAS REFEIÇÕES, SE GASES.",
+  "peso 65, idade 28, gestante true [gts]": "[13 gts] USO ORAL\n\n1) SIMETICONA 75 MG/ML GOTAS (LUFTAL) -------- 1 FR\nTOMAR 13 GOTAS (40 MG), VIA ORAL, 3 VEZES AO DIA, JUNTO DAS REFEIÇÕES, SE GASES."
  },
  "ad_smx_tmp_800": {
   "sem dados": "[1 cp 12/12h] USO ORAL\n\n1) SULFAMETOXAZOL 800 MG + TRIMETOPRIMA 160 MG --- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.",
