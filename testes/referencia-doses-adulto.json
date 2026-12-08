@@ -51,6 +51,16 @@
   "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) DESLORATADINA 5 MG -------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA.",
   "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) DESLORATADINA 5 MG -------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA."
  },
+ "ad_dexametasona_inj": {
+  "sem dados": "[1 mL EV] VIA ENDOVENOSA\n\n1) DEXAMETASONA 4 MG/ML: 1 ML (4 MG), EV LENTO, SEM DILUIR, DOSE ÚNICA.",
+  "peso 70, idade 40": "[1 mL EV] VIA ENDOVENOSA\n\n1) DEXAMETASONA 4 MG/ML: 1 ML (4 MG), EV LENTO, SEM DILUIR, DOSE ÚNICA.",
+  "peso 60, idade 80, clcr 25": "[1 mL EV] VIA ENDOVENOSA\n\n1) DEXAMETASONA 4 MG/ML: 1 ML (4 MG), EV LENTO, SEM DILUIR, DOSE ÚNICA.",
+  "peso 65, idade 28, gestante true": "[1 mL EV] VIA ENDOVENOSA\n\n1) DEXAMETASONA 4 MG/ML: 1 ML (4 MG), EV LENTO, SEM DILUIR, DOSE ÚNICA.",
+  "sem dados [im]": "[1 mL IM] VIA INTRAMUSCULAR\n\n1) DEXAMETASONA 4 MG/ML: 1 ML (4 MG), IM, DOSE ÚNICA.",
+  "peso 70, idade 40 [im]": "[1 mL IM] VIA INTRAMUSCULAR\n\n1) DEXAMETASONA 4 MG/ML: 1 ML (4 MG), IM, DOSE ÚNICA.",
+  "peso 60, idade 80, clcr 25 [im]": "[1 mL IM] VIA INTRAMUSCULAR\n\n1) DEXAMETASONA 4 MG/ML: 1 ML (4 MG), IM, DOSE ÚNICA.",
+  "peso 65, idade 28, gestante true [im]": "[1 mL IM] VIA INTRAMUSCULAR\n\n1) DEXAMETASONA 4 MG/ML: 1 ML (4 MG), IM, DOSE ÚNICA."
+ },
  "ad_dexclorfeniramina_2_cp": {
   "sem dados": "[1 cp] USO ORAL\n\n1) DEXCLORFENIRAMINA 2 MG ----------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE COCEIRA OU ALERGIA.",
   "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) DEXCLORFENIRAMINA 2 MG ----------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE COCEIRA OU ALERGIA.",
@@ -230,6 +240,12 @@
   "peso 70, idade 40": "[40 gts] USO ORAL\n\n1) PARACETAMOL 200 MG/ML GOTAS ------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
   "peso 60, idade 80, clcr 25": "[40 gts] USO ORAL\n\n1) PARACETAMOL 200 MG/ML GOTAS ------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
   "peso 65, idade 28, gestante true": "[40 gts] USO ORAL\n\n1) PARACETAMOL 200 MG/ML GOTAS ------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE."
+ },
+ "ad_prednisolona_20_cp": {
+  "sem dados": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ.",
+  "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ.",
+  "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ.",
+  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ."
  },
  "ad_prometazina_im": {
   "sem dados": "[2 mL IM] VIA INTRAMUSCULAR\n\n1) PROMETAZINA 25 MG/ML: 2 ML (50 MG), IM PROFUNDO, DOSE ÚNICA.",
