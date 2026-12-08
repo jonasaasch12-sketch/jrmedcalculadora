@@ -250,10 +250,10 @@ registrarMedicamentosAdulto({
 
     // ---------- DPOC: antibiótico na exacerbação ----------
     "ad_amoxclav_875_dpoc": {
-        cat: "ad-cat-respiratorio", nome: "Amoxicilina + Clavulanato 875/125 mg (DPOC)", apres: "Comprimido 875/125 mg (Clavulin BD)",
-        kw: "amoxicilina clavulanato clavulin bd antibiotico dpoc exacerbacao",
+        cat: "ad-cat-respiratorio", nome: "Amoxicilina + Clavulanato 875/125 mg por 7 dias", apres: "Comprimido 875/125 mg (Clavulin BD)",
+        kw: "amoxicilina clavulanato clavulin bd antibiotico dpoc exacerbacao abscesso dentario dente otite media",
         calc: () => ({ v: "1 cp 12/12h", r: `${AD_RSP_UO}1) AMOXICILINA 875 MG + CLAVULANATO 125 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.` }),
-        detalhes: { indicacao: "Exacerbação da DPOC com piora da dispneia, mais secreção e escarro purulento.", dose: "1 comprimido de 12/12 horas por 7 a 10 dias (manual do PS; o app usa 7 dias).", atencao: "TFG < 30: não usar o comprimido de 875 mg." },
+        detalhes: { indicacao: "Exacerbação da DPOC (piora da dispneia, mais secreção e escarro purulento); abscesso dentário; otite média aguda.", dose: "1 comprimido de 12/12 horas por 7 a 10 dias (manual do PS; o app usa 7 dias).", atencao: "TFG < 30: não usar o comprimido de 875 mg." },
         ficha: Object.assign({}, AD_FICHA_AMOXCLAV, { fonteRevisao: AD_RSP_FONTE("Clavulin BD (GSK)") })
     },
     "ad_levofloxacino_750_7d": {
@@ -264,10 +264,10 @@ registrarMedicamentosAdulto({
         ficha: Object.assign({}, AD_FICHA_LEVO, { fonteRevisao: AD_RSP_FONTE("Levofloxacino 750 mg") })
     },
     "ad_azitromicina_500_5d": {
-        cat: "ad-cat-respiratorio", nome: "Azitromicina 500 mg por 5 dias (DPOC)", apres: "Comprimido 500 mg",
-        kw: "azitromicina zitromax macrolideo antibiotico dpoc exacerbacao",
+        cat: "ad-cat-respiratorio", nome: "Azitromicina 500 mg por 5 dias", apres: "Comprimido 500 mg",
+        kw: "azitromicina zitromax macrolideo antibiotico dpoc exacerbacao diarreia disenteria",
         calc: () => ({ v: "1 cp/dia", r: `${AD_RSP_UO}1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 5 DIAS.` }),
-        detalhes: { indicacao: "Exacerbação da DPOC.", dose: "500 mg 1 vez ao dia por 5 dias (manual do PS; bula: 3 dias).", atencao: "QT longo: cuidado com outros remédios que prolongam o QT." },
+        detalhes: { indicacao: "Exacerbação da DPOC; diarreia infecciosa com sangue ou febre (disenteria).", dose: "500 mg 1 vez ao dia por 5 dias (manual do PS; bula: 3 dias).", atencao: "QT longo: cuidado com outros remédios que prolongam o QT." },
         ficha: Object.assign({}, AD_FICHA_AZITRO, { fonteRevisao: AD_RSP_FONTE("Azitromicina 500 mg") })
     },
 
@@ -292,9 +292,9 @@ registrarMedicamentosAdulto({
     },
     "ad_amoxclav_875_10d": {
         cat: "ad-cat-respiratorio", nome: "Amoxicilina + Clavulanato 875/125 mg por 10 dias", apres: "Comprimido 875/125 mg (Clavulin BD)",
-        kw: "amoxicilina clavulanato clavulin bd antibiotico faringoamigdalite pneumonia pac sinusite",
+        kw: "amoxicilina clavulanato clavulin bd antibiotico faringoamigdalite pneumonia pac sinusite pielonefrite diverticulite mordedura",
         calc: () => ({ v: "1 cp 12/12h", r: `${AD_RSP_UO}1) AMOXICILINA 875 MG + CLAVULANATO 125 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS.` }),
-        detalhes: { indicacao: "Faringoamigdalite bacteriana, pneumonia sem fator de risco e rinossinusite bacteriana.", dose: "1 comprimido de 12/12 horas por 10 dias (manual do PS).", atencao: "Tomar no início da refeição. TFG < 30: não usar o comprimido de 875 mg." },
+        detalhes: { indicacao: "Faringoamigdalite bacteriana, pneumonia sem fator de risco, rinossinusite bacteriana, pielonefrite não complicada, ureterolitíase com infecção, diverticulite não complicada, mordedura de animal.", dose: "1 comprimido de 12/12 horas por 10 dias (manual do PS).", atencao: "Tomar no início da refeição. TFG < 30: não usar o comprimido de 875 mg." },
         ficha: Object.assign({}, AD_FICHA_AMOXCLAV, { fonteRevisao: AD_RSP_FONTE("Clavulin BD (GSK)") })
     },
     "ad_prednisolona_40_4d": {
