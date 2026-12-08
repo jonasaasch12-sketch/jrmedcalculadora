@@ -413,5 +413,30 @@ registrarMedicamentos({
             dose: "4 a 11 anos: 1 jato (50 mcg) em cada narina 1x/dia (100 mcg/dia). ≥ 12 anos: 2 jatos em cada narina 1x/dia (200 mcg/dia); controlado, 1 jato em cada narina.",
             atencao: "A partir de 4 anos (idade em branco: o card pede a idade). Usar a menor dose que controle os sintomas; uso prolongado: acompanhar o crescimento."
         }
+    },
+    "difenidramina_ev": {
+        cat: "cat-antialergicos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
+        kw: "difenidramina difenidrin benadryl anti histaminico alergia urticaria reacao alergica distonia endovenoso", nome: "Difenidramina EV/IM", apres: "Frasco-ampola 50 mg / mL",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> 1 mg/kg/dose EV de 6/6h ou 8/8h (máx. 50 mg/dose), infundir em 10 a 15 min.", badge: "Máx: 50 mg/dose", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            let mg = Math.min(p, 50), ml = (mg / 50).toFixed(2).replace('.', ',');
+            return { v: `${ml} mL`, r: `VIA ENDOVENOSA (ANTI-HISTAMÍNICO)\n\n Aspirar ${ml} mL (${Math.round(mg)} mg) de difenidramina (50 mg/mL), diluir em 10 mL de SF 0,9% e infundir EV em 10 a 15 minutos, de 6/6 horas.` };
+        },
+        detalhes: {
+            indicacao: "Reações alérgicas (anti-histamínico).",
+            dose: "1 mg/kg/dose EV de 6/6h ou 8/8h.",
+            atencao: "Máximo 50 mg/dose. Velocidade máxima 25 mg/min; infundir em 10 a 15 minutos. Sem ajuste renal."
+        },
+        ficha: {
+            apresentacoes: "Frasco-ampola 50 mg/mL (EV/IM).",
+            dose: "1 mg/kg/dose de 6/6h ou 8/8h.",
+            doseMaxima: "50 mg/dose.",
+            via: "Endovenosa ou intramuscular.",
+            intervalo: "6/6h ou 8/8h.",
+            diluicao: "SF 0,9% ou SG 5%; velocidade máxima 25 mg/min.",
+            infusao: "10 a 15 minutos.",
+            ajusteRenal: "Sem ajuste.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
     }
 });

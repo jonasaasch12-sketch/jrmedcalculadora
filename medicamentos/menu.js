@@ -27,7 +27,7 @@ const categorias = [
             { nome: "Febre e Dor (Vias Orais)", conduta: "fssl", condutaNome: "Febre sem sinais localizatórios", remedios: ["dip_gts", "dip_xpe", "pct_gts", "pct_bebe", "ibu_gts", "ibu_50", "ceto_oral", "dip_cp", "pct_cp", "nimesulida_gts"] },
             { nome: "Cólicas e Distensão Abdominal", remedios: ["buscopan", "buscopan_composto", "simet", "colikids"] },
             { nome: "Dor Moderada a Intensa (Via Oral)", remedios: ["tramadol_gts"] },
-            { nome: "Analgesia e Antitérmico Hospitalar", remedios: ["dip_inj", "buscopan_composto_ev", "tramadol_ev"] }
+            { nome: "Analgesia e Antitérmico Hospitalar", remedios: ["dip_inj", "buscopan_composto_ev", "tramadol_ev", "cetorolaco_ev"] }
         ]
     },
     { 
@@ -43,7 +43,7 @@ const categorias = [
             { nome: "Prurido e Rinite (Vias Orais)", remedios: ["hixizine", "dexclor", "deslo", "fexofenadina", "loratadina", "bilastina", "dexa_elixir"] },
             { nome: "Rinite: Corticoide Nasal (Spray)", remedios: ["bud_nasal_32", "bud_nasal_50", "bud_nasal_64", "bud_nasal_100", "mometasona_nasal", "flutic_furoato", "flutic_propionato"] },
             { nome: "Anafilaxia (Emergência)", conduta: "anafilaxia", condutaNome: "Anafilaxia", remedios: ["adrenalina_im", "anaf_expansao"] },
-            { nome: "Urticária / Reação Alérgica (Hospitalar)", remedios: ["prometa"] }
+            { nome: "Urticária / Reação Alérgica (Hospitalar)", remedios: ["prometa", "difenidramina_ev"] }
         ]
     },
     { 
@@ -75,7 +75,7 @@ const categorias = [
             { nome: "Sinusite Bacteriana Aguda", conduta: "sinusite", condutaNome: "Sinusite", remedios: ["amox_sinusite", "clav_sinusite", "cef_sinusite"] },
             { nome: "Tosse (Antitussígenos e Expectorantes)", remedios: ["koid_d", "torante", "acetilcisteina_xpe", "acebrofilina", "antux_xpe", "antux_gts", "percoff"] },
             { nome: "Influenza (Síndrome Gripal e SRAG)", remedios: ["oseltamivir"] },
-            { nome: "Manejo Avançado e Outros Respiratórios", remedios: ["pulmicort", "hidro_ev"] }
+            { nome: "Manejo Avançado e Outros Respiratórios", remedios: ["pulmicort", "hidro_ev", "terbutalina"] }
         ]
     },
     { 
@@ -95,7 +95,7 @@ const categorias = [
         ...(VENTILACAO_LIBERADA || (typeof MODO_TESTE !== 'undefined' && MODO_TESTE) ? { conduta: "ventilacao", condutaNome: "Simulador de ventilador" } : {}),
         patologias: [
             { nome: "Escolha de Material e Dispositivos", remedios: ["rsi_tubo"] },
-            { nome: "Pré-medicação e Indução em Bólus", remedios: ["atropina", "rsi_lido", "rsi_fent", "rsi_ceta", "rsi_midaz", "rsi_propofol", "rsi_roc", "rsi_succi", "rsi_pancuronio"] },
+            { nome: "Pré-medicação e Indução em Bólus", remedios: ["atropina", "rsi_lido", "rsi_fent", "rsi_ceta", "rsi_midaz", "rsi_propofol", "rsi_roc", "rsi_succi", "rsi_pancuronio", "rsi_etomidato", "rsi_cisatracurio"] },
             { nome: "Manutenção por Infusão Contínua", remedios: ["rsi_cont_morfina", "rsi_cont_cetamina", "rsi_cont_clonidina", "rsi_cont_precedex", "rsi_cont_rocuronio", "rsi_cont_pancuronio", "rsi_cont_lidocaina", "rsi_cont_propofol"] }
         ]
     },
@@ -134,7 +134,8 @@ const categorias = [
             { nome: "Disenteria: Antibiótico Hospitalar", remedios: ["cef_disenteria", "cefotax_pac"] },
             { nome: "Correção de Potássio e Sódio", remedios: ["kcl_ev", "kcl_xarope", "nacl3_hiponatremia"] },
             { nome: "Parasitoses Intestinais (Verminoses)", conduta: "parasitoses", condutaNome: "Parasitoses intestinais", remedios: ["tgi_alben", "tgi_meben", "pyverm", "secnidazol", "nitazoxanida", "metro_parasitas", "pele_iver", "smx_tmp"] },
-            { nome: "Constipação, Refluxo e Mucosite", remedios: ["lactulose", "oleo_mineral", "domperidona", "omeprazol", "sucra_susp", "sucra_flaconete", "sucra_cp", "pantoprazol", "solucao_mucosite", "omeprazol_ev", "leite_magnesia", "muvinlax", "fleet"] }
+            { nome: "Constipação, Refluxo e Mucosite", remedios: ["lactulose", "oleo_mineral", "domperidona", "omeprazol", "esomeprazol", "sucra_susp", "sucra_flaconete", "sucra_cp", "pantoprazol", "solucao_mucosite", "omeprazol_ev", "leite_magnesia", "muvinlax", "fleet"] },
+            { nome: "Diarreia Crônica, Colestase e Clister", remedios: ["loperamida", "ursacol_atresia", "ursacol_fc", "ursacol_npt", "ursacol_prurido", "clister_glicerina", "clister_sf"] }
         ]
     },
     { 

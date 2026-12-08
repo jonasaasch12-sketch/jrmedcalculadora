@@ -47,6 +47,16 @@ const TETOS = {
     valproato_xpe: 30,    // mL de 50 mg/mL por dose (3.000 mg/dia ÷ 2)
     clobazam_cp: 30,      // mg por dose (60 mg/dia ÷ 2)
     oxcarbazepina_susp: 5, // mL de 60 mg/mL por dose (início: máx. 600 mg/dia ÷ 2)
+    cetorolaco_ev: 1,     // mL de 30 mg/mL (30 mg/dose ≥ 50 kg = 120 mg/dia ÷ 4)
+    difenidramina_ev: 1,  // mL de 50 mg/mL (50 mg/dose)
+    terbutalina: 0.8,     // mL de 0,5 mg/mL SC (0,4 mg)
+    esomeprazol: 20,      // mg/dia (Manual HIAS: > 20 kg 20 mg/dia; máx. 40 mg/dose)
+    ursacol_atresia: 300, // mg/dose 12/12h (600 mg/dia)
+    ursacol_fc: 300,      // mg/dose 12/12h (600 mg/dia)
+    ursacol_npt: 200,     // mg/dose 8/8h (600 mg/dia)
+    ursacol_prurido: 300, // mg/dose 12/12h (600 mg/dia)
+    clister_glicerina: 250, // mL
+    clister_sf: 500,      // mL
     neuro_fenitoina: 30,  // mL (1.500 mg, Whitebook)
     fenobarbital: 10,     // mL de 100 mg/mL (1 g, Whitebook)
     neuro_midaz: 2,       // mL (10 mg)

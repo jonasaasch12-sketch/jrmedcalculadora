@@ -928,5 +928,30 @@ registrarMedicamentos({
             intervalo: "12/12 horas (profilaxia: 1 vez ao dia).",
             fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
         }
+    },
+    "terbutalina": {
+        cat: "cat-respiratorio", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
+        kw: "terbutalina bricanyl asma grave broncoespasmo subcutaneo infusao continua beta 2", nome: "Terbutalina SC / EV contínua", apres: "Ampola 0,5 mg / mL",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> SC 0,01 mg/kg/dose (máx. 0,4 mg), repetir a cada 15 a 20 min por 3 doses. EV contínua 0,2 a 0,4 mcg/kg/min, podendo chegar a 5 mcg/kg/min.", badge: "SC máx: 0,4 mg", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            let f2 = x => x.toFixed(2).replace('.', ','), f1 = x => x.toFixed(1).replace('.', ',');
+            let mgSc = Math.min(p * 0.01, 0.4);
+            return { v: `SC ${f2(mgSc / 0.5)} mL`, r: `VIA SUBCUTÂNEA / ENDOVENOSA (ASMA GRAVE)\n\nSUBCUTÂNEA (0,01 MG/KG/DOSE, MÁX. 0,4 MG):\n Aspirar ${f2(mgSc / 0.5)} mL (${f2(mgSc)} mg) de terbutalina (0,5 mg/mL) e aplicar SC. Pode repetir a cada 15 a 20 minutos, até 3 doses.\n\nINFUSÃO CONTÍNUA:\n Solução: 6 mL de terbutalina (3 mg) + 24 mL de SG 5% = 30 mL (0,1 mg/mL = 100 mcg/mL).\n Iniciar 0,2 mcg/kg/min = ${f1(p * 0.2 * 0.6)} mL/h (0,4 mcg/kg/min = ${f1(p * 0.4 * 0.6)} mL/h). Aumentar 0,1 a 0,2 mcg/kg/min a cada 30 minutos, até 5 mcg/kg/min (${f1(p * 5 * 0.6)} mL/h).\n Monitorizar PA, FC, FR, glicemia capilar e potássio.` };
+        },
+        detalhes: {
+            indicacao: "Asma grave / broncoespasmo refratário.",
+            dose: "SC 0,01 mg/kg/dose (máx. 0,4 mg) a cada 15 a 20 min por 3 doses. EV contínua 0,2 a 0,4 mcg/kg/min, até 5 mcg/kg/min.",
+            atencao: "Regra prática: mL/h = peso × dose (mcg/kg/min) × 0,6, com a solução de 3 mg em 30 mL. Hipertensão, hipopotassemia, tremor, taquicardia."
+        },
+        ficha: {
+            apresentacoes: "Ampola 0,5 mg/mL.",
+            dose: "SC: 0,01 mg/kg/dose, repetir a cada 15 a 20 min por 3 doses. EV contínua: 0,2 a 0,4 mcg/kg/min, podendo ajustar até 5 mcg/kg/min (aumentar 0,1 a 0,2 mcg/kg/min a cada 30 min).",
+            doseMaxima: "SC 0,4 mg/dose; EV 5 mcg/kg/min.",
+            via: "Subcutânea ou endovenosa contínua.",
+            diluicao: "6 mL (3 mg) + 24 mL de SG 5% = 30 mL (0,1 mg/mL). Regra prática: mL/h = peso × dose × 0,6.",
+            efeitosAdversos: "Hipertensão, hipopotassemia, tremor, palpitação, taquicardia, cefaleia, câimbras, náuseas e vômitos.",
+            alertasPediatricos: "Monitorizar PA, FC, FR, glicemia capilar e potássio.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026. O manual escreve a ampola e a dose SC em mcg (0,5 mcg/mL; 0,01 mcg/kg); o card usa mg, coerente com o máximo de 0,4 mg do próprio manual e com a bula (a conferir pelo Dr. Jonas)."
+        }
     }
 });

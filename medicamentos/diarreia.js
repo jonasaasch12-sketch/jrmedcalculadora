@@ -783,5 +783,134 @@ registrarMedicamentos({
             via: "Oral.",
             fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
         }
+    },
+    "esomeprazol": {
+        cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "esomeprazol nexium esio ibp inibidor bomba protons refluxo drge gastrite", nome: "Esomeprazol", apres: "Comprimidos 20 mg e 40 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> 0,7 a 3,3 mg/kg/dia (máx. 40 mg/dose). Prático: < 20 kg 10 mg/dia; > 20 kg 20 mg/dia. Ésio: único que pode ser diluído em água.", badge: "Máx: 40 mg/dose", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            if (p < 20) return { v: "10 mg/dia", r: `${recHead}1) ESOMEPRAZOL 20 MG (ÉSIO) ---------- 1 CX\nDILUIR 1 COMPRIMIDO EM 10 ML DE ÁGUA E DAR 5 ML (10 MG), VIA ORAL, 1 VEZ AO DIA, EM JEJUM. DESPREZAR O RESTANTE.` };
+            return { v: "20 mg/dia", r: `${recHead}1) ESOMEPRAZOL 20 MG ---------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, EM JEJUM.` };
+        },
+        detalhes: {
+            indicacao: "Doença do refluxo gastroesofágico, esofagite, gastrite (inibidor de bomba de prótons).",
+            dose: "0,7 a 3,3 mg/kg/dia (máx. 40 mg/dose). Prático: < 20 kg 10 mg/dia; > 20 kg 20 mg/dia.",
+            atencao: "Abaixo de 20 kg o card usa o Ésio diluído em água (o único que pode ser diluído, segundo o manual)."
+        },
+        ficha: {
+            apresentacoes: "Comprimidos de 20 mg e 40 mg. Ésio: único que pode ser diluído em água.",
+            dose: "0,7 a 3,3 mg/kg/dia. Prático: < 20 kg 10 mg/dia; > 20 kg 20 mg/dia.",
+            doseMaxima: "40 mg/dose.",
+            via: "Oral.",
+            intervalo: "24/24 horas.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "loperamida": {
+        cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "loperamida imosec antidiarreico diarreia cronica comprimido", nome: "Loperamida (Imosec)", apres: "Comprimido 2 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> 0,08 a 0,24 mg/kg/dose, 2 a 3 vezes ao dia. Não usar em diarreia infecciosa.", badge: "", recLabel: "Texto para selecionar e copiar:",
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a loperamida é contraindicada abaixo de 2 anos (bula)." };
+            if (parseFloat(String(i).replace(',', '.')) < 2) return { v: "< 2 anos", r: "ATENÇÃO: loperamida contraindicada em menores de 2 anos (bula)." };
+            /* 0,08-0,24 mg/kg/dose; arredonda em 1/2 comprimido (1 mg) */
+            let r1 = x => Math.max(1, Math.round(x)), a = r1(p * 0.08), b = Math.max(a, Math.floor(p * 0.24));
+            let cp = x => x === 1 ? "1/2" : String(x / 2).replace('.', ',');
+            return { v: `${a}-${b} mg`, r: `${recHead}1) LOPERAMIDA 2 MG COMPRIMIDO ---------- 1 CX\nTOMAR ${a === b ? a : a + " A " + b} MG (${a === b ? cp(a) : cp(a) + " A " + cp(b)} COMPRIMIDO), VIA ORAL, 2 A 3 VEZES AO DIA. NÃO USAR SE A DIARREIA FOR INFECCIOSA (COM FEBRE OU SANGUE).` };
+        },
+        detalhes: {
+            indicacao: "Diarreia não infecciosa.",
+            dose: "0,08 a 0,24 mg/kg/dose, 2 a 3 vezes ao dia (o card arredonda em 1/2 comprimido).",
+            atencao: "Contraindicada em diarreia infecciosa (manual) e abaixo de 2 anos (bula)."
+        },
+        ficha: {
+            apresentacoes: "Comprimido de 2 mg.",
+            dose: "0,08 a 0,24 mg/kg/dose, 2 a 3 vezes ao dia.",
+            via: "Oral.",
+            contraindicacoes: "Diarreias infecciosas. Menores de 2 anos (bula).",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026. Idade mínima: bula da loperamida."
+        }
+    },
+    "ursacol_atresia": {
+        cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "ursacol acido ursodesoxicolico atresia biliar kasai colestase", nome: "Ácido Ursodesoxicólico: Atresia de vias biliares pós-Kasai", apres: "Comprimidos 50, 150 e 300 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> atresia de via biliar pós-Kasai: 10 a 20 mg/kg/dia de 12/12h ou 8/8h (máx. 600 mg/dia).", badge: "Máx: 600 mg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => { let a = Math.min(p * 10 / 2, 300), b = Math.min(p * 20 / 2, 300), t = x => String(Math.round(x)); return { v: `${t(a)}-${t(b)} mg 12/12h`, r: `${recHead}1) ÁCIDO URSODESOXICÓLICO (URSACOL) ---------- 1 CX\nDAR ${t(a)} A ${t(b)} MG, VIA ORAL (OU PELA SONDA), DE 12/12 HORAS (10 A 20 MG/KG/DIA).` }; },
+        detalhes: { indicacao: "Atresia de vias biliares após cirurgia de Kasai.", dose: "10 a 20 mg/kg/dia de 12/12h ou 8/8h.", atencao: "Máximo 600 mg/dia. Pode ser dado por VO, SNG ou SNE." },
+        ficha: {
+            apresentacoes: "Comprimidos de 50 mg, 150 mg e 300 mg.",
+            dose: "Atresia de via biliar pós-Kasai: 10 a 20 mg/kg/dia de 12/12h a 8/8h. Fibrose cística: 20 mg/kg/dia (inicial) de 12/12h. Colestase por NPT: 30 mg/kg/dia de 8/8h. Prurido por colestase: 15 a 20 mg/kg/dia de 12/12h.",
+            doseMaxima: "600 mg/dia.",
+            via: "Oral, SNG ou SNE.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "ursacol_fc": {
+        cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "ursacol acido ursodesoxicolico fibrose cistica", nome: "Ácido Ursodesoxicólico: Fibrose cística", apres: "Comprimidos 50, 150 e 300 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> fibrose cística: 20 mg/kg/dia (inicial) de 12/12h (máx. 600 mg/dia).", badge: "Máx: 600 mg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => { let a = Math.round(Math.min(p * 20 / 2, 300)); return { v: `${a} mg 12/12h`, r: `${recHead}1) ÁCIDO URSODESOXICÓLICO (URSACOL) ---------- 1 CX\nDAR ${a} MG, VIA ORAL (OU PELA SONDA), DE 12/12 HORAS (20 MG/KG/DIA).` }; },
+        detalhes: { indicacao: "Fibrose cística.", dose: "20 mg/kg/dia (inicial) de 12/12h.", atencao: "Máximo 600 mg/dia. Pode ser dado por VO, SNG ou SNE." },
+        ficha: {
+            apresentacoes: "Comprimidos de 50 mg, 150 mg e 300 mg.",
+            dose: "Fibrose cística: 20 mg/kg/dia (inicial) de 12/12h.",
+            doseMaxima: "600 mg/dia.",
+            via: "Oral, SNG ou SNE.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "ursacol_npt": {
+        cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "ursacol acido ursodesoxicolico colestase nutricao parenteral npt", nome: "Ácido Ursodesoxicólico: Colestase por NPT", apres: "Comprimidos 50, 150 e 300 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> colestase por nutrição parenteral: 30 mg/kg/dia de 8/8h (máx. 600 mg/dia).", badge: "Máx: 600 mg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => { let a = Math.round(Math.min(p * 30 / 3, 200)); return { v: `${a} mg 8/8h`, r: `${recHead}1) ÁCIDO URSODESOXICÓLICO (URSACOL) ---------- 1 CX\nDAR ${a} MG, VIA ORAL (OU PELA SONDA), DE 8/8 HORAS (30 MG/KG/DIA).` }; },
+        detalhes: { indicacao: "Colestase associada à nutrição parenteral.", dose: "30 mg/kg/dia de 8/8h.", atencao: "Máximo 600 mg/dia. Pode ser dado por VO, SNG ou SNE." },
+        ficha: {
+            apresentacoes: "Comprimidos de 50 mg, 150 mg e 300 mg.",
+            dose: "Colestase por NPT: 30 mg/kg/dia de 8/8h.",
+            doseMaxima: "600 mg/dia.",
+            via: "Oral, SNG ou SNE.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "ursacol_prurido": {
+        cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "ursacol acido ursodesoxicolico prurido colestase", nome: "Ácido Ursodesoxicólico: Prurido por colestase", apres: "Comprimidos 50, 150 e 300 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> prurido por colestase: 15 a 20 mg/kg/dia de 12/12h (máx. 600 mg/dia).", badge: "Máx: 600 mg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => { let a = Math.round(Math.min(p * 15 / 2, 300)), b = Math.round(Math.min(p * 20 / 2, 300)); return { v: `${a}-${b} mg 12/12h`, r: `${recHead}1) ÁCIDO URSODESOXICÓLICO (URSACOL) ---------- 1 CX\nDAR ${a} A ${b} MG, VIA ORAL (OU PELA SONDA), DE 12/12 HORAS (15 A 20 MG/KG/DIA).` }; },
+        detalhes: { indicacao: "Prurido por colestase.", dose: "15 a 20 mg/kg/dia de 12/12h.", atencao: "Máximo 600 mg/dia. Pode ser dado por VO, SNG ou SNE." },
+        ficha: {
+            apresentacoes: "Comprimidos de 50 mg, 150 mg e 300 mg.",
+            dose: "Prurido por colestase: 15 a 20 mg/kg/dia de 12/12h.",
+            doseMaxima: "600 mg/dia.",
+            via: "Oral, SNG ou SNE.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "clister_glicerina": {
+        cat: "cat-diarreia", sub: "🏥 Uso Hospitalar (Via Retal)",
+        kw: "clister glicerinado lavagem intestinal constipacao fecaloma enema glicerina", nome: "Clister Glicerinado 12,5%", apres: "Solução retal",
+        info: "<strong>Conduta (Manual HIAS 2026):</strong> 10 mL/kg/dose (máx. 250 mL).", badge: "Máx: 250 mL", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => { let v = Math.min(Math.round(p * 10), 250); return { v: v + " mL", r: `VIA RETAL\n\n Fazer clister glicerinado 12,5%: ${v} mL (10 mL/kg) via retal, agora.` }; },
+        detalhes: { indicacao: "Constipação, desimpactação fecal.", dose: "10 mL/kg/dose.", atencao: "Máximo 250 mL." },
+        ficha: {
+            dose: "Clister glicerinado 12,5%: 10 mL/kg/dose. Clister de SF 0,9%: 20 mL/kg/dose, gota a gota. Supositório de glicerina (Minilax): a partir de 2 dias de vida.",
+            doseMaxima: "250 mL (glicerinado); 500 mL (SF 0,9%).",
+            via: "Retal.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "clister_sf": {
+        cat: "cat-diarreia", sub: "🏥 Uso Hospitalar (Via Retal)",
+        kw: "clister soro fisiologico lavagem intestinal constipacao fecaloma enema", nome: "Clister de SF 0,9%", apres: "Soro fisiológico 0,9%",
+        info: "<strong>Conduta (Manual HIAS 2026):</strong> 20 mL/kg/dose (máx. 500 mL), gota a gota.", badge: "Máx: 500 mL", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => { let v = Math.min(Math.round(p * 20), 500); return { v: v + " mL", r: `VIA RETAL\n\n Fazer clister de SF 0,9%: ${v} mL (20 mL/kg) via retal, gota a gota, agora.` }; },
+        detalhes: { indicacao: "Constipação, desimpactação fecal.", dose: "20 mL/kg/dose, gota a gota.", atencao: "Máximo 500 mL." },
+        ficha: {
+            dose: "Clister de SF 0,9%: 20 mL/kg/dose, gota a gota. Clister glicerinado 12,5%: 10 mL/kg/dose.",
+            doseMaxima: "500 mL (SF 0,9%); 250 mL (glicerinado).",
+            via: "Retal.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
     }
 });
