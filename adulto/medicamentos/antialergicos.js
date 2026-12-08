@@ -7,6 +7,8 @@
 const AD_ALG_UO = "USO ORAL\n\n";
 const AD_ALG_UN = "USO NASAL\n\n";
 const AD_ALG_CR = "via Consulta Remédios, consultada em 12/2026";
+// Manual de Prescrição Pronto Socorro (Medroute), enviado pelo Dr. Jonas em 12/2026: referência de conferência (doses e condutas do PS). Não copiar texto.
+const AD_ALG_PS = "Manual de Prescrição Pronto Socorro (Medroute, p. 30 e 31), enviado pelo Dr. Jonas em 12/2026";
 
 registrarMedicamentosAdulto({
     // ---------- Prurido e rinite (vias orais) ----------
@@ -141,8 +143,8 @@ registrarMedicamentosAdulto({
     "ad_prednisolona_20_cp": {
         cat: "ad-cat-antialergicos", nome: "Prednisolona 20 mg Comprimido (Predsim)", apres: "Comprimido 20 mg",
         kw: "prednisolona predsim comprimido 20 mg corticoide oral alergia urticaria rinite reacao alergica antialergico",
-        calc: () => ({ v: "1 cp", r: `${AD_ALG_UO}1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ.` }),
-        detalhes: { indicacao: "Doenças alérgicas que respondem a corticoide (no lugar da dexametasona elixir da pediatria).", dose: "1 comprimido 1 vez ao dia, pela manhã (padrão JR MED; bula: 5 a 60 mg por dia conforme a gravidade).", atencao: "Máximo 80 mg por dia. Uso por mais de alguns dias: suspender aos poucos, nunca de uma vez. Contraindicada em infecção não controlada e micose sistêmica." },
+        calc: () => ({ v: "1 cp", r: `${AD_ALG_UO}1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.` }),
+        detalhes: { indicacao: "Doenças alérgicas que respondem a corticoide (no lugar da dexametasona elixir da pediatria).", dose: "1 comprimido 1 vez ao dia, pela manhã, por 5 dias (padrão JR MED; bula: 5 a 60 mg por dia; manual do PS: 40 mg por dia por 5 dias na urticária).", atencao: "Máximo 80 mg por dia. Uso por mais de alguns dias: suspender aos poucos, nunca de uma vez. Contraindicada em infecção não controlada e micose sistêmica." },
         ficha: {
             apresentacoes: "Comprimido 5 mg, 10 mg, 20 mg e 40 mg.",
             indicacoes: "Anti-inflamatório e imunossupressor; doenças alérgicas, respiratórias, dermatológicas, reumáticas, endócrinas e outras que respondem a corticoide.",
@@ -158,7 +160,7 @@ registrarMedicamentosAdulto({
             efeitosAdversos: "Aumento do apetite, dispepsia, úlcera, nervosismo, insônia, hiperglicemia, catarata e aumento da pressão ocular; incomuns: hipertensão, retenção de sal e água, perda de potássio, osteoporose, fraqueza muscular, alterações de humor.",
             interacoes: "Álcool e AINEs (úlcera e sangramento); anticoagulantes, antidiabéticos, digitálicos e diuréticos que perdem potássio (ajustar e monitorar); fenobarbital, fenitoína, carbamazepina e rifampicina (menos efeito); vacinas de vírus vivo (evitar). Contém lactose.",
             conservacao: "15 a 30 °C, protegido da luz e da umidade.",
-            fonteRevisao: `Bula Predsim (prednisolona comprimidos), ${AD_ALG_CR}.`
+            fonteRevisao: `Bula Predsim (prednisolona comprimidos), ${AD_ALG_CR}. Duração de 5 dias: ${AD_ALG_PS}.`
         }
     },
 
@@ -251,7 +253,7 @@ registrarMedicamentosAdulto({
         cat: "ad-cat-antialergicos", nome: "Adrenalina IM (Anafilaxia)", apres: "Ampola 1 mg/mL (1:1000)",
         kw: "adrenalina epinefrina anafilaxia choque anafilatico intramuscular im ampola emergencia",
         calc: () => ({ v: "0,5 mL IM", r: `VIA INTRAMUSCULAR\n\n1) ADRENALINA 1 MG/ML (1:1000): 0,5 ML (0,5 MG), SEM DILUIR, IM NA FACE ANTEROLATERAL DA COXA, AGORA. REPETIR A CADA 5 MINUTOS, SE NECESSÁRIO.` }),
-        detalhes: { indicacao: "Anafilaxia e choque anafilático.", dose: "0,5 mL (0,5 mg) IM, repetindo a cada 5 minutos se necessário (bula).", atencao: "Na emergência, toda contraindicação é relativa. Cuidado com betabloqueador (hipertensão grave). Local na coxa: padrão do card da pediatria (a bula não diz o local)." },
+        detalhes: { indicacao: "Anafilaxia e choque anafilático.", dose: "0,5 mL (0,5 mg) IM, repetindo a cada 5 minutos se necessário (bula).", atencao: "Na emergência, toda contraindicação é relativa. Cuidado com betabloqueador (hipertensão grave). Local: vasto lateral da coxa (a bula não diz o local; o manual do PS e o card da pediatria usam a coxa)." },
         ficha: {
             apresentacoes: "Solução injetável 1 mg/mL (1:1000), ampola.",
             indicacoes: "Anafilaxia e choque anafilático; parada cardiorrespiratória e choque; crise asmática grave; hemorragia superficial; junto com anestésico local.",
@@ -264,11 +266,96 @@ registrarMedicamentosAdulto({
             efeitosAdversos: "Ansiedade, tremor, cefaleia, palpitação, taquicardia, arritmia, hiperglicemia, sudorese; superdose: AVC hemorrágico e edema pulmonar; isquemia e gangrena de extremidades.",
             interacoes: "Betabloqueadores (hipertensão grave e AVC hemorrágico); não aplicar na mesma via que bicarbonato; uso prévio de cocaína. Cautela em angina e asma antiga (arritmia).",
             conservacao: "Proteger da luz.",
-            fonteRevisao: `Bula Epinefrina (bula do profissional, Adren), ${AD_ALG_CR}.`
+            fonteRevisao: `Bula Epinefrina (bula do profissional, Adren), ${AD_ALG_CR}. Local (vasto lateral da coxa) conferido no ${AD_ALG_PS}.`
         }
     },
 
+    "ad_sf_anafilaxia": {
+        cat: "ad-cat-antialergicos", nome: "Soro Fisiológico 0,9% (Anafilaxia)", apres: "SF 0,9% 1000 mL",
+        kw: "soro fisiologico sf expansao volume anafilaxia choque anafilatico hipotensao emergencia",
+        calc: () => ({ v: "1000 mL EV", r: `VIA ENDOVENOSA\n\n1) SORO FISIOLÓGICO 0,9%: 1000 ML EV, AGORA.` }),
+        detalhes: { indicacao: "Anafilaxia: expansão de volume, junto com a adrenalina.", dose: "1000 mL EV agora (manual do PS).", atencao: "Dois acessos calibrosos, monitorização e oxigênio se dessaturar. Reavaliar a pressão e os pulmões após a infusão." },
+        ficha: {
+            apresentacoes: "Cloreto de sódio 0,9%, bolsa ou frasco de 1000 mL.",
+            indicacoes: "Expansão de volume na anafilaxia com sinais de risco (hipotensão, pulso fino).",
+            dose: "1000 mL EV agora; repetir conforme a resposta da pressão.",
+            via: "Intravenosa, por acesso calibroso.",
+            fonteRevisao: `${AD_ALG_PS}.`
+        }
+    },
+
+
     // ---------- Urticária / reação alérgica (hospitalar) ----------
+    "ad_difenidramina_inj": {
+        cat: "ad-cat-antialergicos", nome: "Difenidramina Injetável (Difenidrin)", apres: "Ampola 50 mg/mL (1 mL)",
+        kw: "difenidramina difenidrin injetavel endovenoso ev intramuscular im anti-histaminico reacao alergica urticaria anafilaxia hospitalar",
+        opcoes: [{ id: "ev", rotulo: "EV" }, { id: "im", rotulo: "IM" }],
+        calc: (pac, opcao) => opcao === "im"
+            ? { v: "1 mL IM", r: `VIA INTRAMUSCULAR\n\n1) DIFENIDRAMINA 50 MG/ML: 1 ML (50 MG), IM PROFUNDO, AGORA.` }
+            : { v: "1 mL EV", r: `VIA ENDOVENOSA\n\n1) DIFENIDRAMINA 50 MG/ML: 1 ML (50 MG), EV, AGORA.` },
+        detalhes: { indicacao: "Reação alérgica e urticária; adjuvante da adrenalina na anafilaxia.", dose: "1 ampola (50 mg) EV ou IM (bula: 10 a 50 mg, até 100 mg se necessário; manual do PS: 50 mg EV em bolus).", atencao: "Máximo 400 mg por dia. Dá muito sono. Contraindicada em asma aguda, glaucoma de ângulo fechado, retenção urinária, hepatopatia e amamentação." },
+        ficha: {
+            apresentacoes: "Solução injetável 50 mg/mL, ampola de 1 mL.",
+            indicacoes: "Reações alérgicas (inclusive por transfusão); adjuvante da adrenalina na anafilaxia; prevenção de reação alérgica em cirurgia; náusea, vertigem e cinetose.",
+            dose: "10 a 50 mg EV ou IM profunda; até 100 mg se necessário.",
+            doseMaxima: "400 mg por dia.",
+            via: "Intravenosa ou intramuscular profunda (escolha no card).",
+            diluicao: "A bula não traz diluição.",
+            contraindicacoes: "Alergia à difenidramina; asma aguda; obstrução do colo vesical, hiperplasia prostática sintomática ou retenção urinária; glaucoma de ângulo estreito; alteração da função hepática; menores de 2 anos; amamentação.",
+            gestacao: "Categoria B: só por pouco tempo, após avaliar risco e benefício. Contraindicada na amamentação.",
+            idosos: "Começar com dose menor: sedação, confusão, quedas e hipotensão.",
+            ajusteHepatico: "Contraindicada se a função hepática estiver alterada.",
+            efeitosAdversos: "Sonolência, tontura, incoordenação, secreção brônquica espessa, efeitos anticolinérgicos (boca seca, visão turva, retenção urinária, taquicardia); raros: agitação e euforia.",
+            interacoes: "Álcool e depressores do SNC; IMAO (mais efeito anticolinérgico); fenotiazínicos como a prometazina (arritmia); reduz o efeito de tramadol, codeína e oxicodona.",
+            conservacao: "15 a 30 °C, protegido da luz; não congelar.",
+            fonteRevisao: `Bula Difenidrin (difenidramina; Cristália), ${AD_ALG_CR}. Dose do PS: ${AD_ALG_PS}.`
+        }
+    },
+    "ad_hidrocortisona_ev": {
+        cat: "ad-cat-antialergicos", nome: "Hidrocortisona Injetável (Solu-Cortef)", apres: "Frasco-ampola 100 mg (pó)",
+        kw: "hidrocortisona solu-cortef flebocortid injetavel endovenoso ev corticoide reacao alergica urticaria anafilaxia hospitalar",
+        calc: () => ({ v: "100 mg EV", r: `VIA ENDOVENOSA\n\n1) HIDROCORTISONA 100 MG: RECONSTITUIR 1 FRASCO-AMPOLA COM O DILUENTE E FAZER 100 MG EV LENTO (EM PELO MENOS 30 SEGUNDOS), AGORA.` }),
+        detalhes: { indicacao: "Reação alérgica, urticária e anafilaxia (corticoide sistêmico, junto com o anti-histamínico).", dose: "100 mg EV agora (manual do PS; bula: 100 a 500 mg EV ou IM, podendo repetir a cada 2, 4 ou 6 horas).", atencao: "Não age na fase aguda da anafilaxia: a adrenalina vem primeiro. Contraindicada em micose sistêmica." },
+        ficha: {
+            apresentacoes: "Pó para solução injetável 100 mg e 500 mg (frasco-ampola).",
+            indicacoes: "Anafilaxia (adjuvante: pode prevenir a reação bifásica), asma, insuficiência adrenal, choque e outras doenças que respondem a corticoide.",
+            dose: "100 a 500 mg EV (preferencial) ou IM, podendo repetir a cada 2, 4 ou 6 horas conforme a resposta.",
+            doseMaxima: "500 mg por aplicação.",
+            via: "Intravenosa (preferencial) ou intramuscular.",
+            reconstituicao: "Dissolver o pó no diluente; usar em até 24 horas (ou 3 dias na geladeira).",
+            infusao: "EV direto: 100 mg em 30 segundos; 500 mg ou mais em 10 minutos. Em infusão, diluir em 500 a 1000 mL de SG 5%, SF 0,9% ou soro glicofisiológico.",
+            intervalo: "2, 4 ou 6 horas, se for repetir.",
+            contraindicacoes: "Alergia aos componentes; micose sistêmica.",
+            gestacao: "Categoria C. Não recomendada na amamentação.",
+            idosos: "Mais risco de hipertensão e osteoporose.",
+            ajusteRenal: "Cautela; sem ajuste definido.",
+            ajusteHepatico: "Cirrose: resposta exagerada.",
+            efeitosAdversos: "Retenção de sódio e água, perda de potássio, hipertensão, hiperglicemia, úlcera, alterações psíquicas, convulsão, infecções.",
+            interacoes: "Fenobarbital, fenitoína e rifampicina (menos efeito); cetoconazol (mais efeito); anticoagulantes; diuréticos que perdem potássio e digitálicos; AINEs e álcool; antidiabéticos e insulina; vacinas de vírus vivo.",
+            conservacao: "15 a 30 °C, protegido da luz.",
+            fonteRevisao: `Bula Solu-Cortef (hidrocortisona; União Química), ${AD_ALG_CR}. Dose do PS: ${AD_ALG_PS}.`
+        }
+    },
+    "ad_metilprednisolona_ev": {
+        cat: "ad-cat-antialergicos", nome: "Metilprednisolona Injetável (Solu-Medrol)", apres: "Frasco-ampola 125 mg + 2 mL de diluente",
+        kw: "metilprednisolona solu-medrol injetavel endovenoso ev corticoide reacao alergica urticaria hospitalar",
+        calc: () => ({ v: "1 mL EV", r: `VIA ENDOVENOSA\n\n1) METILPREDNISOLONA 125 MG: RECONSTITUIR COM OS 2 ML DO DILUENTE (62,5 MG/ML) E FAZER 1 ML (62,5 MG) EV LENTO, AGORA.` }),
+        detalhes: { indicacao: "Reação alérgica e urticária (alternativa à hidrocortisona).", dose: "62,5 mg (1 mL do frasco de 125 mg reconstituído) EV agora (manual do PS; a bula lida não traz a dose).", atencao: "Reconstituir só com o diluente da embalagem e usar logo. Contraindicada em micose sistêmica e por via intratecal ou peridural." },
+        ficha: {
+            apresentacoes: "Pó + diluente: 40 mg + 1 mL (40 mg/mL); 125 mg + 2 mL, 500 mg + 8 mL e 1 g + 16 mL (62,5 mg/mL).",
+            indicacoes: "Estados alérgicos e outras doenças que respondem a corticoide.",
+            dose: "Definida pelo médico (a bula lida não traz a dose). Manual do PS: 62,5 mg EV na urticária e reação alérgica.",
+            via: "Intravenosa (escolha na emergência) ou intramuscular.",
+            reconstituicao: "Somente com o diluente da embalagem; usar logo após reconstituir.",
+            contraindicacoes: "Alergia aos componentes; micose sistêmica; via intratecal ou peridural. O frasco de 40 mg contém lactose (alergia ao leite de vaca).",
+            gestacao: "Só se o benefício superar o risco. Passa para o leite.",
+            ajusteRenal: "Cautela; sem ajuste definido.",
+            efeitosAdversos: "Reação alérgica grave, infecção, retenção de líquido, hiperglicemia, alterações de humor, úlcera e sangramento, pancreatite, trombose.",
+            interacoes: "Fenobarbital, fenitoína, rifampicina e carbamazepina (menos efeito); inibidores do CYP3A4 e suco de toranja (mais efeito); varfarina; AAS; diuréticos.",
+            conservacao: "15 a 30 °C, protegido da luz.",
+            fonteRevisao: `Bula Solu-Medrol (metilprednisolona; Pfizer), ${AD_ALG_CR}. Dose do PS: ${AD_ALG_PS}.`
+        }
+    },
     "ad_dexametasona_inj": {
         cat: "ad-cat-antialergicos", nome: "Dexametasona Injetável (Decadron)", apres: "Solução 4 mg/mL",
         kw: "dexametasona decadron injetavel endovenoso ev intramuscular im corticoide reacao alergica urticaria hospitalar",
@@ -307,7 +394,7 @@ registrarMedicamentosAdulto({
             dose: "25 a 50 mg IM profundo no quadro agudo; depois, passar para via oral assim que possível.",
             doseMaxima: "100 mg por dia.",
             via: "Somente intramuscular profunda. EV não recomendada; subcutânea e intra-arterial proibidas (necrose).",
-            intervalo: "A bula não define o intervalo (o app prescreve dose única).",
+            intervalo: "A bula não define o intervalo; o app prescreve dose única, como o manual do PS.",
             contraindicacoes: "Alergia à prometazina ou a fenotiazínicos; discrasia sanguínea ou agranulocitose prévia; retenção urinária por próstata/uretra; glaucoma; coma ou depressão do SNC; uso com álcool ou sultoprida; amamentação; menores de 2 anos.",
             gestacao: "Não recomendada (evitar no 1º trimestre). Contraindicada na amamentação.",
             idosos: "Cautela: mais sintomas extrapiramidais e tremor.",
@@ -316,7 +403,7 @@ registrarMedicamentosAdulto({
             efeitosAdversos: "Sedação (muito comum); anafilaxia, síndrome neuroléptica maligna, distonia, efeitos anticolinérgicos, agranulocitose, arritmia e QT longo, hipotensão, depressão respiratória.",
             interacoes: "Álcool e sultoprida (contraindicados); IMAO; depressores do SNC (opioides, sedativos); anticolinérgicos; remédios que prolongam o QT; anti-hipertensivos. Suspender 3 dias antes de teste cutâneo. Contém sulfitos.",
             conservacao: "15 a 30 °C, protegido da luz.",
-            fonteRevisao: `Bula Fenergan Injetável (prometazina), ${AD_ALG_CR}.`
+            fonteRevisao: `Bula Fenergan Injetável (prometazina), ${AD_ALG_CR}. Dose única de 50 mg IM conferida no ${AD_ALG_PS}.`
         }
     }
 });

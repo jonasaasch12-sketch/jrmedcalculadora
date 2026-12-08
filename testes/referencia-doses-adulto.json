@@ -67,6 +67,16 @@
   "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) DEXCLORFENIRAMINA 2 MG ----------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE COCEIRA OU ALERGIA.",
   "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) DEXCLORFENIRAMINA 2 MG ----------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE COCEIRA OU ALERGIA."
  },
+ "ad_difenidramina_inj": {
+  "sem dados": "[1 mL EV] VIA ENDOVENOSA\n\n1) DIFENIDRAMINA 50 MG/ML: 1 ML (50 MG), EV, AGORA.",
+  "peso 70, idade 40": "[1 mL EV] VIA ENDOVENOSA\n\n1) DIFENIDRAMINA 50 MG/ML: 1 ML (50 MG), EV, AGORA.",
+  "peso 60, idade 80, clcr 25": "[1 mL EV] VIA ENDOVENOSA\n\n1) DIFENIDRAMINA 50 MG/ML: 1 ML (50 MG), EV, AGORA.",
+  "peso 65, idade 28, gestante true": "[1 mL EV] VIA ENDOVENOSA\n\n1) DIFENIDRAMINA 50 MG/ML: 1 ML (50 MG), EV, AGORA.",
+  "sem dados [im]": "[1 mL IM] VIA INTRAMUSCULAR\n\n1) DIFENIDRAMINA 50 MG/ML: 1 ML (50 MG), IM PROFUNDO, AGORA.",
+  "peso 70, idade 40 [im]": "[1 mL IM] VIA INTRAMUSCULAR\n\n1) DIFENIDRAMINA 50 MG/ML: 1 ML (50 MG), IM PROFUNDO, AGORA.",
+  "peso 60, idade 80, clcr 25 [im]": "[1 mL IM] VIA INTRAMUSCULAR\n\n1) DIFENIDRAMINA 50 MG/ML: 1 ML (50 MG), IM PROFUNDO, AGORA.",
+  "peso 65, idade 28, gestante true [im]": "[1 mL IM] VIA INTRAMUSCULAR\n\n1) DIFENIDRAMINA 50 MG/ML: 1 ML (50 MG), IM PROFUNDO, AGORA."
+ },
  "ad_dipirona_1g_cp": {
   "sem dados": "[1 cp] USO ORAL\n\n1) DIPIRONA 1 G -------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
   "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) DIPIRONA 1 G -------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
@@ -155,6 +165,12 @@
   "peso 60, idade 80, clcr 25": "[2 jatos] USO NASAL\n\n1) PROPIONATO DE FLUTICASONA SPRAY NASAL 50 MCG/JATO -- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ. AGITAR ANTES DE USAR.",
   "peso 65, idade 28, gestante true": "[2 jatos] USO NASAL\n\n1) PROPIONATO DE FLUTICASONA SPRAY NASAL 50 MCG/JATO -- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ. AGITAR ANTES DE USAR."
  },
+ "ad_hidrocortisona_ev": {
+  "sem dados": "[100 mg EV] VIA ENDOVENOSA\n\n1) HIDROCORTISONA 100 MG: RECONSTITUIR 1 FRASCO-AMPOLA COM O DILUENTE E FAZER 100 MG EV LENTO (EM PELO MENOS 30 SEGUNDOS), AGORA.",
+  "peso 70, idade 40": "[100 mg EV] VIA ENDOVENOSA\n\n1) HIDROCORTISONA 100 MG: RECONSTITUIR 1 FRASCO-AMPOLA COM O DILUENTE E FAZER 100 MG EV LENTO (EM PELO MENOS 30 SEGUNDOS), AGORA.",
+  "peso 60, idade 80, clcr 25": "[100 mg EV] VIA ENDOVENOSA\n\n1) HIDROCORTISONA 100 MG: RECONSTITUIR 1 FRASCO-AMPOLA COM O DILUENTE E FAZER 100 MG EV LENTO (EM PELO MENOS 30 SEGUNDOS), AGORA.",
+  "peso 65, idade 28, gestante true": "[100 mg EV] VIA ENDOVENOSA\n\n1) HIDROCORTISONA 100 MG: RECONSTITUIR 1 FRASCO-AMPOLA COM O DILUENTE E FAZER 100 MG EV LENTO (EM PELO MENOS 30 SEGUNDOS), AGORA."
+ },
  "ad_hidroxizina_25_cp": {
   "sem dados": "[1 cp] USO ORAL\n\n1) HIDROXIZINA 25 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE COCEIRA.",
   "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) HIDROXIZINA 25 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE COCEIRA.",
@@ -172,6 +188,12 @@
   "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) LORATADINA 10 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA.",
   "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) LORATADINA 10 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA.",
   "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) LORATADINA 10 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA."
+ },
+ "ad_metilprednisolona_ev": {
+  "sem dados": "[1 mL EV] VIA ENDOVENOSA\n\n1) METILPREDNISOLONA 125 MG: RECONSTITUIR COM OS 2 ML DO DILUENTE (62,5 MG/ML) E FAZER 1 ML (62,5 MG) EV LENTO, AGORA.",
+  "peso 70, idade 40": "[1 mL EV] VIA ENDOVENOSA\n\n1) METILPREDNISOLONA 125 MG: RECONSTITUIR COM OS 2 ML DO DILUENTE (62,5 MG/ML) E FAZER 1 ML (62,5 MG) EV LENTO, AGORA.",
+  "peso 60, idade 80, clcr 25": "[1 mL EV] VIA ENDOVENOSA\n\n1) METILPREDNISOLONA 125 MG: RECONSTITUIR COM OS 2 ML DO DILUENTE (62,5 MG/ML) E FAZER 1 ML (62,5 MG) EV LENTO, AGORA.",
+  "peso 65, idade 28, gestante true": "[1 mL EV] VIA ENDOVENOSA\n\n1) METILPREDNISOLONA 125 MG: RECONSTITUIR COM OS 2 ML DO DILUENTE (62,5 MG/ML) E FAZER 1 ML (62,5 MG) EV LENTO, AGORA."
  },
  "ad_metoclopramida_10_cp": {
   "sem dados": "[1 cp] USO ORAL\n\n1) METOCLOPRAMIDA 10 MG ------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, 30 MINUTOS ANTES DAS REFEIÇÕES, SE NÁUSEAS OU VÔMITOS. USAR NO MÁXIMO POR 5 DIAS.",
@@ -242,16 +264,22 @@
   "peso 65, idade 28, gestante true": "[40 gts] USO ORAL\n\n1) PARACETAMOL 200 MG/ML GOTAS ------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE."
  },
  "ad_prednisolona_20_cp": {
-  "sem dados": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ.",
-  "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ.",
-  "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ.",
-  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ."
+  "sem dados": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.",
+  "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.",
+  "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.",
+  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS."
  },
  "ad_prometazina_im": {
   "sem dados": "[2 mL IM] VIA INTRAMUSCULAR\n\n1) PROMETAZINA 25 MG/ML: 2 ML (50 MG), IM PROFUNDO, DOSE ÚNICA.",
   "peso 70, idade 40": "[2 mL IM] VIA INTRAMUSCULAR\n\n1) PROMETAZINA 25 MG/ML: 2 ML (50 MG), IM PROFUNDO, DOSE ÚNICA.",
   "peso 60, idade 80, clcr 25": "[2 mL IM] VIA INTRAMUSCULAR\n\n1) PROMETAZINA 25 MG/ML: 2 ML (50 MG), IM PROFUNDO, DOSE ÚNICA.",
   "peso 65, idade 28, gestante true": "[2 mL IM] VIA INTRAMUSCULAR\n\n1) PROMETAZINA 25 MG/ML: 2 ML (50 MG), IM PROFUNDO, DOSE ÚNICA."
+ },
+ "ad_sf_anafilaxia": {
+  "sem dados": "[1000 mL EV] VIA ENDOVENOSA\n\n1) SORO FISIOLÓGICO 0,9%: 1000 ML EV, AGORA.",
+  "peso 70, idade 40": "[1000 mL EV] VIA ENDOVENOSA\n\n1) SORO FISIOLÓGICO 0,9%: 1000 ML EV, AGORA.",
+  "peso 60, idade 80, clcr 25": "[1000 mL EV] VIA ENDOVENOSA\n\n1) SORO FISIOLÓGICO 0,9%: 1000 ML EV, AGORA.",
+  "peso 65, idade 28, gestante true": "[1000 mL EV] VIA ENDOVENOSA\n\n1) SORO FISIOLÓGICO 0,9%: 1000 ML EV, AGORA."
  },
  "ad_simeticona_40_cp": {
   "sem dados": "[1 cp] USO ORAL\n\n1) SIMETICONA 40 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, JUNTO DAS REFEIÇÕES, SE GASES.",
