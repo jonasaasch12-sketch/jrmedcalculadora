@@ -241,10 +241,10 @@ registrarMedicamentosAdulto({
         }
     },
     "ad_prednisolona_40_5d": {
-        cat: "ad-cat-respiratorio", nome: "Prednisolona 40 mg por 5 dias (Asma/DPOC)", apres: "Comprimido 40 mg (Predsim)",
-        kw: "prednisolona predsim corticoide oral asma dpoc alta 5 dias",
+        cat: "ad-cat-respiratorio", nome: "Prednisolona 40 mg por 5 dias", apres: "Comprimido 40 mg (Predsim)",
+        kw: "prednisolona predsim corticoide oral asma dpoc alta 5 dias dermatite atopica eczema",
         calc: () => ({ v: "1 cp", r: `${AD_RSP_UO}1) PREDNISOLONA 40 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 5 DIAS.` }),
-        detalhes: { indicacao: "Alta da crise de asma e da DPOC.", dose: "40 mg 1 vez ao dia, de manhã, por 5 dias (manual do PS).", atencao: "Hiperglicemia em diabéticos." },
+        detalhes: { indicacao: "Alta da crise de asma e da DPOC; dermatite atópica refratária ao tratamento tópico.", dose: "40 mg 1 vez ao dia, de manhã, por 5 dias (manual do PS).", atencao: "Hiperglicemia em diabéticos." },
         ficha: Object.assign({}, AD_FICHA_PREDNISOLONA40, { fonteRevisao: AD_RSP_FONTE("Predsim (prednisolona)") })
     },
 

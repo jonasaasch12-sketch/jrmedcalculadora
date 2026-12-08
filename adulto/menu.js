@@ -41,5 +41,20 @@ const categoriasAdulto = [
             { nome: "Resfriado e Rinossinusite", remedios: ["ad_lavagem_nasal_sf", "ad_budesonida_nasal_50", "ad_oximetazolina_nasal", "ad_amoxicilina_875", "ad_amoxclav_875_10d", "ad_levofloxacino_750_10d"] },
             { nome: "Tosse", remedios: ["ad_cloperastina_xarope", "ad_pastilha_difenidramina"] }
         ]
+    },
+    {
+        id: "ad-cat-dermatologico", titulo: "Dermatológicas", curto: "Pele", cor: "tarja-pele", icone: "cat-pele",
+        patologias: [
+            { nome: "Celulite e Erisipela (Alta)", remedios: ["ad_cefalexina_500", "ad_smx_tmp_800", "ad_naproxeno_500"] },
+            { nome: "Celulite e Erisipela: Antibiótico EV (Hospitalar)", remedios: ["ad_oxacilina_ev", "ad_cefazolina_ev", "ad_ceftriaxona_ev", "ad_permanganato_banho"] },
+            { nome: "Furúnculo e Impetigo", remedios: ["ad_cefalexina_500", "ad_mupirocina_2"] },
+            { nome: "Unha Encravada", remedios: ["ad_nebacetin", "ad_naproxeno_500", "ad_cefalexina_500"] },
+            { nome: "Herpes Simples e Zóster", remedios: ["ad_aciclovir_400", "ad_valaciclovir_simples", "ad_valaciclovir_zoster", "ad_naproxeno_500", "ad_tramadol_50_cp"] },
+            { nome: "Sarna, Piolho, Bicho Geográfico e Bicho de Pé", remedios: ["ad_ivermectina_6", "ad_permetrina_5", "ad_permetrina_1", "ad_hidroxizina_25_cp"] },
+            { nome: "Dermatite Atópica", remedios: ["ad_tacrolimo_01", "ad_hidrocortisona_creme", "ad_levocetirizina_5", "ad_loratadina_10_cp", "ad_fexofenadina_180_cp", "ad_prednisolona_40_5d"] },
+            { nome: "Afta", remedios: ["ad_triancinolona_orabase", "ad_prednisolona_20_cp"] },
+            { nome: "Queimadura Solar (Insolação)", remedios: ["ad_calamina_locao"] },
+            { nome: "Micose do Pé (Tinea Pedis)", remedios: ["ad_cetoconazol_creme"] }
+        ]
     }
 ];
