@@ -199,8 +199,12 @@ o maior risco é um card ou uma receita de adulto aparecer numa tela de criança
 - **Dose de casa do adulto** (padrão do Dr. Jonas, 12/2026): a receita leva **uma dose fixa**, não a faixa da bula: 1 comprimido/cápsula/drágea por vez;
   gotas de dipirona e de paracetamol: 40 gotas. A faixa da bula fica só na ficha (no `detalhes.dose`: "padrão JR MED; bula: ..."). Remédio novo: seguir isso;
   se o padrão não couber (dose por peso, ClCr...), perguntar.
-- **Tela:** página própria aberta pelo bloco Adulto da tela inicial, no modelo das outras páginas (`procModoPagina`), com a tarja e o "Início" de sempre.
-  Classe `ad-corpo` (estilo em css/padrao.css, seção 8). Não usa `proc-corpo`, para o "Início" da barra do celular voltar sozinho (procModoPagina).
+- **Tela (12/2026):** a Prescrição do adulto é a **mesma tela da Prescrição da pediatria**, num contêiner próprio `#aplicativo-adulto` (adulto/adulto.js),
+  com as mesmas peças e classes (tarja, faixa do paciente, menu lateral e fileira de categorias, `.med-card`, "Receita em construção", barra de baixo).
+  Ids próprios com `ad-` (`#ad-app-container`, `#ad-modalCarrinho`...). **Não existe CSS do adulto:** na 1ª abertura, `adultoCopiarEstilos()` copia cada regra
+  da Prescrição da pediatria trocando os ids (`ADULTO_TROCAS_CSS`); mudou a aparência da pediatria, muda a do adulto. Peça nova na tela do adulto:
+  usar a classe da pediatria e, se ela tiver id próprio no CSS, pôr o par em `ADULTO_TROCAS_CSS`. O contêiner só existe enquanto está aberto (entra antes de
+  `#aplicativo-principal`) e sai sozinho quando a tela inicial ou a pediatria aparecem. O Menu (configurações) da pediatria vem emprestado e volta ao fechar.
 - **Só no teste até o Dr. Jonas liberar:** `ADULTO_LIBERADO = false` (adulto/adulto.js, combinada com `MODO_TESTE` em `adultoAtivo()`). No oficial continua "Em breve":
   `abrirAdulto()` não faz nada e o bloco não tem botão.
 - **Testes próprios:** `node testes/verificar-adulto.js` (separação da pediatria, cálculo em 8 pacientes de teste, menu, fotografia em `testes/referencia-doses-adulto.json`;
