@@ -169,7 +169,12 @@ const categorias = [
             { nome: "Mordeduras: Raiva e Tétano", ...(MORDEDURAS_LIBERADA || (typeof MODO_TESTE !== 'undefined' && MODO_TESTE) ? { conduta: "mordeduras", condutaNome: "Mordeduras: raiva e tétano" } : {}), remedios: ["vacina_raiva", "vacina_raiva_reexposicao", "sar_raiva", "ighar_raiva", "sat_tetano", "ighat_tetano"] },
             { nome: "Toxicologia (Intoxicações)", ...(INTOXICACOES_LIBERADA || (typeof MODO_TESTE !== 'undefined' && MODO_TESTE) ? { conduta: "intoxicacoes", condutaNome: "Intoxicações por medicamentos" } : {}), remedios: ["carvao", "nac_ev", "nac_vo"] },
             { nome: "Doença de Kawasaki", conduta: "kawasaki", condutaNome: "Kawasaki", remedios: ["ivig_kawasaki", "aas_kawasaki_aguda", "aas_kawasaki_baixa"] },
-            { nome: "Hematologia (Ferro e Hemoderivados)", remedios: ["sulfato_ferroso", "sulfato_ferroso_prof", "hemacias", "plaquetas", "plasma", "ivig_neo"] }
+            { nome: "Hematologia (Ferro e Hemoderivados)", remedios: ["sulfato_ferroso", "sulfato_ferroso_prof", "hemacias", "plaquetas", "plasma", "ivig_neo", "albumina_20", "filgrastim"] },
+            { nome: "Hipertensão: Emergência (Hospitalar)", remedios: ["nifedipina_urg", "clonidina_vo", "hidralazina_ev", "nitroprussiato", "esmolol"] },
+            { nome: "Hipertensão: Tratamento Crônico", remedios: ["anlodipina", "enalapril", "captopril", "losartana", "atenolol", "propranolol", "carvedilol", "hidroclorotiazida", "clortalidona", "espironolactona", "hidralazina_vo", "minoxidil"] },
+            { nome: "Anticoagulação (Trombose)", remedios: ["enoxaparina_prof", "enoxaparina_terap", "heparina_continua", "varfarina", "rivaroxabana", "vitamina_k"] },
+            { nome: "Vitaminas (B12 e D)", remedios: ["vitamina_d_trat", "vitamina_b12"] },
+            { nome: "Lise Tumoral e Hipercalemia", remedios: ["alopurinol_lise", "rasburicase", "sorcal"] }
         ]
     }
 ];

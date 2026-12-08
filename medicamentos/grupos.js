@@ -181,6 +181,17 @@ GRUPOS_CARDS.clister = {
     ]
 };
 
+// Enoxaparina: botão Profilática / Terapêutica (Manual HIAS 2026).
+GRUPOS_CARDS.enoxaparina = {
+    nome: "Enoxaparina SC (Clexane)",
+    apres: "Seringas 20 a 100 mg (100 mg/mL)",
+    vias: [{ via: "PROF", rotulo: "Profilática" }, { via: "TERAP", rotulo: "Terapêutica" }],
+    opcoes: [
+        { via: "PROF", rotulo: "Profilaxia de trombose", id: "enoxaparina_prof" },
+        { via: "TERAP", rotulo: "Tratamento de trombose", id: "enoxaparina_terap" }
+    ]
+};
+
 // Cada doença ganha uma chave (o id do card, ou "v<n>" quando tem variantes).
 Object.keys(GRUPOS_CARDS).forEach(g => GRUPOS_CARDS[g].opcoes.forEach((o, n) => { o.chave = o.id || ('v' + n); }));
 

@@ -57,6 +57,24 @@ const TETOS = {
     ursacol_prurido: 300, // mg/dose 12/12h (600 mg/dia)
     clister_glicerina: 250, // mL
     clister_sf: 500,      // mL
+    nifedipina_urg: 10,   // mg/dose
+    hidralazina_ev: 1,    // mL (20 mg/dose)
+    hidralazina_vo: 66.7, // mg/dose 8/8h (200 mg/dia)
+    anlodipina: 5,        // mL (< 6 anos: 5 mg/dia)
+    atenolol: 100,        // mg/dia
+    carvedilol: 25,       // mg/dose
+    propranolol: 120,     // mg/dose 12/12h (240 mg/dia)
+    enalapril: 40,        // mL (40 mg/dia)
+    losartana: 20,        // mL (50 mg/dia)
+    hidroclorotiazida: 37.5, // mg 1x/dia
+    clortalidona: 50,     // mg/dia
+    espironolactona: 50,  // mg/dose 12/12h (100 mg/dia)
+    minoxidil: 16.7,      // mg/dose 8/8h (50 mg/dia)
+    varfarina: 10,        // mg (dose inicial)
+    vitamina_k: 1,        // mL (10 mg)
+    filgrastim: 1,        // mL (300 mcg)
+    rasburicase: 6,       // mg
+    rivaroxabana: 20,     // mg/dia (≥ 50 kg)
     neuro_fenitoina: 30,  // mL (1.500 mg, Whitebook)
     fenobarbital: 10,     // mL de 100 mg/mL (1 g, Whitebook)
     neuro_midaz: 2,       // mL (10 mg)
