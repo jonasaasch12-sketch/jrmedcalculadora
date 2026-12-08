@@ -36,7 +36,11 @@ aparecer numa tela de criança, nem o contrário.
 
 ## Doses
 
-- Fonte: Whitebook adulto (prioridade), bula e diretrizes brasileiras. Não inventar dose, teto, intervalo nem ajuste renal: perguntar.
+- Fontes, nesta ordem (seção "Parte ADULTO" do `CLAUDE.md`): 1) bula do profissional do fabricante, lida no Consulta Remédios; 2) Ministério da Saúde
+  (Formulário Terapêutico Nacional, RENAME, PCDT); 3) diretrizes das sociedades brasileiras; 4) DailyMed, NICE, OMS para conferir. Whitebook só com print do Dr. Jonas.
+- Site que bloqueia acesso automático (Anvisa, BVS, fabricantes): não insistir nem contornar; pedir o PDF ao Dr. Jonas.
+- Fontes divergem: mostrar as duas e perguntar. Não inventar dose, teto, intervalo nem ajuste renal: perguntar.
+- Texto com palavras nossas, sem copiar trechos ou tabelas das fontes; `fonteRevisao` com nome e data da consulta.
 - Card novo sempre com ficha completa tirada da bula (mesma regra da pediatria).
 - Recusa (contraindicação, ClCr baixo, gestação): texto começa com `ATENÇÃO:` e sem a linha da via, para o app travar o Copiar.
 
