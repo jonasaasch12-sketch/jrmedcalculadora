@@ -7,7 +7,9 @@
 //     registrarMedicamentosAdulto({ "ad_<id>": { ...card... } });
 //
 // Formato do card (o mesmo da pediatria, só muda o calc):
-//     calc(paciente) → { v, r }
+//     calc(paciente, opcao) → { v, r }
+//     opcoes (opcional): [{ id, rotulo }] = botões de escolha no card (ex.: EV ou IM). O calc recebe o id
+//                escolhido; sem escolha, recebe o 1º. Card sem opcoes ignora o 2º argumento.
 //     paciente = { peso, idade, clcr, gestante }  (todos opcionais; peso em kg e idade em anos como número,
 //                clcr = clearance de creatinina em mL/min, gestante = true/false)
 //     r: 1ª linha = via (USO ORAL, VIA ENDOVENOSA...). Card que não prescreve: começa com "ATENÇÃO:" e sem linha de via.

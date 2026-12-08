@@ -48,6 +48,7 @@ function abrirAdulto(area) {
    só trava o card que tem idade mínima na bula. A receita do adulto fica em carrinhoAdulto (nunca na da pediatria). */
 let adultoPaciente = {};
 let adultoFichasAbertas = new Set();
+let adultoEscolhas = {}; /* id do card → id da opção escolhida (cards com "opcoes", ex.: EV ou IM) */
 const ADULTO_FICHA_CAMPOS = [
     ["apresentacoes", "Apresentações"], ["indicacoes", "Indicações"], ["dose", "Dose"], ["doseMaxima", "Dose máxima"],
     ["via", "Via"], ["intervalo", "Intervalo"], ["diluicao", "Diluição"], ["infusao", "Infusão"],
@@ -58,7 +59,8 @@ const ADULTO_FICHA_CAMPOS = [
 
 function adultoCalc(id) {
     let m = farmaciaAdulto[id];
-    try { let o = m.calc(adultoPaciente) || {}; return { v: String(o.v || ""), r: String(o.r || "") }; }
+    let opcao = m.opcoes && m.opcoes.length ? (adultoEscolhas[id] || m.opcoes[0].id) : undefined;
+    try { let o = m.calc(adultoPaciente, opcao) || {}; return { v: String(o.v || ""), r: String(o.r || "") }; }
     catch (err) { return { v: "Erro", r: "Erro no cálculo deste remédio." }; }
 }
 
@@ -68,9 +70,13 @@ function adultoHtmlCard(id) {
     let naReceita = carrinhoAdulto.some(x => x.id === id);
     let ficha = m.ficha || {};
     let linhas = ADULTO_FICHA_CAMPOS.filter(([k]) => ficha[k]).map(([k, t]) => `<div class="ad-ficha-l"><b>${t}</b><span>${e(ficha[k])}</span></div>`).join("");
+    let escolhida = m.opcoes && m.opcoes.length ? (adultoEscolhas[id] || m.opcoes[0].id) : null;
+    let chips = escolhida ? `<div class="ad-opcoes" role="group" aria-label="Escolher a via">${m.opcoes.map(op =>
+        `<button type="button" class="ad-opcao${op.id === escolhida ? " on" : ""}" data-ad-acao="opcao" data-ad-opcao="${e(op.id)}">${e(op.rotulo)}</button>`).join("")}</div>` : "";
     let atencao = m.detalhes && m.detalhes.atencao ? `<div class="ad-card-atencao">${e(m.detalhes.atencao)}</div>` : "";
     return `<div class="ad-card${trava ? " nao-prescreve" : ""}" data-ad-id="${e(id)}">
         <div class="ad-card-topo"><div class="ad-card-nome">${e(m.nome)}<small>${e(m.apres || "")}</small></div><div class="ad-card-v">${e(o.v)}</div></div>
+        ${chips}
         ${atencao}
         <pre class="ad-card-rec">${e(o.r)}</pre>
         <div class="ad-card-botoes">
@@ -99,6 +105,9 @@ function adultoHtmlReceita() {
 }
 
 function adultoRedesenharConteudo() {
+    /* a receita acompanha a idade e a via escolhida: refaz o texto e tira o que ficou contraindicado */
+    carrinhoAdulto = carrinhoAdulto.map(x => { let t = adultoCalc(x.id).r; return { ...x, texto: t, via: t.split("\n")[0].trim() || "USO ORAL" }; })
+        .filter(x => !textoNaoPrescreve(x.texto));
     let r = document.getElementById("adReceita"), c = document.getElementById("adCards");
     if (r) r.innerHTML = adultoHtmlReceita();
     if (c) c.innerHTML = adultoHtmlCards();
@@ -122,8 +131,6 @@ function adultoDesenharPrescricao() {
     if (campo) campo.addEventListener("input", () => {
         let v = campo.value.trim();
         if (v === "") delete adultoPaciente.idade; else adultoPaciente.idade = v;
-        /* a receita acompanha a idade: refaz o texto e tira o que ficou contraindicado */
-        carrinhoAdulto = carrinhoAdulto.map(x => ({ ...x, texto: adultoCalc(x.id).r })).filter(x => !textoNaoPrescreve(x.texto));
         adultoRedesenharConteudo();
     });
     main.scrollTop = 0;
@@ -157,6 +164,9 @@ function adultoClique(ev) {
             if (textoNaoPrescreve(r)) { alert(AVISO_NAO_PRESCREVE); return; }
             carrinhoAdulto.push({ id, texto: r, via: r.split("\n")[0].trim() || "USO ORAL" });
         }
+        adultoRedesenharConteudo();
+    } else if (a === "opcao" && id) {
+        adultoEscolhas[id] = b.dataset.adOpcao;
         adultoRedesenharConteudo();
     } else if (a === "copiar-receita") {
         if (carrinhoAdulto.length) adultoCopiar(textoReceitaDeItens(carrinhoAdulto), b);
