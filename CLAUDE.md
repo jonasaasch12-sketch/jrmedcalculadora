@@ -157,31 +157,39 @@ condutas/<doenca>.js       uma doença por arquivo: registrarConduta({...}); as 
                            são ids de cards (farmaciaJR), a dose nunca é repetida na conduta
 ```
 
-## Parte ADULTO (planejada em 12/2026; ainda não começou)
+## Parte ADULTO (estrutura vazia criada em 12/2026; só no teste)
 
-Hoje o adulto é só o bloco "Em breve" da tela inicial (`INICIO_ADULTO`, js/inicio.js). A parte adulto será construída **separada da pediatria**:
+**Estrutura pronta, ainda sem nenhum remédio nem conduta.** No teste, o bloco Adulto da tela inicial (e o item "Adulto" da lateral) abre a página do adulto
+(`abrirAdulto()`, adulto/adulto.js), que lista as áreas como "Em breve". No oficial continua só o bloco "Em breve" (`INICIO_ADULTO`, js/inicio.js). A parte adulto é construída **separada da pediatria**:
 o maior risco é um card ou uma receita de adulto aparecer numa tela de criança, ou o contrário. Passo a passo: skill `adulto`.
 
 - **Fonte das doses:** Whitebook adulto (prioridade), bula e diretrizes brasileiras da especialidade. Não inventar dose; na dúvida, perguntar.
   (Fonte geral do adulto ainda a confirmar com o Dr. Jonas.)
-- **Pastas próprias:** `adulto/medicamentos/<categoria>.js`, `adulto/menu.js`, `adulto/condutas/<doenca>.js`, `adulto/adulto.js` (a tela).
+- **Pastas próprias:** `adulto/medicamentos/registro.js` (`farmaciaAdulto`, `registrarMedicamentosAdulto`, recusa id sem `ad_` ou repetido), `adulto/medicamentos/<categoria>.js`,
+  `adulto/menu.js` (`categoriasAdulto`, vazio), `adulto/condutas/<doenca>.js` (pasta criada com a 1ª conduta), `adulto/adulto.js` (a tela, `ADULTO_LIBERADO`, `carrinhoAdulto`).
+  Scripts do adulto no fim do index.html (depois de js/busca.js), nesta ordem: registro → categorias → menu → condutas → adulto.js.
   **Nada de adulto em `medicamentos/` ou `condutas/`** (essas são da pediatria). Aparência: no `css/padrao.css` (não criar arquivo de estilo).
 - **Dados próprios:** os remédios do adulto vão para `farmaciaAdulto` (com `registrarMedicamentosAdulto`), **nunca** para `farmaciaJR`.
   Menu próprio (`categoriasAdulto`), receita própria (`carrinhoAdulto`), atalhos próprios (decisão do Dr. Jonas). Ids com o prefixo `ad_`.
   Não reaproveitar variáveis da pediatria (`farmaciaJR`, `categorias`, `carrinhoPrescricao`, `GRUPOS_CARDS`, `instanciasRenderizadas`).
   Funções que só formatam texto (ex.: `escaparHtml`, `textoReceitaDeItens`) podem ser usadas pelos dois.
-- **Card de adulto:** dose quase sempre fixa; pode depender de função renal (ClCr), peso real/ideal, gestação. O formato do `calc` do adulto é definido
-  no primeiro pedido e escrito aqui. Mesmas regras de receita (1ª linha = via), de ficha completa e de "card que não prescreve" (`ATENÇÃO:`).
+- **Card de adulto:** dose quase sempre fixa; pode depender de função renal (ClCr), peso real/ideal, gestação. Formato do `calc` do adulto (definido em 12/2026):
+  `calc(paciente)` → `{ v, r }`, com `paciente = { peso, idade, clcr, gestante }` (todos opcionais: peso em kg e idade em anos como **número**, clcr em mL/min,
+  gestante true/false). Faltou um dado de que a dose depende: `r` = "ATENÇÃO: Insira ...". Mesmas regras de receita (1ª linha = via), de ficha completa e de "card que não prescreve" (`ATENÇÃO:`).
 - **Tela:** página própria aberta pelo bloco Adulto da tela inicial, no modelo das outras páginas (`procModoPagina`), com a tarja e o "Início" de sempre.
-- **Só no teste até o Dr. Jonas liberar:** `ADULTO_LIBERADO = false` (combinada com `MODO_TESTE`). No oficial continua "Em breve".
-- **Testes próprios:** `testes/verificar-adulto.js` e `testes/referencia-doses-adulto.json`. Um erro no adulto não pode travar a publicação da pediatria;
+  Classe `ad-corpo` (estilo em css/padrao.css, seção 8). Não usa `proc-corpo`, para o "Início" da barra do celular voltar sozinho (procModoPagina).
+- **Só no teste até o Dr. Jonas liberar:** `ADULTO_LIBERADO = false` (adulto/adulto.js, combinada com `MODO_TESTE` em `adultoAtivo()`). No oficial continua "Em breve":
+  `abrirAdulto()` não faz nada e o bloco não tem botão.
+- **Testes próprios:** `node testes/verificar-adulto.js` (separação da pediatria, cálculo em 8 pacientes de teste, menu, fotografia em `testes/referencia-doses-adulto.json`;
+  `--atualizar` aceita doses novas). Ainda não roda na publicação automática (não trava nada): rodar à mão antes de publicar. Um erro no adulto não pode travar a publicação da pediatria;
   `testes/verificar.js` (pediatria) não carrega nada de `adulto/`. Toda mudança no adulto confere também que a fotografia das doses da pediatria não mudou.
 - **Pontos de contato com a pediatria (os únicos que podem ser mexidos):** `index.html` (scripts do adulto no fim), `sw.js` (arquivos novos e `CACHE_NOME`),
   `js/inicio.js` (o bloco Adulto abrir a página) e o `css/padrao.css`. Qualquer outra mudança em arquivo da pediatria: perguntar antes.
 - **Sessões:** a parte adulto pode ser feita numa sessão do Claude Code separada. Não trabalhar nas duas sessões ao mesmo tempo nos mesmos arquivos:
   terminar e publicar no teste um pedido antes de começar outro na outra sessão.
-- **Primeiro pedido:** montar só a estrutura vazia (pastas, `farmaciaAdulto`, página com "Em breve", trava `ADULTO_LIBERADO`, teste próprio) e provar que
-  a pediatria ficou igual (verificar.js sem nenhuma receita mudada, conferir-padroes sem desvio novo, fotos da Prescrição e do Início iguais).
+- **Primeiro pedido (feito em 12/2026):** estrutura vazia (pastas, `farmaciaAdulto`, página com "Em breve", trava `ADULTO_LIBERADO`, teste próprio). Pediatria igual:
+  verificar.js sem nenhuma receita mudada, conferir-padroes sem desvio novo, fotos da Prescrição e do Início (oficial) idênticas às de antes.
+- **Fonte geral das doses do adulto:** ainda a confirmar com o Dr. Jonas antes do 1º card.
 
 ## Padrão das condutas (definido pelo Dr. Jonas)
 

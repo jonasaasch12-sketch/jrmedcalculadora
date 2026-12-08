@@ -19,13 +19,17 @@ aparecer numa tela de criança, nem o contrário.
 
 | O quê | Onde |
 |---|---|
+| Registro (já existe) | `adulto/medicamentos/registro.js`: `farmaciaAdulto` e `registrarMedicamentosAdulto` |
 | Remédios do adulto | `adulto/medicamentos/<categoria>.js`, com `registrarMedicamentosAdulto({...})` → `farmaciaAdulto` |
 | Menu do adulto | `adulto/menu.js` (`categoriasAdulto`) |
 | Condutas do adulto | `adulto/condutas/<doenca>.js` |
-| Tela do adulto | `adulto/adulto.js` (página própria, modelo `procModoPagina` de js/procedimentos.js) |
+| Tela do adulto | `adulto/adulto.js` (página própria, modelo `procModoPagina` de js/procedimentos.js; `abrirAdulto()`, classe `ad-corpo`) |
 | Aparência | `css/padrao.css` (variáveis `--p-*`); não criar arquivo de estilo |
 | Testes | `testes/verificar-adulto.js` e `testes/referencia-doses-adulto.json` |
 
+- Arquivo novo do adulto: no fim do `index.html` (antes de `adulto/adulto.js`) **e** em `ARQUIVOS_ESSENCIAIS` do `sw.js`, subindo o `CACHE_NOME`.
+- `calc(paciente)` → `{ v, r }`, com `paciente = { peso, idade, clcr, gestante }` (todos opcionais, números; gestante true/false).
+  Dose que depende de um dado que não veio: `r` = "ATENÇÃO: Insira ...".
 - Ids com o prefixo `ad_` (ex.: `ad_dipirona_cp`), para nunca coincidir com um id da pediatria.
 - Variáveis e funções novas com nome de adulto (`...Adulto`). Antes de criar, `git grep -n -w "nome"`.
 - **Nunca** gravar em `farmaciaJR`, `categorias`, `carrinhoPrescricao`, `GRUPOS_CARDS` ou `instanciasRenderizadas`.
@@ -44,7 +48,7 @@ aparecer numa tela de criança, nem o contrário.
 ## Antes de publicar
 
 1. `node testes/verificar.js` (pediatria): nenhuma receita mudada.
-2. `node testes/verificar-adulto.js` (quando existir).
+2. `node testes/verificar-adulto.js` (dose nova de propósito: `--atualizar` e mostrar o diff de `testes/referencia-doses-adulto.json`).
 3. `node testes/conferir-padroes.js`: sem desvio novo.
 4. Fotos (skill `testar-tela`) do Início e da Prescrição da pediatria, para ver que nada mudou, e da tela do adulto.
 5. Publicar pela skill `publicar` (teste primeiro).

@@ -235,7 +235,11 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 
 /* ---------- 8. Páginas abertas pelo Início (Procedimentos, Calculadoras, Sala vermelha, Calendário vacinal) ---------- */
 #tela-inicio .proc-corpo:not(.vac-corpo) { max-width: 1200px !important; margin-left: auto !important; margin-right: auto !important; width: 100% !important; box-sizing: border-box; }
-#tela-inicio .proc-corpo h1, #tela-inicio main > h1 { font: 800 28px/1.15 var(--p-fonte) !important; letter-spacing: -.02em !important; color: var(--p-texto) !important; }
+/* Página do adulto (adulto/adulto.js; só no teste): mesma largura e título das outras páginas */
+#tela-inicio .ad-corpo { max-width: 1200px; margin-left: auto; margin-right: auto; width: 100%; box-sizing: border-box; }
+#tela-inicio .ad-corpo .ad-dica { color: var(--p-legenda); font: 400 15px/1.45 var(--p-fonte); margin: 6px 0 16px; }
+#tela-inicio .ad-corpo .ad-item { cursor: default; }
+#tela-inicio .ad-corpo h1, #tela-inicio .proc-corpo h1, #tela-inicio main > h1 { font: 800 28px/1.15 var(--p-fonte) !important; letter-spacing: -.02em !important; color: var(--p-texto) !important; }
 #tela-inicio .cond-btn-inicio, #aplicativo-principal .cond-btn-inicio, #tela-inicio .proc-voltar {
     display: inline-flex !important; align-items: center; gap: 6px; min-height: 40px; padding: 0 4px !important;
     background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--p-azul-texto) !important; font: 600 15px var(--p-fonte) !important;
