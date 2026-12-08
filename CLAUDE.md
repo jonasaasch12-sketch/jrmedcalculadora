@@ -197,6 +197,12 @@ o maior risco é um card ou uma receita de adulto aparecer numa tela de criança
 - **Card de adulto:** dose quase sempre fixa; pode depender de função renal (ClCr), peso real/ideal, gestação. Formato do `calc` do adulto (definido em 12/2026):
   `calc(paciente)` → `{ v, r }`, com `paciente = { peso, idade, clcr, gestante }` (todos opcionais: peso em kg e idade em anos como **número**, clcr em mL/min,
   gestante true/false). Faltou um dado de que a dose depende: `r` = "ATENÇÃO: Insira ...". Mesmas regras de receita (1ª linha = via), de ficha completa e de "card que não prescreve" (`ATENÇÃO:`).
+- **Um card por remédio no adulto (pedido do Dr. Jonas, 12/2026, "muito card repetitivo"):** variantes do mesmo remédio (dose, duração, apresentação) viram um card
+  com botões em `adulto/medicamentos/unificar.js` (`adultoUnirCards`): cada botão usa o card original (calc, indicação, ficha), escrito no arquivo da categoria, que sai
+  de `farmaciaAdulto` depois de unido. Oral com oral, injetável com injetável. No menu, `"ad_x@opção"` abre o card já no botão daquela seção.
+  **Sintomáticos de casa** (dor e febre, cólica e gases, náusea, alergia) ficam só nas categorias deles; nas seções de doença entra a linha de atalho
+  `ver: [[rótulo, categoria, nº da seção]]`. Nas seções **hospitalares** os analgésicos e antieméticos EV continuam (parte do protocolo). Exceções: dengue
+  (dipirona e paracetamol ficam: AINE contraindicado) e vertigem (Dramin é o tratamento).
 - **Escolha de via no card (EV | IM):** `opcoes: [{ id, rotulo }]` no card → `calc(paciente, opcao)`. Os botões são os MESMOS da pediatria (card agrupado:
   `.med-card-grupo .grupo-vias` / `.grupo-via`, dois botões largos logo abaixo do nome; pedido do Dr. Jonas, 12/2026).
 - **Aparência = a da pediatria** (regra "PADRÃO ÚNICO" em "Padrão visual"): a Prescrição do adulto copia a Prescrição da pediatria (faixa do paciente fixa no topo,
