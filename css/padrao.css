@@ -235,7 +235,11 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 
 /* ---------- 8. Páginas abertas pelo Início (Procedimentos, Calculadoras, Sala vermelha, Calendário vacinal) ---------- */
 #tela-inicio .proc-corpo:not(.vac-corpo) { max-width: 1200px !important; margin-left: auto !important; margin-right: auto !important; width: 100% !important; box-sizing: border-box; }
-#tela-inicio .proc-corpo h1, #tela-inicio main > h1 { font: 800 28px/1.15 var(--p-fonte) !important; letter-spacing: -.02em !important; color: var(--p-texto) !important; }
+/* Página do adulto (adulto/adulto.js; só no teste): mesma largura e título das outras páginas */
+/* Itens do bloco Adulto da tela inicial que ainda não existem (só no teste; os prontos abrem direto) */
+#tela-inicio .in-row-breve { cursor: default; }
+#tela-inicio .in-row-breve .in-q { filter: saturate(.2) brightness(1.2); }
+#tela-inicio .in-row-breve .in-tx, #tela-inicio .in-row-breve .in-tx small { color: var(--p-legenda); }
 #tela-inicio .cond-btn-inicio, #aplicativo-principal .cond-btn-inicio, #tela-inicio .proc-voltar {
     display: inline-flex !important; align-items: center; gap: 6px; min-height: 40px; padding: 0 4px !important;
     background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--p-azul-texto) !important; font: 600 15px var(--p-fonte) !important;
@@ -326,3 +330,12 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 }
 /* o aviso também não dá para selecionar e copiar à mão */
 .nao-prescreve .prescription-text-box, .nao-prescreve [data-texto] { -webkit-user-select: none !important; user-select: none !important; }
+
+/* ---------- 15. Linha de atalho na seção da Prescrição (adulto: "ver" no adulto/menu.js; sintomáticos moram na categoria deles) ---------- */
+#aplicativo-principal #app-container .atalhos-secao { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+#aplicativo-principal #app-container .atalho-secao {
+    min-height: 44px; padding: 8px 14px; border: 1.5px dashed var(--p-borda); border-radius: var(--p-r-campo);
+    background: var(--p-cartao); color: var(--p-azul-texto); font: 600 14px var(--p-fonte); text-align: left; cursor: pointer;
+}
+#aplicativo-principal #app-container .atalho-secao:hover { border-color: var(--p-azul); background: var(--p-azul-claro); }
+#aplicativo-principal #app-container.buscando .atalhos-secao { display: none !important; }

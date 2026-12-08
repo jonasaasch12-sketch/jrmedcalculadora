@@ -22,8 +22,14 @@ está no repositório é exatamente o que vai para o ar. Login e dados da equipe
   `testes/referencia-doses.json`: ele mostra exatamente quais receitas mudaram.
 - Doses: seguir o **Whitebook** (prioridade) e as diretrizes da **SBP**. Não inventar dose.
   Na dúvida, perguntar. Conteúdo do Manual HIAS (2017) é a referência mais antiga.
-- Texto técnico, igual à fonte. Ignorar a parte de adultos dos materiais enviados.
-- Respostas ao usuário em português, linguagem simples (ele é médico, não programador).
+- **PubMed (conector da sessão), em qualquer assunto** (pediatria e adulto; pedido do Dr. Jonas, 12/2026): dar prioridade aos estudos **grandes e robustos**,
+  nesta ordem: diretrizes e consensos → revisões sistemáticas e metanálises (Cochrane primeiro) → ensaios clínicos randomizados grandes, multicêntricos →
+  grandes coortes. Relato de caso, série pequena, estudo em animal ou in vitro e opinião: só quando não houver nada melhor, e dizendo isso.
+  Preferir os mais recentes (últimos 5 a 10 anos) e buscar com o filtro de tipo de publicação (ex.: `Meta-Analysis[Publication Type]`,
+  `Systematic Review[Publication Type]`, `Randomized Controlled Trial[Publication Type]`, `Practice Guideline[Publication Type]`).
+  Ao usar um estudo, dizer o tipo, o tamanho (n) e o ano. PubMed serve para evidência e condutas; a dose do card continua vindo da bula/diretriz.
+- Texto técnico, igual à fonte. Na pediatria, ignorar a parte de adultos dos materiais enviados (a parte adulto tem regras próprias, abaixo).
+- Tudo o que o Dr. Jonas lê é SEMPRE em português, linguagem simples (ele é médico, não programador): respostas, avisos de andamento no meio do trabalho, perguntas e explicações. Nunca em inglês (pedido dele, 12/2026).
 - **Rodar também `node testes/conferir-padroes.js`** antes de publicar: confere a organização (cards, condutas, nomes,
   caminhos, versões). Desvio novo falha; os que já existiam estão em `testes/padroes-conhecidos.json` (fila de arrumação).
 
@@ -157,31 +163,74 @@ condutas/<doenca>.js       uma doença por arquivo: registrarConduta({...}); as 
                            são ids de cards (farmaciaJR), a dose nunca é repetida na conduta
 ```
 
-## Parte ADULTO (planejada em 12/2026; ainda não começou)
+## Parte ADULTO (estrutura vazia criada em 12/2026; só no teste)
 
-Hoje o adulto é só o bloco "Em breve" da tela inicial (`INICIO_ADULTO`, js/inicio.js). A parte adulto será construída **separada da pediatria**:
+**Estrutura pronta, ainda sem nenhum remédio nem conduta.** No teste, cada item do bloco Adulto da tela inicial (e da lateral) que já existe abre
+**direto** a sua tela, sem página intermediária (pedido do Dr. Jonas, 12/2026): hoje só "Prescrição" → Prescrição do adulto (`abrirAdulto("prescricao")`,
+adulto/adulto.js, ainda vazia). Os outros itens ficam "Em breve". Área nova: uma entrada em `ADULTO_AREAS` (adulto/adulto.js) com a mesma chave do `d` do item
+em `INICIO_ADULTO`; `adultoTemArea()` decide o que fica clicável. No oficial continua só o bloco "Em breve" (`INICIO_ADULTO`, js/inicio.js). A parte adulto é construída **separada da pediatria**:
 o maior risco é um card ou uma receita de adulto aparecer numa tela de criança, ou o contrário. Passo a passo: skill `adulto`.
 
-- **Fonte das doses:** Whitebook adulto (prioridade), bula e diretrizes brasileiras da especialidade. Não inventar dose; na dúvida, perguntar.
-  (Fonte geral do adulto ainda a confirmar com o Dr. Jonas.)
-- **Pastas próprias:** `adulto/medicamentos/<categoria>.js`, `adulto/menu.js`, `adulto/condutas/<doenca>.js`, `adulto/adulto.js` (a tela).
+- **Fontes do adulto, nesta ordem** (decisão do Dr. Jonas, 12/2026; o Whitebook saiu da lista fixa: mandar print dá muito trabalho):
+  1. **Bula do profissional de saúde do fabricante** (dose, ficha completa, ajuste renal/hepático, gestação). Leitura pelo **Consulta Remédios**
+     (consultaremedios.com.br, liberado na rede); o Bulário da Anvisa e os sites dos fabricantes bloqueiam acesso automático: quando precisar da bula oficial
+     ou da data dela, pedir o PDF ao Dr. Jonas (ou a liberação do site do fabricante, se ele deixar ler).
+  2. **Ministério da Saúde:** Formulário Terapêutico Nacional, RENAME e PCDTs (gov.br lê; PDFs da BVS bloqueiam acesso automático → pedir o PDF).
+  3. **Diretrizes brasileiras das sociedades de especialidade** (sobretudo nas condutas; liberar o site de cada uma quando precisar).
+  4. **Evidência e fontes internacionais, para conferir:** PubMed (conector; estudos grandes e robustos primeiro, regra em "Regras de trabalho"),
+     DailyMed, NICE, OMS (já liberados). Whitebook só quando o Dr. Jonas mandar o print.
+  5. **Manual de Prescrição Pronto Socorro (Medroute)**, enviado pelo Dr. Jonas em 12/2026 ("pode usar e colocar como referência"): referência de **conferência**
+     das doses e condutas do PS (e guia de quais remédios cada queixa usa). Citar no `fonteRevisao` (ex.: `AD_ALG_PS` em adulto/medicamentos/antialergicos.js).
+     **Não copiar** texto, tabela nem modelo de receita (o manual proíbe reprodução); o PDF traz o nome e o CPF do Dr. Jonas: **nunca** pôr o arquivo no repositório.
+     Divergiu da bula: mostrar as duas e perguntar.
+  - Fontes divergem na dose: **não escolher sozinho**, mostrar as duas e perguntar. Não inventar dose; na dúvida, perguntar.
+  - **Texto próprio, fonte citada:** dose é dado técnico, mas o texto das fontes tem dono. Escrever card e ficha com palavras nossas (padrão JR MED), sem copiar
+    trechos nem tabelas, sem logotipo de ninguém; `fonteRevisao` com o nome e a data da consulta (ex.: "Bula Novalgina (Sanofi), via Consulta Remédios, consultada em 12/2026").
+- **Pastas próprias:** `adulto/medicamentos/registro.js` (`farmaciaAdulto`, `registrarMedicamentosAdulto`, recusa id sem `ad_` ou repetido), `adulto/medicamentos/<categoria>.js`,
+  `adulto/menu.js` (`categoriasAdulto`, vazio), `adulto/condutas/<doenca>.js` (pasta criada com a 1ª conduta), `adulto/adulto.js` (a tela, `ADULTO_LIBERADO`, `carrinhoAdulto`).
+  Scripts do adulto no fim do index.html (depois de js/busca.js), nesta ordem: registro → categorias → menu → condutas → adulto.js.
   **Nada de adulto em `medicamentos/` ou `condutas/`** (essas são da pediatria). Aparência: no `css/padrao.css` (não criar arquivo de estilo).
 - **Dados próprios:** os remédios do adulto vão para `farmaciaAdulto` (com `registrarMedicamentosAdulto`), **nunca** para `farmaciaJR`.
   Menu próprio (`categoriasAdulto`), receita própria (`carrinhoAdulto`), atalhos próprios (decisão do Dr. Jonas). Ids com o prefixo `ad_`.
   Não reaproveitar variáveis da pediatria (`farmaciaJR`, `categorias`, `carrinhoPrescricao`, `GRUPOS_CARDS`, `instanciasRenderizadas`).
   Funções que só formatam texto (ex.: `escaparHtml`, `textoReceitaDeItens`) podem ser usadas pelos dois.
-- **Card de adulto:** dose quase sempre fixa; pode depender de função renal (ClCr), peso real/ideal, gestação. O formato do `calc` do adulto é definido
-  no primeiro pedido e escrito aqui. Mesmas regras de receita (1ª linha = via), de ficha completa e de "card que não prescreve" (`ATENÇÃO:`).
-- **Tela:** página própria aberta pelo bloco Adulto da tela inicial, no modelo das outras páginas (`procModoPagina`), com a tarja e o "Início" de sempre.
-- **Só no teste até o Dr. Jonas liberar:** `ADULTO_LIBERADO = false` (combinada com `MODO_TESTE`). No oficial continua "Em breve".
-- **Testes próprios:** `testes/verificar-adulto.js` e `testes/referencia-doses-adulto.json`. Um erro no adulto não pode travar a publicação da pediatria;
+- **Card de adulto:** dose quase sempre fixa; pode depender de função renal (ClCr), peso real/ideal, gestação. Formato do `calc` do adulto (definido em 12/2026):
+  `calc(paciente)` → `{ v, r }`, com `paciente = { peso, idade, clcr, gestante }` (todos opcionais: peso em kg e idade em anos como **número**, clcr em mL/min,
+  gestante true/false). Faltou um dado de que a dose depende: `r` = "ATENÇÃO: Insira ...". Mesmas regras de receita (1ª linha = via), de ficha completa e de "card que não prescreve" (`ATENÇÃO:`).
+- **Um card por remédio no adulto (pedido do Dr. Jonas, 12/2026, "muito card repetitivo"):** variantes do mesmo remédio (dose, duração, apresentação) viram um card
+  com botões em `adulto/medicamentos/unificar.js` (`adultoUnirCards`): cada botão usa o card original (calc, indicação, ficha), escrito no arquivo da categoria, que sai
+  de `farmaciaAdulto` depois de unido. Oral com oral, injetável com injetável. No menu, `"ad_x@opção"` abre o card já no botão daquela seção.
+  **Sintomáticos de casa** (dor e febre, cólica e gases, náusea, alergia) ficam só nas categorias deles; nas seções de doença entra a linha de atalho
+  `ver: [[rótulo, categoria, nº da seção]]`. Nas seções **hospitalares** os analgésicos e antieméticos EV continuam (parte do protocolo). Exceções: dengue
+  (dipirona e paracetamol ficam: AINE contraindicado) e vertigem (Dramin é o tratamento).
+- **Escolha de via no card (EV | IM):** `opcoes: [{ id, rotulo }]` no card → `calc(paciente, opcao)`. Os botões são os MESMOS da pediatria (card agrupado:
+  `.med-card-grupo .grupo-vias` / `.grupo-via`, dois botões largos logo abaixo do nome; pedido do Dr. Jonas, 12/2026).
+- **Aparência = a da pediatria** (regra "PADRÃO ÚNICO" em "Padrão visual"): a Prescrição do adulto copia a Prescrição da pediatria (faixa do paciente fixa no topo,
+  menu de categorias, cards um embaixo do outro com as partes na mesma ordem, "Receita em construção" fixa à direita no computador), as Condutas do adulto
+  copiam as da pediatria, e assim por diante. Separado é só o dado.
+- **Cor do adulto = verde** (pedido do Dr. Jonas, 12/2026, para não confundir as áreas): a pediatria é azul; dentro de `#aplicativo-adulto` todo azul vira
+  o verde do bloco Adulto da tela inicial (`--in-adu` #30b0a0), com o mesmo brilho, feito na cópia dos estilos (`adultoVerde`, adulto/adulto.js). Não pintar à mão.
+  Vermelhos de alerta, cinzas e a cor de cada categoria ficam iguais. Tela nova do adulto já nasce verde por esse caminho.
+- **Dose de casa do adulto** (padrão do Dr. Jonas, 12/2026): a receita leva **uma dose fixa**, não a faixa da bula: 1 comprimido/cápsula/drágea por vez;
+  gotas de dipirona e de paracetamol: 40 gotas. A faixa da bula fica só na ficha (no `detalhes.dose`: "padrão JR MED; bula: ..."). Remédio novo: seguir isso;
+  se o padrão não couber (dose por peso, ClCr...), perguntar.
+- **Tela (12/2026):** a Prescrição do adulto é a **mesma tela da Prescrição da pediatria**, num contêiner próprio `#aplicativo-adulto` (adulto/adulto.js),
+  com as mesmas peças e classes (tarja, faixa do paciente, menu lateral e fileira de categorias, `.med-card`, "Receita em construção", barra de baixo).
+  Ids próprios com `ad-` (`#ad-app-container`, `#ad-modalCarrinho`...). **Não existe CSS do adulto:** na 1ª abertura, `adultoCopiarEstilos()` copia cada regra
+  da Prescrição da pediatria trocando os ids (`ADULTO_TROCAS_CSS`); mudou a aparência da pediatria, muda a do adulto. Peça nova na tela do adulto:
+  usar a classe da pediatria e, se ela tiver id próprio no CSS, pôr o par em `ADULTO_TROCAS_CSS`. O contêiner só existe enquanto está aberto (entra antes de
+  `#aplicativo-principal`) e sai sozinho quando a tela inicial ou a pediatria aparecem. O Menu (configurações) da pediatria vem emprestado e volta ao fechar.
+- **Só no teste até o Dr. Jonas liberar:** `ADULTO_LIBERADO = false` (adulto/adulto.js, combinada com `MODO_TESTE` em `adultoAtivo()`). No oficial continua "Em breve":
+  `abrirAdulto()` não faz nada e o bloco não tem botão.
+- **Testes próprios:** `node testes/verificar-adulto.js` (separação da pediatria, cálculo em 8 pacientes de teste, menu, fotografia em `testes/referencia-doses-adulto.json`;
+  `--atualizar` aceita doses novas). Ainda não roda na publicação automática (não trava nada): rodar à mão antes de publicar. Um erro no adulto não pode travar a publicação da pediatria;
   `testes/verificar.js` (pediatria) não carrega nada de `adulto/`. Toda mudança no adulto confere também que a fotografia das doses da pediatria não mudou.
 - **Pontos de contato com a pediatria (os únicos que podem ser mexidos):** `index.html` (scripts do adulto no fim), `sw.js` (arquivos novos e `CACHE_NOME`),
   `js/inicio.js` (o bloco Adulto abrir a página) e o `css/padrao.css`. Qualquer outra mudança em arquivo da pediatria: perguntar antes.
 - **Sessões:** a parte adulto pode ser feita numa sessão do Claude Code separada. Não trabalhar nas duas sessões ao mesmo tempo nos mesmos arquivos:
   terminar e publicar no teste um pedido antes de começar outro na outra sessão.
-- **Primeiro pedido:** montar só a estrutura vazia (pastas, `farmaciaAdulto`, página com "Em breve", trava `ADULTO_LIBERADO`, teste próprio) e provar que
-  a pediatria ficou igual (verificar.js sem nenhuma receita mudada, conferir-padroes sem desvio novo, fotos da Prescrição e do Início iguais).
+- **Primeiro pedido (feito em 12/2026):** estrutura vazia (pastas, `farmaciaAdulto`, página com "Em breve", trava `ADULTO_LIBERADO`, teste próprio). Pediatria igual:
+  verificar.js sem nenhuma receita mudada, conferir-padroes sem desvio novo, fotos da Prescrição e do Início (oficial) idênticas às de antes.
 
 ## Padrão das condutas (definido pelo Dr. Jonas)
 
@@ -302,6 +351,16 @@ funcionar na raiz e em `/teste/`. `js/modo-teste.js` detecta `/teste/` (constant
   Se tiver teto de dose, acrescentar em `TETOS` (testes/verificar.js).
 
 ## Padrão visual (combinado com o Dr. Jonas, 11/2026)
+
+**PADRÃO ÚNICO PARA ADULTO E PEDIATRIA (regra do Dr. Jonas, 12/2026; vale para toda tela nova, sem ele precisar ditar de novo):**
+o site tem **um padrão só**. Fonte, cores, tamanhos, layout, peças da tela, ordem das partes de um card, receita, botões, textos de botão,
+modo escuro, celular/tablet/computador: **tudo igual** na pediatria e no adulto. O que muda entre os dois são **só os dados**
+(remédios, menu, receita, condutas: adulto em `adulto/`, pediatria em `medicamentos/` e `condutas/`).
+- Tela nova (adulto ou pediatria): **copiar a tela equivalente que já existe** (ex.: Prescrição do adulto = Prescrição da pediatria; Condutas do adulto =
+  Condutas da pediatria) e trocar só a fonte dos dados. Antes de desenhar, tirar foto da tela equivalente e comparar lado a lado depois.
+- Se a tela equivalente ainda não existe, usar as peças do `css/padrao.css` e o padrão das outras páginas; nada de estilo inventado.
+- Qualquer mudança de aparência pedida numa parte vale para as duas (mudar no `css/padrao.css`, que serve às duas), salvo se o Dr. Jonas disser o contrário.
+- Na dúvida entre "igual à pediatria" e "melhor do meu jeito": igual à pediatria.
 
 Todas as telas (login, início, prescrição, condutas e as próximas) seguem o mesmo padrão. Ao criar tela nova, usar estes valores; não inventar cor nova.
 

@@ -15,24 +15,38 @@ aparecer numa tela de criança, nem o contrário.
 2. Rodar `node testes/verificar.js` e guardar o resultado: a pediatria tem de continuar "✅ Tudo certo", sem receita mudada.
 3. Conferir que nenhuma outra sessão está mexendo nos mesmos arquivos agora (perguntar ao Dr. Jonas se houver dúvida).
 
+## Aparência: a mesma da pediatria
+
+Regra "PADRÃO ÚNICO" do `CLAUDE.md` (seção "Padrão visual"): o site tem um padrão só. Tela do adulto = cópia da tela equivalente da pediatria
+(fonte, layout, ordem das partes, receita, botões, celular e computador); muda só a fonte dos dados. Antes de entregar, foto das duas lado a lado.
+O Dr. Jonas não deve precisar ditar padrão de tela de novo.
+
 ## Onde cada coisa fica
 
 | O quê | Onde |
 |---|---|
+| Registro (já existe) | `adulto/medicamentos/registro.js`: `farmaciaAdulto` e `registrarMedicamentosAdulto` |
 | Remédios do adulto | `adulto/medicamentos/<categoria>.js`, com `registrarMedicamentosAdulto({...})` → `farmaciaAdulto` |
 | Menu do adulto | `adulto/menu.js` (`categoriasAdulto`) |
 | Condutas do adulto | `adulto/condutas/<doenca>.js` |
-| Tela do adulto | `adulto/adulto.js` (página própria, modelo `procModoPagina` de js/procedimentos.js) |
-| Aparência | `css/padrao.css` (variáveis `--p-*`); não criar arquivo de estilo |
+| Tela do adulto | `adulto/adulto.js`: `#aplicativo-adulto`, cópia da tela da pediatria com as mesmas classes e ids `ad-` (`abrirAdulto(area)`, `ADULTO_AREAS`). Cada item do bloco Adulto abre DIRETO a sua tela: nada de página intermediária |
+| Aparência | a da pediatria, copiada na hora por `adultoCopiarEstilos()` (`ADULTO_TROCAS_CSS`). Não escrever CSS do adulto |
 | Testes | `testes/verificar-adulto.js` e `testes/referencia-doses-adulto.json` |
 
+- Arquivo novo do adulto: no fim do `index.html` (antes de `adulto/adulto.js`) **e** em `ARQUIVOS_ESSENCIAIS` do `sw.js`, subindo o `CACHE_NOME`.
+- `calc(paciente)` → `{ v, r }`, com `paciente = { peso, idade, clcr, gestante }` (todos opcionais, números; gestante true/false).
+  Dose que depende de um dado que não veio: `r` = "ATENÇÃO: Insira ...".
 - Ids com o prefixo `ad_` (ex.: `ad_dipirona_cp`), para nunca coincidir com um id da pediatria.
 - Variáveis e funções novas com nome de adulto (`...Adulto`). Antes de criar, `git grep -n -w "nome"`.
 - **Nunca** gravar em `farmaciaJR`, `categorias`, `carrinhoPrescricao`, `GRUPOS_CARDS` ou `instanciasRenderizadas`.
 
 ## Doses
 
-- Fonte: Whitebook adulto (prioridade), bula e diretrizes brasileiras. Não inventar dose, teto, intervalo nem ajuste renal: perguntar.
+- Fontes, nesta ordem (seção "Parte ADULTO" do `CLAUDE.md`): 1) bula do profissional do fabricante, lida no Consulta Remédios; 2) Ministério da Saúde
+  (Formulário Terapêutico Nacional, RENAME, PCDT); 3) diretrizes das sociedades brasileiras; 4) PubMed (estudos grandes e robustos primeiro), DailyMed, NICE, OMS para conferir. Whitebook só com print do Dr. Jonas.
+- Site que bloqueia acesso automático (Anvisa, BVS, fabricantes): não insistir nem contornar; pedir o PDF ao Dr. Jonas.
+- Fontes divergem: mostrar as duas e perguntar. Não inventar dose, teto, intervalo nem ajuste renal: perguntar.
+- Texto com palavras nossas, sem copiar trechos ou tabelas das fontes; `fonteRevisao` com nome e data da consulta.
 - Card novo sempre com ficha completa tirada da bula (mesma regra da pediatria).
 - Recusa (contraindicação, ClCr baixo, gestação): texto começa com `ATENÇÃO:` e sem a linha da via, para o app travar o Copiar.
 
@@ -44,7 +58,24 @@ aparecer numa tela de criança, nem o contrário.
 ## Antes de publicar
 
 1. `node testes/verificar.js` (pediatria): nenhuma receita mudada.
-2. `node testes/verificar-adulto.js` (quando existir).
+2. `node testes/verificar-adulto.js` (dose nova de propósito: `--atualizar` e mostrar o diff de `testes/referencia-doses-adulto.json`).
 3. `node testes/conferir-padroes.js`: sem desvio novo.
 4. Fotos (skill `testar-tela`) do Início e da Prescrição da pediatria, para ver que nada mudou, e da tela do adulto.
 5. Publicar pela skill `publicar` (teste primeiro).
+
+- **Escolha de via no card (EV | IM):** `opcoes: [{ id, rotulo }]` no card → `calc(paciente, opcao)`. Os botões são os MESMOS da pediatria (card agrupado:
+  `.med-card-grupo .grupo-vias` / `.grupo-via`, dois botões largos logo abaixo do nome; pedido do Dr. Jonas, 12/2026).
+
+## Fonte de conferência: manual do PS (12/2026)
+
+- **Manual de Prescrição Pronto Socorro (Medroute)**, enviado pelo Dr. Jonas em 12/2026 ("pode usar e colocar como referência"): referência de **conferência**
+  das doses e condutas do PS (e guia de quais remédios cada queixa usa). Citar no `fonteRevisao` (ex.: `AD_ALG_PS` em adulto/medicamentos/antialergicos.js).
+  **Não copiar** texto, tabela nem modelo de receita (o manual proíbe reprodução); o PDF traz o nome e o CPF do Dr. Jonas: **nunca** pôr o arquivo no repositório.
+  Divergiu da bula: mostrar as duas e perguntar.
+
+## Um card por remédio e atalhos de sintomáticos (12/2026, pedido do Dr. Jonas)
+- Mesmo remédio com outra dose, duração ou apresentação = **um card com botões**, montado em `adulto/medicamentos/unificar.js` (`adultoUnirCards`).
+  Não reescrever dose lá: cada botão usa o card original do arquivo da categoria (o original sai de `farmaciaAdulto`). Oral com oral, injetável com injetável.
+- Menu: `"ad_x@opção"` abre o card já no botão certo daquela seção. O teste acusa botão inexistente, card repetido na mesma seção e seção vazia.
+- Sintomáticos de casa só nas categorias deles; na seção da doença, linha de atalho `ver: [[rótulo, categoria, nº da seção]]` (padrão visual: `.atalhos-secao`, css/padrao.css).
+  Seções hospitalares mantêm os EV. Exceções: dengue (dipirona/paracetamol) e vertigem (Dramin).

@@ -11,6 +11,9 @@ médico ache a informação no mesmo lugar em qualquer doença. As 30 condutas a
 ## 1. Antes de escrever
 
 - **Fonte primeiro:** diretriz da SBP, AAP, IDSA, Ministério da Saúde. Doses pelo Whitebook e pela SBP.
+- **PubMed** (conector da sessão): estudos **grandes e robustos** primeiro — diretrizes e consensos → revisões sistemáticas e metanálises
+  (Cochrane primeiro) → ensaios randomizados grandes → grandes coortes; recentes (5 a 10 anos); buscar com `[Publication Type]`.
+  Relato de caso ou estudo pequeno só sem alternativa, e avisando. Citar tipo, n e ano. Regra completa no `CLAUDE.md` (Regras de trabalho).
   Texto técnico, igual à fonte. Não inventar critério, ponto de corte nem dose. Na dúvida, perguntar.
 - Material enviado com parte de adulto: ignorar a parte de adulto.
 - **A dose nunca é escrita na conduta.** As medicações são ids de cards (`remedios: ["amox_oma"]`), e o

@@ -42,7 +42,7 @@ const INICIO_PEDIATRIA = [
     { d: "atalhos", ic: "raio", cor: "var(--in-ata)", t: "Atalhos", s: "Janela por cima do prontuário · Ctrl+V", so: "atalhos" }
 ];
 const INICIO_ADULTO = [
-    { ic: "pilula", t: "Prescrição", s: "Doses padrão do adulto" },
+    { d: "prescricao", ic: "pilula", t: "Prescrição", s: "Doses padrão do adulto" },
     { ic: "livro", t: "Condutas", s: "Emergência e enfermaria" },
     { ic: "pulso", t: "Emergência", s: "ACLS, sequência rápida" },
     { ic: "prancheta", t: "Exame físico e orientações", s: "Modelos do adulto" }
@@ -112,10 +112,18 @@ function htmlInicio() {
 
     let ped = INICIO_PEDIATRIA.filter(i => i.so !== "atalhos" || inicioTemAtalhos());
     let linhasPed = ped.map(i => `<button type="button" class="in-row" data-ir="${i.d}">${inQuad(i.ic, i.cor)}<div class="in-tx">${e(i.t)}<small>${e(i.s)}</small></div><span class="in-d">${inIcone("seta")}</span></button>`).join("");
-    let linhasAdu = INICIO_ADULTO.map(i => `<div class="in-row">${inQuad(i.ic, "var(--in-adu)")}<div class="in-tx">${e(i.t)}<small>${e(i.s)}</small></div></div>`).join("");
+    /* Parte adulto: no teste, cada item que já existe (adultoTemArea, adulto/adulto.js) abre DIRETO a sua tela, sem página
+       intermediária (pedido do Dr. Jonas, 12/2026); o que ainda não existe fica "Em breve". No oficial, tudo "Em breve" (ADULTO_LIBERADO). */
+    let aduAberto = typeof adultoAtivo === "function" && adultoAtivo();
+    let aduPronto = i => aduAberto && !!i.d && typeof adultoTemArea === "function" && adultoTemArea(i.d);
+    let linhasAdu = INICIO_ADULTO.map(i => aduPronto(i)
+        ? `<button type="button" class="in-row" data-ir="adulto-${i.d}">${inQuad(i.ic, "var(--in-adu)")}<div class="in-tx">${e(i.t)}<small>${e(i.s)}</small></div><span class="in-d">${inIcone("seta")}</span></button>`
+        : `<div class="in-row${aduAberto ? " in-row-breve" : ""}">${inQuad(i.ic, "var(--in-adu)")}<div class="in-tx">${e(i.t)}<small>${e(i.s)}</small></div>${aduAberto ? '<span class="in-d">Em breve</span>' : ""}</div>`).join("");
 
     let menuPed = ped.map(i => `<button type="button" class="in-it" data-ir="${i.d}">${inIcone(i.ic)}${e(i.t)}</button>`).join("");
-    let menuAdu = INICIO_ADULTO.slice(0, 3).map(i => `<div class="in-it off">${inIcone(i.ic)}${e(i.t)}<span class="in-mt">Em breve</span></div>`).join("");
+    let menuAdu = INICIO_ADULTO.slice(0, 3).map(i => aduPronto(i)
+        ? `<button type="button" class="in-it" data-ir="adulto-${i.d}">${inIcone(i.ic)}${e(i.t)}</button>`
+        : `<div class="in-it off">${inIcone(i.ic)}${e(i.t)}<span class="in-mt">Em breve</span></div>`).join("");
 
     return `
   <header class="in-topo-cel">
@@ -145,8 +153,8 @@ function htmlInicio() {
       <div class="in-acab">${inQuad("crianca", "linear-gradient(160deg,#3a9bff,#0a6cff)", true)}<div><h3>Pediatria</h3><p>Recém-nascido a adolescente · doses por peso e idade</p></div></div>
       <div class="in-lista">${linhasPed}</div>
     </section>
-    <section class="in-area off">
-      <div class="in-acab">${inQuad("adulto", "linear-gradient(160deg,#4cc3b3,#1f8f81)", true)}<div><h3>Adulto</h3><p>Clínica médica e emergência do adulto</p></div><span class="in-breve">Em breve</span></div>
+    <section class="in-area${aduAberto ? "" : " off"}">
+      <div class="in-acab">${inQuad("adulto", "linear-gradient(160deg,#4cc3b3,#1f8f81)", true)}<div><h3>Adulto</h3><p>Clínica médica e emergência do adulto</p></div><span class="in-breve">${aduAberto ? "Em construção" : "Em breve"}</span></div>
       <div class="in-lista">${linhasAdu}</div>
     </section>
   </div>
@@ -235,6 +243,7 @@ function mostrarAppDoInicio() {
 }
 function irDoInicio(destino, busca) {
     if (destino === "sair") { if (window.sairDaConta) sairDaConta(); return; }
+    if (destino.startsWith("adulto-")) { if (typeof abrirAdulto === "function") abrirAdulto(destino.slice(7)); return; }
     mostrarAppDoInicio();
     try { if (history.state && history.state.modo === "inicio") history.pushState({ modo: "prescricao" }, "", location.href); } catch (e) { }
     let campo = document.getElementById("searchInput");
