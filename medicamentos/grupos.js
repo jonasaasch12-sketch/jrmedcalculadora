@@ -159,6 +159,28 @@ GRUPOS_CARDS.lamotrigina = {
     ]
 };
 
+// Ácido ursodesoxicólico (Ursacol): a dose muda com a doença (Manual HIAS 2026).
+GRUPOS_CARDS.ursacol = {
+    nome: "Ácido Ursodesoxicólico (Ursacol)",
+    apres: "Comprimidos 50, 150 e 300 mg",
+    opcoes: [
+        { rotulo: "Atresia de vias biliares pós-Kasai", id: "ursacol_atresia" },
+        { rotulo: "Colestase por NPT", id: "ursacol_npt" },
+        { rotulo: "Fibrose cística", id: "ursacol_fc" },
+        { rotulo: "Prurido por colestase", id: "ursacol_prurido" }
+    ]
+};
+// Clister: botão Glicerinado / SF 0,9% (Manual HIAS 2026).
+GRUPOS_CARDS.clister = {
+    nome: "Clister",
+    apres: "Glicerinado 12,5% ou SF 0,9%",
+    vias: [{ via: "GLI", rotulo: "Glicerinado 12,5%" }, { via: "SF", rotulo: "SF 0,9%" }],
+    opcoes: [
+        { via: "GLI", rotulo: "Constipação", id: "clister_glicerina" },
+        { via: "SF", rotulo: "Constipação", id: "clister_sf" }
+    ]
+};
+
 // Cada doença ganha uma chave (o id do card, ou "v<n>" quando tem variantes).
 Object.keys(GRUPOS_CARDS).forEach(g => GRUPOS_CARDS[g].opcoes.forEach((o, n) => { o.chave = o.id || ('v' + n); }));
 
