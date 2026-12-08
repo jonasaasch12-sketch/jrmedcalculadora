@@ -23,10 +23,10 @@ const categoriasAdulto = [
     {
         id: "ad-cat-antialergicos", titulo: "Antialérgicos", curto: "Alerg.", cor: "tarja-alergias",
         patologias: [
-            { nome: "Prurido e Rinite (Vias Orais)", remedios: ["ad_hidroxizina_25_cp", "ad_dexclorfeniramina_2_cp", "ad_desloratadina_5_cp", "ad_fexofenadina_180_cp", "ad_loratadina_10_cp", "ad_bilastina_20_cp"] },
+            { nome: "Prurido e Rinite (Vias Orais)", remedios: ["ad_hidroxizina_25_cp", "ad_dexclorfeniramina_2_cp", "ad_desloratadina_5_cp", "ad_fexofenadina_180_cp", "ad_loratadina_10_cp", "ad_bilastina_20_cp", "ad_prednisolona_20_cp"] },
             { nome: "Rinite: Corticoide Nasal (Spray)", remedios: ["ad_budesonida_nasal_64", "ad_mometasona_nasal", "ad_fluticasona_furoato_nasal", "ad_fluticasona_propionato_nasal"] },
             { nome: "Anafilaxia (Emergência)", remedios: ["ad_adrenalina_im"] },
-            { nome: "Urticária / Reação Alérgica (Hospitalar)", remedios: ["ad_prometazina_im"] }
+            { nome: "Urticária / Reação Alérgica (Hospitalar)", remedios: ["ad_prometazina_im", "ad_dexametasona_inj"] }
         ]
     }
 ];

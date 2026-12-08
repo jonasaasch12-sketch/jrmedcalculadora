@@ -138,6 +138,30 @@ registrarMedicamentosAdulto({
         }
     },
 
+    "ad_prednisolona_20_cp": {
+        cat: "ad-cat-antialergicos", nome: "Prednisolona 20 mg Comprimido (Predsim)", apres: "Comprimido 20 mg",
+        kw: "prednisolona predsim comprimido 20 mg corticoide oral alergia urticaria rinite reacao alergica antialergico",
+        calc: () => ({ v: "1 cp", r: `${AD_ALG_UO}1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ.` }),
+        detalhes: { indicacao: "Doenças alérgicas que respondem a corticoide (no lugar da dexametasona elixir da pediatria).", dose: "1 comprimido 1 vez ao dia, pela manhã (padrão JR MED; bula: 5 a 60 mg por dia conforme a gravidade).", atencao: "Máximo 80 mg por dia. Uso por mais de alguns dias: suspender aos poucos, nunca de uma vez. Contraindicada em infecção não controlada e micose sistêmica." },
+        ficha: {
+            apresentacoes: "Comprimido 5 mg, 10 mg, 20 mg e 40 mg.",
+            indicacoes: "Anti-inflamatório e imunossupressor; doenças alérgicas, respiratórias, dermatológicas, reumáticas, endócrinas e outras que respondem a corticoide.",
+            dose: "Adultos: 5 a 60 mg por dia, conforme a doença e a gravidade. Manutenção: reduzir aos poucos até a menor dose que mantenha a resposta.",
+            doseMaxima: "80 mg por dia.",
+            via: "Oral.",
+            intervalo: "1 vez ao dia (o app prescreve pela manhã).",
+            contraindicacoes: "Alergia à prednisolona, a outros corticoides ou aos componentes; infecção não controlada; micose sistêmica.",
+            gestacao: "Só com orientação médica. Passa pouco para o leite (menos de 1% da dose).",
+            idosos: "Cautela: mais efeitos adversos.",
+            ajusteRenal: "Cautela; sem ajuste definido.",
+            ajusteHepatico: "Pode ser preciso reduzir a dose; na cirrose o efeito é maior.",
+            efeitosAdversos: "Aumento do apetite, dispepsia, úlcera, nervosismo, insônia, hiperglicemia, catarata e aumento da pressão ocular; incomuns: hipertensão, retenção de sal e água, perda de potássio, osteoporose, fraqueza muscular, alterações de humor.",
+            interacoes: "Álcool e AINEs (úlcera e sangramento); anticoagulantes, antidiabéticos, digitálicos e diuréticos que perdem potássio (ajustar e monitorar); fenobarbital, fenitoína, carbamazepina e rifampicina (menos efeito); vacinas de vírus vivo (evitar). Contém lactose.",
+            conservacao: "15 a 30 °C, protegido da luz e da umidade.",
+            fonteRevisao: `Bula Predsim (prednisolona comprimidos), ${AD_ALG_CR}.`
+        }
+    },
+
     // ---------- Rinite: corticoide nasal (spray) ----------
     "ad_budesonida_nasal_64": {
         cat: "ad-cat-antialergicos", nome: "Budesonida Spray Nasal 64 mcg (Busonid)", apres: "64 mcg/jato",
@@ -245,6 +269,33 @@ registrarMedicamentosAdulto({
     },
 
     // ---------- Urticária / reação alérgica (hospitalar) ----------
+    "ad_dexametasona_inj": {
+        cat: "ad-cat-antialergicos", nome: "Dexametasona Injetável (Decadron)", apres: "Solução 4 mg/mL",
+        kw: "dexametasona decadron injetavel endovenoso ev intramuscular im corticoide reacao alergica urticaria hospitalar",
+        opcoes: [{ id: "ev", rotulo: "EV" }, { id: "im", rotulo: "IM" }],
+        calc: (pac, opcao) => opcao === "im"
+            ? { v: "1 mL IM", r: `VIA INTRAMUSCULAR\n\n1) DEXAMETASONA 4 MG/ML: 1 ML (4 MG), IM, DOSE ÚNICA.` }
+            : { v: "1 mL EV", r: `VIA ENDOVENOSA\n\n1) DEXAMETASONA 4 MG/ML: 1 ML (4 MG), EV LENTO, SEM DILUIR, DOSE ÚNICA.` },
+        detalhes: { indicacao: "Reação alérgica aguda e urticária (hospitalar).", dose: "4 mg (1 mL) em dose única, EV ou IM (bula, alergia aguda: 4 a 8 mg IM no 1º dia, depois corticoide oral).", atencao: "Não substitui a adrenalina na anafilaxia. Contraindicada em micose sistêmica e com vacina de vírus vivo. Contém bissulfito (asmáticos)." },
+        ficha: {
+            apresentacoes: "Solução injetável 4 mg/mL (frasco-ampola de 2,5 mL) e 2 mg/mL (ampola de 1 mL).",
+            indicacoes: "Doenças alérgicas graves ou incapacitantes; urticária medicamentosa em surto agudo; choque; edema cerebral; outras doenças que respondem a corticoide.",
+            dose: "Adultos: 0,5 a 20 mg por dia, conforme a doença. Alergia aguda autolimitada: 4 a 8 mg IM no 1º dia, depois dexametasona oral em doses decrescentes até o 7º dia.",
+            doseMaxima: "Em geral não precisa passar de 80 mg por dia.",
+            via: "Intravenosa ou intramuscular (escolha no card).",
+            diluicao: "EV: pode ser aplicada direto da ampola, sem diluir; ou diluída em SF 0,9% ou SG 5% (usar em até 24 horas).",
+            infusao: "A bula não traz a velocidade (o app prescreve EV lento).",
+            intervalo: "Dose única (o app); a bula usa a cada 12 horas como regra geral.",
+            contraindicacoes: "Micose sistêmica; alergia à dexametasona ou a sulfitos; vacina de vírus vivo.",
+            gestacao: "Categoria C: só com orientação médica. Não amamentar em dose farmacológica.",
+            ajusteRenal: "Cautela; sem ajuste definido.",
+            ajusteHepatico: "Sem ajuste definido; na cirrose o efeito é maior.",
+            efeitosAdversos: "Retenção de sódio e água, perda de potássio, hipertensão, hiperglicemia, úlcera, distúrbios psíquicos, convulsão, fraqueza muscular, aumento do risco de infecção.",
+            interacoes: "Fenitoína, carbamazepina e rifampicina (menos efeito); itraconazol e ritonavir (mais nível); anticoagulantes cumarínicos; AAS (úlcera); fluoroquinolonas (ruptura de tendão); antidiabéticos e insulina (ajustar); diuréticos que perdem potássio; vacinas.",
+            conservacao: "15 a 30 °C, protegido da luz e da umidade.",
+            fonteRevisao: `Bula Decadron Injetável (dexametasona; Aché), ${AD_ALG_CR}.`
+        }
+    },
     "ad_prometazina_im": {
         cat: "ad-cat-antialergicos", nome: "Prometazina Injetável (Fenergan)", apres: "Ampola 25 mg/mL (2 mL = 50 mg)",
         kw: "prometazina fenergan injetavel intramuscular im ampola reacao alergica urticaria hospitalar anti-histaminico",
