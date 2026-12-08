@@ -41,6 +41,7 @@ As regras deste arquivo valem sempre. O **como fazer**, passo a passo, fica nas 
 | `seguranca` | Firebase, regras do banco, login, dados pessoais, Termos e Privacidade |
 | `auditoria` | revisar, auditar, comparar teste e oficial, sem alterar nada |
 | `testar-tela` | abrir o app no navegador desta máquina e tirar fotos (celular e computador) |
+| `adulto` | qualquer coisa da parte ADULTO (remédios, condutas, telas, testes): nunca misturar com a pediatria |
 
 Regra nova combinada com o Dr. Jonas: escrever aqui e na skill da área, no mesmo pedido de mudança.
 
@@ -155,6 +156,32 @@ condutas/intoxicacoes.js   "Intoxicações por medicamentos" (Trauma e Emergênc
 condutas/<doenca>.js       uma doença por arquivo: registrarConduta({...}); as medicações
                            são ids de cards (farmaciaJR), a dose nunca é repetida na conduta
 ```
+
+## Parte ADULTO (planejada em 12/2026; ainda não começou)
+
+Hoje o adulto é só o bloco "Em breve" da tela inicial (`INICIO_ADULTO`, js/inicio.js). A parte adulto será construída **separada da pediatria**:
+o maior risco é um card ou uma receita de adulto aparecer numa tela de criança, ou o contrário. Passo a passo: skill `adulto`.
+
+- **Fonte das doses:** Whitebook adulto (prioridade), bula e diretrizes brasileiras da especialidade. Não inventar dose; na dúvida, perguntar.
+  (Fonte geral do adulto ainda a confirmar com o Dr. Jonas.)
+- **Pastas próprias:** `adulto/medicamentos/<categoria>.js`, `adulto/menu.js`, `adulto/condutas/<doenca>.js`, `adulto/adulto.js` (a tela).
+  **Nada de adulto em `medicamentos/` ou `condutas/`** (essas são da pediatria). Aparência: no `css/padrao.css` (não criar arquivo de estilo).
+- **Dados próprios:** os remédios do adulto vão para `farmaciaAdulto` (com `registrarMedicamentosAdulto`), **nunca** para `farmaciaJR`.
+  Menu próprio (`categoriasAdulto`), receita própria (`carrinhoAdulto`), atalhos próprios (decisão do Dr. Jonas). Ids com o prefixo `ad_`.
+  Não reaproveitar variáveis da pediatria (`farmaciaJR`, `categorias`, `carrinhoPrescricao`, `GRUPOS_CARDS`, `instanciasRenderizadas`).
+  Funções que só formatam texto (ex.: `escaparHtml`, `textoReceitaDeItens`) podem ser usadas pelos dois.
+- **Card de adulto:** dose quase sempre fixa; pode depender de função renal (ClCr), peso real/ideal, gestação. O formato do `calc` do adulto é definido
+  no primeiro pedido e escrito aqui. Mesmas regras de receita (1ª linha = via), de ficha completa e de "card que não prescreve" (`ATENÇÃO:`).
+- **Tela:** página própria aberta pelo bloco Adulto da tela inicial, no modelo das outras páginas (`procModoPagina`), com a tarja e o "Início" de sempre.
+- **Só no teste até o Dr. Jonas liberar:** `ADULTO_LIBERADO = false` (combinada com `MODO_TESTE`). No oficial continua "Em breve".
+- **Testes próprios:** `testes/verificar-adulto.js` e `testes/referencia-doses-adulto.json`. Um erro no adulto não pode travar a publicação da pediatria;
+  `testes/verificar.js` (pediatria) não carrega nada de `adulto/`. Toda mudança no adulto confere também que a fotografia das doses da pediatria não mudou.
+- **Pontos de contato com a pediatria (os únicos que podem ser mexidos):** `index.html` (scripts do adulto no fim), `sw.js` (arquivos novos e `CACHE_NOME`),
+  `js/inicio.js` (o bloco Adulto abrir a página) e o `css/padrao.css`. Qualquer outra mudança em arquivo da pediatria: perguntar antes.
+- **Sessões:** a parte adulto pode ser feita numa sessão do Claude Code separada. Não trabalhar nas duas sessões ao mesmo tempo nos mesmos arquivos:
+  terminar e publicar no teste um pedido antes de começar outro na outra sessão.
+- **Primeiro pedido:** montar só a estrutura vazia (pastas, `farmaciaAdulto`, página com "Em breve", trava `ADULTO_LIBERADO`, teste próprio) e provar que
+  a pediatria ficou igual (verificar.js sem nenhuma receita mudada, conferir-padroes sem desvio novo, fotos da Prescrição e do Início iguais).
 
 ## Padrão das condutas (definido pelo Dr. Jonas)
 

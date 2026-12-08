@@ -1,0 +1,50 @@
+---
+name: adulto
+description: Parte ADULTO do JR MED (remédios, doses, condutas, telas e testes do adulto). Use SEMPRE que o pedido falar em adulto, paciente adulto, prescrição de adulto, a seção "Em breve" do adulto, ou quando for criar algo novo fora da pediatria. Garante que nada do adulto se misture com a pediatria.
+---
+
+# Parte adulto
+
+As regras ficam na seção "Parte ADULTO" do `CLAUDE.md`. Esta skill é o passo a passo. A ideia que manda em tudo:
+**o adulto é um app dentro do app, com dados, menu, receita, atalhos e testes próprios.** Um card de adulto nunca pode
+aparecer numa tela de criança, nem o contrário.
+
+## Antes de começar qualquer pedido
+
+1. Ler a seção "Parte ADULTO" do `CLAUDE.md` (pastas, nomes, pontos de contato com a pediatria).
+2. Rodar `node testes/verificar.js` e guardar o resultado: a pediatria tem de continuar "✅ Tudo certo", sem receita mudada.
+3. Conferir que nenhuma outra sessão está mexendo nos mesmos arquivos agora (perguntar ao Dr. Jonas se houver dúvida).
+
+## Onde cada coisa fica
+
+| O quê | Onde |
+|---|---|
+| Remédios do adulto | `adulto/medicamentos/<categoria>.js`, com `registrarMedicamentosAdulto({...})` → `farmaciaAdulto` |
+| Menu do adulto | `adulto/menu.js` (`categoriasAdulto`) |
+| Condutas do adulto | `adulto/condutas/<doenca>.js` |
+| Tela do adulto | `adulto/adulto.js` (página própria, modelo `procModoPagina` de js/procedimentos.js) |
+| Aparência | `css/padrao.css` (variáveis `--p-*`); não criar arquivo de estilo |
+| Testes | `testes/verificar-adulto.js` e `testes/referencia-doses-adulto.json` |
+
+- Ids com o prefixo `ad_` (ex.: `ad_dipirona_cp`), para nunca coincidir com um id da pediatria.
+- Variáveis e funções novas com nome de adulto (`...Adulto`). Antes de criar, `git grep -n -w "nome"`.
+- **Nunca** gravar em `farmaciaJR`, `categorias`, `carrinhoPrescricao`, `GRUPOS_CARDS` ou `instanciasRenderizadas`.
+
+## Doses
+
+- Fonte: Whitebook adulto (prioridade), bula e diretrizes brasileiras. Não inventar dose, teto, intervalo nem ajuste renal: perguntar.
+- Card novo sempre com ficha completa tirada da bula (mesma regra da pediatria).
+- Recusa (contraindicação, ClCr baixo, gestação): texto começa com `ATENÇÃO:` e sem a linha da via, para o app travar o Copiar.
+
+## Só no teste
+
+- `ADULTO_LIBERADO = false` (com `MODO_TESTE`): no oficial o bloco continua "Em breve". Trava no código, não só no CSS.
+- Para liberar: o Dr. Jonas pede, troca-se a constante e atualiza-se o `CLAUDE.md`.
+
+## Antes de publicar
+
+1. `node testes/verificar.js` (pediatria): nenhuma receita mudada.
+2. `node testes/verificar-adulto.js` (quando existir).
+3. `node testes/conferir-padroes.js`: sem desvio novo.
+4. Fotos (skill `testar-tela`) do Início e da Prescrição da pediatria, para ver que nada mudou, e da tela do adulto.
+5. Publicar pela skill `publicar` (teste primeiro).
