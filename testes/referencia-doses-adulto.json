@@ -27,17 +27,15 @@
   "peso 60, idade 80, clcr 25": "[0,5 mg] USO ORAL\n\n1) ALPRAZOLAM 0,5 MG: 1 COMPRIMIDO, VIA ORAL, AGORA. REAVALIAR.",
   "peso 65, idade 28, gestante true": "[0,5 mg] USO ORAL\n\n1) ALPRAZOLAM 0,5 MG: 1 COMPRIMIDO, VIA ORAL, AGORA. REAVALIAR."
  },
- "ad_amoxclav_875_10d": {
+ "ad_amoxclav_875": {
   "sem dados": "[1 cp 12/12h] USO ORAL\n\n1) AMOXICILINA 875 MG + CLAVULANATO 125 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS.",
   "peso 70, idade 40": "[1 cp 12/12h] USO ORAL\n\n1) AMOXICILINA 875 MG + CLAVULANATO 125 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS.",
   "peso 60, idade 80, clcr 25": "[1 cp 12/12h] USO ORAL\n\n1) AMOXICILINA 875 MG + CLAVULANATO 125 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS.",
-  "peso 65, idade 28, gestante true": "[1 cp 12/12h] USO ORAL\n\n1) AMOXICILINA 875 MG + CLAVULANATO 125 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS."
- },
- "ad_amoxclav_875_dpoc": {
-  "sem dados": "[1 cp 12/12h] USO ORAL\n\n1) AMOXICILINA 875 MG + CLAVULANATO 125 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.",
-  "peso 70, idade 40": "[1 cp 12/12h] USO ORAL\n\n1) AMOXICILINA 875 MG + CLAVULANATO 125 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.",
-  "peso 60, idade 80, clcr 25": "[1 cp 12/12h] USO ORAL\n\n1) AMOXICILINA 875 MG + CLAVULANATO 125 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.",
-  "peso 65, idade 28, gestante true": "[1 cp 12/12h] USO ORAL\n\n1) AMOXICILINA 875 MG + CLAVULANATO 125 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS."
+  "peso 65, idade 28, gestante true": "[1 cp 12/12h] USO ORAL\n\n1) AMOXICILINA 875 MG + CLAVULANATO 125 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS.",
+  "sem dados [7d]": "[1 cp 12/12h] USO ORAL\n\n1) AMOXICILINA 875 MG + CLAVULANATO 125 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.",
+  "peso 70, idade 40 [7d]": "[1 cp 12/12h] USO ORAL\n\n1) AMOXICILINA 875 MG + CLAVULANATO 125 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.",
+  "peso 60, idade 80, clcr 25 [7d]": "[1 cp 12/12h] USO ORAL\n\n1) AMOXICILINA 875 MG + CLAVULANATO 125 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.",
+  "peso 65, idade 28, gestante true [7d]": "[1 cp 12/12h] USO ORAL\n\n1) AMOXICILINA 875 MG + CLAVULANATO 125 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS."
  },
  "ad_amoxicilina_875": {
   "sem dados": "[1 cp 12/12h] USO ORAL\n\n1) AMOXICILINA 875 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS.",
@@ -45,23 +43,19 @@
   "peso 60, idade 80, clcr 25": "[1 cp 12/12h] USO ORAL\n\n1) AMOXICILINA 875 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS.",
   "peso 65, idade 28, gestante true": "[1 cp 12/12h] USO ORAL\n\n1) AMOXICILINA 875 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS."
  },
- "ad_azitromicina_1g": {
-  "sem dados": "[2 cp] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA.",
-  "peso 70, idade 40": "[2 cp] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA.",
-  "peso 60, idade 80, clcr 25": "[2 cp] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA.",
-  "peso 65, idade 28, gestante true": "[2 cp] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA."
- },
- "ad_azitromicina_500_5d": {
+ "ad_azitromicina": {
   "sem dados": "[1 cp/dia] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 5 DIAS.",
   "peso 70, idade 40": "[1 cp/dia] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 5 DIAS.",
   "peso 60, idade 80, clcr 25": "[1 cp/dia] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 5 DIAS.",
-  "peso 65, idade 28, gestante true": "[1 cp/dia] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 5 DIAS."
- },
- "ad_azitromicina_500_7d": {
-  "sem dados": "[1 cp/dia] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 7 DIAS.",
-  "peso 70, idade 40": "[1 cp/dia] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 7 DIAS.",
-  "peso 60, idade 80, clcr 25": "[1 cp/dia] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 7 DIAS.",
-  "peso 65, idade 28, gestante true": "[1 cp/dia] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 7 DIAS."
+  "peso 65, idade 28, gestante true": "[1 cp/dia] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 5 DIAS.",
+  "sem dados [7d]": "[1 cp/dia] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 7 DIAS.",
+  "peso 70, idade 40 [7d]": "[1 cp/dia] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 7 DIAS.",
+  "peso 60, idade 80, clcr 25 [7d]": "[1 cp/dia] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 7 DIAS.",
+  "peso 65, idade 28, gestante true [7d]": "[1 cp/dia] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 7 DIAS.",
+  "sem dados [1g]": "[2 cp] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA.",
+  "peso 70, idade 40 [1g]": "[2 cp] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA.",
+  "peso 60, idade 80, clcr 25 [1g]": "[2 cp] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA.",
+  "peso 65, idade 28, gestante true [1g]": "[2 cp] USO ORAL\n\n1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA."
  },
  "ad_beclometasona_250": {
   "sem dados": "[1 jato 12/12h] USO INALATÓRIO\n\n1) BECLOMETASONA 250 MCG/JATO (CLENIL HFA) ---- 1 FR\nFAZER 1 JATO DE 12/12 HORAS, POR 30 DIAS. ENXAGUAR A BOCA COM ÁGUA DEPOIS DE CADA USO.",
@@ -91,17 +85,15 @@
   "peso 60, idade 80, clcr 25 [im]": "[2 mL IM] VIA INTRAMUSCULAR\n\n1) BROMOPRIDA 5 MG/ML: 2 ML (10 MG), IM PROFUNDO, DE 12/12 HORAS, SE NÁUSEAS OU VÔMITOS.",
   "peso 65, idade 28, gestante true [im]": "[2 mL IM] VIA INTRAMUSCULAR\n\n1) BROMOPRIDA 5 MG/ML: 2 ML (10 MG), IM PROFUNDO, DE 12/12 HORAS, SE NÁUSEAS OU VÔMITOS."
  },
- "ad_budesonida_nasal_50": {
-  "sem dados": "[2 jatos 12/12h] USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 50 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, DE 12/12 HORAS, POR 10 DIAS. AGITAR ANTES DE USAR.",
-  "peso 70, idade 40": "[2 jatos 12/12h] USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 50 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, DE 12/12 HORAS, POR 10 DIAS. AGITAR ANTES DE USAR.",
-  "peso 60, idade 80, clcr 25": "[2 jatos 12/12h] USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 50 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, DE 12/12 HORAS, POR 10 DIAS. AGITAR ANTES DE USAR.",
-  "peso 65, idade 28, gestante true": "[2 jatos 12/12h] USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 50 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, DE 12/12 HORAS, POR 10 DIAS. AGITAR ANTES DE USAR."
- },
- "ad_budesonida_nasal_64": {
+ "ad_budesonida_nasal": {
   "sem dados": "[2 jatos] USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 64 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ. AGITAR ANTES DE USAR.",
   "peso 70, idade 40": "[2 jatos] USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 64 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ. AGITAR ANTES DE USAR.",
   "peso 60, idade 80, clcr 25": "[2 jatos] USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 64 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ. AGITAR ANTES DE USAR.",
-  "peso 65, idade 28, gestante true": "[2 jatos] USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 64 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ. AGITAR ANTES DE USAR."
+  "peso 65, idade 28, gestante true": "[2 jatos] USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 64 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, 1 VEZ AO DIA, PELA MANHÃ. AGITAR ANTES DE USAR.",
+  "sem dados [50]": "[2 jatos 12/12h] USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 50 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, DE 12/12 HORAS, POR 10 DIAS. AGITAR ANTES DE USAR.",
+  "peso 70, idade 40 [50]": "[2 jatos 12/12h] USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 50 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, DE 12/12 HORAS, POR 10 DIAS. AGITAR ANTES DE USAR.",
+  "peso 60, idade 80, clcr 25 [50]": "[2 jatos 12/12h] USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 50 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, DE 12/12 HORAS, POR 10 DIAS. AGITAR ANTES DE USAR.",
+  "peso 65, idade 28, gestante true [50]": "[2 jatos 12/12h] USO NASAL\n\n1) BUDESONIDA SPRAY NASAL 50 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, DE 12/12 HORAS, POR 10 DIAS. AGITAR ANTES DE USAR."
  },
  "ad_buscoduo": {
   "sem dados": "[1 cp 6/6h] USO ORAL\n\n1) ESCOPOLAMINA 10 MG + PARACETAMOL 500 MG (BUSCODUO) --- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE CÓLICA, POR ATÉ 3 DIAS.",
@@ -133,33 +125,29 @@
   "peso 60, idade 80, clcr 25": "[1 g 8/8h] VIA ENDOVENOSA\n\n1) CEFAZOLINA 1 G (FRASCO-AMPOLA): RECONSTITUIR EM 10 ML DE ÁGUA PARA INJEÇÃO + 100 ML DE SF 0,9%, EV EM 30 MINUTOS, DE 8/8 HORAS.",
   "peso 65, idade 28, gestante true": "[1 g 8/8h] VIA ENDOVENOSA\n\n1) CEFAZOLINA 1 G (FRASCO-AMPOLA): RECONSTITUIR EM 10 ML DE ÁGUA PARA INJEÇÃO + 100 ML DE SF 0,9%, EV EM 30 MINUTOS, DE 8/8 HORAS."
  },
- "ad_ceftriaxona_500_im": {
-  "sem dados": "[500 mg IM] VIA INTRAMUSCULAR\n\n1) CEFTRIAXONA 500 MG: RECONSTITUIR COM O DILUENTE (LIDOCAÍNA 1%, 2 ML) E APLICAR IM PROFUNDO NO GLÚTEO, DOSE ÚNICA.",
-  "peso 70, idade 40": "[500 mg IM] VIA INTRAMUSCULAR\n\n1) CEFTRIAXONA 500 MG: RECONSTITUIR COM O DILUENTE (LIDOCAÍNA 1%, 2 ML) E APLICAR IM PROFUNDO NO GLÚTEO, DOSE ÚNICA.",
-  "peso 60, idade 80, clcr 25": "[500 mg IM] VIA INTRAMUSCULAR\n\n1) CEFTRIAXONA 500 MG: RECONSTITUIR COM O DILUENTE (LIDOCAÍNA 1%, 2 ML) E APLICAR IM PROFUNDO NO GLÚTEO, DOSE ÚNICA.",
-  "peso 65, idade 28, gestante true": "[500 mg IM] VIA INTRAMUSCULAR\n\n1) CEFTRIAXONA 500 MG: RECONSTITUIR COM O DILUENTE (LIDOCAÍNA 1%, 2 ML) E APLICAR IM PROFUNDO NO GLÚTEO, DOSE ÚNICA."
- },
- "ad_ceftriaxona_ev": {
+ "ad_ceftriaxona": {
   "sem dados": "[1 g 12/12h] VIA ENDOVENOSA\n\n1) CEFTRIAXONA 1 G (FRASCO-AMPOLA): RECONSTITUIR EM 10 ML DE ÁGUA PARA INJEÇÃO + 100 ML DE SF 0,9%, EV EM 30 MINUTOS, DE 12/12 HORAS.",
   "peso 70, idade 40": "[1 g 12/12h] VIA ENDOVENOSA\n\n1) CEFTRIAXONA 1 G (FRASCO-AMPOLA): RECONSTITUIR EM 10 ML DE ÁGUA PARA INJEÇÃO + 100 ML DE SF 0,9%, EV EM 30 MINUTOS, DE 12/12 HORAS.",
   "peso 60, idade 80, clcr 25": "[1 g 12/12h] VIA ENDOVENOSA\n\n1) CEFTRIAXONA 1 G (FRASCO-AMPOLA): RECONSTITUIR EM 10 ML DE ÁGUA PARA INJEÇÃO + 100 ML DE SF 0,9%, EV EM 30 MINUTOS, DE 12/12 HORAS.",
-  "peso 65, idade 28, gestante true": "[1 g 12/12h] VIA ENDOVENOSA\n\n1) CEFTRIAXONA 1 G (FRASCO-AMPOLA): RECONSTITUIR EM 10 ML DE ÁGUA PARA INJEÇÃO + 100 ML DE SF 0,9%, EV EM 30 MINUTOS, DE 12/12 HORAS."
+  "peso 65, idade 28, gestante true": "[1 g 12/12h] VIA ENDOVENOSA\n\n1) CEFTRIAXONA 1 G (FRASCO-AMPOLA): RECONSTITUIR EM 10 ML DE ÁGUA PARA INJEÇÃO + 100 ML DE SF 0,9%, EV EM 30 MINUTOS, DE 12/12 HORAS.",
+  "sem dados [500im]": "[500 mg IM] VIA INTRAMUSCULAR\n\n1) CEFTRIAXONA 500 MG: RECONSTITUIR COM O DILUENTE (LIDOCAÍNA 1%, 2 ML) E APLICAR IM PROFUNDO NO GLÚTEO, DOSE ÚNICA.",
+  "peso 70, idade 40 [500im]": "[500 mg IM] VIA INTRAMUSCULAR\n\n1) CEFTRIAXONA 500 MG: RECONSTITUIR COM O DILUENTE (LIDOCAÍNA 1%, 2 ML) E APLICAR IM PROFUNDO NO GLÚTEO, DOSE ÚNICA.",
+  "peso 60, idade 80, clcr 25 [500im]": "[500 mg IM] VIA INTRAMUSCULAR\n\n1) CEFTRIAXONA 500 MG: RECONSTITUIR COM O DILUENTE (LIDOCAÍNA 1%, 2 ML) E APLICAR IM PROFUNDO NO GLÚTEO, DOSE ÚNICA.",
+  "peso 65, idade 28, gestante true [500im]": "[500 mg IM] VIA INTRAMUSCULAR\n\n1) CEFTRIAXONA 500 MG: RECONSTITUIR COM O DILUENTE (LIDOCAÍNA 1%, 2 ML) E APLICAR IM PROFUNDO NO GLÚTEO, DOSE ÚNICA."
  },
- "ad_cefuroxima_250_itu": {
-  "sem dados": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 7 DIAS.",
-  "peso 70, idade 40": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 7 DIAS.",
-  "peso 60, idade 80, clcr 25": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 7 DIAS.",
-  "peso 65, idade 28, gestante true": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 7 DIAS."
- },
- "ad_cefuroxima_500": {
+ "ad_cefuroxima": {
   "sem dados": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.",
   "peso 70, idade 40": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.",
   "peso 60, idade 80, clcr 25": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.",
   "peso 65, idade 28, gestante true": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.",
-  "sem dados [10]": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS.",
-  "peso 70, idade 40 [10]": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS.",
-  "peso 60, idade 80, clcr 25 [10]": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS.",
-  "peso 65, idade 28, gestante true [10]": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS."
+  "sem dados [c500-10]": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS.",
+  "peso 70, idade 40 [c500-10]": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS.",
+  "peso 60, idade 80, clcr 25 [c500-10]": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS.",
+  "peso 65, idade 28, gestante true [c500-10]": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 10 DIAS.",
+  "sem dados [cistite]": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 7 DIAS.",
+  "peso 70, idade 40 [cistite]": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 7 DIAS.",
+  "peso 60, idade 80, clcr 25 [cistite]": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 7 DIAS.",
+  "peso 65, idade 28, gestante true [cistite]": "[1 cp 12/12h] USO ORAL\n\n1) CEFUROXIMA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 7 DIAS."
  },
  "ad_cerumin": {
   "sem dados": "[5 gts 8/8h] USO OTOLÓGICO\n\n1) HIDROXIQUINOLINA + TROLAMINA (CERUMIN) ------ 1 FR\nPINGAR 5 GOTAS NO OUVIDO AFETADO DE 8/8 HORAS, POR 5 A 7 DIAS. FICAR DEITADO COM O OUVIDO PARA CIMA POR 5 MINUTOS.",
@@ -311,18 +299,6 @@
   "peso 60, idade 80, clcr 25 [im]": "[1 mL IM] VIA INTRAMUSCULAR\n\n1) DIFENIDRAMINA 50 MG/ML: 1 ML (50 MG), IM PROFUNDO, AGORA.",
   "peso 65, idade 28, gestante true [im]": "[1 mL IM] VIA INTRAMUSCULAR\n\n1) DIFENIDRAMINA 50 MG/ML: 1 ML (50 MG), IM PROFUNDO, AGORA."
  },
- "ad_dipirona_1g_cp": {
-  "sem dados": "[1 cp] USO ORAL\n\n1) DIPIRONA 1 G -------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
-  "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) DIPIRONA 1 G -------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
-  "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) DIPIRONA 1 G -------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
-  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) DIPIRONA 1 G -------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE."
- },
- "ad_dipirona_500_cp": {
-  "sem dados": "[1 cp] USO ORAL\n\n1) DIPIRONA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
-  "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) DIPIRONA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
-  "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) DIPIRONA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
-  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) DIPIRONA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE."
- },
  "ad_dipirona_ev": {
   "sem dados": "[2 mL EV] VIA ENDOVENOSA\n\n1) DIPIRONA 500 MG/ML: 2 ML (1 G) + 9 ML DE ÁGUA DESTILADA, EV LENTO, DE 6/6 HORAS, SE DOR OU FEBRE.",
   "peso 70, idade 40": "[2 mL EV] VIA ENDOVENOSA\n\n1) DIPIRONA 500 MG/ML: 2 ML (1 G) + 9 ML DE ÁGUA DESTILADA, EV LENTO, DE 6/6 HORAS, SE DOR OU FEBRE.",
@@ -333,11 +309,19 @@
   "peso 60, idade 80, clcr 25 [im]": "[2 mL IM] VIA INTRAMUSCULAR\n\n1) DIPIRONA 500 MG/ML: 2 ML (1 G), IM PROFUNDO, DE 6/6 HORAS, SE DOR OU FEBRE.",
   "peso 65, idade 28, gestante true [im]": "[2 mL IM] VIA INTRAMUSCULAR\n\n1) DIPIRONA 500 MG/ML: 2 ML (1 G), IM PROFUNDO, DE 6/6 HORAS, SE DOR OU FEBRE."
  },
- "ad_dipirona_gts": {
-  "sem dados": "[40 gts] USO ORAL\n\n1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
-  "peso 70, idade 40": "[40 gts] USO ORAL\n\n1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
-  "peso 60, idade 80, clcr 25": "[40 gts] USO ORAL\n\n1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
-  "peso 65, idade 28, gestante true": "[40 gts] USO ORAL\n\n1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE."
+ "ad_dipirona_vo": {
+  "sem dados": "[1 cp] USO ORAL\n\n1) DIPIRONA 1 G -------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) DIPIRONA 1 G -------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) DIPIRONA 1 G -------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) DIPIRONA 1 G -------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "sem dados [500]": "[1 cp] USO ORAL\n\n1) DIPIRONA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "peso 70, idade 40 [500]": "[1 cp] USO ORAL\n\n1) DIPIRONA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "peso 60, idade 80, clcr 25 [500]": "[1 cp] USO ORAL\n\n1) DIPIRONA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "peso 65, idade 28, gestante true [500]": "[1 cp] USO ORAL\n\n1) DIPIRONA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "sem dados [gts]": "[40 gts] USO ORAL\n\n1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "peso 70, idade 40 [gts]": "[40 gts] USO ORAL\n\n1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "peso 60, idade 80, clcr 25 [gts]": "[40 gts] USO ORAL\n\n1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "peso 65, idade 28, gestante true [gts]": "[40 gts] USO ORAL\n\n1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE."
  },
  "ad_domperidona_10": {
   "sem dados": "[1 cp 12/12h] USO ORAL\n\n1) DOMPERIDONA 10 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 30 MINUTOS ANTES DO ALMOÇO E DO JANTAR, POR 10 DIAS. PARAR SE DIARREIA.",
@@ -351,47 +335,41 @@
   "peso 60, idade 80, clcr 25": "[1 cp 12/12h] USO ORAL\n\n1) DOXICICLINA 100 MG ----------------------- 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ÁGUA E SENTADO, DE 12/12 HORAS, POR 14 DIAS. NÃO DEITAR LOGO APÓS. EVITAR SOL.",
   "peso 65, idade 28, gestante true": "[1 cp 12/12h] USO ORAL\n\n1) DOXICICLINA 100 MG ----------------------- 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ÁGUA E SENTADO, DE 12/12 HORAS, POR 14 DIAS. NÃO DEITAR LOGO APÓS. EVITAR SOL."
  },
- "ad_dramin_50_cap": {
-  "sem dados": "[1 cáps] USO ORAL\n\n1) DIMENIDRINATO 50 MG (DRAMIN) ----------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 70, idade 40": "[1 cáps] USO ORAL\n\n1) DIMENIDRINATO 50 MG (DRAMIN) ----------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 60, idade 80, clcr 25": "[1 cáps] USO ORAL\n\n1) DIMENIDRINATO 50 MG (DRAMIN) ----------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 65, idade 28, gestante true": "[1 cáps] USO ORAL\n\n1) DIMENIDRINATO 50 MG (DRAMIN) ----------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS."
- },
- "ad_dramin_b6_cp": {
-  "sem dados": "[1 cp] USO ORAL\n\n1) DIMENIDRINATO 50 MG + PIRIDOXINA 10 MG (DRAMIN B6) -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) DIMENIDRINATO 50 MG + PIRIDOXINA 10 MG (DRAMIN B6) -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) DIMENIDRINATO 50 MG + PIRIDOXINA 10 MG (DRAMIN B6) -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) DIMENIDRINATO 50 MG + PIRIDOXINA 10 MG (DRAMIN B6) -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS."
- },
  "ad_dramin_b6_dl_ev": {
   "sem dados": "[1 amp EV] VIA ENDOVENOSA\n\n1) DIMENIDRINATO 3 MG/ML + PIRIDOXINA 5 MG/ML (DRAMIN B6 DL): 1 AMPOLA (10 ML) + 10 ML DE SF 0,9%, EV LENTO EM NO MÍNIMO 2 MINUTOS, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
   "peso 70, idade 40": "[1 amp EV] VIA ENDOVENOSA\n\n1) DIMENIDRINATO 3 MG/ML + PIRIDOXINA 5 MG/ML (DRAMIN B6 DL): 1 AMPOLA (10 ML) + 10 ML DE SF 0,9%, EV LENTO EM NO MÍNIMO 2 MINUTOS, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
   "peso 60, idade 80, clcr 25": "[1 amp EV] VIA ENDOVENOSA\n\n1) DIMENIDRINATO 3 MG/ML + PIRIDOXINA 5 MG/ML (DRAMIN B6 DL): 1 AMPOLA (10 ML) + 10 ML DE SF 0,9%, EV LENTO EM NO MÍNIMO 2 MINUTOS, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
   "peso 65, idade 28, gestante true": "[1 amp EV] VIA ENDOVENOSA\n\n1) DIMENIDRINATO 3 MG/ML + PIRIDOXINA 5 MG/ML (DRAMIN B6 DL): 1 AMPOLA (10 ML) + 10 ML DE SF 0,9%, EV LENTO EM NO MÍNIMO 2 MINUTOS, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS."
  },
- "ad_escopolamina_10_cp": {
-  "sem dados": "[1 drg] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG ------ 1 CX\nTOMAR 1 DRÁGEA, VIA ORAL, DE 8/8 HORAS, SE CÓLICA.",
-  "peso 70, idade 40": "[1 drg] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG ------ 1 CX\nTOMAR 1 DRÁGEA, VIA ORAL, DE 8/8 HORAS, SE CÓLICA.",
-  "peso 60, idade 80, clcr 25": "[1 drg] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG ------ 1 CX\nTOMAR 1 DRÁGEA, VIA ORAL, DE 8/8 HORAS, SE CÓLICA.",
-  "peso 65, idade 28, gestante true": "[1 drg] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG ------ 1 CX\nTOMAR 1 DRÁGEA, VIA ORAL, DE 8/8 HORAS, SE CÓLICA."
+ "ad_dramin_vo": {
+  "sem dados": "[1 cp] USO ORAL\n\n1) DIMENIDRINATO 50 MG + PIRIDOXINA 10 MG (DRAMIN B6) -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) DIMENIDRINATO 50 MG + PIRIDOXINA 10 MG (DRAMIN B6) -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) DIMENIDRINATO 50 MG + PIRIDOXINA 10 MG (DRAMIN B6) -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) DIMENIDRINATO 50 MG + PIRIDOXINA 10 MG (DRAMIN B6) -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "sem dados [50]": "[1 cáps] USO ORAL\n\n1) DIMENIDRINATO 50 MG (DRAMIN) ----------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 70, idade 40 [50]": "[1 cáps] USO ORAL\n\n1) DIMENIDRINATO 50 MG (DRAMIN) ----------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 60, idade 80, clcr 25 [50]": "[1 cáps] USO ORAL\n\n1) DIMENIDRINATO 50 MG (DRAMIN) ----------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 65, idade 28, gestante true [50]": "[1 cáps] USO ORAL\n\n1) DIMENIDRINATO 50 MG (DRAMIN) ----------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS."
  },
- "ad_escopolamina_dipirona_cp": {
-  "sem dados": "[1 cp] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG + DIPIRONA 250 MG -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE CÓLICA.",
-  "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG + DIPIRONA 250 MG -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE CÓLICA.",
-  "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG + DIPIRONA 250 MG -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE CÓLICA.",
-  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG + DIPIRONA 250 MG -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE CÓLICA."
- },
- "ad_escopolamina_dipirona_ev": {
+ "ad_escopolamina_inj": {
   "sem dados": "[1 amp] VIA ENDOVENOSA\n\n1) BUTILBROMETO DE ESCOPOLAMINA 4 MG/ML + DIPIRONA 500 MG/ML: 1 AMPOLA (5 ML), EV LENTO EM NO MÍNIMO 5 MINUTOS (ATÉ 1 ML POR MINUTO), COM O PACIENTE DEITADO, DE 8/8 HORAS, SE DOR.",
   "peso 70, idade 40": "[1 amp] VIA ENDOVENOSA\n\n1) BUTILBROMETO DE ESCOPOLAMINA 4 MG/ML + DIPIRONA 500 MG/ML: 1 AMPOLA (5 ML), EV LENTO EM NO MÍNIMO 5 MINUTOS (ATÉ 1 ML POR MINUTO), COM O PACIENTE DEITADO, DE 8/8 HORAS, SE DOR.",
   "peso 60, idade 80, clcr 25": "[1 amp] VIA ENDOVENOSA\n\n1) BUTILBROMETO DE ESCOPOLAMINA 4 MG/ML + DIPIRONA 500 MG/ML: 1 AMPOLA (5 ML), EV LENTO EM NO MÍNIMO 5 MINUTOS (ATÉ 1 ML POR MINUTO), COM O PACIENTE DEITADO, DE 8/8 HORAS, SE DOR.",
-  "peso 65, idade 28, gestante true": "[1 amp] VIA ENDOVENOSA\n\n1) BUTILBROMETO DE ESCOPOLAMINA 4 MG/ML + DIPIRONA 500 MG/ML: 1 AMPOLA (5 ML), EV LENTO EM NO MÍNIMO 5 MINUTOS (ATÉ 1 ML POR MINUTO), COM O PACIENTE DEITADO, DE 8/8 HORAS, SE DOR."
+  "peso 65, idade 28, gestante true": "[1 amp] VIA ENDOVENOSA\n\n1) BUTILBROMETO DE ESCOPOLAMINA 4 MG/ML + DIPIRONA 500 MG/ML: 1 AMPOLA (5 ML), EV LENTO EM NO MÍNIMO 5 MINUTOS (ATÉ 1 ML POR MINUTO), COM O PACIENTE DEITADO, DE 8/8 HORAS, SE DOR.",
+  "sem dados [simples]": "[1 amp (20 mg)] VIA ENDOVENOSA\n\n1) BUTILBROMETO DE ESCOPOLAMINA 20 MG/ML: 1 AMPOLA (20 MG), EV LENTO, DE 8/8 HORAS, SE CÓLICA.",
+  "peso 70, idade 40 [simples]": "[1 amp (20 mg)] VIA ENDOVENOSA\n\n1) BUTILBROMETO DE ESCOPOLAMINA 20 MG/ML: 1 AMPOLA (20 MG), EV LENTO, DE 8/8 HORAS, SE CÓLICA.",
+  "peso 60, idade 80, clcr 25 [simples]": "[1 amp (20 mg)] VIA ENDOVENOSA\n\n1) BUTILBROMETO DE ESCOPOLAMINA 20 MG/ML: 1 AMPOLA (20 MG), EV LENTO, DE 8/8 HORAS, SE CÓLICA.",
+  "peso 65, idade 28, gestante true [simples]": "[1 amp (20 mg)] VIA ENDOVENOSA\n\n1) BUTILBROMETO DE ESCOPOLAMINA 20 MG/ML: 1 AMPOLA (20 MG), EV LENTO, DE 8/8 HORAS, SE CÓLICA."
  },
- "ad_escopolamina_ev": {
-  "sem dados": "[1 amp (20 mg)] VIA ENDOVENOSA\n\n1) BUTILBROMETO DE ESCOPOLAMINA 20 MG/ML: 1 AMPOLA (20 MG), EV LENTO, DE 8/8 HORAS, SE CÓLICA.",
-  "peso 70, idade 40": "[1 amp (20 mg)] VIA ENDOVENOSA\n\n1) BUTILBROMETO DE ESCOPOLAMINA 20 MG/ML: 1 AMPOLA (20 MG), EV LENTO, DE 8/8 HORAS, SE CÓLICA.",
-  "peso 60, idade 80, clcr 25": "[1 amp (20 mg)] VIA ENDOVENOSA\n\n1) BUTILBROMETO DE ESCOPOLAMINA 20 MG/ML: 1 AMPOLA (20 MG), EV LENTO, DE 8/8 HORAS, SE CÓLICA.",
-  "peso 65, idade 28, gestante true": "[1 amp (20 mg)] VIA ENDOVENOSA\n\n1) BUTILBROMETO DE ESCOPOLAMINA 20 MG/ML: 1 AMPOLA (20 MG), EV LENTO, DE 8/8 HORAS, SE CÓLICA."
+ "ad_escopolamina_vo": {
+  "sem dados": "[1 cp] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG + DIPIRONA 250 MG -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE CÓLICA.",
+  "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG + DIPIRONA 250 MG -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE CÓLICA.",
+  "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG + DIPIRONA 250 MG -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE CÓLICA.",
+  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG + DIPIRONA 250 MG -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE CÓLICA.",
+  "sem dados [simples]": "[1 drg] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG ------ 1 CX\nTOMAR 1 DRÁGEA, VIA ORAL, DE 8/8 HORAS, SE CÓLICA.",
+  "peso 70, idade 40 [simples]": "[1 drg] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG ------ 1 CX\nTOMAR 1 DRÁGEA, VIA ORAL, DE 8/8 HORAS, SE CÓLICA.",
+  "peso 60, idade 80, clcr 25 [simples]": "[1 drg] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG ------ 1 CX\nTOMAR 1 DRÁGEA, VIA ORAL, DE 8/8 HORAS, SE CÓLICA.",
+  "peso 65, idade 28, gestante true [simples]": "[1 drg] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG ------ 1 CX\nTOMAR 1 DRÁGEA, VIA ORAL, DE 8/8 HORAS, SE CÓLICA."
  },
  "ad_fenazopiridina_200": {
   "sem dados": "[1 cp 8/8h] USO ORAL\n\n1) FENAZOPIRIDINA 200 MG -------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, APÓS AS REFEIÇÕES, DE 8/8 HORAS, POR 2 DIAS. A URINA FICA LARANJA-AVERMELHADA.",
@@ -495,17 +473,15 @@
   "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) IBUPROFENO 600 MG ---------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, APÓS AS REFEIÇÕES, SE DOR OU FEBRE.",
   "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) IBUPROFENO 600 MG ---------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, APÓS AS REFEIÇÕES, SE DOR OU FEBRE."
  },
- "ad_ipratropio_neb": {
-  "sem dados": "[20 a 40 gts] NEBULIZAÇÃO\n\n1) IPRATRÓPIO 0,25 MG/ML: 20 A 40 GOTAS + 4 ML DE SF 0,9%, NEBULIZAR A CADA 20 MINUTOS NA PRIMEIRA HORA.",
-  "peso 70, idade 40": "[20 a 40 gts] NEBULIZAÇÃO\n\n1) IPRATRÓPIO 0,25 MG/ML: 20 A 40 GOTAS + 4 ML DE SF 0,9%, NEBULIZAR A CADA 20 MINUTOS NA PRIMEIRA HORA.",
-  "peso 60, idade 80, clcr 25": "[20 a 40 gts] NEBULIZAÇÃO\n\n1) IPRATRÓPIO 0,25 MG/ML: 20 A 40 GOTAS + 4 ML DE SF 0,9%, NEBULIZAR A CADA 20 MINUTOS NA PRIMEIRA HORA.",
-  "peso 65, idade 28, gestante true": "[20 a 40 gts] NEBULIZAÇÃO\n\n1) IPRATRÓPIO 0,25 MG/ML: 20 A 40 GOTAS + 4 ML DE SF 0,9%, NEBULIZAR A CADA 20 MINUTOS NA PRIMEIRA HORA."
- },
- "ad_ipratropio_spray_crise": {
+ "ad_ipratropio": {
   "sem dados": "[4 a 10 jatos] USO INALATÓRIO\n\n1) IPRATRÓPIO SPRAY 20 MCG/JATO: FAZER 4 A 10 JATOS COM ESPAÇADOR, A CADA 20 MINUTOS NA PRIMEIRA HORA.",
   "peso 70, idade 40": "[4 a 10 jatos] USO INALATÓRIO\n\n1) IPRATRÓPIO SPRAY 20 MCG/JATO: FAZER 4 A 10 JATOS COM ESPAÇADOR, A CADA 20 MINUTOS NA PRIMEIRA HORA.",
   "peso 60, idade 80, clcr 25": "[4 a 10 jatos] USO INALATÓRIO\n\n1) IPRATRÓPIO SPRAY 20 MCG/JATO: FAZER 4 A 10 JATOS COM ESPAÇADOR, A CADA 20 MINUTOS NA PRIMEIRA HORA.",
-  "peso 65, idade 28, gestante true": "[4 a 10 jatos] USO INALATÓRIO\n\n1) IPRATRÓPIO SPRAY 20 MCG/JATO: FAZER 4 A 10 JATOS COM ESPAÇADOR, A CADA 20 MINUTOS NA PRIMEIRA HORA."
+  "peso 65, idade 28, gestante true": "[4 a 10 jatos] USO INALATÓRIO\n\n1) IPRATRÓPIO SPRAY 20 MCG/JATO: FAZER 4 A 10 JATOS COM ESPAÇADOR, A CADA 20 MINUTOS NA PRIMEIRA HORA.",
+  "sem dados [neb]": "[20 a 40 gts] NEBULIZAÇÃO\n\n1) IPRATRÓPIO 0,25 MG/ML: 20 A 40 GOTAS + 4 ML DE SF 0,9%, NEBULIZAR A CADA 20 MINUTOS NA PRIMEIRA HORA.",
+  "peso 70, idade 40 [neb]": "[20 a 40 gts] NEBULIZAÇÃO\n\n1) IPRATRÓPIO 0,25 MG/ML: 20 A 40 GOTAS + 4 ML DE SF 0,9%, NEBULIZAR A CADA 20 MINUTOS NA PRIMEIRA HORA.",
+  "peso 60, idade 80, clcr 25 [neb]": "[20 a 40 gts] NEBULIZAÇÃO\n\n1) IPRATRÓPIO 0,25 MG/ML: 20 A 40 GOTAS + 4 ML DE SF 0,9%, NEBULIZAR A CADA 20 MINUTOS NA PRIMEIRA HORA.",
+  "peso 65, idade 28, gestante true [neb]": "[20 a 40 gts] NEBULIZAÇÃO\n\n1) IPRATRÓPIO 0,25 MG/ML: 20 A 40 GOTAS + 4 ML DE SF 0,9%, NEBULIZAR A CADA 20 MINUTOS NA PRIMEIRA HORA."
  },
  "ad_ivermectina_6": {
   "sem dados": "[Informe o peso] ATENÇÃO: informe o peso. A dose da ivermectina é pela tabela de peso da bula (200 mcg/kg).",
@@ -539,17 +515,15 @@
   "peso 60, idade 80, clcr 25": "[1 cp/dia] USO ORAL\n\n1) LEVOCETIRIZINA 5 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 5 DIAS.",
   "peso 65, idade 28, gestante true": "[1 cp/dia] USO ORAL\n\n1) LEVOCETIRIZINA 5 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 5 DIAS."
  },
- "ad_levofloxacino_750_10d": {
-  "sem dados": "[1 cp/dia] USO ORAL\n\n1) LEVOFLOXACINO 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 10 DIAS.",
-  "peso 70, idade 40": "[1 cp/dia] USO ORAL\n\n1) LEVOFLOXACINO 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 10 DIAS.",
-  "peso 60, idade 80, clcr 25": "[1 cp/dia] USO ORAL\n\n1) LEVOFLOXACINO 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 10 DIAS.",
-  "peso 65, idade 28, gestante true": "[1 cp/dia] USO ORAL\n\n1) LEVOFLOXACINO 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 10 DIAS."
- },
- "ad_levofloxacino_750_7d": {
+ "ad_levofloxacino_750": {
   "sem dados": "[1 cp/dia] USO ORAL\n\n1) LEVOFLOXACINO 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 7 DIAS.",
   "peso 70, idade 40": "[1 cp/dia] USO ORAL\n\n1) LEVOFLOXACINO 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 7 DIAS.",
   "peso 60, idade 80, clcr 25": "[1 cp/dia] USO ORAL\n\n1) LEVOFLOXACINO 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 7 DIAS.",
-  "peso 65, idade 28, gestante true": "[1 cp/dia] USO ORAL\n\n1) LEVOFLOXACINO 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 7 DIAS."
+  "peso 65, idade 28, gestante true": "[1 cp/dia] USO ORAL\n\n1) LEVOFLOXACINO 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 7 DIAS.",
+  "sem dados [10d]": "[1 cp/dia] USO ORAL\n\n1) LEVOFLOXACINO 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 10 DIAS.",
+  "peso 70, idade 40 [10d]": "[1 cp/dia] USO ORAL\n\n1) LEVOFLOXACINO 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 10 DIAS.",
+  "peso 60, idade 80, clcr 25 [10d]": "[1 cp/dia] USO ORAL\n\n1) LEVOFLOXACINO 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 10 DIAS.",
+  "peso 65, idade 28, gestante true [10d]": "[1 cp/dia] USO ORAL\n\n1) LEVOFLOXACINO 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR 10 DIAS."
  },
  "ad_levonorgestrel": {
   "sem dados": "[1,5 mg] USO ORAL\n\n1) LEVONORGESTREL 0,75 MG ------------------- 2 CP\nTOMAR 2 COMPRIMIDOS JUNTOS (1,5 MG), VIA ORAL, DOSE ÚNICA, O QUANTO ANTES. SE VOMITAR EM ATÉ 2 HORAS, REPETIR A DOSE.",
@@ -597,37 +571,31 @@
   "peso 60, idade 80, clcr 25 [im]": "[2 mL IM] VIA INTRAMUSCULAR\n\n1) METOCLOPRAMIDA 5 MG/ML: 2 ML (10 MG), IM LENTO, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
   "peso 65, idade 28, gestante true [im]": "[2 mL IM] VIA INTRAMUSCULAR\n\n1) METOCLOPRAMIDA 5 MG/ML: 2 ML (10 MG), IM LENTO, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS."
  },
- "ad_metronidazol_250_12h": {
-  "sem dados": "[2 cp 12/12h] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 2 CX\nTOMAR 2 COMPRIMIDOS (500 MG), VIA ORAL, DE 12/12 HORAS, POR 7 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
-  "peso 70, idade 40": "[2 cp 12/12h] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 2 CX\nTOMAR 2 COMPRIMIDOS (500 MG), VIA ORAL, DE 12/12 HORAS, POR 7 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
-  "peso 60, idade 80, clcr 25": "[2 cp 12/12h] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 2 CX\nTOMAR 2 COMPRIMIDOS (500 MG), VIA ORAL, DE 12/12 HORAS, POR 7 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
-  "peso 65, idade 28, gestante true": "[2 cp 12/12h] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 2 CX\nTOMAR 2 COMPRIMIDOS (500 MG), VIA ORAL, DE 12/12 HORAS, POR 7 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
-  "sem dados [14]": "[2 cp 12/12h] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 3 CX\nTOMAR 2 COMPRIMIDOS (500 MG), VIA ORAL, DE 12/12 HORAS, POR 14 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
-  "peso 70, idade 40 [14]": "[2 cp 12/12h] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 3 CX\nTOMAR 2 COMPRIMIDOS (500 MG), VIA ORAL, DE 12/12 HORAS, POR 14 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
-  "peso 60, idade 80, clcr 25 [14]": "[2 cp 12/12h] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 3 CX\nTOMAR 2 COMPRIMIDOS (500 MG), VIA ORAL, DE 12/12 HORAS, POR 14 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
-  "peso 65, idade 28, gestante true [14]": "[2 cp 12/12h] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 3 CX\nTOMAR 2 COMPRIMIDOS (500 MG), VIA ORAL, DE 12/12 HORAS, POR 14 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM."
- },
- "ad_metronidazol_2g": {
-  "sem dados": "[8 cp] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 1 CX\nTOMAR 8 COMPRIMIDOS (2 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS.",
-  "peso 70, idade 40": "[8 cp] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 1 CX\nTOMAR 8 COMPRIMIDOS (2 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS.",
-  "peso 60, idade 80, clcr 25": "[8 cp] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 1 CX\nTOMAR 8 COMPRIMIDOS (2 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS.",
-  "peso 65, idade 28, gestante true": "[8 cp] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 1 CX\nTOMAR 8 COMPRIMIDOS (2 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS."
- },
- "ad_metronidazol_400_8h": {
+ "ad_metronidazol": {
   "sem dados": "[1 cp 8/8h] USO ORAL\n\n1) METRONIDAZOL 400 MG ---------------------- 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, APÓS AS REFEIÇÕES, DE 8/8 HORAS, POR 10 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
   "peso 70, idade 40": "[1 cp 8/8h] USO ORAL\n\n1) METRONIDAZOL 400 MG ---------------------- 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, APÓS AS REFEIÇÕES, DE 8/8 HORAS, POR 10 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
   "peso 60, idade 80, clcr 25": "[1 cp 8/8h] USO ORAL\n\n1) METRONIDAZOL 400 MG ---------------------- 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, APÓS AS REFEIÇÕES, DE 8/8 HORAS, POR 10 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
-  "peso 65, idade 28, gestante true": "[1 cp 8/8h] USO ORAL\n\n1) METRONIDAZOL 400 MG ---------------------- 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, APÓS AS REFEIÇÕES, DE 8/8 HORAS, POR 10 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM."
- },
- "ad_metronidazol_gel": {
-  "sem dados": "[1 aplic/noite] USO VAGINAL\n\n1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 1 BISNAGA\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 10 NOITES. NÃO BEBER ÁLCOOL.",
-  "peso 70, idade 40": "[1 aplic/noite] USO VAGINAL\n\n1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 1 BISNAGA\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 10 NOITES. NÃO BEBER ÁLCOOL.",
-  "peso 60, idade 80, clcr 25": "[1 aplic/noite] USO VAGINAL\n\n1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 1 BISNAGA\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 10 NOITES. NÃO BEBER ÁLCOOL.",
-  "peso 65, idade 28, gestante true": "[1 aplic/noite] USO VAGINAL\n\n1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 1 BISNAGA\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 10 NOITES. NÃO BEBER ÁLCOOL.",
-  "sem dados [20]": "[1 aplic/noite] USO VAGINAL\n\n1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 2 BISNAGAS\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 20 NOITES. NÃO BEBER ÁLCOOL.",
-  "peso 70, idade 40 [20]": "[1 aplic/noite] USO VAGINAL\n\n1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 2 BISNAGAS\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 20 NOITES. NÃO BEBER ÁLCOOL.",
-  "peso 60, idade 80, clcr 25 [20]": "[1 aplic/noite] USO VAGINAL\n\n1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 2 BISNAGAS\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 20 NOITES. NÃO BEBER ÁLCOOL.",
-  "peso 65, idade 28, gestante true [20]": "[1 aplic/noite] USO VAGINAL\n\n1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 2 BISNAGAS\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 20 NOITES. NÃO BEBER ÁLCOOL."
+  "peso 65, idade 28, gestante true": "[1 cp 8/8h] USO ORAL\n\n1) METRONIDAZOL 400 MG ---------------------- 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, APÓS AS REFEIÇÕES, DE 8/8 HORAS, POR 10 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
+  "sem dados [250-7]": "[2 cp 12/12h] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 2 CX\nTOMAR 2 COMPRIMIDOS (500 MG), VIA ORAL, DE 12/12 HORAS, POR 7 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
+  "peso 70, idade 40 [250-7]": "[2 cp 12/12h] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 2 CX\nTOMAR 2 COMPRIMIDOS (500 MG), VIA ORAL, DE 12/12 HORAS, POR 7 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
+  "peso 60, idade 80, clcr 25 [250-7]": "[2 cp 12/12h] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 2 CX\nTOMAR 2 COMPRIMIDOS (500 MG), VIA ORAL, DE 12/12 HORAS, POR 7 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
+  "peso 65, idade 28, gestante true [250-7]": "[2 cp 12/12h] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 2 CX\nTOMAR 2 COMPRIMIDOS (500 MG), VIA ORAL, DE 12/12 HORAS, POR 7 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
+  "sem dados [250-14]": "[2 cp 12/12h] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 3 CX\nTOMAR 2 COMPRIMIDOS (500 MG), VIA ORAL, DE 12/12 HORAS, POR 14 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
+  "peso 70, idade 40 [250-14]": "[2 cp 12/12h] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 3 CX\nTOMAR 2 COMPRIMIDOS (500 MG), VIA ORAL, DE 12/12 HORAS, POR 14 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
+  "peso 60, idade 80, clcr 25 [250-14]": "[2 cp 12/12h] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 3 CX\nTOMAR 2 COMPRIMIDOS (500 MG), VIA ORAL, DE 12/12 HORAS, POR 14 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
+  "peso 65, idade 28, gestante true [250-14]": "[2 cp 12/12h] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 3 CX\nTOMAR 2 COMPRIMIDOS (500 MG), VIA ORAL, DE 12/12 HORAS, POR 14 DIAS. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS DO FIM.",
+  "sem dados [2g]": "[8 cp] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 1 CX\nTOMAR 8 COMPRIMIDOS (2 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS.",
+  "peso 70, idade 40 [2g]": "[8 cp] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 1 CX\nTOMAR 8 COMPRIMIDOS (2 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS.",
+  "peso 60, idade 80, clcr 25 [2g]": "[8 cp] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 1 CX\nTOMAR 8 COMPRIMIDOS (2 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS.",
+  "peso 65, idade 28, gestante true [2g]": "[8 cp] USO ORAL\n\n1) METRONIDAZOL 250 MG ---------------------- 1 CX\nTOMAR 8 COMPRIMIDOS (2 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA. NÃO BEBER ÁLCOOL ATÉ 1 DIA DEPOIS.",
+  "sem dados [gel-10]": "[1 aplic/noite] USO VAGINAL\n\n1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 1 BISNAGA\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 10 NOITES. NÃO BEBER ÁLCOOL.",
+  "peso 70, idade 40 [gel-10]": "[1 aplic/noite] USO VAGINAL\n\n1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 1 BISNAGA\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 10 NOITES. NÃO BEBER ÁLCOOL.",
+  "peso 60, idade 80, clcr 25 [gel-10]": "[1 aplic/noite] USO VAGINAL\n\n1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 1 BISNAGA\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 10 NOITES. NÃO BEBER ÁLCOOL.",
+  "peso 65, idade 28, gestante true [gel-10]": "[1 aplic/noite] USO VAGINAL\n\n1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 1 BISNAGA\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 10 NOITES. NÃO BEBER ÁLCOOL.",
+  "sem dados [gel-20]": "[1 aplic/noite] USO VAGINAL\n\n1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 2 BISNAGAS\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 20 NOITES. NÃO BEBER ÁLCOOL.",
+  "peso 70, idade 40 [gel-20]": "[1 aplic/noite] USO VAGINAL\n\n1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 2 BISNAGAS\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 20 NOITES. NÃO BEBER ÁLCOOL.",
+  "peso 60, idade 80, clcr 25 [gel-20]": "[1 aplic/noite] USO VAGINAL\n\n1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 2 BISNAGAS\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 20 NOITES. NÃO BEBER ÁLCOOL.",
+  "peso 65, idade 28, gestante true [gel-20]": "[1 aplic/noite] USO VAGINAL\n\n1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 2 BISNAGAS\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 20 NOITES. NÃO BEBER ÁLCOOL."
  },
  "ad_miconazol_vaginal": {
   "sem dados": "[1 aplic/noite] USO VAGINAL\n\n1) MICONAZOL 2% CREME VAGINAL --------------- 1 BISNAGA\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 14 NOITES. NÃO PARAR DURANTE A MENSTRUAÇÃO.",
@@ -675,21 +643,19 @@
   "peso 60, idade 80, clcr 25": "[10 mL 3x/dia] USO ORAL\n\n1) HIDRÓXIDO DE ALUMÍNIO + MAGNÉSIO + SIMETICONA (MYLANTA PLUS) --- 1 FR\nTOMAR 10 ML ENTRE AS REFEIÇÕES E AO DEITAR, ATÉ 3 VEZES AO DIA, SE AZIA, POR ATÉ 5 DIAS.",
   "peso 65, idade 28, gestante true": "[10 mL 3x/dia] USO ORAL\n\n1) HIDRÓXIDO DE ALUMÍNIO + MAGNÉSIO + SIMETICONA (MYLANTA PLUS) --- 1 FR\nTOMAR 10 ML ENTRE AS REFEIÇÕES E AO DEITAR, ATÉ 3 VEZES AO DIA, SE AZIA, POR ATÉ 5 DIAS."
  },
- "ad_naproxeno_500": {
-  "sem dados": "[1 cp/dia] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, COM ALIMENTO, POR 5 DIAS.",
-  "peso 70, idade 40": "[1 cp/dia] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, COM ALIMENTO, POR 5 DIAS.",
-  "peso 60, idade 80, clcr 25": "[1 cp/dia] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, COM ALIMENTO, POR 5 DIAS.",
-  "peso 65, idade 28, gestante true": "[1 cp/dia] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, COM ALIMENTO, POR 5 DIAS."
- },
- "ad_naproxeno_500_12h": {
+ "ad_naproxeno": {
   "sem dados": "[1 cp 12/12h] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 4 DIAS.",
   "peso 70, idade 40": "[1 cp 12/12h] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 4 DIAS.",
   "peso 60, idade 80, clcr 25": "[1 cp 12/12h] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 4 DIAS.",
   "peso 65, idade 28, gestante true": "[1 cp 12/12h] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 4 DIAS.",
-  "sem dados [5]": "[1 cp 12/12h] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 5 DIAS.",
-  "peso 70, idade 40 [5]": "[1 cp 12/12h] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 5 DIAS.",
-  "peso 60, idade 80, clcr 25 [5]": "[1 cp 12/12h] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 5 DIAS.",
-  "peso 65, idade 28, gestante true [5]": "[1 cp 12/12h] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 5 DIAS."
+  "sem dados [12h-5]": "[1 cp 12/12h] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 5 DIAS.",
+  "peso 70, idade 40 [12h-5]": "[1 cp 12/12h] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 5 DIAS.",
+  "peso 60, idade 80, clcr 25 [12h-5]": "[1 cp 12/12h] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 5 DIAS.",
+  "peso 65, idade 28, gestante true [12h-5]": "[1 cp 12/12h] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 5 DIAS.",
+  "sem dados [1x]": "[1 cp/dia] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, COM ALIMENTO, POR 5 DIAS.",
+  "peso 70, idade 40 [1x]": "[1 cp/dia] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, COM ALIMENTO, POR 5 DIAS.",
+  "peso 60, idade 80, clcr 25 [1x]": "[1 cp/dia] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, COM ALIMENTO, POR 5 DIAS.",
+  "peso 65, idade 28, gestante true [1x]": "[1 cp/dia] USO ORAL\n\n1) NAPROXENO 500 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, COM ALIMENTO, POR 5 DIAS."
  },
  "ad_nebacetin": {
   "sem dados": "[3x/dia] USO TÓPICO\n\n1) NEOMICINA + BACITRACINA POMADA (NEBACETIN) --- 1 BISNAGA\nLAVAR E SECAR O LOCAL E APLICAR UMA CAMADA FINA COM GAZE, 3 VEZES AO DIA, POR 7 DIAS.",
@@ -715,26 +681,6 @@
   "peso 60, idade 80, clcr 25": "[1 cáps 6/6h] USO ORAL\n\n1) NITROFURANTOÍNA 100 MG ------------------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, COM ALIMENTO, DE 6/6 HORAS, POR 7 DIAS.",
   "peso 65, idade 28, gestante true": "[1 cáps 6/6h] USO ORAL\n\n1) NITROFURANTOÍNA 100 MG ------------------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, COM ALIMENTO, DE 6/6 HORAS, POR 7 DIAS."
  },
- "ad_ondansetrona_8_cp": {
-  "sem dados": "[1 cp 8 mg] USO ORAL\n\n1) ONDANSETRONA 8 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 70, idade 40": "[1 cp 8 mg] USO ORAL\n\n1) ONDANSETRONA 8 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 60, idade 80, clcr 25": "[1 cp 8 mg] USO ORAL\n\n1) ONDANSETRONA 8 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 65, idade 28, gestante true": "[1 cp 8 mg] USO ORAL\n\n1) ONDANSETRONA 8 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "sem dados [4]": "[1 cp 4 mg] USO ORAL\n\n1) ONDANSETRONA 4 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 70, idade 40 [4]": "[1 cp 4 mg] USO ORAL\n\n1) ONDANSETRONA 4 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 60, idade 80, clcr 25 [4]": "[1 cp 4 mg] USO ORAL\n\n1) ONDANSETRONA 4 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 65, idade 28, gestante true [4]": "[1 cp 4 mg] USO ORAL\n\n1) ONDANSETRONA 4 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS."
- },
- "ad_ondansetrona_8_odt": {
-  "sem dados": "[1 cp 8 mg] USO ORAL\n\n1) ONDANSETRONA 8 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 70, idade 40": "[1 cp 8 mg] USO ORAL\n\n1) ONDANSETRONA 8 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 60, idade 80, clcr 25": "[1 cp 8 mg] USO ORAL\n\n1) ONDANSETRONA 8 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 65, idade 28, gestante true": "[1 cp 8 mg] USO ORAL\n\n1) ONDANSETRONA 8 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "sem dados [4]": "[1 cp 4 mg] USO ORAL\n\n1) ONDANSETRONA 4 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 70, idade 40 [4]": "[1 cp 4 mg] USO ORAL\n\n1) ONDANSETRONA 4 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 60, idade 80, clcr 25 [4]": "[1 cp 4 mg] USO ORAL\n\n1) ONDANSETRONA 4 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
-  "peso 65, idade 28, gestante true [4]": "[1 cp 4 mg] USO ORAL\n\n1) ONDANSETRONA 4 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS."
- },
  "ad_ondansetrona_ev": {
   "sem dados": "[4 mL EV] VIA ENDOVENOSA\n\n1) ONDANSETRONA 2 MG/ML: 4 ML (8 MG) + 100 ML DE SF 0,9%, EV EM 15 MINUTOS, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
   "peso 70, idade 40": "[4 mL EV] VIA ENDOVENOSA\n\n1) ONDANSETRONA 2 MG/ML: 4 ML (8 MG) + 100 ML DE SF 0,9%, EV EM 15 MINUTOS, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
@@ -752,6 +698,24 @@
   "peso 70, idade 40 [im4]": "[2 mL IM] VIA INTRAMUSCULAR\n\n1) ONDANSETRONA 2 MG/ML: 2 ML (4 MG), IM PROFUNDO, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
   "peso 60, idade 80, clcr 25 [im4]": "[2 mL IM] VIA INTRAMUSCULAR\n\n1) ONDANSETRONA 2 MG/ML: 2 ML (4 MG), IM PROFUNDO, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
   "peso 65, idade 28, gestante true [im4]": "[2 mL IM] VIA INTRAMUSCULAR\n\n1) ONDANSETRONA 2 MG/ML: 2 ML (4 MG), IM PROFUNDO, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS."
+ },
+ "ad_ondansetrona_vo": {
+  "sem dados": "[1 cp 8 mg] USO ORAL\n\n1) ONDANSETRONA 8 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 70, idade 40": "[1 cp 8 mg] USO ORAL\n\n1) ONDANSETRONA 8 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 60, idade 80, clcr 25": "[1 cp 8 mg] USO ORAL\n\n1) ONDANSETRONA 8 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 65, idade 28, gestante true": "[1 cp 8 mg] USO ORAL\n\n1) ONDANSETRONA 8 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "sem dados [cp-4]": "[1 cp 4 mg] USO ORAL\n\n1) ONDANSETRONA 4 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 70, idade 40 [cp-4]": "[1 cp 4 mg] USO ORAL\n\n1) ONDANSETRONA 4 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 60, idade 80, clcr 25 [cp-4]": "[1 cp 4 mg] USO ORAL\n\n1) ONDANSETRONA 4 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 65, idade 28, gestante true [cp-4]": "[1 cp 4 mg] USO ORAL\n\n1) ONDANSETRONA 4 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "sem dados [odt-8]": "[1 cp 8 mg] USO ORAL\n\n1) ONDANSETRONA 8 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 70, idade 40 [odt-8]": "[1 cp 8 mg] USO ORAL\n\n1) ONDANSETRONA 8 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 60, idade 80, clcr 25 [odt-8]": "[1 cp 8 mg] USO ORAL\n\n1) ONDANSETRONA 8 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 65, idade 28, gestante true [odt-8]": "[1 cp 8 mg] USO ORAL\n\n1) ONDANSETRONA 8 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "sem dados [odt-4]": "[1 cp 4 mg] USO ORAL\n\n1) ONDANSETRONA 4 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 70, idade 40 [odt-4]": "[1 cp 4 mg] USO ORAL\n\n1) ONDANSETRONA 4 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 60, idade 80, clcr 25 [odt-4]": "[1 cp 4 mg] USO ORAL\n\n1) ONDANSETRONA 4 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.",
+  "peso 65, idade 28, gestante true [odt-4]": "[1 cp 4 mg] USO ORAL\n\n1) ONDANSETRONA 4 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS."
  },
  "ad_oseltamivir_75": {
   "sem dados": "[1 cáps 12/12h] USO ORAL\n\n1) OSELTAMIVIR 75 MG ------------------------ 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, DE 12/12 HORAS, POR 5 DIAS.",
@@ -783,23 +747,19 @@
   "peso 60, idade 80, clcr 25": "[1 cp/dia] USO ORAL\n\n1) PANTOPRAZOL 40 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, DE MANHÃ EM JEJUM, POR 10 DIAS.",
   "peso 65, idade 28, gestante true": "[1 cp/dia] USO ORAL\n\n1) PANTOPRAZOL 40 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, DE MANHÃ EM JEJUM, POR 10 DIAS."
  },
- "ad_paracetamol_500_cp": {
-  "sem dados": "[1 cp] USO ORAL\n\n1) PARACETAMOL 500 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE. NÃO PASSAR DE 8 COMPRIMIDOS (4 G) POR DIA.",
-  "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) PARACETAMOL 500 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE. NÃO PASSAR DE 8 COMPRIMIDOS (4 G) POR DIA.",
-  "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) PARACETAMOL 500 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE. NÃO PASSAR DE 8 COMPRIMIDOS (4 G) POR DIA.",
-  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) PARACETAMOL 500 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE. NÃO PASSAR DE 8 COMPRIMIDOS (4 G) POR DIA."
- },
- "ad_paracetamol_750_cp": {
+ "ad_paracetamol_vo": {
   "sem dados": "[1 cp] USO ORAL\n\n1) PARACETAMOL 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE. NÃO PASSAR DE 5 COMPRIMIDOS POR DIA.",
   "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) PARACETAMOL 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE. NÃO PASSAR DE 5 COMPRIMIDOS POR DIA.",
   "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) PARACETAMOL 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE. NÃO PASSAR DE 5 COMPRIMIDOS POR DIA.",
-  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) PARACETAMOL 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE. NÃO PASSAR DE 5 COMPRIMIDOS POR DIA."
- },
- "ad_paracetamol_gts": {
-  "sem dados": "[40 gts] USO ORAL\n\n1) PARACETAMOL 200 MG/ML GOTAS ------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
-  "peso 70, idade 40": "[40 gts] USO ORAL\n\n1) PARACETAMOL 200 MG/ML GOTAS ------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
-  "peso 60, idade 80, clcr 25": "[40 gts] USO ORAL\n\n1) PARACETAMOL 200 MG/ML GOTAS ------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
-  "peso 65, idade 28, gestante true": "[40 gts] USO ORAL\n\n1) PARACETAMOL 200 MG/ML GOTAS ------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE."
+  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) PARACETAMOL 750 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE. NÃO PASSAR DE 5 COMPRIMIDOS POR DIA.",
+  "sem dados [500]": "[1 cp] USO ORAL\n\n1) PARACETAMOL 500 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE. NÃO PASSAR DE 8 COMPRIMIDOS (4 G) POR DIA.",
+  "peso 70, idade 40 [500]": "[1 cp] USO ORAL\n\n1) PARACETAMOL 500 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE. NÃO PASSAR DE 8 COMPRIMIDOS (4 G) POR DIA.",
+  "peso 60, idade 80, clcr 25 [500]": "[1 cp] USO ORAL\n\n1) PARACETAMOL 500 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE. NÃO PASSAR DE 8 COMPRIMIDOS (4 G) POR DIA.",
+  "peso 65, idade 28, gestante true [500]": "[1 cp] USO ORAL\n\n1) PARACETAMOL 500 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE. NÃO PASSAR DE 8 COMPRIMIDOS (4 G) POR DIA.",
+  "sem dados [gts]": "[40 gts] USO ORAL\n\n1) PARACETAMOL 200 MG/ML GOTAS ------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "peso 70, idade 40 [gts]": "[40 gts] USO ORAL\n\n1) PARACETAMOL 200 MG/ML GOTAS ------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "peso 60, idade 80, clcr 25 [gts]": "[40 gts] USO ORAL\n\n1) PARACETAMOL 200 MG/ML GOTAS ------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "peso 65, idade 28, gestante true [gts]": "[40 gts] USO ORAL\n\n1) PARACETAMOL 200 MG/ML GOTAS ------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE."
  },
  "ad_passiflora": {
   "sem dados": "[1 cp 12/12h] USO ORAL\n\n1) PASSIFLORA + CRATAEGUS + SALIX (PASALIX) --- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 3 DIAS.",
@@ -813,17 +773,15 @@
   "peso 60, idade 80, clcr 25": "[1 past] USO ORAL\n\n1) DIFENIDRAMINA + CLORETO DE AMÔNIO + CITRATO DE SÓDIO (PASTILHA) ---- 1 CX\nDISSOLVER 1 PASTILHA DEVAGAR NA BOCA, SE TOSSE INTENSA. NO MÁXIMO 8 PASTILHAS POR DIA.",
   "peso 65, idade 28, gestante true": "[1 past] USO ORAL\n\n1) DIFENIDRAMINA + CLORETO DE AMÔNIO + CITRATO DE SÓDIO (PASTILHA) ---- 1 CX\nDISSOLVER 1 PASTILHA DEVAGAR NA BOCA, SE TOSSE INTENSA. NO MÁXIMO 8 PASTILHAS POR DIA."
  },
- "ad_penicilina_benzatina_faringo": {
+ "ad_penicilina_benzatina": {
   "sem dados": "[1 FA IM] VIA INTRAMUSCULAR\n\n1) PENICILINA G BENZATINA 1.200.000 UI: APLICAR 1 FRASCO-AMPOLA, IM PROFUNDO NO GLÚTEO, DOSE ÚNICA.",
   "peso 70, idade 40": "[1 FA IM] VIA INTRAMUSCULAR\n\n1) PENICILINA G BENZATINA 1.200.000 UI: APLICAR 1 FRASCO-AMPOLA, IM PROFUNDO NO GLÚTEO, DOSE ÚNICA.",
   "peso 60, idade 80, clcr 25": "[1 FA IM] VIA INTRAMUSCULAR\n\n1) PENICILINA G BENZATINA 1.200.000 UI: APLICAR 1 FRASCO-AMPOLA, IM PROFUNDO NO GLÚTEO, DOSE ÚNICA.",
-  "peso 65, idade 28, gestante true": "[1 FA IM] VIA INTRAMUSCULAR\n\n1) PENICILINA G BENZATINA 1.200.000 UI: APLICAR 1 FRASCO-AMPOLA, IM PROFUNDO NO GLÚTEO, DOSE ÚNICA."
- },
- "ad_penicilina_benzatina_sifilis": {
-  "sem dados": "[2,4 milhões UI] VIA INTRAMUSCULAR\n\n1) PENICILINA G BENZATINA 1.200.000 UI --------- 2 FA\nAPLICAR 1 FRASCO-AMPOLA (1.200.000 UI) EM CADA GLÚTEO, IM PROFUNDO, DOSE ÚNICA (TOTAL 2.400.000 UI).",
-  "peso 70, idade 40": "[2,4 milhões UI] VIA INTRAMUSCULAR\n\n1) PENICILINA G BENZATINA 1.200.000 UI --------- 2 FA\nAPLICAR 1 FRASCO-AMPOLA (1.200.000 UI) EM CADA GLÚTEO, IM PROFUNDO, DOSE ÚNICA (TOTAL 2.400.000 UI).",
-  "peso 60, idade 80, clcr 25": "[2,4 milhões UI] VIA INTRAMUSCULAR\n\n1) PENICILINA G BENZATINA 1.200.000 UI --------- 2 FA\nAPLICAR 1 FRASCO-AMPOLA (1.200.000 UI) EM CADA GLÚTEO, IM PROFUNDO, DOSE ÚNICA (TOTAL 2.400.000 UI).",
-  "peso 65, idade 28, gestante true": "[2,4 milhões UI] VIA INTRAMUSCULAR\n\n1) PENICILINA G BENZATINA 1.200.000 UI --------- 2 FA\nAPLICAR 1 FRASCO-AMPOLA (1.200.000 UI) EM CADA GLÚTEO, IM PROFUNDO, DOSE ÚNICA (TOTAL 2.400.000 UI)."
+  "peso 65, idade 28, gestante true": "[1 FA IM] VIA INTRAMUSCULAR\n\n1) PENICILINA G BENZATINA 1.200.000 UI: APLICAR 1 FRASCO-AMPOLA, IM PROFUNDO NO GLÚTEO, DOSE ÚNICA.",
+  "sem dados [sifilis]": "[2,4 milhões UI] VIA INTRAMUSCULAR\n\n1) PENICILINA G BENZATINA 1.200.000 UI --------- 2 FA\nAPLICAR 1 FRASCO-AMPOLA (1.200.000 UI) EM CADA GLÚTEO, IM PROFUNDO, DOSE ÚNICA (TOTAL 2.400.000 UI).",
+  "peso 70, idade 40 [sifilis]": "[2,4 milhões UI] VIA INTRAMUSCULAR\n\n1) PENICILINA G BENZATINA 1.200.000 UI --------- 2 FA\nAPLICAR 1 FRASCO-AMPOLA (1.200.000 UI) EM CADA GLÚTEO, IM PROFUNDO, DOSE ÚNICA (TOTAL 2.400.000 UI).",
+  "peso 60, idade 80, clcr 25 [sifilis]": "[2,4 milhões UI] VIA INTRAMUSCULAR\n\n1) PENICILINA G BENZATINA 1.200.000 UI --------- 2 FA\nAPLICAR 1 FRASCO-AMPOLA (1.200.000 UI) EM CADA GLÚTEO, IM PROFUNDO, DOSE ÚNICA (TOTAL 2.400.000 UI).",
+  "peso 65, idade 28, gestante true [sifilis]": "[2,4 milhões UI] VIA INTRAMUSCULAR\n\n1) PENICILINA G BENZATINA 1.200.000 UI --------- 2 FA\nAPLICAR 1 FRASCO-AMPOLA (1.200.000 UI) EM CADA GLÚTEO, IM PROFUNDO, DOSE ÚNICA (TOTAL 2.400.000 UI)."
  },
  "ad_permanganato_banho": {
   "sem dados": "[1 cp em 2 L] USO TÓPICO\n\n1) PERMANGANATO DE POTÁSSIO 100 MG ------------ 1 CX\nDISSOLVER 1 COMPRIMIDO EM 2 LITROS DE ÁGUA (1:20.000) NA HORA DO USO E FAZER BANHO OU COMPRESSA NO LOCAL, 2 VEZES AO DIA. NÃO INGERIR.",
@@ -831,17 +789,15 @@
   "peso 60, idade 80, clcr 25": "[1 cp em 2 L] USO TÓPICO\n\n1) PERMANGANATO DE POTÁSSIO 100 MG ------------ 1 CX\nDISSOLVER 1 COMPRIMIDO EM 2 LITROS DE ÁGUA (1:20.000) NA HORA DO USO E FAZER BANHO OU COMPRESSA NO LOCAL, 2 VEZES AO DIA. NÃO INGERIR.",
   "peso 65, idade 28, gestante true": "[1 cp em 2 L] USO TÓPICO\n\n1) PERMANGANATO DE POTÁSSIO 100 MG ------------ 1 CX\nDISSOLVER 1 COMPRIMIDO EM 2 LITROS DE ÁGUA (1:20.000) NA HORA DO USO E FAZER BANHO OU COMPRESSA NO LOCAL, 2 VEZES AO DIA. NÃO INGERIR."
  },
- "ad_permetrina_1": {
-  "sem dados": "[1 aplicação] USO TÓPICO\n\n1) PERMETRINA 1% LOÇÃO ---------------------- 1 FR\nLAVAR O CABELO COM XAMPU, ENXAGUAR E SECAR COM TOALHA. APLICAR EM TODO O COURO CABELUDO ÚMIDO, DEIXAR 10 MINUTOS, PASSAR O PENTE FINO E ENXAGUAR. REPETIR EM 7 DIAS SE AINDA HOUVER PIOLHO OU LÊNDEA.",
-  "peso 70, idade 40": "[1 aplicação] USO TÓPICO\n\n1) PERMETRINA 1% LOÇÃO ---------------------- 1 FR\nLAVAR O CABELO COM XAMPU, ENXAGUAR E SECAR COM TOALHA. APLICAR EM TODO O COURO CABELUDO ÚMIDO, DEIXAR 10 MINUTOS, PASSAR O PENTE FINO E ENXAGUAR. REPETIR EM 7 DIAS SE AINDA HOUVER PIOLHO OU LÊNDEA.",
-  "peso 60, idade 80, clcr 25": "[1 aplicação] USO TÓPICO\n\n1) PERMETRINA 1% LOÇÃO ---------------------- 1 FR\nLAVAR O CABELO COM XAMPU, ENXAGUAR E SECAR COM TOALHA. APLICAR EM TODO O COURO CABELUDO ÚMIDO, DEIXAR 10 MINUTOS, PASSAR O PENTE FINO E ENXAGUAR. REPETIR EM 7 DIAS SE AINDA HOUVER PIOLHO OU LÊNDEA.",
-  "peso 65, idade 28, gestante true": "[1 aplicação] USO TÓPICO\n\n1) PERMETRINA 1% LOÇÃO ---------------------- 1 FR\nLAVAR O CABELO COM XAMPU, ENXAGUAR E SECAR COM TOALHA. APLICAR EM TODO O COURO CABELUDO ÚMIDO, DEIXAR 10 MINUTOS, PASSAR O PENTE FINO E ENXAGUAR. REPETIR EM 7 DIAS SE AINDA HOUVER PIOLHO OU LÊNDEA."
- },
- "ad_permetrina_5": {
+ "ad_permetrina": {
   "sem dados": "[1 aplicação] USO TÓPICO\n\n1) PERMETRINA 5% LOÇÃO ---------------------- 1 FR\nAPLICAR NA PELE LIMPA, SECA E FRIA, DO PESCOÇO AOS PÉS (DEDOS, UNHAS, PUNHOS, AXILAS, NÁDEGAS E GENITAIS), CERCA DE 30 ML. RETIRAR NO BANHO DEPOIS DE 8 A 14 HORAS. REPETIR EM 7 DIAS.",
   "peso 70, idade 40": "[1 aplicação] USO TÓPICO\n\n1) PERMETRINA 5% LOÇÃO ---------------------- 1 FR\nAPLICAR NA PELE LIMPA, SECA E FRIA, DO PESCOÇO AOS PÉS (DEDOS, UNHAS, PUNHOS, AXILAS, NÁDEGAS E GENITAIS), CERCA DE 30 ML. RETIRAR NO BANHO DEPOIS DE 8 A 14 HORAS. REPETIR EM 7 DIAS.",
   "peso 60, idade 80, clcr 25": "[1 aplicação] USO TÓPICO\n\n1) PERMETRINA 5% LOÇÃO ---------------------- 1 FR\nAPLICAR NA PELE LIMPA, SECA E FRIA, DO PESCOÇO AOS PÉS (DEDOS, UNHAS, PUNHOS, AXILAS, NÁDEGAS E GENITAIS), CERCA DE 30 ML. RETIRAR NO BANHO DEPOIS DE 8 A 14 HORAS. REPETIR EM 7 DIAS.",
-  "peso 65, idade 28, gestante true": "[1 aplicação] USO TÓPICO\n\n1) PERMETRINA 5% LOÇÃO ---------------------- 1 FR\nAPLICAR NA PELE LIMPA, SECA E FRIA, DO PESCOÇO AOS PÉS (DEDOS, UNHAS, PUNHOS, AXILAS, NÁDEGAS E GENITAIS), CERCA DE 30 ML. RETIRAR NO BANHO DEPOIS DE 8 A 14 HORAS. REPETIR EM 7 DIAS."
+  "peso 65, idade 28, gestante true": "[1 aplicação] USO TÓPICO\n\n1) PERMETRINA 5% LOÇÃO ---------------------- 1 FR\nAPLICAR NA PELE LIMPA, SECA E FRIA, DO PESCOÇO AOS PÉS (DEDOS, UNHAS, PUNHOS, AXILAS, NÁDEGAS E GENITAIS), CERCA DE 30 ML. RETIRAR NO BANHO DEPOIS DE 8 A 14 HORAS. REPETIR EM 7 DIAS.",
+  "sem dados [1]": "[1 aplicação] USO TÓPICO\n\n1) PERMETRINA 1% LOÇÃO ---------------------- 1 FR\nLAVAR O CABELO COM XAMPU, ENXAGUAR E SECAR COM TOALHA. APLICAR EM TODO O COURO CABELUDO ÚMIDO, DEIXAR 10 MINUTOS, PASSAR O PENTE FINO E ENXAGUAR. REPETIR EM 7 DIAS SE AINDA HOUVER PIOLHO OU LÊNDEA.",
+  "peso 70, idade 40 [1]": "[1 aplicação] USO TÓPICO\n\n1) PERMETRINA 1% LOÇÃO ---------------------- 1 FR\nLAVAR O CABELO COM XAMPU, ENXAGUAR E SECAR COM TOALHA. APLICAR EM TODO O COURO CABELUDO ÚMIDO, DEIXAR 10 MINUTOS, PASSAR O PENTE FINO E ENXAGUAR. REPETIR EM 7 DIAS SE AINDA HOUVER PIOLHO OU LÊNDEA.",
+  "peso 60, idade 80, clcr 25 [1]": "[1 aplicação] USO TÓPICO\n\n1) PERMETRINA 1% LOÇÃO ---------------------- 1 FR\nLAVAR O CABELO COM XAMPU, ENXAGUAR E SECAR COM TOALHA. APLICAR EM TODO O COURO CABELUDO ÚMIDO, DEIXAR 10 MINUTOS, PASSAR O PENTE FINO E ENXAGUAR. REPETIR EM 7 DIAS SE AINDA HOUVER PIOLHO OU LÊNDEA.",
+  "peso 65, idade 28, gestante true [1]": "[1 aplicação] USO TÓPICO\n\n1) PERMETRINA 1% LOÇÃO ---------------------- 1 FR\nLAVAR O CABELO COM XAMPU, ENXAGUAR E SECAR COM TOALHA. APLICAR EM TODO O COURO CABELUDO ÚMIDO, DEIXAR 10 MINUTOS, PASSAR O PENTE FINO E ENXAGUAR. REPETIR EM 7 DIAS SE AINDA HOUVER PIOLHO OU LÊNDEA."
  },
  "ad_plaquetas": {
   "sem dados": "[5 a 10 U] VIA ENDOVENOSA\n\n1) CONCENTRADO DE PLAQUETAS: 5 A 10 UNIDADES (1 UNIDADE A CADA 7 A 10 KG), EV. OU 1 BOLSA DE AFÉRESE.",
@@ -855,45 +811,33 @@
   "peso 60, idade 80, clcr 25": "[900–1200 mL] VIA ENDOVENOSA\n\n1) PLASMA FRESCO CONGELADO: 900 A 1200 ML (15 A 20 ML/KG), EV EM ATÉ 1 HORA.",
   "peso 65, idade 28, gestante true": "[975–1300 mL] VIA ENDOVENOSA\n\n1) PLASMA FRESCO CONGELADO: 975 A 1300 ML (15 A 20 ML/KG), EV EM ATÉ 1 HORA."
  },
- "ad_prednisolona_20_cp": {
-  "sem dados": "[1 cp 20 mg] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.",
-  "peso 70, idade 40": "[1 cp 20 mg] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.",
-  "peso 60, idade 80, clcr 25": "[1 cp 20 mg] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.",
-  "peso 65, idade 28, gestante true": "[1 cp 20 mg] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.",
-  "sem dados [40]": "[1 cp 40 mg] USO ORAL\n\n1) PREDNISOLONA 40 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.",
-  "peso 70, idade 40 [40]": "[1 cp 40 mg] USO ORAL\n\n1) PREDNISOLONA 40 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.",
-  "peso 60, idade 80, clcr 25 [40]": "[1 cp 40 mg] USO ORAL\n\n1) PREDNISOLONA 40 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.",
-  "peso 65, idade 28, gestante true [40]": "[1 cp 40 mg] USO ORAL\n\n1) PREDNISOLONA 40 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS."
- },
- "ad_prednisolona_40_4d": {
-  "sem dados": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 4 DIAS.",
-  "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 4 DIAS.",
-  "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 4 DIAS.",
-  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 4 DIAS."
- },
- "ad_prednisolona_40_5d": {
+ "ad_prednisolona_vo": {
   "sem dados": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 5 DIAS.",
   "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 5 DIAS.",
   "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 5 DIAS.",
-  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 5 DIAS."
+  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 5 DIAS.",
+  "sem dados [20x5-20]": "[1 cp 20 mg] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.",
+  "peso 70, idade 40 [20x5-20]": "[1 cp 20 mg] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.",
+  "peso 60, idade 80, clcr 25 [20x5-20]": "[1 cp 20 mg] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.",
+  "peso 65, idade 28, gestante true [20x5-20]": "[1 cp 20 mg] USO ORAL\n\n1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.",
+  "sem dados [40x4]": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 4 DIAS.",
+  "peso 70, idade 40 [40x4]": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 4 DIAS.",
+  "peso 60, idade 80, clcr 25 [40x4]": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 4 DIAS.",
+  "peso 65, idade 28, gestante true [40x4]": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, POR 4 DIAS.",
+  "sem dados [ps]": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG: 1 COMPRIMIDO, VIA ORAL, AGORA.",
+  "peso 70, idade 40 [ps]": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG: 1 COMPRIMIDO, VIA ORAL, AGORA.",
+  "peso 60, idade 80, clcr 25 [ps]": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG: 1 COMPRIMIDO, VIA ORAL, AGORA.",
+  "peso 65, idade 28, gestante true [ps]": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG: 1 COMPRIMIDO, VIA ORAL, AGORA."
  },
- "ad_prednisolona_40_ps": {
-  "sem dados": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG: 1 COMPRIMIDO, VIA ORAL, AGORA.",
-  "peso 70, idade 40": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG: 1 COMPRIMIDO, VIA ORAL, AGORA.",
-  "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG: 1 COMPRIMIDO, VIA ORAL, AGORA.",
-  "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) PREDNISOLONA 40 MG: 1 COMPRIMIDO, VIA ORAL, AGORA."
- },
- "ad_prednisona_40_ps": {
+ "ad_prednisona_vo": {
   "sem dados": "[2 cp] USO ORAL\n\n1) PREDNISONA 20 MG: 2 COMPRIMIDOS (40 MG), VIA ORAL, AGORA.",
   "peso 70, idade 40": "[2 cp] USO ORAL\n\n1) PREDNISONA 20 MG: 2 COMPRIMIDOS (40 MG), VIA ORAL, AGORA.",
   "peso 60, idade 80, clcr 25": "[2 cp] USO ORAL\n\n1) PREDNISONA 20 MG: 2 COMPRIMIDOS (40 MG), VIA ORAL, AGORA.",
-  "peso 65, idade 28, gestante true": "[2 cp] USO ORAL\n\n1) PREDNISONA 20 MG: 2 COMPRIMIDOS (40 MG), VIA ORAL, AGORA."
- },
- "ad_prednisona_bell": {
-  "sem dados": "[60 mg/dia] USO ORAL\n\n1) PREDNISONA 20 MG ------------------------- 2 CX\nTOMAR DE MANHÃ, 1 VEZ AO DIA:\nDIA 1 A 5: 3 COMPRIMIDOS (60 MG).\nDIA 6: 2 E MEIO COMPRIMIDOS (50 MG).\nDIA 7: 2 COMPRIMIDOS (40 MG).\nDIA 8: 1 E MEIO COMPRIMIDO (30 MG).\nDIA 9: 1 COMPRIMIDO (20 MG).\nDIA 10: MEIO COMPRIMIDO (10 MG).",
-  "peso 70, idade 40": "[60 mg/dia] USO ORAL\n\n1) PREDNISONA 20 MG ------------------------- 2 CX\nTOMAR DE MANHÃ, 1 VEZ AO DIA:\nDIA 1 A 5: 3 COMPRIMIDOS (60 MG).\nDIA 6: 2 E MEIO COMPRIMIDOS (50 MG).\nDIA 7: 2 COMPRIMIDOS (40 MG).\nDIA 8: 1 E MEIO COMPRIMIDO (30 MG).\nDIA 9: 1 COMPRIMIDO (20 MG).\nDIA 10: MEIO COMPRIMIDO (10 MG).",
-  "peso 60, idade 80, clcr 25": "[60 mg/dia] USO ORAL\n\n1) PREDNISONA 20 MG ------------------------- 2 CX\nTOMAR DE MANHÃ, 1 VEZ AO DIA:\nDIA 1 A 5: 3 COMPRIMIDOS (60 MG).\nDIA 6: 2 E MEIO COMPRIMIDOS (50 MG).\nDIA 7: 2 COMPRIMIDOS (40 MG).\nDIA 8: 1 E MEIO COMPRIMIDO (30 MG).\nDIA 9: 1 COMPRIMIDO (20 MG).\nDIA 10: MEIO COMPRIMIDO (10 MG).",
-  "peso 65, idade 28, gestante true": "[60 mg/dia] USO ORAL\n\n1) PREDNISONA 20 MG ------------------------- 2 CX\nTOMAR DE MANHÃ, 1 VEZ AO DIA:\nDIA 1 A 5: 3 COMPRIMIDOS (60 MG).\nDIA 6: 2 E MEIO COMPRIMIDOS (50 MG).\nDIA 7: 2 COMPRIMIDOS (40 MG).\nDIA 8: 1 E MEIO COMPRIMIDO (30 MG).\nDIA 9: 1 COMPRIMIDO (20 MG).\nDIA 10: MEIO COMPRIMIDO (10 MG)."
+  "peso 65, idade 28, gestante true": "[2 cp] USO ORAL\n\n1) PREDNISONA 20 MG: 2 COMPRIMIDOS (40 MG), VIA ORAL, AGORA.",
+  "sem dados [bell]": "[60 mg/dia] USO ORAL\n\n1) PREDNISONA 20 MG ------------------------- 2 CX\nTOMAR DE MANHÃ, 1 VEZ AO DIA:\nDIA 1 A 5: 3 COMPRIMIDOS (60 MG).\nDIA 6: 2 E MEIO COMPRIMIDOS (50 MG).\nDIA 7: 2 COMPRIMIDOS (40 MG).\nDIA 8: 1 E MEIO COMPRIMIDO (30 MG).\nDIA 9: 1 COMPRIMIDO (20 MG).\nDIA 10: MEIO COMPRIMIDO (10 MG).",
+  "peso 70, idade 40 [bell]": "[60 mg/dia] USO ORAL\n\n1) PREDNISONA 20 MG ------------------------- 2 CX\nTOMAR DE MANHÃ, 1 VEZ AO DIA:\nDIA 1 A 5: 3 COMPRIMIDOS (60 MG).\nDIA 6: 2 E MEIO COMPRIMIDOS (50 MG).\nDIA 7: 2 COMPRIMIDOS (40 MG).\nDIA 8: 1 E MEIO COMPRIMIDO (30 MG).\nDIA 9: 1 COMPRIMIDO (20 MG).\nDIA 10: MEIO COMPRIMIDO (10 MG).",
+  "peso 60, idade 80, clcr 25 [bell]": "[60 mg/dia] USO ORAL\n\n1) PREDNISONA 20 MG ------------------------- 2 CX\nTOMAR DE MANHÃ, 1 VEZ AO DIA:\nDIA 1 A 5: 3 COMPRIMIDOS (60 MG).\nDIA 6: 2 E MEIO COMPRIMIDOS (50 MG).\nDIA 7: 2 COMPRIMIDOS (40 MG).\nDIA 8: 1 E MEIO COMPRIMIDO (30 MG).\nDIA 9: 1 COMPRIMIDO (20 MG).\nDIA 10: MEIO COMPRIMIDO (10 MG).",
+  "peso 65, idade 28, gestante true [bell]": "[60 mg/dia] USO ORAL\n\n1) PREDNISONA 20 MG ------------------------- 2 CX\nTOMAR DE MANHÃ, 1 VEZ AO DIA:\nDIA 1 A 5: 3 COMPRIMIDOS (60 MG).\nDIA 6: 2 E MEIO COMPRIMIDOS (50 MG).\nDIA 7: 2 COMPRIMIDOS (40 MG).\nDIA 8: 1 E MEIO COMPRIMIDO (30 MG).\nDIA 9: 1 COMPRIMIDO (20 MG).\nDIA 10: MEIO COMPRIMIDO (10 MG)."
  },
  "ad_proctyl": {
   "sem dados": "[3x/dia] USO RETAL\n\n1) POLICRESULENO + CINCHOCAÍNA POMADA (PROCTYL) --- 1 BISNAGA\nAPLICAR NA REGIÃO ANAL ATÉ 3 VEZES AO DIA, DE PREFERÊNCIA APÓS EVACUAR, POR 7 DIAS. BANHO DE ASSENTO MORNO 15 MINUTOS, 2 A 3 VEZES AO DIA.",
@@ -925,23 +869,19 @@
   "peso 60, idade 80, clcr 25": "[à noite] USO OFTÁLMICO\n\n1) ACETATO DE RETINOL POMADA OFTÁLMICA (EPITEZAN) --- 1 BISNAGA\nAPLICAR 1 CM NO OLHO AFETADO ANTES DE DORMIR.",
   "peso 65, idade 28, gestante true": "[à noite] USO OFTÁLMICO\n\n1) ACETATO DE RETINOL POMADA OFTÁLMICA (EPITEZAN) --- 1 BISNAGA\nAPLICAR 1 CM NO OLHO AFETADO ANTES DE DORMIR."
  },
- "ad_salbutamol_neb": {
-  "sem dados": "[10 a 20 gts] NEBULIZAÇÃO\n\n1) SALBUTAMOL 5 MG/ML: 10 A 20 GOTAS + 4 ML DE SF 0,9%, NEBULIZAR A CADA 20 MINUTOS NA PRIMEIRA HORA.",
-  "peso 70, idade 40": "[10 a 20 gts] NEBULIZAÇÃO\n\n1) SALBUTAMOL 5 MG/ML: 10 A 20 GOTAS + 4 ML DE SF 0,9%, NEBULIZAR A CADA 20 MINUTOS NA PRIMEIRA HORA.",
-  "peso 60, idade 80, clcr 25": "[10 a 20 gts] NEBULIZAÇÃO\n\n1) SALBUTAMOL 5 MG/ML: 10 A 20 GOTAS + 4 ML DE SF 0,9%, NEBULIZAR A CADA 20 MINUTOS NA PRIMEIRA HORA.",
-  "peso 65, idade 28, gestante true": "[10 a 20 gts] NEBULIZAÇÃO\n\n1) SALBUTAMOL 5 MG/ML: 10 A 20 GOTAS + 4 ML DE SF 0,9%, NEBULIZAR A CADA 20 MINUTOS NA PRIMEIRA HORA."
- },
- "ad_salbutamol_spray_casa": {
-  "sem dados": "[1 jato 8/8h] USO INALATÓRIO\n\n1) SALBUTAMOL SPRAY 100 MCG/JATO (AEROLIN) ---- 1 FR\nFAZER 1 JATO DE 8/8 HORAS, POR 30 DIAS. SE CANSAÇO, FAZER 2 JATOS, NO MÁXIMO DE 4/4 HORAS. PARAR SE PALPITAÇÃO.",
-  "peso 70, idade 40": "[1 jato 8/8h] USO INALATÓRIO\n\n1) SALBUTAMOL SPRAY 100 MCG/JATO (AEROLIN) ---- 1 FR\nFAZER 1 JATO DE 8/8 HORAS, POR 30 DIAS. SE CANSAÇO, FAZER 2 JATOS, NO MÁXIMO DE 4/4 HORAS. PARAR SE PALPITAÇÃO.",
-  "peso 60, idade 80, clcr 25": "[1 jato 8/8h] USO INALATÓRIO\n\n1) SALBUTAMOL SPRAY 100 MCG/JATO (AEROLIN) ---- 1 FR\nFAZER 1 JATO DE 8/8 HORAS, POR 30 DIAS. SE CANSAÇO, FAZER 2 JATOS, NO MÁXIMO DE 4/4 HORAS. PARAR SE PALPITAÇÃO.",
-  "peso 65, idade 28, gestante true": "[1 jato 8/8h] USO INALATÓRIO\n\n1) SALBUTAMOL SPRAY 100 MCG/JATO (AEROLIN) ---- 1 FR\nFAZER 1 JATO DE 8/8 HORAS, POR 30 DIAS. SE CANSAÇO, FAZER 2 JATOS, NO MÁXIMO DE 4/4 HORAS. PARAR SE PALPITAÇÃO."
- },
- "ad_salbutamol_spray_crise": {
+ "ad_salbutamol": {
   "sem dados": "[4 a 10 jatos] USO INALATÓRIO\n\n1) SALBUTAMOL SPRAY 100 MCG/JATO: FAZER 4 A 10 JATOS COM ESPAÇADOR, A CADA 20 MINUTOS NA PRIMEIRA HORA.",
   "peso 70, idade 40": "[4 a 10 jatos] USO INALATÓRIO\n\n1) SALBUTAMOL SPRAY 100 MCG/JATO: FAZER 4 A 10 JATOS COM ESPAÇADOR, A CADA 20 MINUTOS NA PRIMEIRA HORA.",
   "peso 60, idade 80, clcr 25": "[4 a 10 jatos] USO INALATÓRIO\n\n1) SALBUTAMOL SPRAY 100 MCG/JATO: FAZER 4 A 10 JATOS COM ESPAÇADOR, A CADA 20 MINUTOS NA PRIMEIRA HORA.",
-  "peso 65, idade 28, gestante true": "[4 a 10 jatos] USO INALATÓRIO\n\n1) SALBUTAMOL SPRAY 100 MCG/JATO: FAZER 4 A 10 JATOS COM ESPAÇADOR, A CADA 20 MINUTOS NA PRIMEIRA HORA."
+  "peso 65, idade 28, gestante true": "[4 a 10 jatos] USO INALATÓRIO\n\n1) SALBUTAMOL SPRAY 100 MCG/JATO: FAZER 4 A 10 JATOS COM ESPAÇADOR, A CADA 20 MINUTOS NA PRIMEIRA HORA.",
+  "sem dados [neb]": "[10 a 20 gts] NEBULIZAÇÃO\n\n1) SALBUTAMOL 5 MG/ML: 10 A 20 GOTAS + 4 ML DE SF 0,9%, NEBULIZAR A CADA 20 MINUTOS NA PRIMEIRA HORA.",
+  "peso 70, idade 40 [neb]": "[10 a 20 gts] NEBULIZAÇÃO\n\n1) SALBUTAMOL 5 MG/ML: 10 A 20 GOTAS + 4 ML DE SF 0,9%, NEBULIZAR A CADA 20 MINUTOS NA PRIMEIRA HORA.",
+  "peso 60, idade 80, clcr 25 [neb]": "[10 a 20 gts] NEBULIZAÇÃO\n\n1) SALBUTAMOL 5 MG/ML: 10 A 20 GOTAS + 4 ML DE SF 0,9%, NEBULIZAR A CADA 20 MINUTOS NA PRIMEIRA HORA.",
+  "peso 65, idade 28, gestante true [neb]": "[10 a 20 gts] NEBULIZAÇÃO\n\n1) SALBUTAMOL 5 MG/ML: 10 A 20 GOTAS + 4 ML DE SF 0,9%, NEBULIZAR A CADA 20 MINUTOS NA PRIMEIRA HORA.",
+  "sem dados [casa]": "[1 jato 8/8h] USO INALATÓRIO\n\n1) SALBUTAMOL SPRAY 100 MCG/JATO (AEROLIN) ---- 1 FR\nFAZER 1 JATO DE 8/8 HORAS, POR 30 DIAS. SE CANSAÇO, FAZER 2 JATOS, NO MÁXIMO DE 4/4 HORAS. PARAR SE PALPITAÇÃO.",
+  "peso 70, idade 40 [casa]": "[1 jato 8/8h] USO INALATÓRIO\n\n1) SALBUTAMOL SPRAY 100 MCG/JATO (AEROLIN) ---- 1 FR\nFAZER 1 JATO DE 8/8 HORAS, POR 30 DIAS. SE CANSAÇO, FAZER 2 JATOS, NO MÁXIMO DE 4/4 HORAS. PARAR SE PALPITAÇÃO.",
+  "peso 60, idade 80, clcr 25 [casa]": "[1 jato 8/8h] USO INALATÓRIO\n\n1) SALBUTAMOL SPRAY 100 MCG/JATO (AEROLIN) ---- 1 FR\nFAZER 1 JATO DE 8/8 HORAS, POR 30 DIAS. SE CANSAÇO, FAZER 2 JATOS, NO MÁXIMO DE 4/4 HORAS. PARAR SE PALPITAÇÃO.",
+  "peso 65, idade 28, gestante true [casa]": "[1 jato 8/8h] USO INALATÓRIO\n\n1) SALBUTAMOL SPRAY 100 MCG/JATO (AEROLIN) ---- 1 FR\nFAZER 1 JATO DE 8/8 HORAS, POR 30 DIAS. SE CANSAÇO, FAZER 2 JATOS, NO MÁXIMO DE 4/4 HORAS. PARAR SE PALPITAÇÃO."
  },
  "ad_sf_anafilaxia": {
   "sem dados": "[1000 mL EV] VIA ENDOVENOSA\n\n1) SORO FISIOLÓGICO 0,9%: 1000 ML EV, AGORA.",
@@ -1037,16 +977,14 @@
   "peso 60, idade 80, clcr 25": "[até 8/8h] USO BUCAL\n\n1) TRIANCINOLONA ACETONIDA 1 MG/G (OMCILON-A ORABASE) --- 1 BISNAGA\nAPLICAR UMA CAMADA FINA SOBRE A AFTA, SEM ESFREGAR, DE PREFERÊNCIA À NOITE, AO DEITAR. PODE USAR ATÉ DE 8/8 HORAS, APÓS AS REFEIÇÕES, POR 7 DIAS.",
   "peso 65, idade 28, gestante true": "[até 8/8h] USO BUCAL\n\n1) TRIANCINOLONA ACETONIDA 1 MG/G (OMCILON-A ORABASE) --- 1 BISNAGA\nAPLICAR UMA CAMADA FINA SOBRE A AFTA, SEM ESFREGAR, DE PREFERÊNCIA À NOITE, AO DEITAR. PODE USAR ATÉ DE 8/8 HORAS, APÓS AS REFEIÇÕES, POR 7 DIAS."
  },
- "ad_valaciclovir_simples": {
+ "ad_valaciclovir": {
   "sem dados": "[1 cp 12/12h] USO ORAL\n\n1) VALACICLOVIR 500 MG ---------------------- 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.",
   "peso 70, idade 40": "[1 cp 12/12h] USO ORAL\n\n1) VALACICLOVIR 500 MG ---------------------- 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.",
   "peso 60, idade 80, clcr 25": "[1 cp 12/12h] USO ORAL\n\n1) VALACICLOVIR 500 MG ---------------------- 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.",
-  "peso 65, idade 28, gestante true": "[1 cp 12/12h] USO ORAL\n\n1) VALACICLOVIR 500 MG ---------------------- 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS."
- },
- "ad_valaciclovir_zoster": {
-  "sem dados": "[2 cp 8/8h] USO ORAL\n\n1) VALACICLOVIR 500 MG ---------------------- 5 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE 8/8 HORAS, POR 7 DIAS.",
-  "peso 70, idade 40": "[2 cp 8/8h] USO ORAL\n\n1) VALACICLOVIR 500 MG ---------------------- 5 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE 8/8 HORAS, POR 7 DIAS.",
-  "peso 60, idade 80, clcr 25": "[2 cp 8/8h] USO ORAL\n\n1) VALACICLOVIR 500 MG ---------------------- 5 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE 8/8 HORAS, POR 7 DIAS.",
-  "peso 65, idade 28, gestante true": "[2 cp 8/8h] USO ORAL\n\n1) VALACICLOVIR 500 MG ---------------------- 5 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE 8/8 HORAS, POR 7 DIAS."
+  "peso 65, idade 28, gestante true": "[1 cp 12/12h] USO ORAL\n\n1) VALACICLOVIR 500 MG ---------------------- 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.",
+  "sem dados [zoster]": "[2 cp 8/8h] USO ORAL\n\n1) VALACICLOVIR 500 MG ---------------------- 5 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE 8/8 HORAS, POR 7 DIAS.",
+  "peso 70, idade 40 [zoster]": "[2 cp 8/8h] USO ORAL\n\n1) VALACICLOVIR 500 MG ---------------------- 5 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE 8/8 HORAS, POR 7 DIAS.",
+  "peso 60, idade 80, clcr 25 [zoster]": "[2 cp 8/8h] USO ORAL\n\n1) VALACICLOVIR 500 MG ---------------------- 5 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE 8/8 HORAS, POR 7 DIAS.",
+  "peso 65, idade 28, gestante true [zoster]": "[2 cp 8/8h] USO ORAL\n\n1) VALACICLOVIR 500 MG ---------------------- 5 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE 8/8 HORAS, POR 7 DIAS."
  }
 }

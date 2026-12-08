@@ -72,3 +72,10 @@ O Dr. Jonas não deve precisar ditar padrão de tela de novo.
   das doses e condutas do PS (e guia de quais remédios cada queixa usa). Citar no `fonteRevisao` (ex.: `AD_ALG_PS` em adulto/medicamentos/antialergicos.js).
   **Não copiar** texto, tabela nem modelo de receita (o manual proíbe reprodução); o PDF traz o nome e o CPF do Dr. Jonas: **nunca** pôr o arquivo no repositório.
   Divergiu da bula: mostrar as duas e perguntar.
+
+## Um card por remédio e atalhos de sintomáticos (12/2026, pedido do Dr. Jonas)
+- Mesmo remédio com outra dose, duração ou apresentação = **um card com botões**, montado em `adulto/medicamentos/unificar.js` (`adultoUnirCards`).
+  Não reescrever dose lá: cada botão usa o card original do arquivo da categoria (o original sai de `farmaciaAdulto`). Oral com oral, injetável com injetável.
+- Menu: `"ad_x@opção"` abre o card já no botão certo daquela seção. O teste acusa botão inexistente, card repetido na mesma seção e seção vazia.
+- Sintomáticos de casa só nas categorias deles; na seção da doença, linha de atalho `ver: [[rótulo, categoria, nº da seção]]` (padrão visual: `.atalhos-secao`, css/padrao.css).
+  Seções hospitalares mantêm os EV. Exceções: dengue (dipirona/paracetamol) e vertigem (Dramin).

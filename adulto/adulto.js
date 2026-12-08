@@ -232,9 +232,18 @@ const AD_SVG = d => `<svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true">${
 
 function adultoNum(v) { let n = parseFloat(String(v || "").replace(",", ".")); return isNaN(n) ? undefined : n; }
 
-function adultoCalc(id) {
-    let m = farmaciaAdulto[id];
-    let opcao = m.opcoes && m.opcoes.length ? (adultoEscolhas[id] || m.opcoes[0].id) : undefined;
+/* Chave do card na tela = "id" ou "id@opção" (menu: o card abre já naquele botão; adulto/medicamentos/unificar.js).
+   A escolha do botão vale para aquele lugar da tela (adultoEscolhas[chave]). */
+function adultoIdDaChave(chave) { return String(chave || "").split("@")[0]; }
+function adultoOpcao(chave) {
+    let m = farmaciaAdulto[adultoIdDaChave(chave)];
+    if (!m || !m.opcoes || !m.opcoes.length) return undefined;
+    let padrao = String(chave).split("@")[1], ids = m.opcoes.map(o => o.id);
+    return adultoEscolhas[chave] || (ids.includes(padrao) ? padrao : ids[0]);
+}
+function adultoCalc(chave) {
+    let m = farmaciaAdulto[adultoIdDaChave(chave)];
+    let opcao = adultoOpcao(chave);
     try { let o = m.calc(Object.assign({}, adultoPaciente), opcao) || {}; return { v: String(o.v || ""), r: String(o.r || "") }; }
     catch (err) { return { v: "Erro", r: "Erro de cálculo." }; }
 }
@@ -243,23 +252,25 @@ function adultoCor(c) { return c.corHex || (typeof CORES_CATEGORIA !== "undefine
 function adultoIcone(c) { return typeof iconeCategoria === "function" ? iconeCategoria(c.icone || c.id.replace(/^ad-/, "")) : ""; }
 function adultoEhHosp(nome) { return /hospitalar/i.test(nome || ""); }
 
-function adultoHtmlCard(id) {
-    let m = farmaciaAdulto[id], e = escaparHtml; if (!m) return "";
-    let o = adultoCalc(id);
+function adultoHtmlCard(chave) {
+    let id = adultoIdDaChave(chave), m = farmaciaAdulto[id], e = escaparHtml; if (!m) return "";
+    let o = adultoCalc(chave);
     let inj = /^VIA (ENDOVENOSA|INTRAMUSCULAR|SUBCUT)/i.test(o.r.trim()) && typeof ICONE_SERINGA !== "undefined" ? ICONE_SERINGA : "";
-    let d = m.detalhes || {}, ficha = m.ficha || {};
-    let escolhida = m.opcoes && m.opcoes.length ? (adultoEscolhas[id] || m.opcoes[0].id) : null;
+    let escolhida = adultoOpcao(chave) || null;
+    /* card unido: indicação, ficha e apresentação mudam com o botão escolhido */
+    let vis = m.vista ? (m.vista(escolhida) || m) : m;
+    let d = vis.detalhes || {}, ficha = vis.ficha || {};
     /* Botões de via (EV | IM): os mesmos do card agrupado da pediatria (.med-card-grupo .grupo-vias), logo abaixo do nome. */
     let chips = escolhida ? `<div class="grupo-vias" role="group" aria-label="Via">${m.opcoes.map(op =>
         `<button type="button" class="grupo-via${op.id === escolhida ? " on" : ""}" data-ad-acao="opcao" data-ad-opcao="${e(op.id)}">${e(op.rotulo)}</button>`).join("")}</div>` : "";
     let quadro = d.dose ? `<div class="dose-fonte">📚 <b>Dose preconizada:</b> ${e(d.dose)}${ficha.fonteRevisao ? `<div class="dose-fonte-ref"><b>Fonte:</b> ${e(ficha.fonteRevisao)}</div>` : ""}</div>` : "";
     let info = (d.indicacao || d.atencao) ? `<dl class="med-detalhes">${d.indicacao ? `<dt>Indicação</dt><dd>${e(d.indicacao)}</dd>` : ""}${d.atencao ? `<dt class="det-atencao">⚠️ Atenção</dt><dd class="det-atencao">${e(d.atencao)}</dd>` : ""}</dl>` : "";
     let linhas = ADULTO_FICHA_CAMPOS.filter(([k]) => ficha[k]).map(([k, t]) => `<div class="ficha-campo"><strong>${t}:</strong> ${e(ficha[k])}</div>`).join("");
-    let aberta = adultoFichasAbertas.has(id);
+    let aberta = adultoFichasAbertas.has(chave);
     let blocoFicha = linhas ? `<div class="ficha-completa-area"><button type="button" class="btn-toggle-ficha" data-ad-acao="ficha">Ficha completa <span>${aberta ? "▴" : "▾"}</span></button>
         <div class="ficha-conteudo" style="display:${aberta ? "block" : "none"};">${linhas}</div></div>` : "";
-    return `<div id="ad-card-${e(id)}" class="med-card${escolhida ? " med-card-grupo" : ""}" data-ad-id="${e(id)}" data-keywords="${e(m.kw || "")}" data-nome="${e(m.nome)}">
-        <div class="med-header"><div><span class="med-name">${inj}${e(m.nome)}</span><span class="med-presentation">${e(m.apres || "")}</span></div>
+    return `<div id="ad-card-${e(String(chave).replace("@", "--"))}" class="med-card${escolhida ? " med-card-grupo" : ""}" data-ad-id="${e(id)}" data-ad-chave="${e(chave)}" data-keywords="${e(m.kw || "")}" data-nome="${e(m.nome)}">
+        <div class="med-header"><div><span class="med-name">${inj}${e(m.nome)}</span><span class="med-presentation">${e(vis.apres || m.apres || "")}</span></div>
             <div class="result-box">${e(o.v || "—")}</div></div>
         ${chips}${info}${quadro}
         <div style="display:none;" class="tarja-alergia">⚠️ Paciente referiu alergia compatível — confira antes de prescrever</div>
@@ -269,6 +280,16 @@ function adultoHtmlCard(id) {
         <div class="prescription-text-box">${adultoHtmlTexto(o.r)}</div>
         ${blocoFicha}
     </div>`;
+}
+
+/* Linha de atalho da seção: sintomáticos de casa moram só na categoria deles ("ver" no adulto/menu.js). */
+function adultoHtmlAtalhos(p, cats) {
+    if (!p.ver || !p.ver.length) return "";
+    let e = escaparHtml;
+    return `<div class="atalhos-secao">${p.ver.map(([rotulo, cat, i]) => {
+        let c = cats.find(x => x.id === cat); if (!c) return "";
+        return `<button type="button" class="atalho-secao" data-ad-acao="secao" data-cat="${e(cat)}" data-i="${e(String(i || 0))}">${e(rotulo)}: ver em ${e(c.titulo)} ›</button>`;
+    }).join("")}</div>`;
 }
 
 function adultoHtmlPrescricao() {
@@ -288,7 +309,8 @@ function adultoHtmlPrescricao() {
         (c.patologias || []).forEach((p, i) => {
             let hosp = adultoEhHosp(p.nome);
             cards += `<div class="subtype-group" id="${e(c.id)}-s${i}"><div class="sub-type-title${hosp ? " sub-type-hosp" : ""}"${hosp ? ` style="--cor-cat:${cor}"` : ""}><span>${hosp ? `🏥 ${e(p.nome)} 🏥` : e(p.nome)}</span></div>`
-                + (p.remedios || []).filter(id => farmaciaAdulto[id]).map(adultoHtmlCard).join("") + `</div>`;
+                + adultoHtmlAtalhos(p, cats)
+                + (p.remedios || []).filter(ch => farmaciaAdulto[adultoIdDaChave(ch)]).map(adultoHtmlCard).join("") + `</div>`;
         });
         cards += `</div>`;
     });
@@ -349,7 +371,7 @@ function adultoRecalcular() {
     if (peso !== undefined) adultoPaciente.peso = peso;
     if (idade !== undefined) adultoPaciente.idade = idade;
     adultoTela.querySelectorAll(".med-card[data-ad-id]").forEach(card => {
-        let o = adultoCalc(card.dataset.adId);
+        let o = adultoCalc(card.dataset.adChave || card.dataset.adId);
         card.querySelector(".result-box").textContent = o.v || "—";
         card.querySelector(".prescription-text-box").innerHTML = adultoHtmlTexto(o.r);
         if (typeof travarBotoesCard === "function") travarBotoesCard(card, o.r);
@@ -383,6 +405,7 @@ function adultoFiltrar() {
                 let ok = termos.every(t => tudo.includes(t));
                 card.style.display = ok ? "" : "none"; if (ok) { subVis = true; achados++; }
             });
+            if (!q && sub.querySelector(".atalhos-secao")) subVis = true;  /* seção só com atalho continua à vista */
             sub.style.display = subVis ? "" : "none"; if (subVis) catVis = true;
         });
         cat.style.display = catVis ? "" : "none";
@@ -431,7 +454,7 @@ function adultoDigitou(ev) {
 function adultoClique(ev) {
     let b = ev.target.closest("[data-ad-acao]");
     if (!b) { if (ev.target.id === "ad-modalCarrinho") ev.target.classList.remove("aberto"); return; }
-    let a = b.dataset.adAcao, card = b.closest("[data-ad-id]"), id = card && card.dataset.adId;
+    let a = b.dataset.adAcao, card = b.closest("[data-ad-id]"), id = card && card.dataset.adId, chave = card && (card.dataset.adChave || id);
     let tela = adultoTela;
     if (a === "inicio") adultoVoltarInicio();
     else if (a === "topo") window.scrollTo(0, 0);
@@ -465,21 +488,21 @@ function adultoClique(ev) {
     else if (a === "ficha" && id) {
         let c = card.querySelector(".ficha-conteudo"), aberta = c.style.display !== "none";
         c.style.display = aberta ? "none" : "block"; b.querySelector("span").textContent = aberta ? "▾" : "▴";
-        if (aberta) adultoFichasAbertas.delete(id); else adultoFichasAbertas.add(id);
+        if (aberta) adultoFichasAbertas.delete(chave); else adultoFichasAbertas.add(chave);
     }
     else if (a === "opcao" && id) {
-        adultoEscolhas[id] = b.dataset.adOpcao;
-        let novo = document.createElement("div"); novo.innerHTML = adultoHtmlCard(id);
+        adultoEscolhas[chave] = b.dataset.adOpcao;
+        let novo = document.createElement("div"); novo.innerHTML = adultoHtmlCard(chave);
         card.replaceWith(novo.firstElementChild);
         adultoRecalcular();
     }
     else if (a === "copiar" && id) {
-        let r = adultoCalc(id).r;
+        let r = adultoCalc(chave).r;
         if (textoNaoPrescreve(r)) { alert(AVISO_NAO_PRESCREVE); return; }
         adultoCopiar(r, b, "✓ Copiar");
     }
     else if (a === "receita" && id) {
-        let r = adultoCalc(id).r;
+        let r = adultoCalc(chave).r;
         if (textoNaoPrescreve(r)) { alert(AVISO_NAO_PRESCREVE.replace("copiado", "posto na receita")); return; }
         carrinhoAdulto.push({ id, nome: farmaciaAdulto[id].nome, texto: r, via: r.split("\n")[0].trim() || "USO ORAL" });
         let original = b.innerHTML; b.innerHTML = "✓ Na receita"; b.classList.add("adicionado");

@@ -105,10 +105,23 @@ for (const id of ids) {
 // ---------- 3: menu ----------
 console.log('3. Menu do adulto');
 const noMenu = new Set();
-(categoriasAdulto || []).forEach(c => (c.patologias || []).forEach(pat => (pat.remedios || []).forEach(id => {
-    noMenu.add(id);
-    if (!farmaciaAdulto[id]) falha(`menu do adulto "${c.titulo || c.id} > ${pat.nome}" cita "${id}", que não existe`);
-})));
+(categoriasAdulto || []).forEach(c => (c.patologias || []).forEach(pat => {
+    (pat.remedios || []).forEach(chave => {
+        /* "id@opção" = card que abre já num botão (adulto/medicamentos/unificar.js) */
+        const [id, opc] = chave.split('@');
+        noMenu.add(id);
+        if (!farmaciaAdulto[id]) { falha(`menu do adulto "${c.titulo || c.id} > ${pat.nome}" cita "${id}", que não existe`); return; }
+        if (opc !== undefined && !(farmaciaAdulto[id].opcoes || []).some(o => o.id === opc))
+            falha(`menu do adulto "${c.titulo || c.id} > ${pat.nome}": "${id}" não tem o botão "${opc}"`);
+    });
+    const base = (pat.remedios || []).map(ch => ch.split('@')[0]);
+    base.filter((id, i) => base.indexOf(id) !== i).forEach(id => falha(`menu do adulto "${c.titulo || c.id} > ${pat.nome}": "${id}" repetido na mesma seção`));
+    (pat.ver || []).forEach(([rotulo, cat, i]) => {
+        const alvo = (categoriasAdulto || []).find(x => x.id === cat);
+        if (!alvo || !(alvo.patologias || [])[i]) falha(`menu do adulto "${c.titulo || c.id} > ${pat.nome}": atalho "${rotulo}" aponta para seção que não existe`);
+    });
+    if (!(pat.remedios || []).length && !(pat.ver || []).length) falha(`menu do adulto "${c.titulo || c.id} > ${pat.nome}": seção vazia`);
+}));
 ids.filter(id => !noMenu.has(id)).forEach(id => aviso(`"${id}" não aparece no menu do adulto`));
 
 // ---------- 4: fotografia das doses ----------
