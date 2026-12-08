@@ -12,5 +12,12 @@ const categoriasAdulto = [
             { nome: "Dor Moderada a Intensa (Via Oral)", remedios: ["ad_tramadol_50_cp"] },
             { nome: "Analgesia e Antitérmico Hospitalar", remedios: ["ad_dipirona_ev", "ad_escopolamina_dipirona_ev", "ad_escopolamina_ev", "ad_cetoprofeno_ev", "ad_tramadol_ev"] }
         ]
+    },
+    {
+        id: "ad-cat-antiemeticos", titulo: "Antieméticos", curto: "Antiem.", cor: "tarja-diarreia", icone: "cat-vomitos",
+        patologias: [
+            { nome: "Náuseas e Vômitos (Ambulatorial)", remedios: ["ad_ondansetrona_8_cp", "ad_ondansetrona_8_odt", "ad_metoclopramida_10_cp", "ad_bromoprida_10_cap", "ad_dramin_b6_cp", "ad_dramin_50_cap"] },
+            { nome: "Náuseas e Vômitos (Hospitalar)", remedios: ["ad_ondansetrona_ev", "ad_metoclopramida_ev", "ad_bromoprida_ev", "ad_dramin_b6_dl_ev"] }
+        ]
     }
 ];
