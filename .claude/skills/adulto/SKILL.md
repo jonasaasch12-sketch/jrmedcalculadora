@@ -65,3 +65,10 @@ O Dr. Jonas não deve precisar ditar padrão de tela de novo.
 
 - **Escolha de via no card (EV | IM):** `opcoes: [{ id, rotulo }]` no card → `calc(paciente, opcao)`. Os botões são os MESMOS da pediatria (card agrupado:
   `.med-card-grupo .grupo-vias` / `.grupo-via`, dois botões largos logo abaixo do nome; pedido do Dr. Jonas, 12/2026).
+
+## Fonte de conferência: manual do PS (12/2026)
+
+- **Manual de Prescrição Pronto Socorro (Medroute)**, enviado pelo Dr. Jonas em 12/2026 ("pode usar e colocar como referência"): referência de **conferência**
+  das doses e condutas do PS (e guia de quais remédios cada queixa usa). Citar no `fonteRevisao` (ex.: `AD_ALG_PS` em adulto/medicamentos/antialergicos.js).
+  **Não copiar** texto, tabela nem modelo de receita (o manual proíbe reprodução); o PDF traz o nome e o CPF do Dr. Jonas: **nunca** pôr o arquivo no repositório.
+  Divergiu da bula: mostrar as duas e perguntar.
