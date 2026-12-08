@@ -347,10 +347,11 @@ registrarMedicamentosAdulto({
 
     // ---------- Pneumonia adquirida na comunidade ----------
     "ad_cefuroxima_500": {
-        cat: "ad-cat-respiratorio", nome: "Cefuroxima 500 mg (PAC)", apres: "Comprimido 500 mg (Zinnat)",
-        kw: "cefuroxima zinnat cefalosporina antibiotico pneumonia pac",
-        calc: () => ({ v: "1 cp 12/12h", r: `${AD_RSP_UO}1) CEFUROXIMA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.` }),
-        detalhes: { indicacao: "Pneumonia com fator de risco, doença mais grave ou antibiótico nos últimos 3 meses (junto com azitromicina).", dose: "500 mg de 12/12 horas por 7 dias (manual do PS e bula).", atencao: "Alergia grave a betalactâmico: não usar." },
+        cat: "ad-cat-respiratorio", nome: "Cefuroxima 500 mg", apres: "Comprimido 500 mg (Zinnat)",
+        kw: "cefuroxima zinnat cefalosporina antibiotico pneumonia pac otite media",
+        opcoes: [{ id: "7", rotulo: "7 dias (PAC)" }, { id: "10", rotulo: "10 dias (otite)" }],
+        calc: (pac, opcao) => ({ v: "1 cp 12/12h", r: `${AD_RSP_UO}1) CEFUROXIMA 500 MG ------------------------ ${opcao === "10" ? 2 : 1} CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR ${opcao === "10" ? 10 : 7} DIAS.` }),
+        detalhes: { indicacao: "Pneumonia com fator de risco, doença mais grave ou antibiótico nos últimos 3 meses (junto com azitromicina), 7 dias; otite média aguda com alergia a penicilina, 10 dias.", dose: "500 mg de 12/12 horas por 7 dias (manual do PS e bula).", atencao: "Alergia grave a betalactâmico: não usar." },
         ficha: {
             apresentacoes: "Comprimido revestido 250 mg e 500 mg; suspensão.",
             indicacoes: "Pneumonia, sinusite, exacerbação da DPOC, faringite, otite, ITU, pele.",

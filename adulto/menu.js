@@ -56,5 +56,79 @@ const categoriasAdulto = [
             { nome: "Queimadura Solar (Insolação)", remedios: ["ad_calamina_locao"] },
             { nome: "Micose do Pé (Tinea Pedis)", remedios: ["ad_cetoconazol_creme"] }
         ]
+    },
+    {
+        id: "ad-cat-urologico", titulo: "Urológicas", curto: "Uro", cor: "tarja-urinario", icone: "cat-urinario",
+        patologias: [
+            { nome: "Cistite", remedios: ["ad_fosfomicina_3g", "ad_nitrofurantoina_100", "ad_cefuroxima_250_itu", "ad_fenazopiridina_200", "ad_escopolamina_dipirona_cp"] },
+            { nome: "Pielonefrite (Alta)", remedios: ["ad_amoxclav_875_10d", "ad_ciprofloxacino_500", "ad_escopolamina_dipirona_cp"] },
+            { nome: "Cólica Renal (Hospitalar)", remedios: ["ad_tenoxicam_ev", "ad_cetoprofeno_ev", "ad_dipirona_ev", "ad_escopolamina_dipirona_ev", "ad_tramadol_ev", "ad_morfina_ev", "ad_metoclopramida_ev", "ad_ondansetrona_ev"] },
+            { nome: "Cálculo Ureteral (Alta)", remedios: ["ad_tansulosina_04", "ad_naproxeno_500", "ad_tramadol_50_cp", "ad_escopolamina_dipirona_cp", "ad_amoxclav_875_10d"] },
+            { nome: "Uretrite no Homem", remedios: ["ad_ceftriaxona_500_im", "ad_azitromicina_1g", "ad_doxiciclina_100"] }
+        ]
+    },
+    {
+        id: "ad-cat-musculo", titulo: "Musculoesqueléticas", curto: "Ortop.", cor: "tarja-rsi", icone: "cat-sintomaticos",
+        patologias: [
+            { nome: "Lombalgia e Dor Muscular (Hospitalar)", remedios: ["ad_diclofenaco_im", "ad_cetoprofeno_ev", "ad_dipirona_ev", "ad_tiocolchicosideo_im", "ad_dexametasona_10_ev", "ad_tramadol_ev"] },
+            { nome: "Lombalgia e Dor Muscular (Alta)", remedios: ["ad_naproxeno_500_12h", "ad_ciclobenzaprina_cafeina", "ad_dipirona_1g_cp", "ad_tramadol_50_cp"] },
+            { nome: "Gota (Crise)", remedios: ["ad_colchicina_05", "ad_naproxeno_500_12h", "ad_prednisolona_40_5d"] },
+            { nome: "Costocondrite", remedios: ["ad_naproxeno_500_12h", "ad_dipirona_1g_cp"] }
+        ]
+    },
+    {
+        id: "ad-cat-gastro", titulo: "Gastrointestinais", curto: "Gastro", cor: "tarja-diarreia", icone: "cat-diarreia",
+        patologias: [
+            { nome: "Constipação", remedios: ["ad_psyllium", "ad_lactulose", "ad_macrogol"] },
+            { nome: "Hemorroida", remedios: ["ad_proctyl", "ad_psyllium", "ad_dipirona_1g_cp"] },
+            { nome: "Diarreia Aguda", remedios: ["ad_sro", "ad_racecadotrila_100", "ad_floratil_200", "ad_ondansetrona_ev", "ad_dramin_b6_cp"] },
+            { nome: "Diarreia Infecciosa (Disenteria)", remedios: ["ad_ciprofloxacino_500", "ad_azitromicina_500_5d", "ad_nitazoxanida_500", "ad_sro"] },
+            { nome: "Diverticulite (Alta)", remedios: ["ad_amoxclav_875_10d", "ad_ciprofloxacino_500", "ad_smx_tmp_800", "ad_metronidazol_400_8h", "ad_escopolamina_dipirona_cp"] },
+            { nome: "Refluxo e Dispepsia", remedios: ["ad_pantoprazol_40", "ad_domperidona_10", "ad_mylanta_plus", "ad_simeticona_40_cp"] },
+            { nome: "Cólica Abdominal", remedios: ["ad_buscoduo", "ad_escopolamina_dipirona_cp", "ad_escopolamina_dipirona_ev", "ad_simeticona_40_cp"] }
+        ]
+    },
+    {
+        id: "ad-cat-neuro", titulo: "Neurológicas e Psiquiátricas", curto: "Neuro", cor: "tarja-neuro", icone: "cat-neuro",
+        patologias: [
+            { nome: "Agitação Psicomotora (Hospitalar)", remedios: ["ad_haloperidol_im", "ad_midazolam_5", "ad_diazepam_ev", "ad_prometazina_im"] },
+            { nome: "Cefaleia e Enxaqueca (Hospitalar)", remedios: ["ad_dipirona_ev", "ad_cetoprofeno_ev", "ad_dexametasona_10_ev", "ad_metoclopramida_ev", "ad_ondansetrona_ev"] },
+            { nome: "Cefaleia e Enxaqueca (Alta)", remedios: ["ad_sumatriptano_50", "ad_naproxeno_500_12h", "ad_dipirona_1g_cp"] },
+            { nome: "Crise de Ansiedade", remedios: ["ad_diazepam_vo", "ad_clonazepam_vo", "ad_alprazolam_05", "ad_passiflora"] },
+            { nome: "Paralisia de Bell", remedios: ["ad_prednisona_bell", "ad_valaciclovir_zoster", "ad_hialuronato_colirio", "ad_retinol_pomada_oftalmica"] },
+            { nome: "Vertigem", remedios: ["ad_flunarizina_10", "ad_dramin_b6_cp"] }
+        ]
+    },
+    {
+        id: "ad-cat-gineco", titulo: "Ginecológicas e IST", curto: "Gineco", cor: "tarja-cad", icone: "cat-especialidades",
+        patologias: [
+            { nome: "Candidíase Vaginal", remedios: ["ad_fluconazol_150", "ad_miconazol_vaginal"] },
+            { nome: "Vaginose Bacteriana", remedios: ["ad_metronidazol_250_12h", "ad_metronidazol_gel"] },
+            { nome: "Tricomoníase", remedios: ["ad_metronidazol_2g", "ad_metronidazol_250_12h"] },
+            { nome: "Doença Inflamatória Pélvica (Alta)", remedios: ["ad_ceftriaxona_500_im", "ad_doxiciclina_100", "ad_metronidazol_250_12h"] },
+            { nome: "Herpes Genital", remedios: ["ad_aciclovir_400", "ad_valaciclovir_simples"] },
+            { nome: "Sífilis", remedios: ["ad_penicilina_benzatina_sifilis", "ad_doxiciclina_100"] },
+            { nome: "Contracepção de Emergência", remedios: ["ad_levonorgestrel"] }
+        ]
+    },
+    {
+        id: "ad-cat-oftalmo-orl", titulo: "Olhos e Ouvido", curto: "Olho/Ouv.", cor: "tarja-especialidades", icone: "cat-especialidades",
+        patologias: [
+            { nome: "Conjuntivite", remedios: ["ad_moxifloxacino_colirio", "ad_carmelose_colirio", "ad_loratadina_10_cp"] },
+            { nome: "Terçol e Calázio", remedios: ["ad_maxiflox_d_pomada"] },
+            { nome: "Cerume Impactado", remedios: ["ad_cerumin"] },
+            { nome: "Otite Externa", remedios: ["ad_otociriax", "ad_cetoprofeno_150_lp"] },
+            { nome: "Otite Média", remedios: ["ad_amoxclav_875_dpoc", "ad_cefuroxima_500", "ad_azitromicina_500_5d", "ad_cetoprofeno_150_lp", "ad_lavagem_nasal_sf"] },
+            { nome: "Abscesso Dentário", remedios: ["ad_amoxclav_875_dpoc", "ad_naproxeno_500_12h", "ad_dipirona_1g_cp"] }
+        ]
+    },
+    {
+        id: "ad-cat-miscelanea", titulo: "Miscelânea", curto: "Outros", cor: "tarja-exame", icone: "cat-equipe",
+        patologias: [
+            { nome: "Dengue (Sem Sinal de Alarme)", remedios: ["ad_sro", "ad_dipirona_1g_cp", "ad_paracetamol_750_cp", "ad_loratadina_10_cp", "ad_dexclorfeniramina_2_cp"] },
+            { nome: "Mordedura de Animal", remedios: ["ad_amoxclav_875_10d"] },
+            { nome: "Monkeypox (Sintomáticos)", remedios: ["ad_dipirona_1g_cp", "ad_loratadina_10_cp", "ad_hidroxizina_25_cp"] },
+            { nome: "Hemotransfusão (Hospitalar)", remedios: ["ad_hemacias", "ad_plasma", "ad_crioprecipitado", "ad_plaquetas"] }
+        ]
     }
 ];
