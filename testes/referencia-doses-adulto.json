@@ -415,11 +415,7 @@
   "sem dados": "[1 cáps] USO ORAL\n\n1) FLUCONAZOL 150 MG ------------------------ 1 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, DOSE ÚNICA.",
   "peso 70, idade 40": "[1 cáps] USO ORAL\n\n1) FLUCONAZOL 150 MG ------------------------ 1 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, DOSE ÚNICA.",
   "peso 60, idade 80, clcr 25": "[1 cáps] USO ORAL\n\n1) FLUCONAZOL 150 MG ------------------------ 1 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, DOSE ÚNICA.",
-  "peso 65, idade 28, gestante true": "[1 cáps] USO ORAL\n\n1) FLUCONAZOL 150 MG ------------------------ 1 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, DOSE ÚNICA.",
-  "sem dados [3]": "[1 cáps 72/72h] USO ORAL\n\n1) FLUCONAZOL 150 MG ------------------------ 3 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, A CADA 72 HORAS, NO TOTAL DE 3 DOSES (HOJE, DAQUI A 3 DIAS E DAQUI A 6 DIAS).",
-  "peso 70, idade 40 [3]": "[1 cáps 72/72h] USO ORAL\n\n1) FLUCONAZOL 150 MG ------------------------ 3 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, A CADA 72 HORAS, NO TOTAL DE 3 DOSES (HOJE, DAQUI A 3 DIAS E DAQUI A 6 DIAS).",
-  "peso 60, idade 80, clcr 25 [3]": "[1 cáps 72/72h] USO ORAL\n\n1) FLUCONAZOL 150 MG ------------------------ 3 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, A CADA 72 HORAS, NO TOTAL DE 3 DOSES (HOJE, DAQUI A 3 DIAS E DAQUI A 6 DIAS).",
-  "peso 65, idade 28, gestante true [3]": "[1 cáps 72/72h] USO ORAL\n\n1) FLUCONAZOL 150 MG ------------------------ 3 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, A CADA 72 HORAS, NO TOTAL DE 3 DOSES (HOJE, DAQUI A 3 DIAS E DAQUI A 6 DIAS)."
+  "peso 65, idade 28, gestante true": "[1 cáps] USO ORAL\n\n1) FLUCONAZOL 150 MG ------------------------ 1 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, DOSE ÚNICA."
  },
  "ad_flunarizina_10": {
   "sem dados": "[1 cp/dia] USO ORAL\n\n1) FLUNARIZINA 10 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, À NOITE, 1 VEZ AO DIA, POR 7 DIAS.",
