@@ -45,10 +45,10 @@ registrarMedicamentosAdulto({
         }
     },
     "ad_cefuroxima_250_itu": {
-        cat: "ad-cat-urologico", nome: "Cefuroxima 125 mg (Cistite na Gestante)", apres: "Suspensão oral 250 mg/5 mL (Zinnat)",
-        kw: "cefuroxima zinnat cistite gestante gravida itu infeccao urinaria",
-        calc: () => ({ v: "2,5 mL 12/12h", r: `${AD_URO_UO}1) CEFUROXIMA 250 MG/5 ML SUSPENSÃO ORAL ---- 1 FR\nTOMAR 2,5 ML (125 MG), VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 7 DIAS.` }),
-        detalhes: { indicacao: "Cistite na gestante.", dose: "125 mg (2,5 mL da suspensão) de 12/12 horas por 7 dias (bula: ITU 125 mg de 12/12 horas, por 5 a 10 dias; o manual do PS usa 250 mg: ficou a bula, a pedido do Dr. Jonas). Não há comprimido de 125 mg.", atencao: "Alergia grave a betalactâmico: não usar. Gestante com cistite: urocultura de controle." },
+        cat: "ad-cat-urologico", nome: "Cefuroxima 500 mg (Cistite na Gestante)", apres: "Comprimido 500 mg (Zinnat)",
+        kw: "cefuroxima 500 zinnat cistite gestante gravida itu infeccao urinaria",
+        calc: () => ({ v: "1 cp 12/12h", r: `${AD_URO_UO}1) CEFUROXIMA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 7 DIAS.` }),
+        detalhes: { indicacao: "Cistite na gestante.", dose: "500 mg de 12/12 horas por 7 dias (padrão JR MED, definido pelo Dr. Jonas; bula: ITU 125 mg de 12/12 horas, maior dose do adulto 500 mg de 12/12 horas).", atencao: "Alergia grave a betalactâmico: não usar. Gestante com cistite: urocultura de controle." },
         ficha: {
             apresentacoes: "Comprimido 250 e 500 mg; suspensão 250 mg/5 mL.",
             indicacoes: "Infecções urinárias, respiratórias, otite, pele.",
