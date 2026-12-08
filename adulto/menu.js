@@ -28,5 +28,18 @@ const categoriasAdulto = [
             { nome: "Anafilaxia (Emergência)", remedios: ["ad_adrenalina_im", "ad_sf_anafilaxia"] },
             { nome: "Urticária / Reação Alérgica (Hospitalar)", remedios: ["ad_prometazina_im", "ad_difenidramina_inj", "ad_hidrocortisona_ev", "ad_metilprednisolona_ev", "ad_dexametasona_inj"] }
         ]
+    },
+    {
+        id: "ad-cat-respiratorio", titulo: "Respiratório", curto: "Resp.", cor: "tarja-respiratorio",
+        patologias: [
+            { nome: "Asma e DPOC: Crise (Hospitalar)", remedios: ["ad_salbutamol_spray_crise", "ad_salbutamol_neb", "ad_ipratropio_spray_crise", "ad_ipratropio_neb", "ad_prednisona_40_ps", "ad_prednisolona_40_ps", "ad_hidrocortisona_ev", "ad_metilprednisolona_ev", "ad_sulfato_magnesio_asma"] },
+            { nome: "Asma e DPOC: Alta para Casa", remedios: ["ad_formoterol_budesonida_12_400", "ad_beclometasona_250", "ad_salbutamol_spray_casa", "ad_prednisolona_40_5d"] },
+            { nome: "DPOC: Antibiótico na Exacerbação", remedios: ["ad_amoxclav_875_dpoc", "ad_levofloxacino_750_7d", "ad_azitromicina_500_5d"] },
+            { nome: "Faringoamigdalite", remedios: ["ad_penicilina_benzatina_faringo", "ad_amoxclav_875_10d", "ad_prednisolona_40_4d", "ad_flurbiprofeno_pastilha"] },
+            { nome: "Influenza (Alto Risco)", remedios: ["ad_oseltamivir_75"] },
+            { nome: "Pneumonia Adquirida na Comunidade", remedios: ["ad_amoxclav_875_10d", "ad_levofloxacino_750_7d", "ad_cefuroxima_500", "ad_azitromicina_500_7d", "ad_claritromicina_500", "ad_acetilcisteina"] },
+            { nome: "Resfriado e Rinossinusite", remedios: ["ad_lavagem_nasal_sf", "ad_budesonida_nasal_50", "ad_oximetazolina_nasal", "ad_amoxicilina_875", "ad_amoxclav_875_10d", "ad_levofloxacino_750_10d"] },
+            { nome: "Tosse", remedios: ["ad_cloperastina_xarope", "ad_pastilha_difenidramina"] }
+        ]
     }
 ];
