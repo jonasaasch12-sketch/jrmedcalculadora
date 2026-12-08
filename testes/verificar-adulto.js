@@ -89,9 +89,12 @@ for (const id of ids) {
     const med = farmaciaAdulto[id];
     if (typeof med.calc !== 'function') { falha(`${id}: sem calc`); continue; }
     if (!med.ficha) aviso(`${id}: sem ficha completa`);
+    const opcoesMed = (med.opcoes || []).map(o => o.id);
+    if (med.opcoes && (!opcoesMed.length || opcoesMed.some(o => !o))) falha(`${id}: "opcoes" sem id`);
+    for (const opc of opcoesMed.length ? opcoesMed : [undefined])
     for (const pac of PACIENTES) {
         let r;
-        try { r = med.calc(Object.assign({}, pac)); } catch (e) { falha(`${id} (${nomePac(pac)}): erro "${e.message}"`); break; }
+        try { r = med.calc(Object.assign({}, pac), opc); } catch (e) { falha(`${id}${opc ? ' [' + opc + ']' : ''} (${nomePac(pac)}): erro "${e.message}"`); break; }
         if (!r || typeof r.v === 'undefined' || typeof r.r !== 'string') { falha(`${id} (${nomePac(pac)}): resultado sem {v, r}`); break; }
         if (ruim.test(String(r.v)) || ruim.test(r.r)) { falha(`${id} (${nomePac(pac)}): texto com valor inválido`); break; }
         const linhas = r.r.split('\n').map(l => l.trim()).filter(Boolean);
@@ -113,7 +116,12 @@ console.log('4. Fotografia das doses do adulto');
 const atual = {};
 for (const id of ids) {
     atual[id] = {};
-    for (const pac of PACIENTES_REF) {
+    const opcoesMed = (farmaciaAdulto[id].opcoes || []).map(o => o.id);
+    opcoesMed.forEach((opc, i) => { for (const pac of PACIENTES_REF) {
+        const chave = nomePac(pac) + (i ? ` [${opc}]` : '');  /* a 1ª opção (padrão) guarda o nome simples */
+        try { const r = farmaciaAdulto[id].calc(Object.assign({}, pac), opc); atual[id][chave] = `[${r.v}] ${r.r}`; } catch (e) { atual[id][chave] = 'ERRO'; }
+    } });
+    if (!opcoesMed.length) for (const pac of PACIENTES_REF) {
         try { const r = farmaciaAdulto[id].calc(Object.assign({}, pac)); atual[id][nomePac(pac)] = `[${r.v}] ${r.r}`; } catch (e) { atual[id][nomePac(pac)] = 'ERRO'; }
     }
 }

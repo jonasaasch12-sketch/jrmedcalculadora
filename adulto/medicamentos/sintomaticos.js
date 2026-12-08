@@ -283,15 +283,20 @@ registrarMedicamentosAdulto({
     // ---------- Analgesia e antitérmico hospitalar ----------
     "ad_dipirona_ev": {
         cat: "ad-cat-sintomaticos", nome: "Dipirona Injetável", apres: "Ampola 500 mg/mL (2 mL = 1 g)",
-        kw: "dipirona metamizol injetavel endovenoso ev im ampola 1 g dor febre hospitalar",
-        calc: pac => adultoAvisoIdade(pac, 15, "Dipirona injetável na dose de adulto") || { v: "2 mL (1 g)", r: `VIA ENDOVENOSA\n\n1) DIPIRONA 500 MG/ML: 2 ML (1 G), EV MUITO LENTO (NO MÁXIMO 1 ML POR MINUTO), COM O PACIENTE DEITADO, DE 6/6 HORAS, SE DOR OU FEBRE.` },
+        kw: "dipirona metamizol injetavel endovenoso ev intramuscular im ampola 1 g dor febre hospitalar",
+        // EV ou IM: escolha no card (pedido do Dr. Jonas, 12/2026). EV diluída em 9 mL de água destilada (conduta dele).
+        opcoes: [{ id: "ev", rotulo: "EV" }, { id: "im", rotulo: "IM" }],
+        calc: (pac, opcao) => adultoAvisoIdade(pac, 15, "Dipirona injetável na dose de adulto") || (opcao === "im"
+            ? { v: "2 mL IM", r: `VIA INTRAMUSCULAR\n\n1) DIPIRONA 500 MG/ML: 2 ML (1 G), IM PROFUNDO, DE 6/6 HORAS, SE DOR OU FEBRE.` }
+            : { v: "2 mL EV", r: `VIA ENDOVENOSA\n\n1) DIPIRONA 500 MG/ML: 2 ML (1 G) + 9 ML DE ÁGUA DESTILADA, EV LENTO, COM O PACIENTE DEITADO, DE 6/6 HORAS, SE DOR OU FEBRE.` }),
         detalhes: { indicacao: "Dor e febre quando a via oral não serve ou é preciso efeito rápido.", dose: "2 a 5 mL (1 a 2,5 g) por dose, IV ou IM.", atencao: "Máximo 10 mL (5 g) por dia. IV muito lento (até 1 mL/min), paciente deitado. Não usar se hipotensão ou instabilidade hemodinâmica." },
         ficha: {
             apresentacoes: "Solução injetável 500 mg/mL (ampola de 2 mL = 1 g).",
             indicacoes: "Analgésico e antitérmico, quando é preciso efeito rápido ou a via oral é contraindicada.",
             dose: "Adultos e acima de 15 anos: 2 a 5 mL (1 a 2,5 g) por dose, IV ou IM. Doses únicas acima de 1 g por via parenteral devem ser bem pensadas (hipotensão dose-dependente).",
             doseMaxima: "10 mL (5 g) por dia.",
-            via: "Intravenosa ou intramuscular.",
+            via: "Intravenosa ou intramuscular (escolha no card).",
+            diluicao: "EV: 1 ampola (2 mL = 1 g) + 9 mL de água destilada (conduta do Dr. Jonas). IM: sem diluir, IM profundo.",
             infusao: "IV muito lenta, no máximo 1 mL (500 mg) por minuto, com o paciente deitado e sob supervisão, para evitar hipotensão.",
             intervalo: "Repetir conforme a dor ou a febre, respeitando o máximo diário (o app prescreve de 6/6 horas).",
             contraindicacoes: "As da dipirona (ver comprimido) e, por via parenteral: hipotensão ou instabilidade hemodinâmica.",

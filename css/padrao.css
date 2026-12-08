@@ -253,6 +253,9 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #tela-inicio .ad-corpo .ad-card-nome { font: 700 16px/1.25 var(--p-fonte); color: var(--p-texto); }
 #tela-inicio .ad-corpo .ad-card-nome small { display: block; font: 400 13px var(--p-fonte); color: var(--p-legenda); margin-top: 2px; }
 #tela-inicio .ad-corpo .ad-card-v { font: 800 16px var(--p-fonte); color: var(--p-azul-texto); background: var(--p-azul-claro); white-space: nowrap; border: 0; border-radius: 8px; padding: 4px 8px; }
+#tela-inicio .ad-corpo .ad-opcoes { display: flex; gap: 6px; flex-wrap: wrap; }
+#tela-inicio .ad-corpo .ad-opcao { font: 600 14px var(--p-fonte); padding: 6px 16px; border-radius: 999px; border: 1px solid var(--p-campo); background: var(--p-cartao); color: var(--p-azul-texto); cursor: pointer; }
+#tela-inicio .ad-corpo .ad-opcao.on { background: var(--p-azul); border-color: var(--p-azul); color: #fff; }
 #tela-inicio .ad-corpo .ad-card-atencao { font: 400 13px/1.4 var(--p-fonte); color: var(--p-atencao-texto); background: var(--p-atencao-claro); border-radius: 8px; padding: 6px 10px; }
 #tela-inicio .ad-corpo .ad-card-rec { margin: 0; white-space: pre-wrap; word-break: break-word; font: 400 13px/1.45 ui-monospace, Menlo, Consolas, monospace; color: var(--p-texto); background: var(--p-cartao-2); border: 1px solid var(--p-borda); border-radius: 8px; padding: 8px 10px; }
 #tela-inicio .ad-corpo .ad-card-botoes, #tela-inicio .ad-corpo .ad-receita-topo span { display: flex; gap: 8px; flex-wrap: wrap; }
