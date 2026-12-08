@@ -48,6 +48,7 @@ function abrirAdulto(area) {
    só trava o card que tem idade mínima na bula. A receita do adulto fica em carrinhoAdulto (nunca na da pediatria). */
 let adultoPaciente = {};
 let adultoFichasAbertas = new Set();
+let adultoBusca = ""; /* texto da busca da barra de cima */
 let adultoEscolhas = {}; /* id do card → id da opção escolhida (cards com "opcoes", ex.: EV ou IM) */
 const ADULTO_FICHA_CAMPOS = [
     ["apresentacoes", "Apresentações"], ["indicacoes", "Indicações"], ["dose", "Dose"], ["doseMaxima", "Dose máxima"],
@@ -90,17 +91,28 @@ function adultoHtmlCard(id) {
 function adultoHtmlCards() {
     let e = escaparHtml, cats = (typeof categoriasAdulto !== "undefined" ? categoriasAdulto : []);
     if (!cats.length) return `<div class="ad-vazio">Nenhum remédio do adulto cadastrado ainda. Os primeiros cards vão aparecer aqui.</div>`;
-    return cats.map(c => `<section class="ad-cat"><h2>${e(c.titulo || "")}</h2>${(c.patologias || []).map(p =>
-        `<h3>${e(p.nome || "")}</h3><div class="ad-grade">${(p.remedios || []).filter(id => farmaciaAdulto[id]).map(adultoHtmlCard).join("")}</div>`).join("")}</section>`).join("");
+    let sem = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    let termos = sem(adultoBusca).split(/\s+/).filter(Boolean);
+    let combina = (id, c, p) => { let m = farmaciaAdulto[id]; let tudo = sem([m.nome, m.apres, m.kw, c.titulo, p.nome].join(" ")); return termos.every(t => tudo.includes(t)); };
+    let html = cats.map(c => {
+        let secoes = (c.patologias || []).map(p => {
+            let ids = (p.remedios || []).filter(id => farmaciaAdulto[id] && combina(id, c, p));
+            return ids.length ? `<h3>${e(p.nome || "")}</h3><div class="ad-grade">${ids.map(adultoHtmlCard).join("")}</div>` : "";
+        }).join("");
+        return secoes ? `<section class="ad-cat"><h2>${e(c.titulo || "")}</h2>${secoes}</section>` : "";
+    }).join("");
+    return html || `<div class="ad-vazio">Nenhum remédio encontrado para "${e(adultoBusca)}".</div>`;
 }
 
+/* Receita em construção: na lateral direita no computador (como na pediatria); no celular, acima dos cards quando tem item */
 function adultoHtmlReceita() {
-    if (!carrinhoAdulto.length) return "";
-    return `<div class="ad-receita">
-        <div class="ad-receita-topo"><b>Receita (${carrinhoAdulto.length})</b>
-            <span><button type="button" class="ad-btn ad-btn-forte" data-ad-acao="copiar-receita">Copiar receita</button>
-            <button type="button" class="ad-btn" data-ad-acao="limpar-receita">Limpar</button></span></div>
-        <pre class="ad-card-rec">${escaparHtml(textoReceitaDeItens(carrinhoAdulto))}</pre>
+    let vazia = !carrinhoAdulto.length;
+    return `<div class="ad-receita${vazia ? " vazia" : ""}">
+        <div class="ad-receita-topo"><b>Receita em construção${vazia ? "" : ` (${carrinhoAdulto.length})`}</b></div>
+        ${vazia ? `<div class="ad-receita-vazia">Toque em "+ Receita" num card para montar a receita aqui.</div>`
+            : `<pre class="ad-card-rec">${escaparHtml(textoReceitaDeItens(carrinhoAdulto))}</pre>
+        <div class="ad-receita-botoes"><button type="button" class="ad-btn ad-btn-forte" data-ad-acao="copiar-receita">Copiar receita completa</button>
+            <button type="button" class="ad-btn" data-ad-acao="limpar-receita">Limpar receita</button></div>`}
     </div>`;
 }
 
@@ -121,10 +133,14 @@ function adultoDesenharPrescricao() {
         <div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-ad-acao="fechar" title="Voltar à tela inicial">${ic("casa")}Início</button></div>
         <div class="ad-area">Adulto</div>
         <h1>Prescrição</h1>
-        <div class="ad-paciente"><label>Idade (anos) <input id="adIdade" type="text" inputmode="decimal" autocomplete="off" placeholder="opcional" value="${idade}"></label>
-            <small>Em branco vale a dose de adulto. A idade só trava os remédios que têm idade mínima na bula.</small></div>
-        <div id="adReceita">${adultoHtmlReceita()}</div>
-        <div id="adCards">${adultoHtmlCards()}</div>
+        <div class="ad-barra">
+            <label class="ad-idade">Idade <input id="adIdade" type="text" inputmode="decimal" autocomplete="off" placeholder="adulto" value="${idade}" title="Em branco vale a dose de adulto. A idade só trava os remédios que têm idade mínima na bula."> anos</label>
+            <input id="adBusca" class="ad-busca" type="search" autocomplete="off" placeholder="Buscar remédio, sintoma..." value="${escaparHtml(adultoBusca)}">
+        </div>
+        <div class="ad-layout">
+            <div id="adCards" class="ad-principal">${adultoHtmlCards()}</div>
+            <div id="adReceita" class="ad-lado">${adultoHtmlReceita()}</div>
+        </div>
         <p class="proc-aviso">Versão de teste: só os administradores veem esta tela.</p>
     </div>`;
     let campo = document.getElementById("adIdade");
@@ -132,6 +148,11 @@ function adultoDesenharPrescricao() {
         let v = campo.value.trim();
         if (v === "") delete adultoPaciente.idade; else adultoPaciente.idade = v;
         adultoRedesenharConteudo();
+    });
+    let busca = document.getElementById("adBusca");
+    if (busca) busca.addEventListener("input", () => {
+        adultoBusca = busca.value;
+        let c = document.getElementById("adCards"); if (c) c.innerHTML = adultoHtmlCards();
     });
     main.scrollTop = 0;
 }
