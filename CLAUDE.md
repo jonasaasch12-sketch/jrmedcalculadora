@@ -165,8 +165,16 @@ adulto/adulto.js, ainda vazia). Os outros itens ficam "Em breve". Área nova: um
 em `INICIO_ADULTO`; `adultoTemArea()` decide o que fica clicável. No oficial continua só o bloco "Em breve" (`INICIO_ADULTO`, js/inicio.js). A parte adulto é construída **separada da pediatria**:
 o maior risco é um card ou uma receita de adulto aparecer numa tela de criança, ou o contrário. Passo a passo: skill `adulto`.
 
-- **Fonte das doses:** Whitebook adulto (prioridade), bula e diretrizes brasileiras da especialidade. Não inventar dose; na dúvida, perguntar.
-  (Fonte geral do adulto ainda a confirmar com o Dr. Jonas.)
+- **Fontes do adulto, nesta ordem** (decisão do Dr. Jonas, 12/2026; o Whitebook saiu da lista fixa: mandar print dá muito trabalho):
+  1. **Bula do profissional de saúde do fabricante** (dose, ficha completa, ajuste renal/hepático, gestação). Leitura pelo **Consulta Remédios**
+     (consultaremedios.com.br, liberado na rede); o Bulário da Anvisa e os sites dos fabricantes bloqueiam acesso automático: quando precisar da bula oficial
+     ou da data dela, pedir o PDF ao Dr. Jonas (ou a liberação do site do fabricante, se ele deixar ler).
+  2. **Ministério da Saúde:** Formulário Terapêutico Nacional, RENAME e PCDTs (gov.br lê; PDFs da BVS bloqueiam acesso automático → pedir o PDF).
+  3. **Diretrizes brasileiras das sociedades de especialidade** (sobretudo nas condutas; liberar o site de cada uma quando precisar).
+  4. **Internacionais, para conferir:** DailyMed, NICE, OMS (já liberados). Whitebook só quando o Dr. Jonas mandar o print.
+  - Fontes divergem na dose: **não escolher sozinho**, mostrar as duas e perguntar. Não inventar dose; na dúvida, perguntar.
+  - **Texto próprio, fonte citada:** dose é dado técnico, mas o texto das fontes tem dono. Escrever card e ficha com palavras nossas (padrão JR MED), sem copiar
+    trechos nem tabelas, sem logotipo de ninguém; `fonteRevisao` com o nome e a data da consulta (ex.: "Bula Novalgina (Sanofi), via Consulta Remédios, consultada em 12/2026").
 - **Pastas próprias:** `adulto/medicamentos/registro.js` (`farmaciaAdulto`, `registrarMedicamentosAdulto`, recusa id sem `ad_` ou repetido), `adulto/medicamentos/<categoria>.js`,
   `adulto/menu.js` (`categoriasAdulto`, vazio), `adulto/condutas/<doenca>.js` (pasta criada com a 1ª conduta), `adulto/adulto.js` (a tela, `ADULTO_LIBERADO`, `carrinhoAdulto`).
   Scripts do adulto no fim do index.html (depois de js/busca.js), nesta ordem: registro → categorias → menu → condutas → adulto.js.
@@ -191,7 +199,6 @@ o maior risco é um card ou uma receita de adulto aparecer numa tela de criança
   terminar e publicar no teste um pedido antes de começar outro na outra sessão.
 - **Primeiro pedido (feito em 12/2026):** estrutura vazia (pastas, `farmaciaAdulto`, página com "Em breve", trava `ADULTO_LIBERADO`, teste próprio). Pediatria igual:
   verificar.js sem nenhuma receita mudada, conferir-padroes sem desvio novo, fotos da Prescrição e do Início (oficial) idênticas às de antes.
-- **Fonte geral das doses do adulto:** ainda a confirmar com o Dr. Jonas antes do 1º card.
 
 ## Padrão das condutas (definido pelo Dr. Jonas)
 
