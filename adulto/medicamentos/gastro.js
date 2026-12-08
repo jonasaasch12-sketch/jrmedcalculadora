@@ -47,8 +47,8 @@ registrarMedicamentosAdulto({
     "ad_macrogol": {
         cat: "ad-cat-gastro", nome: "Macrogol 3350 (Muvinlax)", apres: "Sachê 14 g",
         kw: "macrogol polietilenoglicol muvinlax laxante constipacao hemorroida",
-        calc: pac => adultoAvisoIdade(pac, 7, "Macrogol") || { v: "1 a 2 env/dia", r: `${AD_GI_UO}1) MACROGOL 3350 (MUVINLAX) SACHÊ ------------ 1 CX\nDILUIR 1 SACHÊ EM MEIO COPO DE ÁGUA (125 ML) E TOMAR 1 A 2 VEZES AO DIA, SE INTESTINO PRESO.` },
-        detalhes: { indicacao: "Constipação na hemorroida e na constipação funcional.", dose: "1 a 2 sachês por dia (bula). O manual do PS cita até 3 sachês por dia: acima da bula, ficou a bula.", atencao: "Efeito em 1 a 2 dias. Diarreia: reduzir. Não usar com obstrução, perfuração ou colite grave." },
+        calc: pac => adultoAvisoIdade(pac, 7, "Macrogol") || { v: "1 env 12/12h", r: `${AD_GI_UO}1) MACROGOL 3350 (MUVINLAX) SACHÊ ------------ 1 CX\nDILUIR 1 SACHÊ EM MEIO COPO DE ÁGUA (125 ML) E TOMAR 2 VEZES AO DIA (2 SACHÊS POR DIA), SE INTESTINO PRESO.` },
+        detalhes: { indicacao: "Constipação na hemorroida e na constipação funcional.", dose: "2 sachês por dia (padrão JR MED; bula: 1 a 2 sachês por dia; o manual do PS cita até 3).", atencao: "Efeito em 1 a 2 dias. Diarreia: reduzir. Não usar com obstrução, perfuração ou colite grave." },
         ficha: {
             apresentacoes: "Sachê 14 g de pó.",
             indicacoes: "Constipação funcional; preparo intestinal (adulto, supervisionado).",
