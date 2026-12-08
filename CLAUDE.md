@@ -193,6 +193,12 @@ o maior risco é um card ou uma receita de adulto aparecer numa tela de criança
 - **Card de adulto:** dose quase sempre fixa; pode depender de função renal (ClCr), peso real/ideal, gestação. Formato do `calc` do adulto (definido em 12/2026):
   `calc(paciente)` → `{ v, r }`, com `paciente = { peso, idade, clcr, gestante }` (todos opcionais: peso em kg e idade em anos como **número**, clcr em mL/min,
   gestante true/false). Faltou um dado de que a dose depende: `r` = "ATENÇÃO: Insira ...". Mesmas regras de receita (1ª linha = via), de ficha completa e de "card que não prescreve" (`ATENÇÃO:`).
+- **Aparência = a da pediatria** (regra "PADRÃO ÚNICO" em "Padrão visual"): a Prescrição do adulto copia a Prescrição da pediatria (faixa do paciente fixa no topo,
+  menu de categorias, cards um embaixo do outro com as partes na mesma ordem, "Receita em construção" fixa à direita no computador), as Condutas do adulto
+  copiam as da pediatria, e assim por diante. Separado é só o dado.
+- **Dose de casa do adulto** (padrão do Dr. Jonas, 12/2026): a receita leva **uma dose fixa**, não a faixa da bula: 1 comprimido/cápsula/drágea por vez;
+  gotas de dipirona e de paracetamol: 40 gotas. A faixa da bula fica só na ficha (no `detalhes.dose`: "padrão JR MED; bula: ..."). Remédio novo: seguir isso;
+  se o padrão não couber (dose por peso, ClCr...), perguntar.
 - **Tela:** página própria aberta pelo bloco Adulto da tela inicial, no modelo das outras páginas (`procModoPagina`), com a tarja e o "Início" de sempre.
   Classe `ad-corpo` (estilo em css/padrao.css, seção 8). Não usa `proc-corpo`, para o "Início" da barra do celular voltar sozinho (procModoPagina).
 - **Só no teste até o Dr. Jonas liberar:** `ADULTO_LIBERADO = false` (adulto/adulto.js, combinada com `MODO_TESTE` em `adultoAtivo()`). No oficial continua "Em breve":
@@ -326,6 +332,16 @@ funcionar na raiz e em `/teste/`. `js/modo-teste.js` detecta `/teste/` (constant
   Se tiver teto de dose, acrescentar em `TETOS` (testes/verificar.js).
 
 ## Padrão visual (combinado com o Dr. Jonas, 11/2026)
+
+**PADRÃO ÚNICO PARA ADULTO E PEDIATRIA (regra do Dr. Jonas, 12/2026; vale para toda tela nova, sem ele precisar ditar de novo):**
+o site tem **um padrão só**. Fonte, cores, tamanhos, layout, peças da tela, ordem das partes de um card, receita, botões, textos de botão,
+modo escuro, celular/tablet/computador: **tudo igual** na pediatria e no adulto. O que muda entre os dois são **só os dados**
+(remédios, menu, receita, condutas: adulto em `adulto/`, pediatria em `medicamentos/` e `condutas/`).
+- Tela nova (adulto ou pediatria): **copiar a tela equivalente que já existe** (ex.: Prescrição do adulto = Prescrição da pediatria; Condutas do adulto =
+  Condutas da pediatria) e trocar só a fonte dos dados. Antes de desenhar, tirar foto da tela equivalente e comparar lado a lado depois.
+- Se a tela equivalente ainda não existe, usar as peças do `css/padrao.css` e o padrão das outras páginas; nada de estilo inventado.
+- Qualquer mudança de aparência pedida numa parte vale para as duas (mudar no `css/padrao.css`, que serve às duas), salvo se o Dr. Jonas disser o contrário.
+- Na dúvida entre "igual à pediatria" e "melhor do meu jeito": igual à pediatria.
 
 Todas as telas (login, início, prescrição, condutas e as próximas) seguem o mesmo padrão. Ao criar tela nova, usar estes valores; não inventar cor nova.
 

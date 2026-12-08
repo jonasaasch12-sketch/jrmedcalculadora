@@ -15,6 +15,12 @@ aparecer numa tela de criança, nem o contrário.
 2. Rodar `node testes/verificar.js` e guardar o resultado: a pediatria tem de continuar "✅ Tudo certo", sem receita mudada.
 3. Conferir que nenhuma outra sessão está mexendo nos mesmos arquivos agora (perguntar ao Dr. Jonas se houver dúvida).
 
+## Aparência: a mesma da pediatria
+
+Regra "PADRÃO ÚNICO" do `CLAUDE.md` (seção "Padrão visual"): o site tem um padrão só. Tela do adulto = cópia da tela equivalente da pediatria
+(fonte, layout, ordem das partes, receita, botões, celular e computador); muda só a fonte dos dados. Antes de entregar, foto das duas lado a lado.
+O Dr. Jonas não deve precisar ditar padrão de tela de novo.
+
 ## Onde cada coisa fica
 
 | O quê | Onde |
