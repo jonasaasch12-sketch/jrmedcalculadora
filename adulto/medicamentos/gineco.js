@@ -26,11 +26,8 @@ registrarMedicamentosAdulto({
     "ad_fluconazol_150": {
         cat: "ad-cat-gineco", nome: "Fluconazol 150 mg", apres: "Cápsula 150 mg (Zoltec)",
         kw: "fluconazol zoltec antifungico candidiase vaginal corrimento",
-        opcoes: [{ id: "1", rotulo: "Dose única" }, { id: "3", rotulo: "3 doses (intensa)" }],
-        calc: (pac, opcao) => opcao === "3"
-            ? { v: "1 cáps 72/72h", r: `${AD_GIN_UO}1) FLUCONAZOL 150 MG ------------------------ 3 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, A CADA 72 HORAS, NO TOTAL DE 3 DOSES (HOJE, DAQUI A 3 DIAS E DAQUI A 6 DIAS).` }
-            : { v: "1 cáps", r: `${AD_GIN_UO}1) FLUCONAZOL 150 MG ------------------------ 1 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, DOSE ÚNICA.` },
-        detalhes: { indicacao: "Candidíase vulvovaginal: dose única nos sintomas leves; 3 doses (com miconazol creme) nos sintomas intensos.", dose: "150 mg dose única ou a cada 72 horas por 3 doses (manual do PS; bula: 150 mg dose única).", atencao: "Gestante e lactante: só tratamento vaginal (oral contraindicado no manual). Não usar com cisaprida, pimozida, quinidina, eritromicina. Não tratar parceiro assintomático." },
+        calc: () => ({ v: "1 cáps", r: `${AD_GIN_UO}1) FLUCONAZOL 150 MG ------------------------ 1 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, DOSE ÚNICA.` }),
+        detalhes: { indicacao: "Candidíase vulvovaginal.", dose: "150 mg em dose única (bula; padrão definido pelo Dr. Jonas).", atencao: "Gestante e lactante: só tratamento vaginal (oral contraindicado no manual). Não usar com cisaprida, pimozida, quinidina, eritromicina. Não tratar parceiro assintomático." },
         ficha: {
             apresentacoes: "Cápsula 50, 100 e 150 mg; solução EV 2 mg/mL.",
             indicacoes: "Candidíase vaginal, oral, sistêmica; criptococose.",
