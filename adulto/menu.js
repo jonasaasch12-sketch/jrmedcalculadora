@@ -70,9 +70,9 @@ const categoriasAdulto = [
     {
         id: "ad-cat-musculo", titulo: "Musculoesqueléticas", curto: "Ortop.", cor: "tarja-rsi", icone: "cat-sintomaticos",
         patologias: [
-            { nome: "Lombalgia e Dor Muscular (Hospitalar)", remedios: ["ad_diclofenaco_im", "ad_cetoprofeno_ev", "ad_dipirona_ev", "ad_tiocolchicosideo_im", "ad_dexametasona_10_ev", "ad_tramadol_ev"] },
+            { nome: "Lombalgia e Dor Muscular (Hospitalar)", remedios: ["ad_diclofenaco_im", "ad_cetoprofeno_ev", "ad_dipirona_ev", "ad_tiocolchicosideo_im", "ad_dexametasona_inj", "ad_tramadol_ev"] },
             { nome: "Lombalgia e Dor Muscular (Alta)", remedios: ["ad_naproxeno_500_12h", "ad_ciclobenzaprina_cafeina", "ad_dipirona_1g_cp", "ad_tramadol_50_cp"] },
-            { nome: "Gota (Crise)", remedios: ["ad_colchicina_05", "ad_naproxeno_500_12h", "ad_prednisolona_40_5d"] },
+            { nome: "Gota (Crise)", remedios: ["ad_colchicina_05", "ad_naproxeno_500_12h", "ad_prednisolona_40_5d", "ad_dexametasona_inj"] },
             { nome: "Costocondrite", remedios: ["ad_naproxeno_500_12h", "ad_dipirona_1g_cp"] }
         ]
     },
@@ -92,7 +92,7 @@ const categoriasAdulto = [
         id: "ad-cat-neuro", titulo: "Neurológicas e Psiquiátricas", curto: "Neuro", cor: "tarja-neuro", icone: "cat-neuro",
         patologias: [
             { nome: "Agitação Psicomotora (Hospitalar)", remedios: ["ad_haloperidol_im", "ad_midazolam_5", "ad_diazepam_ev", "ad_prometazina_im"] },
-            { nome: "Cefaleia e Enxaqueca (Hospitalar)", remedios: ["ad_dipirona_ev", "ad_cetoprofeno_ev", "ad_dexametasona_10_ev", "ad_metoclopramida_ev", "ad_ondansetrona_ev"] },
+            { nome: "Cefaleia e Enxaqueca (Hospitalar)", remedios: ["ad_dipirona_ev", "ad_cetoprofeno_ev", "ad_dexametasona_inj", "ad_metoclopramida_ev", "ad_ondansetrona_ev"] },
             { nome: "Cefaleia e Enxaqueca (Alta)", remedios: ["ad_sumatriptano_50", "ad_naproxeno_500_12h", "ad_dipirona_1g_cp"] },
             { nome: "Crise de Ansiedade", remedios: ["ad_diazepam_vo", "ad_clonazepam_vo", "ad_alprazolam_05", "ad_passiflora"] },
             { nome: "Paralisia de Bell", remedios: ["ad_prednisona_bell", "ad_valaciclovir_zoster", "ad_hialuronato_colirio", "ad_retinol_pomada_oftalmica"] },

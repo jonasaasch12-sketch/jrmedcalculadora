@@ -172,9 +172,9 @@ html[data-theme="dark"] {
 }
 
 /* Card agrupado (medicamentos/grupos.js): botões de via + lista de doenças */
-.med-card-grupo .grupo-vias { display: flex; gap: 8px; margin: 8px 0 6px; }
+.med-card-grupo .grupo-vias { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 6px; }
 .med-card-grupo .grupo-via {
-    flex: 1; padding: 8px 10px; border: 1.5px solid var(--border-strong); border-radius: 10px;
+    flex: 1; min-width: max-content; padding: 8px 10px; border: 1.5px solid var(--border-strong); border-radius: 10px;
     background: var(--surface); color: var(--text-soft); font: 700 14px var(--fonte); cursor: pointer;
 }
 .med-card-grupo .grupo-via.on { background: var(--primary); border-color: var(--primary); color: #fff; }
