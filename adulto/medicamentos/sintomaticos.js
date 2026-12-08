@@ -288,8 +288,8 @@ registrarMedicamentosAdulto({
         opcoes: [{ id: "ev", rotulo: "EV" }, { id: "im", rotulo: "IM" }],
         calc: (pac, opcao) => adultoAvisoIdade(pac, 15, "Dipirona injetável na dose de adulto") || (opcao === "im"
             ? { v: "2 mL IM", r: `VIA INTRAMUSCULAR\n\n1) DIPIRONA 500 MG/ML: 2 ML (1 G), IM PROFUNDO, DE 6/6 HORAS, SE DOR OU FEBRE.` }
-            : { v: "2 mL EV", r: `VIA ENDOVENOSA\n\n1) DIPIRONA 500 MG/ML: 2 ML (1 G) + 9 ML DE ÁGUA DESTILADA, EV LENTO, COM O PACIENTE DEITADO, DE 6/6 HORAS, SE DOR OU FEBRE.` }),
-        detalhes: { indicacao: "Dor e febre quando a via oral não serve ou é preciso efeito rápido.", dose: "2 a 5 mL (1 a 2,5 g) por dose, IV ou IM.", atencao: "Máximo 10 mL (5 g) por dia. IV muito lento (até 1 mL/min), paciente deitado. Não usar se hipotensão ou instabilidade hemodinâmica." },
+            : { v: "2 mL EV", r: `VIA ENDOVENOSA\n\n1) DIPIRONA 500 MG/ML: 2 ML (1 G) + 9 ML DE ÁGUA DESTILADA, EV LENTO, DE 6/6 HORAS, SE DOR OU FEBRE.` }),
+        detalhes: { indicacao: "Dor e febre quando a via oral não serve ou é preciso efeito rápido.", dose: "2 a 5 mL (1 a 2,5 g) por dose, IV ou IM.", atencao: "Máximo 10 mL (5 g) por dia. IV muito lento (até 1 mL/min). Não usar se hipotensão ou instabilidade hemodinâmica." },
         ficha: {
             apresentacoes: "Solução injetável 500 mg/mL (ampola de 2 mL = 1 g).",
             indicacoes: "Analgésico e antitérmico, quando é preciso efeito rápido ou a via oral é contraindicada.",
