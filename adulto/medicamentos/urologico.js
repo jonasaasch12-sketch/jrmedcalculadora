@@ -12,12 +12,12 @@ registrarMedicamentosAdulto({
     "ad_fosfomicina_3g": {
         cat: "ad-cat-urologico", nome: "Fosfomicina 3 g Envelope (Monuril)", apres: "Envelope de fosfomicina trometamol 5,631 g (= 3 g)",
         kw: "fosfomicina monuril traturil cistite itu infeccao urinaria baixa dose unica",
-        calc: pac => adultoAvisoIdade(pac, 12, "Fosfomicina") || { v: "1 env", r: `${AD_URO_UO}1) FOSFOMICINA TROMETAMOL 3 G (ENVELOPE) ------ 1 ENV\nÀ NOITE, DEPOIS DE ESVAZIAR A BEXIGA, DISSOLVER 1 ENVELOPE EM MEIO COPO DE ÁGUA (50 A 75 ML) E TOMAR EM DOSE ÚNICA. NÃO PRECISA REPETIR.` },
+        calc: pac => adultoAvisoIdade(pac, 12, "Fosfomicina") || { v: "1 env", r: `${AD_URO_UO}1) FOSFOMICINA TROMETAMOL 3 G (ENVELOPE) ------ 1 ENV\nÀ NOITE, DEPOIS DE ESVAZIAR A BEXIGA, DISSOLVER 1 ENVELOPE EM 100 ML DE ÁGUA E TOMAR EM DOSE ÚNICA. NÃO PRECISA REPETIR.` },
         detalhes: { indicacao: "Cistite não complicada.", dose: "1 envelope em dose única, à noite (manual do PS e bula).", atencao: "ClCr < 10 ou diálise: contraindicada. Melhora em 2 a 3 dias; se não, reavaliar. Não precisa de EAS para tratar cistite não complicada." },
         ficha: {
             apresentacoes: "Granulado: envelope com 5,631 g de fosfomicina trometamol (3 g de fosfomicina).",
             indicacoes: "Cistite aguda não complicada; bacteriúria assintomática da gestante.",
-            dose: "1 envelope em dose única, em jejum, de preferência à noite após urinar, em 50 a 75 mL de água.",
+            dose: "1 envelope em dose única, em jejum, de preferência à noite após urinar, em água (bula: 50 a 75 mL; padrão JR MED: 100 mL).",
             via: "Oral.",
             contraindicacoes: "Alergia; ClCr < 10; hemodiálise; menores de 12 anos.",
             gestacao: "Pode ser usada se necessário.",
@@ -45,10 +45,10 @@ registrarMedicamentosAdulto({
         }
     },
     "ad_cefuroxima_250_itu": {
-        cat: "ad-cat-urologico", nome: "Cefuroxima 250 mg (Cistite na Gestante)", apres: "Comprimido 250 mg (Zinnat)",
+        cat: "ad-cat-urologico", nome: "Cefuroxima 125 mg (Cistite na Gestante)", apres: "Suspensão oral 250 mg/5 mL (Zinnat)",
         kw: "cefuroxima zinnat cistite gestante gravida itu infeccao urinaria",
-        calc: () => ({ v: "1 cp 12/12h", r: `${AD_URO_UO}1) CEFUROXIMA 250 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.` }),
-        detalhes: { indicacao: "Cistite na gestante.", dose: "250 mg de 12/12 horas por 7 dias (manual do PS; bula: ITU 125 mg de 12/12 horas, por 5 a 10 dias).", atencao: "Alergia grave a betalactâmico: não usar. Gestante com cistite: urocultura de controle." },
+        calc: () => ({ v: "2,5 mL 12/12h", r: `${AD_URO_UO}1) CEFUROXIMA 250 MG/5 ML SUSPENSÃO ORAL ---- 1 FR\nTOMAR 2,5 ML (125 MG), VIA ORAL, COM ALIMENTO, DE 12/12 HORAS, POR 7 DIAS.` }),
+        detalhes: { indicacao: "Cistite na gestante.", dose: "125 mg (2,5 mL da suspensão) de 12/12 horas por 7 dias (bula: ITU 125 mg de 12/12 horas, por 5 a 10 dias; o manual do PS usa 250 mg: ficou a bula, a pedido do Dr. Jonas). Não há comprimido de 125 mg.", atencao: "Alergia grave a betalactâmico: não usar. Gestante com cistite: urocultura de controle." },
         ficha: {
             apresentacoes: "Comprimido 250 e 500 mg; suspensão 250 mg/5 mL.",
             indicacoes: "Infecções urinárias, respiratórias, otite, pele.",

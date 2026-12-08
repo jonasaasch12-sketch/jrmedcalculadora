@@ -47,9 +47,8 @@ registrarMedicamentosAdulto({
     "ad_miconazol_vaginal": {
         cat: "ad-cat-gineco", nome: "Miconazol 2% Creme Vaginal", apres: "Creme vaginal 20 mg/g com aplicador",
         kw: "miconazol gyno daktarin creme vaginal candidiase corrimento gestante",
-        opcoes: [{ id: "7", rotulo: "7 noites" }, { id: "10", rotulo: "10 noites" }],
-        calc: (pac, opcao) => ({ v: "1 aplic/noite", r: `${AD_GIN_VAG}1) MICONAZOL 2% CREME VAGINAL --------------- 1 BISNAGA\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR ${opcao === "10" ? 10 : 7} NOITES. NÃO PARAR DURANTE A MENSTRUAÇÃO.` }),
-        detalhes: { indicacao: "Candidíase vulvovaginal: 7 noites (leve) ou 10 noites junto com fluconazol (intensa). Gestante e lactante: só via vaginal.", dose: "1 aplicador à noite por 7 ou 10 noites (manual do PS; bula: 14 noites).", atencao: "Pode danificar preservativo e diafragma de látex." },
+        calc: () => ({ v: "1 aplic/noite", r: `${AD_GIN_VAG}1) MICONAZOL 2% CREME VAGINAL --------------- 1 BISNAGA\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 14 NOITES. NÃO PARAR DURANTE A MENSTRUAÇÃO.` }),
+        detalhes: { indicacao: "Candidíase vulvovaginal, sozinho ou junto com fluconazol nos sintomas intensos. Gestante e lactante: só via vaginal.", dose: "1 aplicador à noite por 14 noites (bula; o manual do PS usa 7 a 10 noites).", atencao: "Pode danificar preservativo e diafragma de látex." },
         ficha: {
             apresentacoes: "Creme vaginal 2%.",
             indicacoes: "Candidíase vulvovaginal.",
@@ -83,8 +82,9 @@ registrarMedicamentosAdulto({
     "ad_metronidazol_gel": {
         cat: "ad-cat-gineco", nome: "Metronidazol Gel Vaginal 100 mg/g", apres: "Gel vaginal com aplicador (5 g = 500 mg)",
         kw: "metronidazol gel vaginal flagyl vaginose bacteriana gestante corrimento",
-        calc: () => ({ v: "1 aplic/noite", r: `${AD_GIN_VAG}1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- 1 BISNAGA\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR 7 NOITES. NÃO BEBER ÁLCOOL.` }),
-        detalhes: { indicacao: "Vaginose bacteriana (inclusive na gestante).", dose: "1 aplicador à noite por 7 noites (manual do PS; bula: 10 a 20 noites).", atencao: "Contraindicado em homens e crianças." },
+        opcoes: [{ id: "10", rotulo: "10 noites" }, { id: "20", rotulo: "20 noites" }],
+        calc: (pac, opcao) => ({ v: "1 aplic/noite", r: `${AD_GIN_VAG}1) METRONIDAZOL GEL VAGINAL 100 MG/G --------- ${opcao === "20" ? 2 : 1} BISNAGA${opcao === "20" ? "S" : ""}\nAPLICAR 1 APLICADOR CHEIO (5 G) NA VAGINA, AO DEITAR, POR ${opcao === "20" ? 20 : 10} NOITES. NÃO BEBER ÁLCOOL.` }),
+        detalhes: { indicacao: "Vaginose bacteriana (inclusive na gestante).", dose: "1 aplicador à noite por 10 a 20 noites (bula; o manual do PS usa 7 noites).", atencao: "Contraindicado em homens e crianças." },
         ficha: Object.assign({}, AD_FICHA_METRONIDAZOL, { apresentacoes: "Gel vaginal 100 mg/g; 5 g por aplicação.", dose: "1 aplicação (5 g) à noite por 10 a 20 dias (bula).", via: "Vaginal." })
     },
 
@@ -92,9 +92,8 @@ registrarMedicamentosAdulto({
     "ad_doxiciclina_100": {
         cat: "ad-cat-gineco", nome: "Doxiciclina 100 mg", apres: "Comprimido 100 mg (Vibramicina)",
         kw: "doxiciclina vibramicina tetraciclina doenca inflamatoria pelvica dip sifilis alergia penicilina ist",
-        opcoes: [{ id: "14", rotulo: "14 dias (DIP)" }, { id: "15", rotulo: "15 dias (sífilis)" }],
-        calc: (pac, opcao) => adultoAvisoIdade(pac, 8, "Doxiciclina") || { v: "1 cp 12/12h", r: `${AD_GIN_UO}1) DOXICICLINA 100 MG ----------------------- 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ÁGUA E SENTADO, DE 12/12 HORAS, POR ${opcao === "15" ? 15 : 14} DIAS. NÃO DEITAR LOGO APÓS. EVITAR SOL.` },
-        detalhes: { indicacao: "Doença inflamatória pélvica, com ceftriaxona 500 mg IM e metronidazol (14 dias); sífilis recente com alergia a penicilina, fora da gestação (15 dias).", dose: "100 mg de 12/12 horas (manual do PS; bula: DIP 14 dias, sífilis 2 semanas).", atencao: "Contraindicada na gestação e amamentação. Separar de antiácidos e ferro. Esofagite: tomar com bastante água. Reavaliar a DIP em 72 horas." },
+        calc: pac => adultoAvisoIdade(pac, 8, "Doxiciclina") || { v: "1 cp 12/12h", r: `${AD_GIN_UO}1) DOXICICLINA 100 MG ----------------------- 2 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, COM ÁGUA E SENTADO, DE 12/12 HORAS, POR 14 DIAS. NÃO DEITAR LOGO APÓS. EVITAR SOL.` },
+        detalhes: { indicacao: "Doença inflamatória pélvica, com ceftriaxona 500 mg IM e metronidazol (14 dias); sífilis recente com alergia a penicilina, fora da gestação (14 dias).", dose: "100 mg de 12/12 horas por 14 dias (bula: DIP 14 dias, sífilis 2 semanas; o manual do PS usa 15 dias na sífilis).", atencao: "Contraindicada na gestação e amamentação. Separar de antiácidos e ferro. Esofagite: tomar com bastante água. Reavaliar a DIP em 72 horas." },
         ficha: {
             apresentacoes: "Comprimido 100 mg.",
             indicacoes: "DIP, sífilis (alergia a penicilina), clamídia, doenças por riquétsias, acne.",

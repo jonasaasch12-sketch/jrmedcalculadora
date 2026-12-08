@@ -62,8 +62,8 @@ registrarMedicamentosAdulto({
     "ad_cerumin": {
         cat: "ad-cat-oftalmo-orl", nome: "Hidroxiquinolina + Trolamina (Cerumin)", apres: "Solução otológica 8 mL",
         kw: "cerumin ceruminolitico cerume rolha de cera ouvido",
-        calc: () => ({ v: "3 gts 8/8h", r: `${AD_ORL_OTO}1) HIDROXIQUINOLINA + TROLAMINA (CERUMIN) ------ 1 FR\nPINGAR 3 GOTAS NO OUVIDO AFETADO DE 8/8 HORAS, POR 5 A 7 DIAS. FICAR DEITADO COM O OUVIDO PARA CIMA POR 5 MINUTOS.` }),
-        detalhes: { indicacao: "Cerume impactado.", dose: "3 gotas de 8/8 horas por 5 a 7 dias (manual do PS; bula: 5 gotas 3 vezes ao dia).", atencao: "Lavagem com água morna se cerume solto. Não lavar com perfuração da membrana ou tubo de ventilação. Contém sulfito (asmáticos)." },
+        calc: () => ({ v: "5 gts 8/8h", r: `${AD_ORL_OTO}1) HIDROXIQUINOLINA + TROLAMINA (CERUMIN) ------ 1 FR\nPINGAR 5 GOTAS NO OUVIDO AFETADO DE 8/8 HORAS, POR 5 A 7 DIAS. FICAR DEITADO COM O OUVIDO PARA CIMA POR 5 MINUTOS.` }),
+        detalhes: { indicacao: "Cerume impactado.", dose: "5 gotas de 8/8 horas por 5 a 7 dias (bula: 5 gotas 3 vezes ao dia; duração do manual do PS, que usa 3 gotas).", atencao: "Lavagem com água morna se cerume solto. Não lavar com perfuração da membrana ou tubo de ventilação. Contém sulfito (asmáticos)." },
         ficha: {
             apresentacoes: "Solução otológica 0,4 + 140 mg/mL, 8 mL.",
             indicacoes: "Remoção de cerume.",
