@@ -761,5 +761,27 @@ registrarMedicamentos({
             dose: "SF 0,9% 20 mL/kg em até 20 minutos; reavaliar e repetir até 3 vezes (MS 2024).",
             atencao: "UTI. Hematócrito subindo apesar do volume: albumina ou coloide; hematócrito caindo com choque: hemorragia, concentrado de hemácias."
         }
+    },
+    "secnidazol": {
+        cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "secnidazol secnidal amebiase giardiase giardia ameba vaginose parasitose", nome: "Secnidazol Suspensão", apres: "30 mg / mL (frasco 450 mg ou 900 mg)",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> amebíase intestinal e giardíase: 30 mg/kg (1 mL/kg) em dose única. Amebíase hepática: 30 mg/kg/dia por 5 a 7 dias. Máx. 2 g/dia.", badge: "Teto Máx: 2 g (66 mL)", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            let v = Math.min(Math.round(p), 66), fr = Math.ceil(v / 30); /* 1 mL/kg (30 mg/mL), teto 2 g; frasco de 900 mg = 30 mL */
+            return { v: v + " mL", r: `${recHead}1) SECNIDAZOL 900 MG PÓ PARA SUSPENSÃO (30 MG/ML) ---------- ${fr} FR\nPREPARAR COM 30 ML DE ÁGUA. DAR ${v} ML VIA ORAL, EM DOSE ÚNICA (AMEBÍASE INTESTINAL OU GIARDÍASE).` };
+        },
+        detalhes: {
+            indicacao: "Amebíase intestinal e giardíase (dose única); amebíase hepática (5 a 7 dias).",
+            dose: "30 mg/kg (1 mL/kg da suspensão 30 mg/mL), dose única. Amebíase hepática: 30 mg/kg/dia por 5 a 7 dias.",
+            atencao: "Máximo 2 g/dia (66 mL). Vaginose bacteriana em adolescentes: 2 g em dose única."
+        },
+        ficha: {
+            apresentacoes: "Pó para suspensão 450 mg (preparar com 15 mL de água) ou 900 mg (30 mL de água), 30 mg/mL. Comprimidos de 500 mg e 1.000 mg.",
+            indicacoes: "Amebíase intestinal, giardíase, amebíase hepática; vaginose bacteriana em adolescentes.",
+            dose: "Amebíase intestinal e giardíase: 30 mg/kg (1 mL/kg) em dose única. Amebíase hepática: 30 mg/kg/dia (1 mL/kg) por 5 a 7 dias. Vaginose bacteriana (adolescentes): 2.000 mg em dose única.",
+            doseMaxima: "2 g/dia.",
+            via: "Oral.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
     }
 });

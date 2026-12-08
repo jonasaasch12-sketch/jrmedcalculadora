@@ -137,6 +137,17 @@ GRUPOS_CARDS.sucralfato = {
     ]
 };
 
+// Anfotericina B: botão Convencional / Lipossomal (doses diferentes; Manual HIAS 2026).
+GRUPOS_CARDS.anfotericina = {
+    nome: "Anfotericina B EV",
+    apres: "Frasco-ampola 50 mg",
+    vias: [{ via: "CONV", rotulo: "Convencional" }, { via: "LIPO", rotulo: "Lipossomal" }],
+    opcoes: [
+        { via: "CONV", rotulo: "Infecção fúngica", id: "anfo_convencional", dose: (p) => "DOSE: 1 A 1,5 MG/KG/DIA." },
+        { via: "LIPO", rotulo: "Infecção fúngica", id: "anfo_lipossomal", dose: (p) => "DOSE: 3 A 5 MG/KG/DIA." }
+    ]
+};
+
 // Cada doença ganha uma chave (o id do card, ou "v<n>" quando tem variantes).
 Object.keys(GRUPOS_CARDS).forEach(g => GRUPOS_CARDS[g].opcoes.forEach((o, n) => { o.chave = o.id || ('v' + n); }));
 
