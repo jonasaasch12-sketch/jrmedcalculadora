@@ -148,6 +148,17 @@ GRUPOS_CARDS.anfotericina = {
     ]
 };
 
+// Lamotrigina: a dose depende de o paciente usar valproato (Manual HIAS 2026).
+GRUPOS_CARDS.lamotrigina = {
+    nome: "Lamotrigina",
+    apres: "Comprimidos 25, 50 e 100 mg",
+    vias: [{ via: "VPA", rotulo: "Com valproato" }, { via: "SEM", rotulo: "Sem valproato" }],
+    opcoes: [
+        { via: "VPA", rotulo: "Epilepsia", id: "lamotrigina_vpa" },
+        { via: "SEM", rotulo: "Epilepsia", id: "lamotrigina_sem_vpa" }
+    ]
+};
+
 // Cada doença ganha uma chave (o id do card, ou "v<n>" quando tem variantes).
 Object.keys(GRUPOS_CARDS).forEach(g => GRUPOS_CARDS[g].opcoes.forEach((o, n) => { o.chave = o.id || ('v' + n); }));
 

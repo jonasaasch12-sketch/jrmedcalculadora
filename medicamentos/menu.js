@@ -112,7 +112,9 @@ const categorias = [
         id: "cat-neuro", titulo: "Neuro", dotClass: "dot-neuro", cor: "tarja-neuro", nome: "Neuro", icone: "🧠 Neuro",
         patologias: [
             { nome: "Crise Convulsiva Aguda", conduta: "crise_convulsiva", condutaNome: "Crise convulsiva", remedios: ["neuro_diaz", "neuro_midaz", "neuro_midaz_nasal", "neuro_fenitoina", "neuro_levetiracetam", "fenobarbital", "neuro_midaz_continuo"] },
-            { nome: "Anticonvulsivantes de Manutenção", remedios: ["fenobarbital_gts"] },
+            { nome: "Anticonvulsivantes de Manutenção", remedios: ["fenobarbital_gts", "valproato_xpe", "carbamazepina_susp", "oxcarbazepina_susp", "lamotrigina_vpa", "lamotrigina_sem_vpa", "topiramato_cp", "clobazam_cp", "clonazepam_gts", "etossuximida_sol", "vigabatrina_cp", "gabapentina"] },
+            { nome: "Distonia", remedios: ["triexifenidil", "baclofeno"] },
+            { nome: "Desmame de Sedação (Fentanil e Midazolam)", remedios: ["metadona_desmame", "lorazepam_desmame"] },
             { nome: "Sedação para Exames", remedios: ["hidrato_cloral"] }
         ]
     },
