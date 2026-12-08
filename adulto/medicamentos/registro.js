@@ -24,3 +24,18 @@ function registrarMedicamentosAdulto(lista) {
         farmaciaAdulto[id] = med;
     });
 }
+
+/* Idade do paciente adulto (anos, número) ou null quando não foi informada. */
+function adultoIdade(paciente) {
+    let i = paciente && paciente.idade;
+    if (i === undefined || i === null || i === "") return null;
+    let n = parseFloat(String(i).replace(",", "."));
+    return isNaN(n) ? null : n;
+}
+/* Card que só vale a partir de uma idade (da bula): devolve o aviso que trava o card, ou null quando pode prescrever.
+   Idade não informada = adulto (é a parte adulto do app); só trava quando a idade digitada está abaixo do mínimo. */
+function adultoAvisoIdade(paciente, minimo, nome) {
+    let i = adultoIdade(paciente);
+    if (i !== null && i < minimo) return { v: "Contraind.", r: `ATENÇÃO: ${nome} só a partir de ${minimo} anos (bula). Para menores, usar a Prescrição da pediatria.` };
+    return null;
+}

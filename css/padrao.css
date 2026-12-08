@@ -239,6 +239,31 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #tela-inicio .ad-corpo { max-width: 1200px; margin-left: auto; margin-right: auto; width: 100%; box-sizing: border-box; }
 #tela-inicio .ad-corpo .ad-area { color: var(--p-legenda); font: 600 13px var(--p-fonte); margin-top: 4px; }
 #tela-inicio .ad-corpo h1 { margin-bottom: 16px; }
+#tela-inicio .ad-corpo .ad-paciente { background: var(--p-cartao); border: 1px solid var(--p-borda); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+#tela-inicio .ad-corpo .ad-paciente label { font: 600 15px var(--p-fonte); color: var(--p-texto); display: flex; align-items: center; gap: 8px; }
+#tela-inicio .ad-corpo .ad-paciente input { width: 90px; padding: 8px 10px; border: 1px solid var(--p-campo); border-radius: 8px; background: var(--p-cartao); color: var(--p-texto); font: 400 16px var(--p-fonte); }
+#tela-inicio .ad-corpo .ad-paciente small { color: var(--p-legenda); font: 400 13px/1.35 var(--p-fonte); }
+#tela-inicio .ad-corpo .ad-cat h2 { font: 800 22px var(--p-fonte); color: var(--p-texto); margin: 18px 0 4px; }
+#tela-inicio .ad-corpo .ad-cat h3 { font: 700 15px var(--p-fonte); color: var(--p-legenda); margin: 16px 0 8px; text-transform: uppercase; letter-spacing: .03em; }
+#tela-inicio .ad-corpo .ad-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+#tela-inicio .ad-corpo .ad-card, #tela-inicio .ad-corpo .ad-receita { background: var(--p-cartao); border: 1px solid var(--p-borda); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+#tela-inicio .ad-corpo .ad-receita { margin-bottom: 14px; }
+#tela-inicio .ad-corpo .ad-card.nao-prescreve { opacity: .8; }
+#tela-inicio .ad-corpo .ad-card-topo, #tela-inicio .ad-corpo .ad-receita-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; color: var(--p-texto); font: 400 15px var(--p-fonte); }
+#tela-inicio .ad-corpo .ad-card-nome { font: 700 16px/1.25 var(--p-fonte); color: var(--p-texto); }
+#tela-inicio .ad-corpo .ad-card-nome small { display: block; font: 400 13px var(--p-fonte); color: var(--p-legenda); margin-top: 2px; }
+#tela-inicio .ad-corpo .ad-card-v { font: 800 16px var(--p-fonte); color: var(--p-azul-texto); background: var(--p-azul-claro); white-space: nowrap; border: 0; border-radius: 8px; padding: 4px 8px; }
+#tela-inicio .ad-corpo .ad-card-atencao { font: 400 13px/1.4 var(--p-fonte); color: var(--p-atencao-texto); background: var(--p-atencao-claro); border-radius: 8px; padding: 6px 10px; }
+#tela-inicio .ad-corpo .ad-card-rec { margin: 0; white-space: pre-wrap; word-break: break-word; font: 400 13px/1.45 ui-monospace, Menlo, Consolas, monospace; color: var(--p-texto); background: var(--p-cartao-2); border: 1px solid var(--p-borda); border-radius: 8px; padding: 8px 10px; }
+#tela-inicio .ad-corpo .ad-card-botoes, #tela-inicio .ad-corpo .ad-receita-topo span { display: flex; gap: 8px; flex-wrap: wrap; }
+#tela-inicio .ad-corpo .ad-btn { font: 600 14px var(--p-fonte); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--p-borda); background: var(--p-cartao); color: var(--p-texto); cursor: pointer; }
+#tela-inicio .ad-corpo .ad-btn-forte { background: var(--p-botao); border-color: var(--p-botao); color: #fff; }
+#tela-inicio .ad-corpo .ad-btn-forte.ativo, #tela-inicio .ad-corpo .ad-btn.copiado { background: var(--p-seguro); border-color: var(--p-seguro); color: #fff; }
+#tela-inicio .ad-corpo .ad-btn:disabled { opacity: .45; cursor: not-allowed; }
+#tela-inicio .ad-corpo .ad-ficha summary { cursor: pointer; font: 600 14px var(--p-fonte); color: var(--p-azul-texto); }
+#tela-inicio .ad-corpo .ad-ficha-l { display: grid; grid-template-columns: 130px 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid var(--p-borda); font: 400 13px/1.45 var(--p-fonte); color: var(--p-texto); }
+#tela-inicio .ad-corpo .ad-ficha-l b { color: var(--p-legenda); font-weight: 600; }
+@media (max-width: 520px) { #tela-inicio .ad-corpo .ad-grade { grid-template-columns: 1fr; } #tela-inicio .ad-corpo .ad-ficha-l { grid-template-columns: 1fr; gap: 2px; } }
 #tela-inicio .ad-corpo .ad-vazio { background: var(--p-cartao); border: 1px solid var(--p-borda); border-radius: 12px; padding: 18px; color: var(--p-legenda); font: 400 15px/1.45 var(--p-fonte); }
 /* Itens do bloco Adulto da tela inicial que ainda não existem (só no teste; os prontos abrem direto) */
 #tela-inicio .in-row-breve { cursor: default; }
