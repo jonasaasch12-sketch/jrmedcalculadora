@@ -29,7 +29,7 @@ está no repositório é exatamente o que vai para o ar. Login e dados da equipe
   `Systematic Review[Publication Type]`, `Randomized Controlled Trial[Publication Type]`, `Practice Guideline[Publication Type]`).
   Ao usar um estudo, dizer o tipo, o tamanho (n) e o ano. PubMed serve para evidência e condutas; a dose do card continua vindo da bula/diretriz.
 - Texto técnico, igual à fonte. Na pediatria, ignorar a parte de adultos dos materiais enviados (a parte adulto tem regras próprias, abaixo).
-- Respostas ao usuário em português, linguagem simples (ele é médico, não programador).
+- Tudo o que o Dr. Jonas lê é SEMPRE em português, linguagem simples (ele é médico, não programador): respostas, avisos de andamento no meio do trabalho, perguntas e explicações. Nunca em inglês (pedido dele, 12/2026).
 - **Rodar também `node testes/conferir-padroes.js`** antes de publicar: confere a organização (cards, condutas, nomes,
   caminhos, versões). Desvio novo falha; os que já existiam estão em `testes/padroes-conhecidos.json` (fila de arrumação).
 
