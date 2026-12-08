@@ -22,7 +22,13 @@ está no repositório é exatamente o que vai para o ar. Login e dados da equipe
   `testes/referencia-doses.json`: ele mostra exatamente quais receitas mudaram.
 - Doses: seguir o **Whitebook** (prioridade) e as diretrizes da **SBP**. Não inventar dose.
   Na dúvida, perguntar. Conteúdo do Manual HIAS (2017) é a referência mais antiga.
-- Texto técnico, igual à fonte. Ignorar a parte de adultos dos materiais enviados.
+- **PubMed (conector da sessão), em qualquer assunto** (pediatria e adulto; pedido do Dr. Jonas, 12/2026): dar prioridade aos estudos **grandes e robustos**,
+  nesta ordem: diretrizes e consensos → revisões sistemáticas e metanálises (Cochrane primeiro) → ensaios clínicos randomizados grandes, multicêntricos →
+  grandes coortes. Relato de caso, série pequena, estudo em animal ou in vitro e opinião: só quando não houver nada melhor, e dizendo isso.
+  Preferir os mais recentes (últimos 5 a 10 anos) e buscar com o filtro de tipo de publicação (ex.: `Meta-Analysis[Publication Type]`,
+  `Systematic Review[Publication Type]`, `Randomized Controlled Trial[Publication Type]`, `Practice Guideline[Publication Type]`).
+  Ao usar um estudo, dizer o tipo, o tamanho (n) e o ano. PubMed serve para evidência e condutas; a dose do card continua vindo da bula/diretriz.
+- Texto técnico, igual à fonte. Na pediatria, ignorar a parte de adultos dos materiais enviados (a parte adulto tem regras próprias, abaixo).
 - Respostas ao usuário em português, linguagem simples (ele é médico, não programador).
 - **Rodar também `node testes/conferir-padroes.js`** antes de publicar: confere a organização (cards, condutas, nomes,
   caminhos, versões). Desvio novo falha; os que já existiam estão em `testes/padroes-conhecidos.json` (fila de arrumação).
@@ -171,7 +177,8 @@ o maior risco é um card ou uma receita de adulto aparecer numa tela de criança
      ou da data dela, pedir o PDF ao Dr. Jonas (ou a liberação do site do fabricante, se ele deixar ler).
   2. **Ministério da Saúde:** Formulário Terapêutico Nacional, RENAME e PCDTs (gov.br lê; PDFs da BVS bloqueiam acesso automático → pedir o PDF).
   3. **Diretrizes brasileiras das sociedades de especialidade** (sobretudo nas condutas; liberar o site de cada uma quando precisar).
-  4. **Internacionais, para conferir:** DailyMed, NICE, OMS (já liberados). Whitebook só quando o Dr. Jonas mandar o print.
+  4. **Evidência e fontes internacionais, para conferir:** PubMed (conector; estudos grandes e robustos primeiro, regra em "Regras de trabalho"),
+     DailyMed, NICE, OMS (já liberados). Whitebook só quando o Dr. Jonas mandar o print.
   - Fontes divergem na dose: **não escolher sozinho**, mostrar as duas e perguntar. Não inventar dose; na dúvida, perguntar.
   - **Texto próprio, fonte citada:** dose é dado técnico, mas o texto das fontes tem dono. Escrever card e ficha com palavras nossas (padrão JR MED), sem copiar
     trechos nem tabelas, sem logotipo de ninguém; `fonteRevisao` com o nome e a data da consulta (ex.: "Bula Novalgina (Sanofi), via Consulta Remédios, consultada em 12/2026").
