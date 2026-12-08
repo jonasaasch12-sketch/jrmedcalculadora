@@ -16,6 +16,7 @@ Este é o JR MED, um app de prescrição pediátrica usado por médicos no plant
 | Firebase, login, dados pessoais, Termos e Privacidade | `.claude/skills/seguranca/SKILL.md` |
 | Revisar ou auditar sem alterar | `.claude/skills/auditoria/SKILL.md` |
 | Testar a tela no navegador | `.claude/skills/testar-tela/SKILL.md` |
+| Parte adulto (remédios, condutas e telas do adulto) | `.claude/skills/adulto/SKILL.md` |
 
 ## As regras que não têm exceção
 
