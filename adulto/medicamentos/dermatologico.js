@@ -50,9 +50,10 @@ registrarMedicamentosAdulto({
     },
     "ad_smx_tmp_800": {
         cat: "ad-cat-dermatologico", nome: "Sulfametoxazol + Trimetoprima 800/160 mg", apres: "Comprimido 800/160 mg (Bactrim F)",
-        kw: "sulfametoxazol trimetoprima bactrim f bacfar sulfa antibiotico celulite mrsa pele",
-        calc: () => ({ v: "1 cp 12/12h", r: `${AD_DRM_UO}1) SULFAMETOXAZOL 800 MG + TRIMETOPRIMA 160 MG --- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR 7 DIAS.` }),
-        detalhes: { indicacao: "Celulite com fator de risco para MRSA (drogas EV, esporte de contato, internação ou antibiótico recentes, infecção de pele de repetição, diabetes, asilo/presídio).", dose: "1 comprimido de 12/12 horas por 7 dias (manual do PS e bula).", atencao: "ClCr 15 a 30: metade da dose; abaixo de 15: não usar. Evitar no 3º trimestre. Hipercalemia com IECA/BRA/espironolactona." },
+        kw: "sulfametoxazol trimetoprima bactrim f bacfar sulfa antibiotico celulite mrsa pele diverticulite",
+        opcoes: [{ id: "7", rotulo: "7 dias" }, { id: "10", rotulo: "10 dias (diverticulite)" }],
+        calc: (pac, opcao) => ({ v: "1 cp 12/12h", r: `${AD_DRM_UO}1) SULFAMETOXAZOL 800 MG + TRIMETOPRIMA 160 MG --- ${opcao === "10" ? 2 : 1} CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR ${opcao === "10" ? 10 : 7} DIAS.` }),
+        detalhes: { indicacao: "Diverticulite não complicada, com metronidazol (10 dias). Celulite com fator de risco para MRSA (drogas EV, esporte de contato, internação ou antibiótico recentes, infecção de pele de repetição, diabetes, asilo/presídio).", dose: "1 comprimido de 12/12 horas por 7 dias (manual do PS e bula).", atencao: "ClCr 15 a 30: metade da dose; abaixo de 15: não usar. Evitar no 3º trimestre. Hipercalemia com IECA/BRA/espironolactona." },
         ficha: {
             apresentacoes: "Comprimido 400/80 mg e 800/160 mg; suspensão.",
             indicacoes: "Infecções por germes sensíveis: pele, urinárias, respiratórias, gastrointestinais; pneumocistose.",
