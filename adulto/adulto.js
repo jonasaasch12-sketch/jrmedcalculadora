@@ -61,10 +61,74 @@ function adultoTrocarSeletor(sel) {
     }).filter(Boolean);
     return novas.length ? novas.join(", ") : null;
 }
+/* VERDE DO ADULTO (pedido do Dr. Jonas, 12/2026): a pediatria é azul, o adulto é verde (o mesmo verde do bloco Adulto da tela inicial,
+   --in-adu #30b0a0), para ninguém confundir as áreas. Na cópia dos estilos, todo azul vira verde com o MESMO brilho
+   (mesmo contraste com o texto branco ou escuro). O resto (cinzas, vermelhos de alerta, cores das categorias) fica igual. */
+const ADULTO_MATIZ_VERDE = 173 / 360;
+function adultoLum(r, g, b) { let f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); }
+function adultoHslRgb(h, s, l) {
+    let q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+    let c = t => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+    return [c(h + 1 / 3), c(h), c(h - 1 / 3)].map(x => Math.round(x * 255));
+}
+function adultoParaVerde(r, g, b) {
+    let R = r / 255, G = g / 255, B = b / 255, mx = Math.max(R, G, B), mn = Math.min(R, G, B), l = (mx + mn) / 2, d = mx - mn;
+    if (d < 0.0001) return null;
+    let s = d / (1 - Math.abs(2 * l - 1)), h = mx === R ? ((G - B) / d) % 6 : mx === G ? (B - R) / d + 2 : (R - G) / d + 4;
+    h = ((h / 6) + 1) % 1;
+    if (h < 0.53 || h > 0.70 || s < 0.35) return null;           /* só os azuis */
+    let alvo = adultoLum(r, g, b), lo = 0, hi = 1, cor = [r, g, b];
+    for (let i = 0; i < 22; i++) { let m = (lo + hi) / 2; cor = adultoHslRgb(ADULTO_MATIZ_VERDE, s, m); if (adultoLum(...cor) < alvo) lo = m; else hi = m; }
+    return cor;
+}
+function adultoVerde(texto) {
+    return texto
+        .replace(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)\s*(?:[,/]\s*([\d.]+%?))?\s*\)/g, (t, r, g, b, a) => {
+            let v = adultoParaVerde(+r, +g, +b); if (!v) return t;
+            return a !== undefined ? `rgba(${v.join(", ")}, ${a})` : `rgb(${v.join(", ")})`;
+        })
+        .replace(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi, (t, h) => {
+            if (h.length === 3) h = h.split("").map(x => x + x).join("");
+            let v = adultoParaVerde(parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)); if (!v) return t;
+            return "#" + v.map(x => x.toString(16).padStart(2, "0")).join("");
+        });
+}
+/* variáveis de cor (--p-azul, --p-tarja, --p-botao...): o adulto ganha a sua versão verde, valendo só dentro de #aplicativo-adulto */
+function adultoVariaveisVerdes(r) {
+    let decl = [];
+    for (let i = 0; i < r.style.length; i++) {
+        let nome = r.style[i]; if (!nome.startsWith("--")) continue;
+        let valor = r.style.getPropertyValue(nome), verde = adultoVerde(valor);
+        /* variável feita de outra (--primary: var(--p-azul)) é repetida no adulto, para ler o verde de lá */
+        if (verde !== valor || /var\(--/.test(valor)) decl.push(`${nome}:${verde}`);
+    }
+    if (!decl.length) return "";
+    let partes = r.selectorText.split(",").map(p => p.trim().replace(/^:root$/, "html") + " #aplicativo-adulto");
+    return partes.join(", ") + "{" + decl.join(";") + "}\n";
+}
+/* regra da pediatria sem id (ex.: .dose-fonte, .sidebar-link.aberto) que pinta de azul: o adulto ganha só as cores, em verde, dentro de #aplicativo-adulto */
+function adultoAzuisSoltos(r) {
+    let decl = [];
+    for (let i = 0; i < r.style.length; i++) {
+        let nome = r.style[i]; if (nome.startsWith("--")) continue;
+        let valor = r.style.getPropertyValue(nome), verde = adultoVerde(valor);
+        if (verde !== valor) decl.push(`${nome}:${verde}${r.style.getPropertyPriority(nome) ? " !important" : ""}`);
+    }
+    if (!decl.length) return "";
+    let partes = r.selectorText.split(",").map(p => p.trim()).filter(p => !/#tela-inicio|#aplicativo-adulto|:root/.test(p)).map(p => {
+        let m = p.match(/^((?:html|body)[^\s>+~]*)\s*(.*)$/);
+        return m ? (m[2] ? `${m[1]} #aplicativo-adulto ${m[2]}` : null) : `#aplicativo-adulto ${p}`;
+    }).filter(Boolean);
+    return partes.length ? partes.join(", ") + "{" + decl.join(";") + "}\n" : "";
+}
 function adultoCopiarRegras(regras) {
     let out = "";
     for (let r of regras) {
-        if (r.type === 1) { let s = adultoTrocarSeletor(r.selectorText); if (s) out += s + "{" + r.style.cssText + "}\n"; }
+        if (r.type === 1) {
+            let s = adultoTrocarSeletor(r.selectorText);
+            if (s) out += s + "{" + adultoVerde(r.style.cssText) + "}\n";
+            else out += adultoVariaveisVerdes(r) + adultoAzuisSoltos(r);
+        }
         else if (r.type === 4) { let d = adultoCopiarRegras(r.cssRules); if (d) out += "@media " + r.media.mediaText + "{\n" + d + "}\n"; }
         else if (r.type === 12) { let d = adultoCopiarRegras(r.cssRules); if (d) out += "@supports " + r.conditionText + "{\n" + d + "}\n"; }
     }

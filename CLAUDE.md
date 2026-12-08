@@ -196,6 +196,9 @@ o maior risco é um card ou uma receita de adulto aparecer numa tela de criança
 - **Aparência = a da pediatria** (regra "PADRÃO ÚNICO" em "Padrão visual"): a Prescrição do adulto copia a Prescrição da pediatria (faixa do paciente fixa no topo,
   menu de categorias, cards um embaixo do outro com as partes na mesma ordem, "Receita em construção" fixa à direita no computador), as Condutas do adulto
   copiam as da pediatria, e assim por diante. Separado é só o dado.
+- **Cor do adulto = verde** (pedido do Dr. Jonas, 12/2026, para não confundir as áreas): a pediatria é azul; dentro de `#aplicativo-adulto` todo azul vira
+  o verde do bloco Adulto da tela inicial (`--in-adu` #30b0a0), com o mesmo brilho, feito na cópia dos estilos (`adultoVerde`, adulto/adulto.js). Não pintar à mão.
+  Vermelhos de alerta, cinzas e a cor de cada categoria ficam iguais. Tela nova do adulto já nasce verde por esse caminho.
 - **Dose de casa do adulto** (padrão do Dr. Jonas, 12/2026): a receita leva **uma dose fixa**, não a faixa da bula: 1 comprimido/cápsula/drágea por vez;
   gotas de dipirona e de paracetamol: 40 gotas. A faixa da bula fica só na ficha (no `detalhes.dose`: "padrão JR MED; bula: ..."). Remédio novo: seguir isso;
   se o padrão não couber (dose por peso, ClCr...), perguntar.
