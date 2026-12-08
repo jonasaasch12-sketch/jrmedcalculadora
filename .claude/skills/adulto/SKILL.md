@@ -29,8 +29,8 @@ O Dr. Jonas não deve precisar ditar padrão de tela de novo.
 | Remédios do adulto | `adulto/medicamentos/<categoria>.js`, com `registrarMedicamentosAdulto({...})` → `farmaciaAdulto` |
 | Menu do adulto | `adulto/menu.js` (`categoriasAdulto`) |
 | Condutas do adulto | `adulto/condutas/<doenca>.js` |
-| Tela do adulto | `adulto/adulto.js` (modelo `procModoPagina` de js/procedimentos.js; `abrirAdulto(area)`, `ADULTO_AREAS`, classe `ad-corpo`). Cada item do bloco Adulto abre DIRETO a sua tela: nada de página intermediária |
-| Aparência | `css/padrao.css` (variáveis `--p-*`); não criar arquivo de estilo |
+| Tela do adulto | `adulto/adulto.js`: `#aplicativo-adulto`, cópia da tela da pediatria com as mesmas classes e ids `ad-` (`abrirAdulto(area)`, `ADULTO_AREAS`). Cada item do bloco Adulto abre DIRETO a sua tela: nada de página intermediária |
+| Aparência | a da pediatria, copiada na hora por `adultoCopiarEstilos()` (`ADULTO_TROCAS_CSS`). Não escrever CSS do adulto |
 | Testes | `testes/verificar-adulto.js` e `testes/referencia-doses-adulto.json` |
 
 - Arquivo novo do adulto: no fim do `index.html` (antes de `adulto/adulto.js`) **e** em `ARQUIVOS_ESSENCIAIS` do `sw.js`, subindo o `CACHE_NOME`.
