@@ -570,5 +570,279 @@ registrarMedicamentos({
             dose: "Dose única IM: < 12 anos 125 mg; ≥ 12 anos 250 mg (MS).",
             atencao: "A versão com lidocaína é só IM. Desprezar o restante do frasco."
         }
+    },
+    "micafungina_ev": {
+        cat: "cat-antibioticos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
+        kw: "micafungina mycamine antifungico equinocandina candidemia candida esofagica profilaxia endovenoso hospitalar", nome: "Micafungina EV", apres: "Frasco-ampola 50 mg e 100 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> ≥ 4 meses e ≤ 40 kg: candidemia 2 mg/kg/dose, esofágica 3 mg/kg/dose, profilaxia 1 mg/kg/dose, EV 24/24h (máx. 150 mg/dia). > 40 kg: 100 mg 24/24h.", badge: "Máx: 150 mg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a micafungina do manual é para 4 meses ou mais." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            if (id < 4 / 12) return { v: "< 4 meses", r: "ATENÇÃO: o Manual HIAS traz a dose da micafungina só a partir de 4 meses." };
+            let f = n => n.toFixed(1).replace('.', ',');
+            let op = (mg, t) => { let vol = Math.ceil(mg / 1.5); return `${t}:\n Aspirar ${f(mg / 10)} mL (${f(mg)} mg) do frasco reconstituído (10 mg/mL) e completar com SF 0,9% até ${vol} mL (máx. 1,5 mg/mL). Infundir EV em 1 hora, de 24/24 horas. Usar ${Math.ceil(mg / 50)} FA de 50 mg.`; };
+            let rec = "RECONSTITUIÇÃO: cada FA de 50 mg em 5 mL de SF 0,9% (10 mg/mL).";
+            if (p > 40) return { v: "100 mg", r: `VIA ENDOVENOSA (USO HOSPITALAR - ANTIFÚNGICO)\n\n${rec}\n\n${op(100, "PESO > 40 KG: 100 MG 24/24H (ATÉ 150 MG/DOSE)")}` };
+            let a = Math.min(p * 2, 150), b = Math.min(p * 3, 150), c = Math.min(p * 1, 150);
+            return { v: `${f(a / 10)} mL (2 mg/kg)`, r: `VIA ENDOVENOSA (USO HOSPITALAR - ANTIFÚNGICO)\n\n${rec}\n\n${op(a, "CANDIDEMIA: 2 MG/KG/DOSE")}\n\n${op(b, "CANDIDÍASE ESOFÁGICA: 3 MG/KG/DOSE")}\n\n${op(c, "PROFILAXIA DE INFECÇÃO POR CANDIDA: 1 MG/KG/DOSE")}` };
+        },
+        detalhes: {
+            indicacao: "Candidemia, candidíase esofágica e profilaxia de infecção por Candida.",
+            dose: "≥ 4 meses e ≤ 40 kg: 2 mg/kg/dose (candidemia), 3 mg/kg/dose (esofágica), 1 mg/kg/dose (profilaxia), EV 24/24h. > 40 kg: 100 mg 24/24h.",
+            atencao: "Máximo 150 mg/dia. Resposta inadequada: até 4 mg/kg/dia (≤ 40 kg) ou 200 mg/dia (> 40 kg). Sem ajuste renal. Abaixo de 4 meses: o manual não traz a dose."
+        },
+        ficha: {
+            apresentacoes: "Frasco-ampola 50 mg + 5 mL de SF 0,9% (10 mg/mL) ou 100 mg + 5 mL de SF 0,9% (20 mg/mL).",
+            indicacoes: "Candidemia, candidíase esofágica e profilaxia de infecção por Candida.",
+            dose: "≥ 4 meses e ≤ 40 kg: candidemia 2 mg/kg/dose 24/24h; candidíase esofágica 3 mg/kg/dose 24/24h; profilaxia 1 mg/kg/dose 24/24h. > 40 kg: 100 mg 24/24h (pode-se considerar 150 mg/dose). Resposta inadequada: até 200 mg/dia (> 40 kg) ou 4 mg/kg/dia (≤ 40 kg).",
+            doseMaxima: "150 mg/dia.",
+            via: "Endovenosa.",
+            intervalo: "24/24 horas.",
+            diluicao: "Concentração máxima de infusão 1,5 mg/mL em SF 0,9% ou SG 5%.",
+            infusao: "1 hora.",
+            ajusteRenal: "Sem ajuste.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "piptazo_ev": {
+        cat: "cat-antibioticos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
+        kw: "piperacilina tazobactam tazocin pip tazo antibiotico endovenoso hospitalar pseudomonas fibrose cistica", nome: "Piperacilina + Tazobactam EV (Tazocin)", apres: "Frasco-ampola 2,25 g e 4,5 g",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> 240 a 300 mg/kg/dia (de piperacilina) EV de 6/6h ou 8/8h, máx. 16 g/dia. Fibrose cística: 240 a 400 mg/kg/dia 8/8h (máx. 18 g/dia).", badge: "Máx: 16 g/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p, i) => {
+            let id = i === "" ? null : parseFloat(String(i).replace(',', '.'));
+            if (id !== null && id < 1 / 12) return { v: "Neonato", r: "ATENÇÃO: no recém-nascido o Manual HIAS usa 100 mg/kg/dose com intervalo pela idade gestacional e dias de vida (12/12h ou 8/8h). Prescrever pela tabela neonatal." };
+            let f = n => n.toFixed(1).replace('.', ',');
+            /* 6/6h: dose diária ÷ 4, teto 4 g/dose (= 16 g/dia) */
+            let op = (mgkgDia, t) => { let mg = Math.min(p * mgkgDia / 4, 4000); return `${t}:\n Aspirar ${f(mg / 174)} mL (${Math.round(mg)} mg de piperacilina) do frasco reconstituído (174 mg/mL) e completar com SF 0,9% até ${Math.ceil(mg / 40)} mL (máx. 40 mg/mL). Infundir EV em 30 minutos a 2 horas, de 6/6 horas. Usar 1 FA de 4,5 g por dose.`; };
+            let a = Math.min(p * 60, 4000);
+            return { v: `${f(a / 174)} mL (240/dia)`, r: `VIA ENDOVENOSA (USO HOSPITALAR)\n\nRECONSTITUIÇÃO: 1 FA de 4,5 g em 20 mL (ou 2,25 g em 10 mL) de AD ou SF 0,9% (174 mg/mL de piperacilina).\n\n${op(240, "240 MG/KG/DIA (60 MG/KG/DOSE)")}\n\n${op(300, "300 MG/KG/DIA (75 MG/KG/DOSE)")}` };
+        },
+        detalhes: {
+            indicacao: "Infecções graves hospitalares, inclusive por Pseudomonas; fibrose cística.",
+            dose: "240 a 300 mg/kg/dia de piperacilina EV de 6/6h ou 8/8h (o card faz 6/6h). Máx. 16 g/dia.",
+            atencao: "Máximo 4 g por dose no esquema de 6/6h (16 g/dia). Fibrose cística: 240 a 400 mg/kg/dia 8/8h (máx. 18 g/dia), infusão de 30 min a 4 h. Recém-nascido: dose da tabela neonatal. Contém sódio (2,79 mEq/g de piperacilina)."
+        },
+        ficha: {
+            apresentacoes: "Frasco-ampola 2,25 g (2 g + 250 mg) e 4,5 g (4 g + 500 mg).",
+            indicacoes: "Infecções graves hospitalares; fibrose cística.",
+            dose: "240 a 300 mg/kg/dia de piperacilina EV de 6/6h ou 8/8h. Fibrose cística: 240 a 400 mg/kg/dia 8/8h. Neonatos: 100 mg/kg/dose; ≤ 29 semanas: 12/12h até 28 dias e 8/8h depois; 30 a 36 semanas: 12/12h até 14 dias e 8/8h depois; 37 a 44 semanas: 12/12h até 7 dias e 8/8h depois; ≥ 45 semanas: 8/8h.",
+            doseMaxima: "16 g/dia (fibrose cística: 18 g/dia).",
+            via: "Endovenosa.",
+            intervalo: "6/6h ou 8/8h.",
+            reconstituicao: "FA 4,5 g + 20 mL de AD ou SF 0,9%; FA 2,25 g + 10 mL (174 mg/mL). Neonatal: FA 4 g + 17 mL de AD (200 mg/mL), rediluir 1 mL + 9 mL de SG 5% (20 mg/mL).",
+            diluicao: "Concentração máxima 40 mg/mL em SF 0,9% ou SG 5% (neonatal: 20 mg/mL).",
+            infusao: "30 minutos a 2 horas (fibrose cística: 30 minutos a 4 horas).",
+            ajusteRenal: "ClCr > 40: sem ajuste. ClCr 20 a 40: 2,25 g de 6/6h (3,375 g de 6/6h se pneumonia nosocomial). ClCr < 20: 2,25 g de 8/8h (2,25 g de 6/6h se pneumonia nosocomial). Hemodiálise: 2,25 g de 12/12h (8/8h se pneumonia nosocomial).",
+            alertasPediatricos: "Tazocin 2,25 g contém 2,79 mEq (64 mg) de sódio por grama de piperacilina.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "polimixina_b_ev": {
+        cat: "cat-antibioticos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
+        kw: "polimixina b polimixina antibiotico endovenoso hospitalar multirresistente gram negativo", nome: "Polimixina B EV", apres: "Frasco-ampola 500.000 UI (50 mg)",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> 15.000 a 30.000 UI/kg/dia EV de 12/12h (máx. 2.000.000 UI/dia ou 200 mg/dia).", badge: "Máx: 2.000.000 UI/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            let n = x => Math.round(x).toLocaleString('pt-BR'), f = x => x.toFixed(1).replace('.', ',');
+            let op = (uikgDia, t) => { let ui = Math.min(p * uikgDia / 2, 1000000); return `${t}:\n Aspirar ${f(ui / 50000)} mL (${n(ui)} UI) do frasco reconstituído (50.000 UI/mL) e diluir em SG 5% até ${Math.ceil(ui / 1663)} mL (máx. 1.663 UI/mL). Infundir EV em 60 a 120 minutos, de 12/12 horas. Usar ${Math.ceil(ui / 500000)} FA de 500.000 UI.`; };
+            let a = Math.min(p * 7500, 1000000);
+            return { v: `${f(a / 50000)} mL (15.000/dia)`, r: `VIA ENDOVENOSA (USO HOSPITALAR)\n\nRECONSTITUIÇÃO: cada FA (500.000 UI) em 10 mL de SF 0,9% (50.000 UI/mL).\n\n${op(15000, "15.000 UI/KG/DIA (7.500 UI/KG/DOSE)")}\n\n${op(30000, "30.000 UI/KG/DIA (15.000 UI/KG/DOSE)")}` };
+        },
+        detalhes: {
+            indicacao: "Infecções graves por bactérias Gram-negativas multirresistentes (uso hospitalar).",
+            dose: "15.000 a 30.000 UI/kg/dia EV de 12/12h (10.000 UI = 1 mg).",
+            atencao: "Máximo 2.000.000 UI/dia (1.000.000 UI por dose). Diluir em SG 5% a no máximo 1.663 UI/mL e correr em 60 a 120 min. Ajustar pela função renal (ver ficha)."
+        },
+        ficha: {
+            apresentacoes: "Frasco-ampola 500.000 UI ou 50 mg (10.000 UI = 1 mg).",
+            dose: "EV: 15.000 a 30.000 UI/kg/dia de 12/12h. IM (não recomendado de rotina): 25.000 a 30.000 UI/kg/dia de 4/4h ou 6/6h.",
+            doseMaxima: "2.000.000 UI/dia ou 200 mg/dia.",
+            via: "Endovenosa (IM não recomendada de rotina).",
+            intervalo: "12/12 horas.",
+            reconstituicao: "EV: 1 FA + 10 mL de SF 0,9% (50.000 UI/mL). IM: 1 FA + 2 mL de AD.",
+            diluicao: "Concentração máxima de infusão 1.663 UI/mL em SG 5%.",
+            infusao: "60 a 120 minutos.",
+            ajusteRenal: "ClCr > 80: 2,5 mg/kg/dia. ClCr 30 a 80: 1ª dose 2,5 mg/kg/dia, depois 1,0 a 1,5 mg/kg/dia. ClCr < 25: 1ª dose 2,5 mg/kg/dia a cada 2 a 3 dias, depois 1,0 a 1,5 mg/kg/dia. Anúria: 1ª dose 2,5 mg/kg/dia a cada 5 a 7 dias, depois 1,0 a 1,5 mg/kg/dia.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "teicoplanina_ev": {
+        cat: "cat-antibioticos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
+        kw: "teicoplanina targocid glicopeptideo antibiotico endovenoso intramuscular hospitalar mrsa estafilococo neutropenia", nome: "Teicoplanina EV/IM", apres: "Frasco-ampola 200 mg e 400 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> > 2 meses a 16 anos: 10 mg/kg/dose 12/12h por 3 doses, depois 6 mg/kg/dose 24/24h (grave ou neutropênico: 10 mg/kg/dose 24/24h). < 2 meses: ataque 16 mg/kg, depois 8 mg/kg 24/24h.", badge: "", recLabel: "Texto para selecionar e copiar:",
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a dose da teicoplanina muda antes e depois de 2 meses." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            let f = x => x.toFixed(1).replace('.', ',');
+            let linha = (mg, t, int) => `${t}:\n Aspirar ${f(mg / 133.3)} mL (${Math.round(mg)} mg) do frasco reconstituído (133,3 mg/mL) e completar com SF 0,9% até ${Math.ceil(mg / 10)} mL (máx. 10 mg/mL). Infundir EV em 30 minutos, ${int}. Usar ${Math.ceil(mg / 400)} FA de 400 mg.`;
+            let rec = "RECONSTITUIÇÃO: cada FA de 400 mg em 3 mL do diluente próprio (133,3 mg/mL).";
+            if (id < 2 / 12) return { v: `${f(p * 16 / 133.3)} mL (ataque)`, r: `VIA ENDOVENOSA (USO HOSPITALAR)\n\n${rec}\n\n${linha(p * 16, "ATAQUE: 16 MG/KG", "dose única no 1º dia")}\n\n${linha(p * 8, "MANUTENÇÃO: 8 MG/KG/DIA", "de 24/24 horas, a partir do 2º dia")}` };
+            if (id > 16) return { v: "> 16 anos", r: "ATENÇÃO: o Manual HIAS traz a dose da teicoplanina até 16 anos." };
+            return { v: `${f(p * 10 / 133.3)} mL (ataque)`, r: `VIA ENDOVENOSA (USO HOSPITALAR)\n\n${rec}\n\n${linha(p * 10, "ATAQUE: 10 MG/KG/DOSE", "de 12/12 horas, por 3 doses")}\n\n${linha(p * 6, "MANUTENÇÃO: 6 MG/KG/DOSE", "de 24/24 horas")}\n\n${linha(p * 10, "MANUTENÇÃO EM INFECÇÃO GRAVE OU NEUTROPÊNICO: 10 MG/KG/DOSE", "de 24/24 horas")}` };
+        },
+        detalhes: {
+            indicacao: "Infecções graves por Gram-positivos (glicopeptídeo), inclusive em neutropênicos.",
+            dose: "> 2 meses a 16 anos: 10 mg/kg/dose 12/12h por 3 doses e depois 6 mg/kg/dose 24/24h (grave ou neutropênico: 10 mg/kg/dose 24/24h). < 2 meses: 16 mg/kg no 1º dia e depois 8 mg/kg/dia.",
+            atencao: "O manual não traz dose máxima. Diluir a no máximo 10 mg/mL e correr em 30 min (também pode ser IM). Ajuste renal a partir do 4º dia (ver ficha)."
+        },
+        ficha: {
+            apresentacoes: "Frasco-ampola 200 mg ou 400 mg.",
+            dose: "< 2 meses: ataque 16 mg/kg 24/24h no 1º dia; depois 8 mg/kg/dia 24/24h. > 2 meses a 16 anos: 10 mg/kg/dose 12/12h por 3 doses; depois 6 mg/kg/dose EV/IM 24/24h. Infecções graves ou neutropênicos: 10 mg/kg/dose 12/12h por 3 doses; depois 10 mg/kg/dose 24/24h.",
+            via: "Endovenosa ou intramuscular.",
+            intervalo: "Ataque 12/12h (3 doses); manutenção 24/24h.",
+            reconstituicao: "FA 400 mg + 3 mL de diluente próprio (133,3 mg/mL); FA 200 mg + 3 mL (66,6 mg/mL).",
+            diluicao: "Concentração máxima 10 mg/mL em SF 0,9%, SG 5% ou RL.",
+            infusao: "30 minutos.",
+            ajusteRenal: "Reduzir a partir do 4º dia: ClCr 40 a 60: 50% da dose a cada 24h ou 100% a cada 48h. ClCr < 40: 1/3 da dose ou 100% a cada 72h.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "ganciclovir_ev": {
+        cat: "cat-antibioticos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
+        kw: "ganciclovir cytovene antiviral citomegalovirus cmv congenito endovenoso hospitalar", nome: "Ganciclovir EV", apres: "Bolsa 1 mg/mL (250 mL)",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> CMV congênito: 6 mg/kg/dose 12/12h. CMV sintomático: indução 5 mg/kg/dose 12/12h por 2 a 3 semanas (até 7,5 mg/kg/dose); manutenção 5 mg/kg/dia 5 a 7 dias/semana.", badge: "", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            let f = x => x.toFixed(1).replace('.', ',');
+            return { v: `${f(p * 5)} mL (5 mg/kg)`, r: `VIA ENDOVENOSA (USO HOSPITALAR - ANTIVIRAL)\n\nBOLSA PRONTA 1 MG/ML: NÃO PRECISA DILUIR NEM RECONSTITUIR.\n\nCMV CONGÊNITO (NEONATOS E LACTENTES): 6 MG/KG/DOSE:\n Infundir ${f(p * 6)} mL (${f(p * 6)} mg) EV em 1 hora, de 12/12 horas.\n\nCMV SINTOMÁTICO - INDUÇÃO: 5 MG/KG/DOSE:\n Infundir ${f(p * 5)} mL (${f(p * 5)} mg) EV em 1 hora, de 12/12 horas, por 2 a 3 semanas.\n\nMANUTENÇÃO (PROFILAXIA SECUNDÁRIA): 5 MG/KG/DIA:\n Infundir ${f(p * 5)} mL (${f(p * 5)} mg) EV em 1 hora, 1 vez ao dia, 5 a 7 dias por semana.` };
+        },
+        detalhes: {
+            indicacao: "Infecção por citomegalovírus (CMV): congênita e sintomática; profilaxia secundária.",
+            dose: "CMV congênito: 6 mg/kg/dose 12/12h (transição para valganciclovir oral, total de 6 meses). CMV sintomático: 5 mg/kg/dose 12/12h por 2 a 3 semanas (pode chegar a 7,5 mg/kg/dose); manutenção 5 mg/kg/dia.",
+            atencao: "Bolsa pronta de 1 mg/mL: o volume em mL é igual à dose em mg. Infundir em 1 hora."
+        },
+        ficha: {
+            apresentacoes: "Bolsa de 250 mL a 1 mg/mL (não precisa diluir nem reconstituir).",
+            indicacoes: "CMV congênito; infecção sintomática por CMV; manutenção crônica (profilaxia secundária).",
+            dose: "CMV congênito (neonatos e lactentes): 6 mg/kg/dose 12/12h, com transição para valganciclovir oral quando possível, até completar 6 meses. CMV sintomático: indução 5 mg/kg/dose 12/12h por 2 a 3 semanas, até resolver viremia e sintomas (se necessário, 7,5 mg/kg/dose 12/12h). Manutenção crônica: 5 mg/kg/dia, 5 a 7 dias por semana, por tempo indeterminado (coinfecção HIV: até TARV por 6 meses com CD4 adequado por 6 meses).",
+            via: "Endovenosa.",
+            intervalo: "12/12 horas (manutenção: 1 vez ao dia).",
+            infusao: "1 hora.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "anfo_convencional": {
+        cat: "cat-antibioticos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
+        kw: "anfotericina b convencional desoxicolato fungizon antifungico endovenoso hospitalar", nome: "Anfotericina B Convencional EV", apres: "Frasco-ampola 50 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> 1 a 1,5 mg/kg/dia EV 1x/dia (máx. 1,5 mg/kg/dia), concentração máx. 0,1 mg/mL, infundir em 4 a 6 h.", badge: "Máx: 1,5 mg/kg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            let f = x => x.toFixed(1).replace('.', ',');
+            let op = (mgkg, t) => { let mg = p * mgkg; return `${t}:\n Aspirar ${f(mg / 5)} mL (${f(mg)} mg) do frasco reconstituído (5 mg/mL) e diluir em SG 5% até ${Math.ceil(mg / 0.1)} mL (máx. 0,1 mg/mL). Infundir EV em 4 a 6 horas, 1 vez ao dia. Usar ${Math.ceil(mg / 50)} FA de 50 mg.`; };
+            return { v: `${f(p / 5)} mL (1 mg/kg)`, r: `VIA ENDOVENOSA (USO HOSPITALAR - ANTIFÚNGICO)\n\nRECONSTITUIÇÃO: cada FA de 50 mg em 10 mL de AD (5 mg/mL).\n\n${op(1, "1 MG/KG/DIA")}\n\n${op(1.5, "1,5 MG/KG/DIA (DOSE MÁXIMA)")}` };
+        },
+        detalhes: {
+            indicacao: "Infecções fúngicas invasivas (uso hospitalar).",
+            dose: "1 a 1,5 mg/kg/dia EV 1 vez ao dia.",
+            atencao: "Máximo 1,5 mg/kg/dia. Diluir a no máximo 0,1 mg/mL e correr em 4 a 6 horas. Diluir em SG 5%: a anfotericina precipita em SF 0,9% (bula)."
+        },
+        ficha: {
+            apresentacoes: "Frasco-ampola 50 mg.",
+            dose: "1 a 1,5 mg/kg/dia, 1 vez ao dia.",
+            doseMaxima: "1,5 mg/kg/dia.",
+            via: "Endovenosa.",
+            intervalo: "24/24 horas.",
+            reconstituicao: "5 mg/mL (50 mg em 10 mL).",
+            diluicao: "Concentração máxima 0,1 mg/mL (em SG 5%; não usar SF 0,9%).",
+            infusao: "4 a 6 horas.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49 (tabela de antimicrobianos intravenosos), enviado pelo Dr. Jonas em 12/2026. Solvente (SG 5%): bula da anfotericina B."
+        }
+    },
+    "anfo_lipossomal": {
+        cat: "cat-antibioticos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
+        kw: "anfotericina b lipossomal ambisome antifungico endovenoso hospitalar", nome: "Anfotericina B Lipossomal EV", apres: "Frasco-ampola 50 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> 3 a 5 mg/kg/dia EV 1x/dia (máx. 10 mg/kg/dia), concentração 0,5 a 2 mg/mL, infundir em 2 a 6 h.", badge: "Máx: 10 mg/kg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            let f = x => x.toFixed(1).replace('.', ',');
+            let op = (mgkg, t) => { let mg = p * mgkg; return `${t}:\n Aspirar ${f(mg / 4)} mL (${f(mg)} mg) do frasco reconstituído (4 mg/mL) e diluir em SG 5% até ${Math.ceil(mg / 1)} mL (1 mg/mL; faixa 0,5 a 2 mg/mL). Infundir EV em 2 a 6 horas, 1 vez ao dia. Usar ${Math.ceil(mg / 50)} FA de 50 mg.`; };
+            return { v: `${f(p * 3 / 4)} mL (3 mg/kg)`, r: `VIA ENDOVENOSA (USO HOSPITALAR - ANTIFÚNGICO)\n\nRECONSTITUIÇÃO: cada FA de 50 mg em 12 mL de AD (4 mg/mL).\n\n${op(3, "3 MG/KG/DIA")}\n\n${op(5, "5 MG/KG/DIA")}` };
+        },
+        detalhes: {
+            indicacao: "Infecções fúngicas invasivas (uso hospitalar).",
+            dose: "3 a 5 mg/kg/dia EV 1 vez ao dia.",
+            atencao: "Máximo 10 mg/kg/dia. Concentração final 0,5 a 2 mg/mL, correr em 2 a 6 horas. Diluir em SG 5% (bula)."
+        },
+        ficha: {
+            apresentacoes: "Frasco-ampola 50 mg.",
+            dose: "3 a 5 mg/kg/dia, 1 vez ao dia.",
+            doseMaxima: "10 mg/kg/dia.",
+            via: "Endovenosa.",
+            intervalo: "24/24 horas.",
+            reconstituicao: "4 mg/mL (50 mg em 12 mL).",
+            diluicao: "Concentração final 0,5 a 2 mg/mL (em SG 5%).",
+            infusao: "2 a 6 horas.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49 (tabela de antimicrobianos intravenosos), enviado pelo Dr. Jonas em 12/2026. Solvente (SG 5%): bula da anfotericina B lipossomal."
+        }
+    },
+    "imipenem_ev": {
+        cat: "cat-antibioticos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
+        kw: "imipenem cilastatina tienam carbapenemico antibiotico endovenoso hospitalar", nome: "Imipeném + Cilastatina EV", apres: "Frasco-ampola 500 mg + 500 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> 60 a 100 mg/kg/dia EV de 6/6h (máx. 100 mg/kg/dia ou 4 g/dia), concentração 5 mg/mL, infundir em 1 h.", badge: "Máx: 4 g/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            let f = x => x.toFixed(1).replace('.', ',');
+            let op = (mgkgDia, t) => { let mg = Math.min(p * mgkgDia / 4, 1000); return `${t}:\n Aspirar ${f(mg / 5)} mL (${Math.round(mg)} mg) da solução (5 mg/mL). Infundir EV em 1 hora, de 6/6 horas. Preparar ${Math.ceil(mg / 500)} FA (cada uma em 100 mL).`; };
+            return { v: `${f(Math.min(p * 15, 1000) / 5)} mL (60/dia)`, r: `VIA ENDOVENOSA (USO HOSPITALAR)\n\nPREPARO: diluir cada FA (500 mg de imipeném) em 100 mL de SF 0,9% (5 mg/mL).\n\n${op(60, "60 MG/KG/DIA (15 MG/KG/DOSE)")}\n\n${op(100, "100 MG/KG/DIA (25 MG/KG/DOSE)")}` };
+        },
+        detalhes: {
+            indicacao: "Infecções graves hospitalares (carbapenêmico).",
+            dose: "60 a 100 mg/kg/dia EV de 6/6h.",
+            atencao: "Máximo 4 g/dia (1 g por dose). Concentração 5 mg/mL (até 7 mg/mL), correr em 1 hora."
+        },
+        ficha: {
+            apresentacoes: "Frasco-ampola 500 mg de imipeném + 500 mg de cilastatina.",
+            dose: "60 a 100 mg/kg/dia, 4 vezes ao dia.",
+            doseMaxima: "100 mg/kg/dia ou 4 g/dia.",
+            via: "Endovenosa.",
+            intervalo: "6/6 horas.",
+            diluicao: "5 mg/mL (concentração máxima 5 a 7 mg/mL).",
+            infusao: "1 hora.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49 (tabela de antimicrobianos intravenosos), enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "cefoxitina_ev": {
+        cat: "cat-antibioticos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
+        kw: "cefoxitina mefoxin cefalosporina antibiotico endovenoso hospitalar anaerobios intra abdominal", nome: "Cefoxitina EV", apres: "Frasco-ampola 1 g",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> 50 a 180 mg/kg/dia EV de 6/6h ou 8/8h (máx. 180 mg/kg/dia ou 12 g/dia), concentração máx. 40 mg/mL, infundir em 1 h.", badge: "Máx: 12 g/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            let f = x => x.toFixed(1).replace('.', ',');
+            let op = (mgkgDia, t) => { let mg = Math.min(p * mgkgDia / 4, 3000); return `${t}:\n Aspirar ${f(mg / 100)} mL (${Math.round(mg)} mg) do frasco reconstituído (100 mg/mL) e completar com SF 0,9% até ${Math.ceil(mg / 40)} mL (máx. 40 mg/mL). Infundir EV em 1 hora, de 6/6 horas. Usar ${Math.ceil(mg / 1000)} FA de 1 g.`; };
+            return { v: `${f(Math.min(p * 12.5, 3000) / 100)} mL (50/dia)`, r: `VIA ENDOVENOSA (USO HOSPITALAR)\n\nRECONSTITUIÇÃO: cada FA de 1 g em 10 mL de AD (100 mg/mL).\n\n${op(50, "50 MG/KG/DIA (12,5 MG/KG/DOSE)")}\n\n${op(180, "180 MG/KG/DIA (45 MG/KG/DOSE) - DOSE MÁXIMA")}` };
+        },
+        detalhes: {
+            indicacao: "Infecções hospitalares com cobertura de anaeróbios (cefalosporina de 2ª geração).",
+            dose: "50 a 180 mg/kg/dia EV de 6/6h ou 8/8h (o card faz 6/6h).",
+            atencao: "Máximo 12 g/dia (3 g por dose em 6/6h). Concentração máxima 40 mg/mL, correr em 1 hora."
+        },
+        ficha: {
+            apresentacoes: "Frasco-ampola 1 g.",
+            dose: "50 a 180 mg/kg/dia, 3 a 4 vezes ao dia.",
+            doseMaxima: "180 mg/kg/dia ou 12 g/dia.",
+            via: "Endovenosa.",
+            intervalo: "6/6h ou 8/8h.",
+            reconstituicao: "100 mg/mL.",
+            diluicao: "Concentração máxima 40 mg/mL.",
+            infusao: "1 hora.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49 (tabela de antimicrobianos intravenosos), enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "pen_procaina": {
+        cat: "cat-antibioticos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
+        kw: "penicilina procaina sifilis congenita intramuscular neonato recem nascido", nome: "Penicilina G Procaína IM (Sífilis Congênita)", apres: "Frasco-ampola 400.000 UI",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> sífilis congênita: 50.000 UI/kg/dose IM de 24/24h por 10 dias.", badge: "", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            let ui = p * 50000, f = x => x.toFixed(2).replace('.', ',');
+            return { v: `${f(ui / 200000)} mL`, r: `VIA INTRAMUSCULAR (SÍFILIS CONGÊNITA)\n\nRECONSTITUIÇÃO: 1 FA (400.000 UI) em 2 mL de AD (200.000 UI/mL).\n\n Aspirar ${f(ui / 200000)} mL (${Math.round(ui).toLocaleString('pt-BR')} UI) e aplicar via IM, de 24/24 horas, por 10 dias.` };
+        },
+        detalhes: {
+            indicacao: "Sífilis congênita.",
+            dose: "50.000 UI/kg/dose IM de 24/24h por 10 dias.",
+            atencao: "Uso exclusivamente intramuscular."
+        },
+        ficha: {
+            apresentacoes: "Frasco-ampola 400.000 UI.",
+            indicacoes: "Sífilis congênita.",
+            dose: "50.000 UI/kg/dose de 24/24h por 10 dias.",
+            via: "Intramuscular.",
+            intervalo: "24/24 horas.",
+            reconstituicao: "1 FA + 2 mL de AD.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49 (antibióticos em neonatologia), enviado pelo Dr. Jonas em 12/2026."
+        }
     }
 });

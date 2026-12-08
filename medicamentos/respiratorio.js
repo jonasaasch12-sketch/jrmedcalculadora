@@ -898,5 +898,35 @@ registrarMedicamentos({
             dose: "50 mg/kg IM, dose única (máx. 1 g). Melhorou em 24 h: completar com antibiótico oral (AAP 2013).",
             atencao: "A versão com lidocaína é só IM, nunca EV. Evitar se houve anafilaxia à penicilina. Complicação orbitária ou intracraniana: internar e antibiótico EV."
         }
+    },
+    "oseltamivir": {
+        cat: "cat-respiratorio", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "oseltamivir tamiflu influenza gripe sindrome gripal srag antiviral", nome: "Oseltamivir (Tamiflu)", apres: "Cápsulas 30, 45 e 75 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> ≥ 1 ano: ≤ 15 kg 30 mg; > 15-23 kg 45 mg; > 23-40 kg 60 mg; > 40 kg 75 mg, de 12/12h por 5 dias. < 1 ano: 0-8 meses 3 mg/kg; 9-11 meses 3,5 mg/kg, de 12/12h. Iniciar nas primeiras 48 h.", badge: "", recLabel: "Texto para selecionar e copiar:",
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a dose do oseltamivir muda antes e depois de 1 ano." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            if (id < 1 / 12) return { v: "RN", r: "ATENÇÃO: no recém-nascido a dose do oseltamivir depende da idade gestacional (1 a 3 mg/kg 12/12h por 5 dias; ver a ficha). Prescrever pela tabela neonatal." };
+            if (id < 1) {
+                let mgkg = id < 9 / 12 ? 3 : 3.5, mg = p * mgkg, ml = (mg / 15).toFixed(1).replace('.', ',');
+                return { v: `${ml} mL (${Math.round(mg)} mg)`, r: `USO ORAL\n\n1) OSELTAMIVIR 30 MG CÁPSULA ---------- 1 CX\nABRIR 1 CÁPSULA E MISTURAR O PÓ EM 2 ML DE ÁGUA (15 MG/ML). DAR ${ml} ML (${Math.round(mg)} MG) VIA ORAL, DE 12/12 HORAS, POR 5 DIAS. DESPREZAR O QUE SOBRAR.` };
+            }
+            let mg = p <= 15 ? 30 : p <= 23 ? 45 : p <= 40 ? 60 : 75;
+            let cap = mg === 60 ? "2 CÁPSULAS DE 30 MG" : `1 CÁPSULA DE ${mg} MG`;
+            return { v: `${mg} mg 12/12h`, r: `USO ORAL\n\n1) OSELTAMIVIR ${mg === 60 ? 30 : mg} MG CÁPSULA ---------- ${mg === 60 ? "2 CX" : "1 CX"}\nTOMAR ${cap} (${mg} MG), VIA ORAL, DE 12/12 HORAS, POR 5 DIAS.` };
+        },
+        detalhes: {
+            indicacao: "Síndrome gripal em < 5 anos (em especial < 2 anos), SRAG e crianças com comorbidades (imunossupressão, nefropatia, cardiopatia, hepatopatia, pneumopatia). Iniciar nas primeiras 48 h.",
+            dose: "≥ 1 ano, pelo peso, de 12/12h por 5 dias: ≤ 15 kg 30 mg; > 15 a 23 kg 45 mg; > 23 a 40 kg 60 mg; > 40 kg 75 mg. < 1 ano: 0 a 8 meses 3 mg/kg; 9 a 11 meses 3,5 mg/kg.",
+            atencao: "Abaixo de 1 ano: abrir a cápsula de 30 mg em 2 mL de água (15 mg/mL). Recém-nascido: dose pela idade gestacional (ficha). Idade em branco: o card pede a idade."
+        },
+        ficha: {
+            apresentacoes: "Cápsulas de 30 mg, 45 mg e 75 mg. Para 15 mg/mL: cápsula de 30 mg em 2 mL de água, de 45 mg em 3 mL ou de 75 mg em 5 mL.",
+            indicacoes: "Síndrome gripal em menores de 5 anos (em especial < 2 anos), SRAG, crianças com comorbidades. Iniciar nas primeiras 48 h de sintomas.",
+            dose: "Tratamento (5 dias, 12/12h): ≥ 1 ano: ≤ 15 kg 30 mg; > 15 a 23 kg 45 mg; > 23 a 40 kg 60 mg; > 40 kg 75 mg. 0 a 8 meses: 3 mg/kg; 9 a 11 meses: 3,5 mg/kg. Recém-nascidos: prematuros 1 mg/kg; 37 a < 38 semanas 1 mg/kg; 38 a 40 semanas 1,5 mg/kg; > 40 semanas 3 mg/kg. Profilaxia (10 dias, 1 vez ao dia): mesma dose 1x/dia (não costuma ser recomendada abaixo de 3 meses).",
+            via: "Oral.",
+            intervalo: "12/12 horas (profilaxia: 1 vez ao dia).",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
     }
 });

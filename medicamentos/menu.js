@@ -74,6 +74,7 @@ const categorias = [
             { nome: "Otite Média Aguda", conduta: "otite_media", condutaNome: "Otite média aguda", remedios: ["amox_oma", "clav_oma", "cef_oma"] },
             { nome: "Sinusite Bacteriana Aguda", conduta: "sinusite", condutaNome: "Sinusite", remedios: ["amox_sinusite", "clav_sinusite", "cef_sinusite"] },
             { nome: "Tosse (Antitussígenos e Expectorantes)", remedios: ["koid_d", "torante", "acetilcisteina_xpe", "acebrofilina", "antux_xpe", "antux_gts", "percoff"] },
+            { nome: "Influenza (Síndrome Gripal e SRAG)", remedios: ["oseltamivir"] },
             { nome: "Manejo Avançado e Outros Respiratórios", remedios: ["pulmicort", "hidro_ev"] }
         ]
     },
@@ -85,7 +86,8 @@ const categorias = [
             { nome: "Meningite Bacteriana", conduta: "meningite", condutaNome: "Meningite", remedios: ["dexa_meningite", "rifampicina_hib"] },
             { nome: "Febre sem Sinais Localizatórios (Bacteremia Oculta)", conduta: "fssl", condutaNome: "Febre sem sinais localizatórios", remedios: ["cef_fssl"] },
             { nome: "Outros Antibióticos Orais", remedios: ["cefadroxila", "pen_v", "cefdinir", "smx_tmp", "metronidazol_vo", "cipro_vo"] },
-            { nome: "Antibióticos Hospitalares (EV)", remedios: ["amicacina", "cefalotina", "cefepime", "ceftazidima", "cipro_ev", "clindamicina", "meropenem", "metronidazol_ev", "oxacilina", "pen_cristalina", "vancomicina"] }
+            { nome: "Antibióticos Hospitalares (EV)", remedios: ["amicacina", "cefalotina", "cefepime", "ceftazidima", "cipro_ev", "clindamicina", "meropenem", "metronidazol_ev", "oxacilina", "pen_cristalina", "vancomicina", "piptazo_ev", "imipenem_ev", "cefoxitina_ev", "teicoplanina_ev", "polimixina_b_ev", "pen_procaina"] },
+            { nome: "Antivirais e Antifúngicos (Hospitalar)", remedios: ["ganciclovir_ev", "anfo_convencional", "anfo_lipossomal", "micafungina_ev"] }
         ]
     },
     { 
@@ -129,7 +131,7 @@ const categorias = [
             { nome: "Dengue: Hidratação por grupo (A a D)", conduta: "dengue", condutaNome: "Dengue", remedios: ["dengue_hidratacao_oral", "dengue_expansao_c", "dengue_choque_d"] },
             { nome: "Disenteria: Antibiótico Hospitalar", remedios: ["cef_disenteria", "cefotax_pac"] },
             { nome: "Correção de Potássio e Sódio", remedios: ["kcl_ev", "kcl_xarope", "nacl3_hiponatremia"] },
-            { nome: "Parasitoses Intestinais (Verminoses)", conduta: "parasitoses", condutaNome: "Parasitoses intestinais", remedios: ["tgi_alben", "tgi_meben", "pyverm", "nitazoxanida", "metro_parasitas", "pele_iver", "smx_tmp"] },
+            { nome: "Parasitoses Intestinais (Verminoses)", conduta: "parasitoses", condutaNome: "Parasitoses intestinais", remedios: ["tgi_alben", "tgi_meben", "pyverm", "secnidazol", "nitazoxanida", "metro_parasitas", "pele_iver", "smx_tmp"] },
             { nome: "Constipação, Refluxo e Mucosite", remedios: ["lactulose", "oleo_mineral", "domperidona", "omeprazol", "sucra_susp", "sucra_flaconete", "sucra_cp", "pantoprazol", "solucao_mucosite", "omeprazol_ev", "leite_magnesia", "muvinlax", "fleet"] }
         ]
     },
@@ -157,7 +159,7 @@ const categorias = [
     { 
         id: "cat-especialidades", titulo: "Especialidades", dotClass: "dot-especialidades", cor: "tarja-especialidades", nome: "Especialidades", icone: "👁️‍🗨️ Espec.",
         patologias: [
-            { nome: "Oftalmologia (Olhos)", remedios: ["espec_tobra", "espec_tobra_dexa", "espec_lacribell", "lacrifilm", "tobracort", "compressa_morna"] },
+            { nome: "Oftalmologia (Olhos)", remedios: ["espec_tobra", "espec_tobra_dexa", "cipro_dexa_colirio", "espec_lacribell", "lacrifilm", "tobracort", "compressa_morna"] },
             { nome: "Otorrino: Ouvido", remedios: ["espec_otociriax", "otosporin", "espec_cerumin"] },
             { nome: "Otorrino: Orofaringe (Dor de Garganta)", remedios: ["hexomedine", "bismujet"] },
             { nome: "Genital (Sinéquia, Fimose, Vulvovaginite)", remedios: ["premarin", "postec", "flogo_rosa"] },

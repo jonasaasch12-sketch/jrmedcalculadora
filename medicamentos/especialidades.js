@@ -498,5 +498,22 @@ registrarMedicamentos({
             dose: "3 a 5 mg/kg/dia VO, 1 vez ao dia (AHA 2017).",
             atencao: "Vacina da influenza inativada enquanto usar AAS. Evitar ibuprofeno."
         }
+    },
+    "cipro_dexa_colirio": {
+        cat: "cat-especialidades", sub: "🏠 Tópicos Oftalmológicos",
+        kw: "ciprofloxacino dexametasona colirio cilodex biamotil conjuntivite olho oftalmico", nome: "Ciprofloxacino + Dexametasona Colírio", apres: "3,5 mg + 1 mg / mL",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> 1 a 2 gotas de 2/2h nos 2 primeiros dias e de 4/4h nos 5 dias seguintes.", badgeSt: "static-blue", badge: "1-2 gotas", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: () => ({ v: "1-2 gotas", r: `USO OFTALMOLÓGICO\n\n1) CIPROFLOXACINO 3,5 MG/ML + DEXAMETASONA 1 MG/ML COLÍRIO ---------- 1 FR\nPINGAR 1 A 2 GOTAS NO(S) OLHO(S) AFETADO(S) DE 2/2 HORAS NOS 2 PRIMEIROS DIAS E DE 4/4 HORAS NOS 5 DIAS SEGUINTES.` }),
+        detalhes: {
+            indicacao: "Infecção ocular bacteriana com componente inflamatório.",
+            dose: "1 a 2 gotas de 2/2h nos 2 primeiros dias; de 4/4h nos 5 dias seguintes.",
+            atencao: "Também usado em nebulização no hospital: 10 gotas + 1 mL de SF 0,9% de 12/12h (manual HIAS)."
+        },
+        ficha: {
+            apresentacoes: "Colírio 3,5 mg de ciprofloxacino + 1 mg de dexametasona por mL (1 mL = 30 gotas).",
+            dose: "Uso ocular: 1 a 2 gotas de 2/2h nos primeiros 2 dias; de 4/4h nos 5 dias seguintes. Nebulização: 10 gotas + 1 mL de SF 0,9% de 12/12h.",
+            via: "Oftálmica (ou nebulização).",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
     }
 });

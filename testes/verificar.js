@@ -39,6 +39,11 @@ const TETOS = {
     ondan_ev: 4,          // mL (8 mg)
     ondan_im: 4,          // mL (8 mg)
     pyverm: 60,           // mL (600 mg)
+    oseltamivir: 75,      // mg por dose (> 40 kg), Manual HIAS 2026
+    micafungina_ev: 100,  // mg/dose (> 40 kg) ou mL de 10 mg/mL (≤ 40 kg: 150 mg = 15 mL)
+    piptazo_ev: 23,       // mL de 174 mg/mL (4 g/dose = 16 g/dia)
+    imipenem_ev: 200,     // mL de 5 mg/mL (1 g/dose = 4 g/dia)
+    secnidazol: 66,       // mL de 30 mg/mL (2 g)
     neuro_fenitoina: 30,  // mL (1.500 mg, Whitebook)
     fenobarbital: 10,     // mL de 100 mg/mL (1 g, Whitebook)
     neuro_midaz: 2,       // mL (10 mg)
