@@ -19,5 +19,14 @@ const categoriasAdulto = [
             { nome: "Náuseas e Vômitos (Ambulatorial)", remedios: ["ad_ondansetrona_8_cp", "ad_ondansetrona_8_odt", "ad_metoclopramida_10_cp", "ad_bromoprida_10_cap", "ad_dramin_b6_cp", "ad_dramin_50_cap"] },
             { nome: "Náuseas e Vômitos (Hospitalar)", remedios: ["ad_ondansetrona_ev", "ad_metoclopramida_ev", "ad_bromoprida_ev", "ad_dramin_b6_dl_ev"] }
         ]
+    },
+    {
+        id: "ad-cat-antialergicos", titulo: "Antialérgicos", curto: "Alerg.", cor: "tarja-alergias",
+        patologias: [
+            { nome: "Prurido e Rinite (Vias Orais)", remedios: ["ad_hidroxizina_25_cp", "ad_dexclorfeniramina_2_cp", "ad_desloratadina_5_cp", "ad_fexofenadina_180_cp", "ad_loratadina_10_cp", "ad_bilastina_20_cp"] },
+            { nome: "Rinite: Corticoide Nasal (Spray)", remedios: ["ad_budesonida_nasal_64", "ad_mometasona_nasal", "ad_fluticasona_furoato_nasal", "ad_fluticasona_propionato_nasal"] },
+            { nome: "Anafilaxia (Emergência)", remedios: ["ad_adrenalina_im"] },
+            { nome: "Urticária / Reação Alérgica (Hospitalar)", remedios: ["ad_prometazina_im"] }
+        ]
     }
 ];
