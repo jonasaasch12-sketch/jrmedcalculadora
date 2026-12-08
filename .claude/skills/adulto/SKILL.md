@@ -23,7 +23,7 @@ aparecer numa tela de criança, nem o contrário.
 | Remédios do adulto | `adulto/medicamentos/<categoria>.js`, com `registrarMedicamentosAdulto({...})` → `farmaciaAdulto` |
 | Menu do adulto | `adulto/menu.js` (`categoriasAdulto`) |
 | Condutas do adulto | `adulto/condutas/<doenca>.js` |
-| Tela do adulto | `adulto/adulto.js` (página própria, modelo `procModoPagina` de js/procedimentos.js; `abrirAdulto()`, classe `ad-corpo`) |
+| Tela do adulto | `adulto/adulto.js` (modelo `procModoPagina` de js/procedimentos.js; `abrirAdulto(area)`, `ADULTO_AREAS`, classe `ad-corpo`). Cada item do bloco Adulto abre DIRETO a sua tela: nada de página intermediária |
 | Aparência | `css/padrao.css` (variáveis `--p-*`); não criar arquivo de estilo |
 | Testes | `testes/verificar-adulto.js` e `testes/referencia-doses-adulto.json` |
 

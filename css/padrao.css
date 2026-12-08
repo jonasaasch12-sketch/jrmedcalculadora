@@ -237,8 +237,13 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #tela-inicio .proc-corpo:not(.vac-corpo) { max-width: 1200px !important; margin-left: auto !important; margin-right: auto !important; width: 100% !important; box-sizing: border-box; }
 /* Página do adulto (adulto/adulto.js; só no teste): mesma largura e título das outras páginas */
 #tela-inicio .ad-corpo { max-width: 1200px; margin-left: auto; margin-right: auto; width: 100%; box-sizing: border-box; }
-#tela-inicio .ad-corpo .ad-dica { color: var(--p-legenda); font: 400 15px/1.45 var(--p-fonte); margin: 6px 0 16px; }
-#tela-inicio .ad-corpo .ad-item { cursor: default; }
+#tela-inicio .ad-corpo .ad-area { color: var(--p-legenda); font: 600 13px var(--p-fonte); margin-top: 4px; }
+#tela-inicio .ad-corpo h1 { margin-bottom: 16px; }
+#tela-inicio .ad-corpo .ad-vazio { background: var(--p-cartao); border: 1px solid var(--p-borda); border-radius: 12px; padding: 18px; color: var(--p-legenda); font: 400 15px/1.45 var(--p-fonte); }
+/* Itens do bloco Adulto da tela inicial que ainda não existem (só no teste; os prontos abrem direto) */
+#tela-inicio .in-row-breve { cursor: default; }
+#tela-inicio .in-row-breve .in-q { filter: saturate(.2) brightness(1.2); }
+#tela-inicio .in-row-breve .in-tx, #tela-inicio .in-row-breve .in-tx small { color: var(--p-legenda); }
 #tela-inicio .ad-corpo h1, #tela-inicio .proc-corpo h1, #tela-inicio main > h1 { font: 800 28px/1.15 var(--p-fonte) !important; letter-spacing: -.02em !important; color: var(--p-texto) !important; }
 #tela-inicio .cond-btn-inicio, #aplicativo-principal .cond-btn-inicio, #tela-inicio .proc-voltar {
     display: inline-flex !important; align-items: center; gap: 6px; min-height: 40px; padding: 0 4px !important;

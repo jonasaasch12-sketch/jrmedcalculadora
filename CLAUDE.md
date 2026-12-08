@@ -159,8 +159,10 @@ condutas/<doenca>.js       uma doença por arquivo: registrarConduta({...}); as 
 
 ## Parte ADULTO (estrutura vazia criada em 12/2026; só no teste)
 
-**Estrutura pronta, ainda sem nenhum remédio nem conduta.** No teste, o bloco Adulto da tela inicial (e o item "Adulto" da lateral) abre a página do adulto
-(`abrirAdulto()`, adulto/adulto.js), que lista as áreas como "Em breve". No oficial continua só o bloco "Em breve" (`INICIO_ADULTO`, js/inicio.js). A parte adulto é construída **separada da pediatria**:
+**Estrutura pronta, ainda sem nenhum remédio nem conduta.** No teste, cada item do bloco Adulto da tela inicial (e da lateral) que já existe abre
+**direto** a sua tela, sem página intermediária (pedido do Dr. Jonas, 12/2026): hoje só "Prescrição" → Prescrição do adulto (`abrirAdulto("prescricao")`,
+adulto/adulto.js, ainda vazia). Os outros itens ficam "Em breve". Área nova: uma entrada em `ADULTO_AREAS` (adulto/adulto.js) com a mesma chave do `d` do item
+em `INICIO_ADULTO`; `adultoTemArea()` decide o que fica clicável. No oficial continua só o bloco "Em breve" (`INICIO_ADULTO`, js/inicio.js). A parte adulto é construída **separada da pediatria**:
 o maior risco é um card ou uma receita de adulto aparecer numa tela de criança, ou o contrário. Passo a passo: skill `adulto`.
 
 - **Fonte das doses:** Whitebook adulto (prioridade), bula e diretrizes brasileiras da especialidade. Não inventar dose; na dúvida, perguntar.
