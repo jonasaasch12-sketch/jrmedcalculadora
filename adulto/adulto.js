@@ -43,25 +43,124 @@ function abrirAdulto(area) {
     window.scrollTo(0, 0);
 }
 
-/* Prescrição do adulto: menu próprio (categoriasAdulto) e remédios próprios (farmaciaAdulto). Ainda sem nenhum remédio. */
+/* ---------- Prescrição do adulto ----------
+   Menu próprio (categoriasAdulto) e remédios próprios (farmaciaAdulto). A idade é opcional: em branco = adulto;
+   só trava o card que tem idade mínima na bula. A receita do adulto fica em carrinhoAdulto (nunca na da pediatria). */
+let adultoPaciente = {};
+let adultoFichasAbertas = new Set();
+const ADULTO_FICHA_CAMPOS = [
+    ["apresentacoes", "Apresentações"], ["indicacoes", "Indicações"], ["dose", "Dose"], ["doseMaxima", "Dose máxima"],
+    ["via", "Via"], ["intervalo", "Intervalo"], ["diluicao", "Diluição"], ["infusao", "Infusão"],
+    ["contraindicacoes", "Contraindicações"], ["gestacao", "Gestação e lactação"], ["idosos", "Idosos"],
+    ["ajusteRenal", "Rim"], ["ajusteHepatico", "Fígado"], ["efeitosAdversos", "Efeitos adversos"],
+    ["interacoes", "Interações"], ["fonteRevisao", "Fonte"]
+];
+
+function adultoCalc(id) {
+    let m = farmaciaAdulto[id];
+    try { let o = m.calc(adultoPaciente) || {}; return { v: String(o.v || ""), r: String(o.r || "") }; }
+    catch (err) { return { v: "Erro", r: "Erro no cálculo deste remédio." }; }
+}
+
+function adultoHtmlCard(id) {
+    let m = farmaciaAdulto[id], e = escaparHtml; if (!m) return "";
+    let o = adultoCalc(id), trava = textoNaoPrescreve(o.r);
+    let naReceita = carrinhoAdulto.some(x => x.id === id);
+    let ficha = m.ficha || {};
+    let linhas = ADULTO_FICHA_CAMPOS.filter(([k]) => ficha[k]).map(([k, t]) => `<div class="ad-ficha-l"><b>${t}</b><span>${e(ficha[k])}</span></div>`).join("");
+    let atencao = m.detalhes && m.detalhes.atencao ? `<div class="ad-card-atencao">${e(m.detalhes.atencao)}</div>` : "";
+    return `<div class="ad-card${trava ? " nao-prescreve" : ""}" data-ad-id="${e(id)}">
+        <div class="ad-card-topo"><div class="ad-card-nome">${e(m.nome)}<small>${e(m.apres || "")}</small></div><div class="ad-card-v">${e(o.v)}</div></div>
+        ${atencao}
+        <pre class="ad-card-rec">${e(o.r)}</pre>
+        <div class="ad-card-botoes">
+            <button type="button" class="ad-btn" data-ad-acao="copiar" ${trava ? "disabled" : ""}>Copiar</button>
+            <button type="button" class="ad-btn ad-btn-forte${naReceita ? " ativo" : ""}" data-ad-acao="receita" ${trava ? "disabled" : ""}>${naReceita ? "✓ Na receita" : "+ Receita"}</button>
+        </div>
+        ${linhas ? `<details class="ad-ficha"${adultoFichasAbertas.has(id) ? " open" : ""}><summary>Ficha</summary>${linhas}</details>` : ""}
+    </div>`;
+}
+
+function adultoHtmlCards() {
+    let e = escaparHtml, cats = (typeof categoriasAdulto !== "undefined" ? categoriasAdulto : []);
+    if (!cats.length) return `<div class="ad-vazio">Nenhum remédio do adulto cadastrado ainda. Os primeiros cards vão aparecer aqui.</div>`;
+    return cats.map(c => `<section class="ad-cat"><h2>${e(c.titulo || "")}</h2>${(c.patologias || []).map(p =>
+        `<h3>${e(p.nome || "")}</h3><div class="ad-grade">${(p.remedios || []).filter(id => farmaciaAdulto[id]).map(adultoHtmlCard).join("")}</div>`).join("")}</section>`).join("");
+}
+
+function adultoHtmlReceita() {
+    if (!carrinhoAdulto.length) return "";
+    return `<div class="ad-receita">
+        <div class="ad-receita-topo"><b>Receita (${carrinhoAdulto.length})</b>
+            <span><button type="button" class="ad-btn ad-btn-forte" data-ad-acao="copiar-receita">Copiar receita</button>
+            <button type="button" class="ad-btn" data-ad-acao="limpar-receita">Limpar</button></span></div>
+        <pre class="ad-card-rec">${escaparHtml(textoReceitaDeItens(carrinhoAdulto))}</pre>
+    </div>`;
+}
+
+function adultoRedesenharConteudo() {
+    let r = document.getElementById("adReceita"), c = document.getElementById("adCards");
+    if (r) r.innerHTML = adultoHtmlReceita();
+    if (c) c.innerHTML = adultoHtmlCards();
+}
+
 function adultoDesenharPrescricao() {
-    let main = document.querySelector("#tela-inicio main"), e = escaparHtml;
+    let main = document.querySelector("#tela-inicio main");
     let ic = nome => (typeof inIcone === "function" ? inIcone(nome) : "");
-    let cats = (typeof categoriasAdulto !== "undefined" ? categoriasAdulto : []);
-    let lista = cats.length
-        ? `<div class="in-lista">${cats.map(c => `<div class="in-row"><div class="in-tx">${e(c.titulo || "")}<small>${(c.patologias || []).length} seção(ões)</small></div></div>`).join("")}</div>`
-        : `<div class="ad-vazio">Nenhum remédio do adulto cadastrado ainda. Os primeiros cards vão aparecer aqui.</div>`;
+    let idade = adultoPaciente.idade !== undefined ? escaparHtml(String(adultoPaciente.idade)) : "";
     main.innerHTML = `<div class="ad-corpo">
         <div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-ad-acao="fechar" title="Voltar à tela inicial">${ic("casa")}Início</button></div>
         <div class="ad-area">Adulto</div>
         <h1>Prescrição</h1>
-        ${lista}
+        <div class="ad-paciente"><label>Idade (anos) <input id="adIdade" type="text" inputmode="decimal" autocomplete="off" placeholder="opcional" value="${idade}"></label>
+            <small>Em branco vale a dose de adulto. A idade só trava os remédios que têm idade mínima na bula.</small></div>
+        <div id="adReceita">${adultoHtmlReceita()}</div>
+        <div id="adCards">${adultoHtmlCards()}</div>
         <p class="proc-aviso">Versão de teste: só os administradores veem esta tela.</p>
     </div>`;
+    let campo = document.getElementById("adIdade");
+    if (campo) campo.addEventListener("input", () => {
+        let v = campo.value.trim();
+        if (v === "") delete adultoPaciente.idade; else adultoPaciente.idade = v;
+        /* a receita acompanha a idade: refaz o texto e tira o que ficou contraindicado */
+        carrinhoAdulto = carrinhoAdulto.map(x => ({ ...x, texto: adultoCalc(x.id).r })).filter(x => !textoNaoPrescreve(x.texto));
+        adultoRedesenharConteudo();
+    });
     main.scrollTop = 0;
 }
 
+function adultoCopiar(texto, b) {
+    let ok = () => { let t = b.textContent; b.textContent = "✓ Copiado"; b.classList.add("copiado"); setTimeout(() => { b.textContent = t; b.classList.remove("copiado"); }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(ok).catch(() => procCopiarAntigo(texto, ok));
+    else if (typeof procCopiarAntigo === "function") procCopiarAntigo(texto, ok);
+}
+
 function adultoClique(ev) {
+    let d = ev.target.closest("details.ad-ficha");
+    if (d && ev.target.closest("summary")) {
+        let id = d.closest("[data-ad-id]").dataset.adId;
+        setTimeout(() => { if (d.open) adultoFichasAbertas.add(id); else adultoFichasAbertas.delete(id); }, 0);
+        return;
+    }
     let b = ev.target.closest("[data-ad-acao]"); if (!b) return;
-    if (b.dataset.adAcao === "fechar" && typeof voltarDaPagina === "function") voltarDaPagina();
+    let a = b.dataset.adAcao, card = b.closest("[data-ad-id]"), id = card && card.dataset.adId;
+    if (a === "fechar") { if (typeof voltarDaPagina === "function") voltarDaPagina(); return; }
+    if (a === "copiar" && id) {
+        let r = adultoCalc(id).r;
+        if (textoNaoPrescreve(r)) { alert(AVISO_NAO_PRESCREVE); return; }
+        adultoCopiar(r, b);
+    } else if (a === "receita" && id) {
+        let i = carrinhoAdulto.findIndex(x => x.id === id);
+        if (i >= 0) carrinhoAdulto.splice(i, 1);
+        else {
+            let r = adultoCalc(id).r;
+            if (textoNaoPrescreve(r)) { alert(AVISO_NAO_PRESCREVE); return; }
+            carrinhoAdulto.push({ id, texto: r, via: r.split("\n")[0].trim() || "USO ORAL" });
+        }
+        adultoRedesenharConteudo();
+    } else if (a === "copiar-receita") {
+        if (carrinhoAdulto.length) adultoCopiar(textoReceitaDeItens(carrinhoAdulto), b);
+    } else if (a === "limpar-receita") {
+        carrinhoAdulto = []; adultoRedesenharConteudo();
+    }
 }
