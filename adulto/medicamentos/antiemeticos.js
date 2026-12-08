@@ -204,15 +204,15 @@ registrarMedicamentosAdulto({
         opcoes: AD_EV_IM,
         calc: (pac, opcao) => opcao === "im"
             ? { v: "2 mL IM", r: `VIA INTRAMUSCULAR\n\n1) BROMOPRIDA 5 MG/ML: 2 ML (10 MG), IM PROFUNDO, DE 12/12 HORAS, SE NÁUSEAS OU VÔMITOS.` }
-            : { v: "2 mL EV", r: `VIA ENDOVENOSA\n\n1) BROMOPRIDA 5 MG/ML: 2 ML (10 MG) + 20 ML DE SF 0,9%, EV LENTO EM MAIS DE 3 MINUTOS, DE 12/12 HORAS, SE NÁUSEAS OU VÔMITOS.` },
+            : { v: "2 mL EV", r: `VIA ENDOVENOSA\n\n1) BROMOPRIDA 5 MG/ML: 2 ML (10 MG) + 18 ML DE SF 0,9% (TOTAL 20 ML), EV LENTO EM MAIS DE 3 MINUTOS, DE 12/12 HORAS, SE NÁUSEAS OU VÔMITOS.` },
         detalhes: { indicacao: "Náuseas e vômitos.", dose: "1 ampola (10 mg) de 12/12 horas, EV ou IM (bula: 1 a 2 ampolas por dia).", atencao: "EV lento (mais de 3 minutos): rápido dá ansiedade e agitação. Sintomas extrapiramidais. Não usar em epilepsia." },
         ficha: {
-            apresentacoes: "Solução injetável em ampola (10 mg por ampola). A concentração 5 mg/mL (2 mL) é a usada na pediatria do app; a página da bula lida não traz o mL.",
+            apresentacoes: "Solução injetável 5 mg/mL, ampola de 2 mL (10 mg) (confirmado pelo Dr. Jonas).",
             indicacoes: "Náuseas, vômitos e distúrbios da motilidade gastrintestinal.",
             dose: "1 a 2 ampolas (10 a 20 mg) por dia, EV ou IM.",
             doseMaxima: "2 ampolas (20 mg) por dia pela via injetável.",
             via: "Intravenosa ou intramuscular profunda (deltoide ou glúteo) (escolha no card).",
-            diluicao: "EV: diluir em SF 0,9% ou SG 5%. O app usa 20 mL (mesmo volume da pediatria).",
+            diluicao: "EV: diluir em SF 0,9% ou SG 5%. O app: 1 ampola (2 mL) + 18 mL de SF 0,9% (padrão do Dr. Jonas).",
             infusao: "EV lento, em mais de 3 minutos.",
             intervalo: "12/12 horas (o app).",
             contraindicacoes: "Hemorragia, obstrução ou perfuração gastrintestinal; epilepsia ou uso de remédios que causam reações extrapiramidais; feocromocitoma; alergia à procaína ou procainamida.",
