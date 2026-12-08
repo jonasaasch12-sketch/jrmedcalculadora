@@ -260,7 +260,8 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 @media (max-width: 849px) { #tela-inicio .ad-corpo .ad-barra { top: 56px; } }
 #tela-inicio .ad-corpo .ad-cat h2 { font: 800 22px var(--p-fonte); color: var(--p-texto); margin: 18px 0 4px; }
 #tela-inicio .ad-corpo .ad-cat h3 { font: 700 15px var(--p-fonte); color: var(--p-legenda); margin: 16px 0 8px; text-transform: uppercase; letter-spacing: .03em; }
-#tela-inicio .ad-corpo .ad-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+/* cards um embaixo do outro, também no computador (pedido do Dr. Jonas, 12/2026) */
+#tela-inicio .ad-corpo .ad-grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 #tela-inicio .ad-corpo .ad-card, #tela-inicio .ad-corpo .ad-receita { background: var(--p-cartao); border: 1px solid var(--p-borda); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 #tela-inicio .ad-corpo .ad-receita { margin-bottom: 14px; }
 #tela-inicio .ad-corpo .ad-card.nao-prescreve { opacity: .8; }
@@ -281,7 +282,7 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #tela-inicio .ad-corpo .ad-ficha summary { cursor: pointer; font: 600 14px var(--p-fonte); color: var(--p-azul-texto); }
 #tela-inicio .ad-corpo .ad-ficha-l { display: grid; grid-template-columns: 130px 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid var(--p-borda); font: 400 13px/1.45 var(--p-fonte); color: var(--p-texto); }
 #tela-inicio .ad-corpo .ad-ficha-l b { color: var(--p-legenda); font-weight: 600; }
-@media (max-width: 520px) { #tela-inicio .ad-corpo .ad-grade { grid-template-columns: 1fr; } #tela-inicio .ad-corpo .ad-ficha-l { grid-template-columns: 1fr; gap: 2px; } }
+@media (max-width: 520px) { #tela-inicio .ad-corpo .ad-ficha-l { grid-template-columns: 1fr; gap: 2px; } }
 #tela-inicio .ad-corpo .ad-vazio { background: var(--p-cartao); border: 1px solid var(--p-borda); border-radius: 12px; padding: 18px; color: var(--p-legenda); font: 400 15px/1.45 var(--p-fonte); }
 /* Itens do bloco Adulto da tela inicial que ainda não existem (só no teste; os prontos abrem direto) */
 #tela-inicio .in-row-breve { cursor: default; }

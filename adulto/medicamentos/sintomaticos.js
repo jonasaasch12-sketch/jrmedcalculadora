@@ -2,6 +2,7 @@
 // ADULTO · SINTOMÁTICOS (dor, febre, cólica e gases) — cat: "ad-cat-sintomaticos" (12/2026, pedido do Dr. Jonas).
 // Fonte de cada card: bula do fabricante lida no Consulta Remédios (consultaremedios.com.br), consultada em 12/2026.
 // Texto com palavras nossas; a dose e os limites são os da bula. calc(paciente) → { v, r } (formato em adulto/medicamentos/registro.js).
+// Doses de casa padronizadas pelo Dr. Jonas (12/2026): 1 comprimido/drágea/cápsula, gotas = 40 gotas; a ficha mantém a faixa da bula.
 // Só a idade mínima da bula trava o card (adultoAvisoIdade); gestação, rim e fígado ficam como alerta na ficha.
 // =====================================================
 const AD_USO_ORAL = "USO ORAL\n\n";
@@ -12,8 +13,8 @@ registrarMedicamentosAdulto({
     "ad_dipirona_500_cp": {
         cat: "ad-cat-sintomaticos", nome: "Dipirona 500 mg Comprimido", apres: "Comprimido 500 mg",
         kw: "dipirona metamizol novalgina comprimido 500 mg dor febre analgesico antitermico",
-        calc: pac => adultoAvisoIdade(pac, 15, "Dipirona") || { v: "1 a 2 cp", r: `${AD_USO_ORAL}1) DIPIRONA 500 MG ------------------------ 1 CX\nTOMAR 1 A 2 COMPRIMIDOS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.` },
-        detalhes: { indicacao: "Dor e febre.", dose: "1 a 2 comprimidos (500 mg a 1 g) até 4 vezes ao dia.", atencao: "Máximo 8 comprimidos (4 g) por dia. Acima de 15 anos." },
+        calc: pac => adultoAvisoIdade(pac, 15, "Dipirona") || { v: "1 cp", r: `${AD_USO_ORAL}1) DIPIRONA 500 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.` },
+        detalhes: { indicacao: "Dor e febre.", dose: "1 comprimido de 6/6 horas (padrão JR MED; bula: 1 a 2 comprimidos até 4 vezes ao dia).", atencao: "Máximo 8 comprimidos (4 g) por dia. Acima de 15 anos." },
         ficha: {
             apresentacoes: "Comprimido 500 mg.",
             indicacoes: "Analgésico e antitérmico.",
@@ -34,8 +35,8 @@ registrarMedicamentosAdulto({
     "ad_dipirona_1g_cp": {
         cat: "ad-cat-sintomaticos", nome: "Dipirona 1 g Comprimido", apres: "Comprimido 1 g",
         kw: "dipirona metamizol novalgina comprimido 1 g 1000 mg dor febre analgesico antitermico",
-        calc: pac => adultoAvisoIdade(pac, 15, "Dipirona") || { v: "1/2 a 1 cp", r: `${AD_USO_ORAL}1) DIPIRONA 1 G -------------------------- 1 CX\nTOMAR MEIO A 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.` },
-        detalhes: { indicacao: "Dor e febre.", dose: "½ a 1 comprimido (500 mg a 1 g) até 4 vezes ao dia.", atencao: "Máximo 4 comprimidos (4 g) por dia. Acima de 15 anos." },
+        calc: pac => adultoAvisoIdade(pac, 15, "Dipirona") || { v: "1 cp", r: `${AD_USO_ORAL}1) DIPIRONA 1 G -------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.` },
+        detalhes: { indicacao: "Dor e febre.", dose: "1 comprimido de 6/6 horas (padrão JR MED; bula: ½ a 1 comprimido até 4 vezes ao dia).", atencao: "Máximo 4 comprimidos (4 g) por dia. Acima de 15 anos." },
         ficha: {
             apresentacoes: "Comprimido 1 g.",
             indicacoes: "Analgésico e antitérmico.",
@@ -58,7 +59,7 @@ registrarMedicamentosAdulto({
         kw: "dipirona metamizol novalgina gotas 500 mg/ml dor febre",
         calc: pac => adultoAvisoIdade(pac, 15, "Dipirona gotas na dose de adulto") || { v: "40 gts", r: `${AD_USO_ORAL}1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.` },
         /* padrão do Dr. Jonas (12/2026): 40 gotas (1 g) para todo adulto; a bula permite 20 a 40 gotas */
-        detalhes: { indicacao: "Dor e febre.", dose: "40 gotas (1 g) até 4 vezes ao dia (padrão JR MED; bula: 20 a 40 gotas).", atencao: "Máximo 40 gotas por dose e 160 gotas por dia. 1 gota = 25 mg." },
+        detalhes: { indicacao: "Dor e febre.", dose: "40 gotas de 6/6 horas (padrão JR MED; bula: 20 a 40 gotas até 4 vezes ao dia).", atencao: "Máximo 40 gotas por dose e 160 gotas por dia. 1 gota = 25 mg." },
         ficha: {
             apresentacoes: "Solução oral (gotas) 500 mg/mL; 1 mL = 20 gotas; 1 gota = 25 mg.",
             indicacoes: "Analgésico e antitérmico.",
@@ -78,8 +79,8 @@ registrarMedicamentosAdulto({
     "ad_paracetamol_500_cp": {
         cat: "ad-cat-sintomaticos", nome: "Paracetamol 500 mg Comprimido", apres: "Comprimido 500 mg",
         kw: "paracetamol acetaminofeno tylenol comprimido 500 mg dor febre",
-        calc: pac => adultoAvisoIdade(pac, 12, "Paracetamol comprimido") || { v: "1 a 2 cp", r: `${AD_USO_ORAL}1) PARACETAMOL 500 MG --------------------- 1 CX\nTOMAR 1 A 2 COMPRIMIDOS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE. NÃO PASSAR DE 8 COMPRIMIDOS (4 G) POR DIA.` },
-        detalhes: { indicacao: "Dor e febre.", dose: "1 a 2 comprimidos, 3 a 4 vezes ao dia (intervalo de 4 a 6 horas).", atencao: "Máximo 4 g por dia (8 comprimidos) e 1 g por dose. Cuidado com hepatopatia e álcool." },
+        calc: pac => adultoAvisoIdade(pac, 12, "Paracetamol comprimido") || { v: "1 cp", r: `${AD_USO_ORAL}1) PARACETAMOL 500 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE. NÃO PASSAR DE 8 COMPRIMIDOS (4 G) POR DIA.` },
+        detalhes: { indicacao: "Dor e febre.", dose: "1 comprimido de 6/6 horas (padrão JR MED; bula: 1 a 2 comprimidos, 3 a 4 vezes ao dia).", atencao: "Máximo 4 g por dia (8 comprimidos) e 1 g por dose. Cuidado com hepatopatia e álcool." },
         ficha: {
             apresentacoes: "Comprimido 500 mg.",
             indicacoes: "Analgésico e antitérmico.",
@@ -120,13 +121,13 @@ registrarMedicamentosAdulto({
     "ad_paracetamol_gts": {
         cat: "ad-cat-sintomaticos", nome: "Paracetamol Gotas", apres: "200 mg/mL",
         kw: "paracetamol acetaminofeno tylenol gotas 200 mg/ml dor febre",
-        calc: pac => adultoAvisoIdade(pac, 12, "Paracetamol gotas na dose de adulto") || { v: "35 a 55 gts", r: `${AD_USO_ORAL}1) PARACETAMOL 200 MG/ML GOTAS ------------- 1 FR\nTOMAR 35 A 55 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.` },
-        detalhes: { indicacao: "Dor e febre.", dose: "35 a 55 gotas, 3 a 5 vezes ao dia.", atencao: "Máximo 55 gotas (1 g) por dose e 275 gotas (4 g) por dia." },
+        calc: pac => adultoAvisoIdade(pac, 12, "Paracetamol gotas na dose de adulto") || { v: "40 gts", r: `${AD_USO_ORAL}1) PARACETAMOL 200 MG/ML GOTAS ------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.` },
+        detalhes: { indicacao: "Dor e febre.", dose: "40 gotas de 6/6 horas (padrão JR MED; bula: 35 a 55 gotas, 3 a 5 vezes ao dia).", atencao: "Máximo 55 gotas por dose e 275 gotas por dia." },
         ficha: {
             apresentacoes: "Solução oral (gotas) 200 mg/mL.",
             indicacoes: "Analgésico e antitérmico.",
             dose: "Adultos e acima de 12 anos: 35 a 55 gotas, 3 a 5 vezes ao dia.",
-            doseMaxima: "55 gotas (1 g) por dose; 275 gotas (4 g) por dia.",
+            doseMaxima: "55 gotas por dose; 275 gotas por dia.",
             via: "Oral.",
             intervalo: "4 a 6 horas.",
             contraindicacoes: "Alergia ao paracetamol. Não usar junto com outros remédios com paracetamol.",
@@ -205,8 +206,8 @@ registrarMedicamentosAdulto({
     "ad_escopolamina_10_cp": {
         cat: "ad-cat-sintomaticos", nome: "Escopolamina 10 mg Drágea (Buscopan)", apres: "Drágea 10 mg (butilbrometo de escopolamina)",
         kw: "buscopan escopolamina hioscina drágea 10 mg colica dor abdominal antiespasmodico",
-        calc: pac => adultoAvisoIdade(pac, 6, "Escopolamina drágea") || { v: "1 a 2 drg", r: `${AD_USO_ORAL}1) BUTILBROMETO DE ESCOPOLAMINA 10 MG ------ 1 CX\nTOMAR 1 A 2 DRÁGEAS, VIA ORAL, DE 8/8 HORAS, SE CÓLICA.` },
-        detalhes: { indicacao: "Cólica e espasmo abdominal.", dose: "1 a 2 drágeas (10 a 20 mg), 3 a 5 vezes ao dia.", atencao: "Não usar de forma contínua sem investigar a causa da dor. Cuidado em idosos (boca seca, retenção urinária)." },
+        calc: pac => adultoAvisoIdade(pac, 6, "Escopolamina drágea") || { v: "1 drg", r: `${AD_USO_ORAL}1) BUTILBROMETO DE ESCOPOLAMINA 10 MG ------ 1 CX\nTOMAR 1 DRÁGEA, VIA ORAL, DE 8/8 HORAS, SE CÓLICA.` },
+        detalhes: { indicacao: "Cólica e espasmo abdominal.", dose: "1 drágea de 8/8 horas (padrão JR MED; bula: 1 a 2 drágeas, 3 a 5 vezes ao dia).", atencao: "Não usar de forma contínua sem investigar a causa da dor. Cuidado em idosos (boca seca, retenção urinária)." },
         ficha: {
             apresentacoes: "Drágea 10 mg.",
             indicacoes: "Antiespasmódico: cólicas e espasmos do trato gastrintestinal, biliar e urinário.",
@@ -224,8 +225,8 @@ registrarMedicamentosAdulto({
     "ad_escopolamina_dipirona_cp": {
         cat: "ad-cat-sintomaticos", nome: "Escopolamina + Dipirona Comprimido (Buscopan Composto)", apres: "Comprimido 10 mg + 250 mg",
         kw: "buscopan composto escopolamina hioscina dipirona comprimido colica dor abdominal",
-        calc: pac => adultoAvisoIdade(pac, 15, "Buscopan Composto comprimido") || { v: "1 a 2 cp", r: `${AD_USO_ORAL}1) BUTILBROMETO DE ESCOPOLAMINA 10 MG + DIPIRONA 250 MG -- 1 CX\nTOMAR 1 A 2 COMPRIMIDOS, VIA ORAL, DE 6/6 HORAS, SE CÓLICA.` },
-        detalhes: { indicacao: "Cólica com dor.", dose: "1 a 2 comprimidos, 3 a 4 vezes ao dia.", atencao: "Tem dipirona: as mesmas contraindicações dela. Idosos e função renal reduzida: diminuir a dose." },
+        calc: pac => adultoAvisoIdade(pac, 15, "Buscopan Composto comprimido") || { v: "1 cp", r: `${AD_USO_ORAL}1) BUTILBROMETO DE ESCOPOLAMINA 10 MG + DIPIRONA 250 MG -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE CÓLICA.` },
+        detalhes: { indicacao: "Cólica com dor.", dose: "1 comprimido de 6/6 horas (padrão JR MED; bula: 1 a 2 comprimidos, 3 a 4 vezes ao dia).", atencao: "Tem dipirona: as mesmas contraindicações dela. Idosos e função renal reduzida: diminuir a dose." },
         ficha: {
             apresentacoes: "Comprimido revestido 10 mg de butilbrometo de escopolamina + 250 mg de dipirona.",
             indicacoes: "Cólicas e dor do trato gastrintestinal, biliar e urinário.",
@@ -262,8 +263,8 @@ registrarMedicamentosAdulto({
     "ad_tramadol_50_cp": {
         cat: "ad-cat-sintomaticos", nome: "Tramadol 50 mg Cápsula", apres: "Cápsula 50 mg (cloridrato de tramadol)",
         kw: "tramadol tramal capsula 50 mg dor moderada intensa opioide",
-        calc: pac => adultoAvisoIdade(pac, 12, "Tramadol cápsula") || { v: "1 a 2 cps", r: `${AD_USO_ORAL}1) CLORIDRATO DE TRAMADOL 50 MG ----------- 1 CX\nTOMAR 1 A 2 CÁPSULAS, VIA ORAL, DE 6/6 HORAS, SE DOR. NÃO PASSAR DE 8 CÁPSULAS (400 MG) POR DIA.` },
-        detalhes: { indicacao: "Dor moderada a intensa.", dose: "1 a 2 cápsulas (50 a 100 mg) por vez; efeito de 4 a 8 horas.", atencao: "Máximo 400 mg por dia. Não usar com IMAO. Acima de 75 anos, rim ou fígado: intervalo maior." },
+        calc: pac => adultoAvisoIdade(pac, 12, "Tramadol cápsula") || { v: "1 cáps", r: `${AD_USO_ORAL}1) CLORIDRATO DE TRAMADOL 50 MG ----------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, DE 6/6 HORAS, SE DOR. NÃO PASSAR DE 8 CÁPSULAS (400 MG) POR DIA.` },
+        detalhes: { indicacao: "Dor moderada a intensa.", dose: "1 cápsula de 6/6 horas (padrão JR MED; bula: 1 a 2 cápsulas por vez, efeito de 4 a 8 horas).", atencao: "Máximo 400 mg por dia. Não usar com IMAO. Acima de 75 anos, rim ou fígado: intervalo maior." },
         ficha: {
             apresentacoes: "Cápsula 50 mg.",
             indicacoes: "Dor moderada a intensa.",
