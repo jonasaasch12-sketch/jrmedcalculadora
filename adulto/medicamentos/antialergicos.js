@@ -141,10 +141,11 @@ registrarMedicamentosAdulto({
     },
 
     "ad_prednisolona_20_cp": {
-        cat: "ad-cat-antialergicos", nome: "Prednisolona 20 mg Comprimido (Predsim)", apres: "Comprimido 20 mg",
-        kw: "prednisolona predsim comprimido 20 mg corticoide oral alergia urticaria rinite reacao alergica antialergico",
-        calc: () => ({ v: "1 cp", r: `${AD_ALG_UO}1) PREDNISOLONA 20 MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.` }),
-        detalhes: { indicacao: "Doenças alérgicas que respondem a corticoide (no lugar da dexametasona elixir da pediatria).", dose: "1 comprimido 1 vez ao dia, pela manhã, por 5 dias (padrão JR MED; bula: 5 a 60 mg por dia; manual do PS: 40 mg por dia por 5 dias na urticária).", atencao: "Máximo 80 mg por dia. Uso por mais de alguns dias: suspender aos poucos, nunca de uma vez. Contraindicada em infecção não controlada e micose sistêmica." },
+        cat: "ad-cat-antialergicos", nome: "Prednisolona Comprimido (Predsim)", apres: "Comprimido 20 mg ou 40 mg",
+        kw: "prednisolona predsim comprimido 20 mg 40 mg corticoide oral alergia urticaria rinite reacao alergica antialergico",
+        opcoes: [{ id: "20", rotulo: "20 mg" }, { id: "40", rotulo: "40 mg" }],
+        calc: (pac, opcao) => ({ v: `1 cp ${opcao === "40" ? 40 : 20} mg`, r: `${AD_ALG_UO}1) PREDNISOLONA ${opcao === "40" ? 40 : 20} MG --------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, PELA MANHÃ, DURANTE 5 DIAS.` }),
+        detalhes: { indicacao: "Doenças alérgicas que respondem a corticoide (no lugar da dexametasona elixir da pediatria).", dose: "20 mg ou 40 mg (escolha no card), 1 vez ao dia, pela manhã, por 5 dias (padrão JR MED; bula: 5 a 60 mg por dia; manual do PS: 40 mg por dia por 5 dias na urticária).", atencao: "Máximo 80 mg por dia. Uso por mais de alguns dias: suspender aos poucos, nunca de uma vez. Contraindicada em infecção não controlada e micose sistêmica." },
         ficha: {
             apresentacoes: "Comprimido 5 mg, 10 mg, 20 mg e 40 mg.",
             indicacoes: "Anti-inflamatório e imunossupressor; doenças alérgicas, respiratórias, dermatológicas, reumáticas, endócrinas e outras que respondem a corticoide.",

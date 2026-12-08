@@ -11,10 +11,11 @@ const AD_EV_IM = [{ id: "ev", rotulo: "EV" }, { id: "im", rotulo: "IM" }];
 registrarMedicamentosAdulto({
     // ---------- Náuseas e vômitos (ambulatorial) ----------
     "ad_ondansetrona_8_cp": {
-        cat: "ad-cat-antiemeticos", nome: "Ondansetrona 8 mg Comprimido", apres: "Comprimido revestido 8 mg",
-        kw: "ondansetrona zofran vonau comprimido 8 mg nausea vomito enjoo antiemetico",
-        calc: pac => adultoAvisoIdade(pac, 12, "Ondansetrona 8 mg") || { v: "1 cp", r: `${AD_UO}1) ONDANSETRONA 8 MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.` },
-        detalhes: { indicacao: "Náuseas e vômitos.", dose: "1 comprimido de 8/8 horas (padrão JR MED; bula: 8 mg de 12/12 h na quimioterapia, até 3 vezes ao dia na radioterapia).", atencao: "Prolonga o QT (dose-dependente). Hepatopatia moderada/grave: no máximo 8 mg por dia. Evitar no 1º trimestre." },
+        cat: "ad-cat-antiemeticos", nome: "Ondansetrona Comprimido", apres: "Comprimido revestido 4 mg ou 8 mg",
+        kw: "ondansetrona zofran vonau comprimido 4 mg 8 mg nausea vomito enjoo antiemetico",
+        opcoes: [{ id: "8", rotulo: "8 mg" }, { id: "4", rotulo: "4 mg" }],
+        calc: (pac, opcao) => adultoAvisoIdade(pac, 12, "Ondansetrona comprimido") || { v: `1 cp ${opcao === "4" ? 4 : 8} mg`, r: `${AD_UO}1) ONDANSETRONA ${opcao === "4" ? 4 : 8} MG ----------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.` },
+        detalhes: { indicacao: "Náuseas e vômitos.", dose: "4 mg ou 8 mg (escolha no card), 1 comprimido de 8/8 horas (padrão JR MED; bula: 8 mg de 12/12 h na quimioterapia, até 3 vezes ao dia na radioterapia).", atencao: "Prolonga o QT (dose-dependente). Hepatopatia moderada/grave: no máximo 8 mg por dia. Evitar no 1º trimestre." },
         ficha: {
             apresentacoes: "Comprimido revestido 4 mg e 8 mg.",
             indicacoes: "Prevenção e tratamento de náuseas e vômitos (quimioterapia, radioterapia e pós-operatório).",
@@ -32,10 +33,11 @@ registrarMedicamentosAdulto({
         }
     },
     "ad_ondansetrona_8_odt": {
-        cat: "ad-cat-antiemeticos", nome: "Ondansetrona 8 mg Orodispersível", apres: "Comprimido orodispersível 8 mg (Vonau Flash)",
-        kw: "ondansetrona vonau flash orodispersivel sublingual 8 mg nausea vomito enjoo antiemetico",
-        calc: pac => adultoAvisoIdade(pac, 11, "Ondansetrona orodispersível 8 mg") || { v: "1 cp", r: `${AD_UO}1) ONDANSETRONA 8 MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.` },
-        detalhes: { indicacao: "Náuseas e vômitos, quando engolir é difícil.", dose: "1 comprimido de 8/8 horas (padrão JR MED; bula: 8 mg 2 a 3 vezes ao dia conforme a indicação).", atencao: "Dissolve na língua, sem água. Prolonga o QT. Contém fenilalanina (fenilcetonúria)." },
+        cat: "ad-cat-antiemeticos", nome: "Ondansetrona Orodispersível (Vonau Flash)", apres: "Comprimido orodispersível 4 mg ou 8 mg",
+        kw: "ondansetrona vonau flash orodispersivel sublingual 4 mg 8 mg nausea vomito enjoo antiemetico",
+        opcoes: [{ id: "8", rotulo: "8 mg" }, { id: "4", rotulo: "4 mg" }],
+        calc: (pac, opcao) => adultoAvisoIdade(pac, 11, "Ondansetrona orodispersível") || { v: `1 cp ${opcao === "4" ? 4 : 8} mg`, r: `${AD_UO}1) ONDANSETRONA ${opcao === "4" ? 4 : 8} MG (COMPRIMIDO ORODISPERSÍVEL) -- 1 CX\nCOLOCAR 1 COMPRIMIDO SOBRE A LÍNGUA, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.` },
+        detalhes: { indicacao: "Náuseas e vômitos, quando engolir é difícil.", dose: "4 mg ou 8 mg (escolha no card), 1 comprimido de 8/8 horas (padrão JR MED; bula: 8 mg 2 a 3 vezes ao dia conforme a indicação).", atencao: "Dissolve na língua, sem água. Prolonga o QT. Contém fenilalanina (fenilcetonúria)." },
         ficha: {
             apresentacoes: "Comprimido orodispersível 4 mg e 8 mg.",
             indicacoes: "Prevenção e tratamento de náuseas e vômitos (quimioterapia, radioterapia e pós-operatório).",
@@ -142,12 +144,15 @@ registrarMedicamentosAdulto({
     // ---------- Náuseas e vômitos (hospitalar) ----------
     "ad_ondansetrona_ev": {
         cat: "ad-cat-antiemeticos", nome: "Ondansetrona Injetável", apres: "Ampola 2 mg/mL (4 mL = 8 mg)",
-        kw: "ondansetrona zofran injetavel endovenoso ev intramuscular im ampola 8 mg nausea vomito hospitalar",
-        opcoes: AD_EV_IM,
-        calc: (pac, opcao) => opcao === "im"
-            ? { v: "4 mL IM", r: `VIA INTRAMUSCULAR\n\n1) ONDANSETRONA 2 MG/ML: 4 ML (8 MG), IM PROFUNDO, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.` }
-            : { v: "4 mL EV", r: `VIA ENDOVENOSA\n\n1) ONDANSETRONA 2 MG/ML: 4 ML (8 MG) + 100 ML DE SF 0,9%, EV EM 15 MINUTOS, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.` },
-        detalhes: { indicacao: "Náuseas e vômitos.", dose: "8 mg (4 mL) por dose, EV ou IM.", atencao: "Dose EV única máxima de 16 mg (a partir de 75 anos, 8 mg). Hepatopatia moderada/grave: no máximo 8 mg por dia. Prolonga o QT." },
+        kw: "ondansetrona zofran injetavel endovenoso ev intramuscular im ampola 4 mg 8 mg nausea vomito hospitalar",
+        opcoes: [{ id: "ev8", rotulo: "EV 8 mg" }, { id: "ev4", rotulo: "EV 4 mg" }, { id: "im8", rotulo: "IM 8 mg" }, { id: "im4", rotulo: "IM 4 mg" }],
+        calc: (pac, opcao) => {
+            const mg = /4$/.test(opcao || "") ? 4 : 8, ml = mg / 2;
+            return /^im/.test(opcao || "")
+                ? { v: `${ml} mL IM`, r: `VIA INTRAMUSCULAR\n\n1) ONDANSETRONA 2 MG/ML: ${ml} ML (${mg} MG), IM PROFUNDO, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.` }
+                : { v: `${ml} mL EV`, r: `VIA ENDOVENOSA\n\n1) ONDANSETRONA 2 MG/ML: ${ml} ML (${mg} MG) + 100 ML DE SF 0,9%, EV EM 15 MINUTOS, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.` };
+        },
+        detalhes: { indicacao: "Náuseas e vômitos.", dose: "4 mg (2 mL) ou 8 mg (4 mL) por dose, EV ou IM (escolha no card). EV sempre em 100 mL de SF 0,9% (padrão JR MED).", atencao: "Dose EV única máxima de 16 mg (a partir de 75 anos, 8 mg). Hepatopatia moderada/grave: no máximo 8 mg por dia. Prolonga o QT." },
         ficha: {
             apresentacoes: "Solução injetável 2 mg/mL: ampolas de 2 mL (4 mg) e 4 mL (8 mg).",
             indicacoes: "Náuseas e vômitos (quimioterapia, radioterapia e pós-operatório).",
@@ -173,14 +178,15 @@ registrarMedicamentosAdulto({
         opcoes: AD_EV_IM,
         calc: (pac, opcao) => opcao === "im"
             ? { v: "2 mL IM", r: `VIA INTRAMUSCULAR\n\n1) METOCLOPRAMIDA 5 MG/ML: 2 ML (10 MG), IM LENTO, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.` }
-            : { v: "2 mL EV", r: `VIA ENDOVENOSA\n\n1) METOCLOPRAMIDA 5 MG/ML: 2 ML (10 MG), EV LENTO EM NO MÍNIMO 3 MINUTOS, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.` },
-        detalhes: { indicacao: "Náuseas e vômitos.", dose: "1 ampola (10 mg) de 8/8 horas, EV ou IM.", atencao: "EV em no mínimo 3 minutos. Intervalo mínimo de 6 horas. Sintomas extrapiramidais (mais em jovens). Não usar em Parkinson ou epilepsia." },
+            : { v: "2 mL EV", r: `VIA ENDOVENOSA\n\n1) METOCLOPRAMIDA 5 MG/ML: 2 ML (10 MG) + 100 ML DE SF 0,9%, EV EM 15 MINUTOS, DE 8/8 HORAS, SE NÁUSEAS OU VÔMITOS.` },
+        detalhes: { indicacao: "Náuseas e vômitos.", dose: "1 ampola (10 mg) de 8/8 horas, EV ou IM. EV diluída em 100 mL de SF 0,9% (padrão JR MED).", atencao: "EV em no mínimo 3 minutos (diluída: 15 minutos). Intervalo mínimo de 6 horas. Sintomas extrapiramidais (mais em jovens). Não usar em Parkinson ou epilepsia." },
         ficha: {
             apresentacoes: "Solução injetável 5 mg/mL, ampola de 2 mL (10 mg).",
             indicacoes: "Náuseas e vômitos.",
             dose: "1 ampola a cada 8 horas, IM ou EV.",
             via: "Intravenosa ou intramuscular (escolha no card). Não misturar com outros remédios na mesma aplicação.",
-            infusao: "EV lento, em no mínimo 3 minutos. IM lento.",
+            diluicao: "A bula permite EV direto. O app dilui em 100 mL de SF 0,9% (padrão do Dr. Jonas).",
+            infusao: "EV lento, em no mínimo 3 minutos (o app: 100 mL em 15 minutos). IM lento.",
             intervalo: "8/8 horas (no mínimo 6 horas entre as doses).",
             contraindicacoes: "Hemorragia, obstrução ou perfuração gastrintestinal; epilepsia; feocromocitoma; discinesia tardia prévia; uso com levodopa ou agonistas dopaminérgicos; doença de Parkinson; metemoglobinemia prévia.",
             gestacao: "Só com orientação médica. Não usar na amamentação.",

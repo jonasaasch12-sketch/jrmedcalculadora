@@ -371,10 +371,11 @@ registrarMedicamentosAdulto({
         }
     },
     "ad_tramadol_ev": {
-        cat: "ad-cat-sintomaticos", nome: "Tramadol Injetável", apres: "Ampola 50 mg/mL (2 mL = 100 mg)",
-        kw: "tramadol tramal injetavel endovenoso ev im 100 mg dor intensa opioide hospitalar",
-        calc: pac => adultoAvisoIdade(pac, 12, "Tramadol injetável na dose de adulto") || { v: "100 mg", r: `VIA ENDOVENOSA\n\n1) CLORIDRATO DE TRAMADOL 50 MG/ML: 2 ML (100 MG) + 100 ML DE SF 0,9%, EV LENTO, DE 6/6 HORAS, SE DOR. NÃO PASSAR DE 400 MG POR DIA.` },
-        detalhes: { indicacao: "Dor moderada a intensa.", dose: "50 a 100 mg (1 a 2 mL) por dose.", atencao: "Máximo 400 mg por dia. Sem diluir: IV lento, 1 mL por minuto. Não usar com IMAO." },
+        cat: "ad-cat-sintomaticos", nome: "Tramadol Injetável", apres: "Ampola 50 mg/mL (1 mL = 50 mg; 2 mL = 100 mg)",
+        kw: "tramadol tramal injetavel endovenoso ev im 50 mg 100 mg dor intensa opioide hospitalar",
+        opcoes: [{ id: "100", rotulo: "100 mg" }, { id: "50", rotulo: "50 mg" }],
+        calc: (pac, opcao) => adultoAvisoIdade(pac, 12, "Tramadol injetável na dose de adulto") || { v: `${opcao === "50" ? 50 : 100} mg`, r: `VIA ENDOVENOSA\n\n1) CLORIDRATO DE TRAMADOL 50 MG/ML: ${opcao === "50" ? 1 : 2} ML (${opcao === "50" ? 50 : 100} MG) + 100 ML DE SF 0,9%, EV LENTO, DE 6/6 HORAS, SE DOR. NÃO PASSAR DE 400 MG POR DIA.` },
+        detalhes: { indicacao: "Dor moderada a intensa.", dose: "50 mg (1 mL) ou 100 mg (2 mL) por dose (escolha no card), sempre em 100 mL de SF 0,9% (padrão JR MED).", atencao: "Máximo 400 mg por dia. Sem diluir: IV lento, 1 mL por minuto. Não usar com IMAO." },
         ficha: {
             apresentacoes: "Solução injetável 50 mg/mL (ampolas de 1 mL = 50 mg e 2 mL = 100 mg).",
             indicacoes: "Dor moderada a intensa.",
