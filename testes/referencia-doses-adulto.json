@@ -34,10 +34,10 @@
   "peso 65, idade 28, gestante true [im]": "[2 mL IM] VIA INTRAMUSCULAR\n\n1) DIPIRONA 500 MG/ML: 2 ML (1 G), IM PROFUNDO, DE 6/6 HORAS, SE DOR OU FEBRE."
  },
  "ad_dipirona_gts": {
-  "sem dados": "[20 a 40 gts] USO ORAL\n\n1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 20 A 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
-  "peso 70, idade 40": "[20 a 40 gts] USO ORAL\n\n1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 20 A 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
-  "peso 60, idade 80, clcr 25": "[20 a 40 gts] USO ORAL\n\n1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 20 A 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
-  "peso 65, idade 28, gestante true": "[20 a 40 gts] USO ORAL\n\n1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 20 A 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE."
+  "sem dados": "[40 gts] USO ORAL\n\n1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "peso 70, idade 40": "[40 gts] USO ORAL\n\n1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "peso 60, idade 80, clcr 25": "[40 gts] USO ORAL\n\n1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.",
+  "peso 65, idade 28, gestante true": "[40 gts] USO ORAL\n\n1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE."
  },
  "ad_escopolamina_10_cp": {
   "sem dados": "[1 a 2 drg] USO ORAL\n\n1) BUTILBROMETO DE ESCOPOLAMINA 10 MG ------ 1 CX\nTOMAR 1 A 2 DRÁGEAS, VIA ORAL, DE 8/8 HORAS, SE CÓLICA.",

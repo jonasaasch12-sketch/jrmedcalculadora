@@ -56,8 +56,9 @@ registrarMedicamentosAdulto({
     "ad_dipirona_gts": {
         cat: "ad-cat-sintomaticos", nome: "Dipirona Gotas", apres: "500 mg/mL (20 gotas = 1 mL)",
         kw: "dipirona metamizol novalgina gotas 500 mg/ml dor febre",
-        calc: pac => adultoAvisoIdade(pac, 15, "Dipirona gotas na dose de adulto") || { v: "20 a 40 gts", r: `${AD_USO_ORAL}1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 20 A 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.` },
-        detalhes: { indicacao: "Dor e febre.", dose: "20 a 40 gotas (500 mg a 1 g) até 4 vezes ao dia.", atencao: "Máximo 40 gotas por dose e 160 gotas por dia. 1 gota = 25 mg." },
+        calc: pac => adultoAvisoIdade(pac, 15, "Dipirona gotas na dose de adulto") || { v: "40 gts", r: `${AD_USO_ORAL}1) DIPIRONA 500 MG/ML GOTAS --------------- 1 FR\nTOMAR 40 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE.` },
+        /* padrão do Dr. Jonas (12/2026): 40 gotas (1 g) para todo adulto; a bula permite 20 a 40 gotas */
+        detalhes: { indicacao: "Dor e febre.", dose: "40 gotas (1 g) até 4 vezes ao dia (padrão JR MED; bula: 20 a 40 gotas).", atencao: "Máximo 40 gotas por dose e 160 gotas por dia. 1 gota = 25 mg." },
         ficha: {
             apresentacoes: "Solução oral (gotas) 500 mg/mL; 1 mL = 20 gotas; 1 gota = 25 mg.",
             indicacoes: "Analgésico e antitérmico.",

@@ -239,10 +239,25 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #tela-inicio .ad-corpo { max-width: 1200px; margin-left: auto; margin-right: auto; width: 100%; box-sizing: border-box; }
 #tela-inicio .ad-corpo .ad-area { color: var(--p-legenda); font: 600 13px var(--p-fonte); margin-top: 4px; }
 #tela-inicio .ad-corpo h1 { margin-bottom: 16px; }
-#tela-inicio .ad-corpo .ad-paciente { background: var(--p-cartao); border: 1px solid var(--p-borda); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
-#tela-inicio .ad-corpo .ad-paciente label { font: 600 15px var(--p-fonte); color: var(--p-texto); display: flex; align-items: center; gap: 8px; }
-#tela-inicio .ad-corpo .ad-paciente input { width: 90px; padding: 8px 10px; border: 1px solid var(--p-campo); border-radius: 8px; background: var(--p-cartao); color: var(--p-texto); font: 400 16px var(--p-fonte); }
-#tela-inicio .ad-corpo .ad-paciente small { color: var(--p-legenda); font: 400 13px/1.35 var(--p-fonte); }
+/* Barra de cima (idade + busca): sempre visível ao rolar (pedido do Dr. Jonas, 12/2026) */
+#tela-inicio .ad-corpo .ad-barra { position: sticky; top: 0; z-index: 3; display: flex; gap: 10px; align-items: center; padding: 10px 0; margin-bottom: 8px; background: var(--p-fundo); box-shadow: 0 -16px 0 var(--p-fundo); }
+#tela-inicio .ad-corpo .ad-idade { display: flex; align-items: center; gap: 8px; flex: none; background: var(--p-cartao); border: 1px solid var(--p-campo); border-radius: 10px; padding: 0 12px; height: 44px; font: 600 14px var(--p-fonte); color: var(--p-legenda); }
+#tela-inicio .ad-corpo .ad-idade input { width: 56px; border: 0; background: transparent; color: var(--p-texto); font: 600 16px var(--p-fonte); text-align: center; outline: 0; }
+#tela-inicio .ad-corpo .ad-busca { flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--p-campo); border-radius: 10px; background: var(--p-cartao); color: var(--p-texto); font: 400 16px var(--p-fonte); }
+/* Receita em construção na lateral direita (como na pediatria) */
+#tela-inicio .ad-corpo .ad-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
+#tela-inicio .ad-corpo .ad-lado { position: sticky; top: 72px; max-height: calc(100vh - 92px); overflow: auto; }
+#tela-inicio .ad-corpo .ad-lado .ad-receita { margin: 0; }
+#tela-inicio .ad-corpo .ad-receita-topo b { font: 700 18px var(--p-fonte); color: var(--p-texto); }
+#tela-inicio .ad-corpo .ad-receita-vazia { color: var(--p-legenda); font: 400 14px/1.45 var(--p-fonte); }
+#tela-inicio .ad-corpo .ad-receita-botoes { display: flex; flex-direction: column; gap: 8px; }
+#tela-inicio .ad-corpo .ad-cat h2:first-child { margin-top: 4px; }
+@media (max-width: 1099px) {
+    #tela-inicio .ad-corpo .ad-layout { grid-template-columns: minmax(0, 1fr); }
+    #tela-inicio .ad-corpo .ad-lado { position: static; max-height: none; overflow: visible; order: -1; }
+    #tela-inicio .ad-corpo .ad-receita.vazia { display: none; }
+}
+@media (max-width: 849px) { #tela-inicio .ad-corpo .ad-barra { top: 56px; } }
 #tela-inicio .ad-corpo .ad-cat h2 { font: 800 22px var(--p-fonte); color: var(--p-texto); margin: 18px 0 4px; }
 #tela-inicio .ad-corpo .ad-cat h3 { font: 700 15px var(--p-fonte); color: var(--p-legenda); margin: 16px 0 8px; text-transform: uppercase; letter-spacing: .03em; }
 #tela-inicio .ad-corpo .ad-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
