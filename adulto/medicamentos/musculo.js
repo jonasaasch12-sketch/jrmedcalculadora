@@ -90,24 +90,6 @@ registrarMedicamentosAdulto({
             fonteRevisao: AD_MSK_FONTE("Voltaren injetável (diclofenaco)")
         }
     },
-    "ad_dexametasona_10_ev": {
-        cat: "ad-cat-musculo", nome: "Dexametasona 10 mg EV", apres: "Frasco-ampola 4 mg/mL, 2,5 mL (Decadron)",
-        kw: "dexametasona decadron corticoide endovenoso gota lombalgia enxaqueca cefaleia estado migranoso",
-        calc: () => ({ v: "10 mg EV", r: `VIA ENDOVENOSA\n\n1) DEXAMETASONA 4 MG/ML: 2,5 ML (10 MG), EV EM BOLUS, AGORA.` }),
-        detalhes: { indicacao: "Gota com AINE contraindicado ou sem resposta; lombalgia (2ª linha); enxaqueca recorrente ou com mais de 72 horas (estado migranoso).", dose: "10 mg EV agora (manual do PS; bula: 0,5 a 20 mg por dia).", atencao: "Na gota, manter corticoide oral 3 a 5 dias na alta. Hiperglicemia em diabéticos." },
-        ficha: {
-            apresentacoes: "Frasco-ampola 4 mg/mL (2,5 mL = 10 mg); ampola 2 mg/mL.",
-            indicacoes: "Doenças inflamatórias, alérgicas, reumáticas, edema cerebral, choque.",
-            dose: "0,5 a 20 mg por dia, conforme a doença.",
-            via: "EV, IM, intra-articular.",
-            diluicao: "Pode ser puro ou diluído em SF 0,9% ou SG 5%.",
-            contraindicacoes: "Infecção fúngica sistêmica; alergia; vacina de vírus vivo.",
-            gestacao: "Só com orientação; contraindicada na amamentação.",
-            efeitosAdversos: "Hiperglicemia, retenção de sódio, hipertensão, hipocalemia, úlcera, alteração de humor, infecção.",
-            interacoes: "Varfarina; quinolonas (tendão); fenitoína, carbamazepina, rifampicina (menos efeito); AAS (úlcera).",
-            fonteRevisao: AD_MSK_FONTE("Decadron injetável (dexametasona)")
-        }
-    },
     "ad_tiocolchicosideo_im": {
         cat: "ad-cat-musculo", nome: "Tiocolchicosídeo 4 mg IM (Coltrax)", apres: "Ampola 4 mg/2 mL",
         kw: "tiocolchicosideo coltrax relaxante muscular intramuscular contratura lombalgia cervicalgia",

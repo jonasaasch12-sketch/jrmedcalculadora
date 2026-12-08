@@ -359,21 +359,31 @@ registrarMedicamentosAdulto({
     },
     "ad_dexametasona_inj": {
         cat: "ad-cat-antialergicos", nome: "Dexametasona Injetável (Decadron)", apres: "Solução 4 mg/mL",
-        kw: "dexametasona decadron injetavel endovenoso ev intramuscular im corticoide reacao alergica urticaria hospitalar",
-        opcoes: [{ id: "ev", rotulo: "EV" }, { id: "im", rotulo: "IM" }],
-        calc: (pac, opcao) => opcao === "im"
-            ? { v: "1 mL IM", r: `VIA INTRAMUSCULAR\n\n1) DEXAMETASONA 4 MG/ML: 1 ML (4 MG), IM, DOSE ÚNICA.` }
-            : { v: "1 mL EV", r: `VIA ENDOVENOSA\n\n1) DEXAMETASONA 4 MG/ML: 1 ML (4 MG), EV LENTO, SEM DILUIR, DOSE ÚNICA.` },
-        detalhes: { indicacao: "Reação alérgica aguda e urticária (hospitalar).", dose: "4 mg (1 mL) em dose única, EV ou IM (bula, alergia aguda: 4 a 8 mg IM no 1º dia, depois corticoide oral).", atencao: "Não substitui a adrenalina na anafilaxia. Contraindicada em micose sistêmica e com vacina de vírus vivo. Contém bissulfito (asmáticos)." },
+        kw: "dexametasona decadron injetavel endovenoso ev intramuscular im corticoide reacao alergica urticaria hospitalar gota lombalgia enxaqueca edema cerebral covid",
+        opcoes: [
+            { id: "alg4im", rotulo: "Alergia 4 mg IM" }, { id: "alg8im", rotulo: "Alergia 8 mg IM" }, { id: "alg4ev", rotulo: "Alergia 4 mg EV" },
+            { id: "dor10", rotulo: "Dor e gota 10 mg EV" }, { id: "cerebral", rotulo: "Edema cerebral" }, { id: "covid", rotulo: "Covid grave 6 mg" }
+        ],
+        calc: (pac, opcao) => {
+            switch (opcao) {
+                case "alg8im": return { v: "2 mL IM", r: `VIA INTRAMUSCULAR\n\n1) DEXAMETASONA 4 MG/ML: 2 ML (8 MG), IM, DOSE ÚNICA.` };
+                case "alg4ev": return { v: "1 mL EV", r: `VIA ENDOVENOSA\n\n1) DEXAMETASONA 4 MG/ML: 1 ML (4 MG), EV LENTO, SEM DILUIR, DOSE ÚNICA.` };
+                case "dor10": return { v: "2,5 mL EV", r: `VIA ENDOVENOSA\n\n1) DEXAMETASONA 4 MG/ML: 2,5 ML (10 MG), EV EM BOLUS, AGORA.` };
+                case "cerebral": return { v: "2,5 mL EV", r: `VIA ENDOVENOSA\n\n1) DEXAMETASONA 4 MG/ML: 2,5 ML (10 MG), EV, AGORA (ATAQUE).\n\nVIA INTRAMUSCULAR\n\n2) DEXAMETASONA 4 MG/ML: 1 ML (4 MG), IM, DE 6/6 HORAS, ATÉ MELHORA DOS SINTOMAS.` };
+                case "covid": return { v: "1,5 mL EV", r: `VIA ENDOVENOSA\n\n1) DEXAMETASONA 4 MG/ML: 1,5 ML (6 MG), EV, 1 VEZ AO DIA, POR 7 A 10 DIAS.` };
+                default: return { v: "1 mL IM", r: `VIA INTRAMUSCULAR\n\n1) DEXAMETASONA 4 MG/ML: 1 ML (4 MG), IM, DOSE ÚNICA.` };
+            }
+        },
+        detalhes: { indicacao: "Escolha a indicação no card: reação alérgica aguda e urticária (4 ou 8 mg); gota, lombalgia e enxaqueca refratária ou estado migranoso (10 mg EV, manual do PS); edema cerebral (10 mg EV e depois 4 mg IM de 6/6 horas); covid-19 grave ou crítica (6 mg EV por dia, 7 a 10 dias).", dose: "Alergia: 4 a 8 mg IM no 1º dia, depois corticoide oral até o 7º dia (bula e Whitebook). Dose usual: 0,5 a 20 mg por dia.", atencao: "Não substitui a adrenalina na anafilaxia. Edema cerebral: reduzir aos poucos após 2 a 4 dias, até parar em 5 a 7 dias. Hiperglicemia em diabéticos. Contraindicada em micose sistêmica e com vacina de vírus vivo. Contém bissulfito (asmáticos)." },
         ficha: {
             apresentacoes: "Solução injetável 4 mg/mL (frasco-ampola de 2,5 mL) e 2 mg/mL (ampola de 1 mL).",
-            indicacoes: "Doenças alérgicas graves ou incapacitantes; urticária medicamentosa em surto agudo; choque; edema cerebral; outras doenças que respondem a corticoide.",
-            dose: "Adultos: 0,5 a 20 mg por dia, conforme a doença. Alergia aguda autolimitada: 4 a 8 mg IM no 1º dia, depois dexametasona oral em doses decrescentes até o 7º dia.",
+            indicacoes: "Doenças alérgicas graves ou incapacitantes; urticária medicamentosa em surto agudo; choque; edema cerebral; covid-19 grave; doenças reumáticas; outras doenças que respondem a corticoide.",
+            dose: "Adultos: 0,5 a 20 mg por dia, conforme a doença. Alergia aguda autolimitada: 4 a 8 mg IM no 1º dia, depois dexametasona oral em doses decrescentes até o 7º dia. Edema cerebral: 10 mg EV, depois 4 mg IM de 6/6 horas até melhorar; reduzir após 2 a 4 dias e parar em 5 a 7 dias. Covid-19 grave: 6 mg EV por dia por 7 a 10 dias. Choque: 2 a 6 mg/kg EV.",
             doseMaxima: "Em geral não precisa passar de 80 mg por dia.",
-            via: "Intravenosa ou intramuscular (escolha no card).",
+            via: "Intravenosa ou intramuscular (conforme a indicação escolhida).",
             diluicao: "EV: pode ser aplicada direto da ampola, sem diluir; ou diluída em SF 0,9% ou SG 5% (usar em até 24 horas).",
             infusao: "A bula não traz a velocidade (o app prescreve EV lento).",
-            intervalo: "Dose única (o app); a bula usa a cada 12 horas como regra geral.",
+            intervalo: "Conforme a indicação escolhida no card.",
             contraindicacoes: "Micose sistêmica; alergia à dexametasona ou a sulfitos; vacina de vírus vivo.",
             gestacao: "Categoria C: só com orientação médica. Não amamentar em dose farmacológica.",
             ajusteRenal: "Cautela; sem ajuste definido.",
@@ -381,7 +391,7 @@ registrarMedicamentosAdulto({
             efeitosAdversos: "Retenção de sódio e água, perda de potássio, hipertensão, hiperglicemia, úlcera, distúrbios psíquicos, convulsão, fraqueza muscular, aumento do risco de infecção.",
             interacoes: "Fenitoína, carbamazepina e rifampicina (menos efeito); itraconazol e ritonavir (mais nível); anticoagulantes cumarínicos; AAS (úlcera); fluoroquinolonas (ruptura de tendão); antidiabéticos e insulina (ajustar); diuréticos que perdem potássio; vacinas.",
             conservacao: "15 a 30 °C, protegido da luz e da umidade.",
-            fonteRevisao: `Bula Decadron Injetável (dexametasona; Aché), ${AD_ALG_CR}.`
+            fonteRevisao: `Bula Decadron Injetável (dexametasona; Aché), ${AD_ALG_CR}. Doses por indicação: Whitebook (telas enviadas pelo Dr. Jonas em 12/2026); 10 mg EV na dor: Manual de Prescrição Pronto Socorro (Medroute).`
         }
     },
     "ad_prometazina_im": {
