@@ -299,5 +299,137 @@ registrarMedicamentosAdulto({
             interacoes: "AAS, clopidogrel, AINEs, trombolíticos e anticoagulantes orais; nitroglicerina EV pode reduzir o efeito.",
             fonteRevisao: AD_UPA_FONTE("Heparina sódica", "45, 55 e 89")
         }
+    },
+    "ad_adenosina": {
+        cat: "ad-cat-cardio", nome: "Adenosina (Adenocard)", apres: "Ampola 6 mg/2 mL (3 mg/mL)",
+        kw: "adenosina adenocard taquicardia supraventricular tsv reversao qrs estreito",
+        calc: () => ({ v: "6 mg EV bolus", r: `${AD_CV_EV}1) ADENOSINA 3 MG/ML: 2 ML (6 MG), EV EM BOLUS RÁPIDO (1 A 2 SEGUNDOS), EM VEIA CALIBROSA, SEGUIDO DE 20 ML DE SF 0,9% EM FLUSH E ELEVAÇÃO DO BRAÇO.\n2) SE NÃO REVERTER EM 1 A 2 MINUTOS: ADENOSINA 3 MG/ML 4 ML (12 MG), DO MESMO JEITO. PODE REPETIR 12 MG MAIS UMA VEZ.` }),
+        detalhes: { indicacao: "Taquicardia supraventricular estável, QRS estreito e regular, após manobra vagal.", dose: "6 mg em bolus rápido; se não reverter, 12 mg; pode repetir 12 mg (Guia da UPA e bula: doses acima de 12 mg não são recomendadas).", atencao: "Monitor e desfibrilador ao lado: pode dar pausa curta ou assistolia de segundos. Evitar na asma grave, bloqueio AV de 2º/3º grau e doença do nó sinusal sem marca-passo. Dipiridamol potencializa; cafeína e teofilina reduzem o efeito." },
+        ficha: {
+            apresentacoes: "Solução injetável 3 mg/mL, ampola de 2 mL (6 mg).",
+            indicacoes: "Reversão de taquicardia supraventricular paroxística (inclusive com via acessória).",
+            dose: "6 mg em bolus em 1 a 2 segundos; se não reverter em 1 a 2 minutos, 12 mg; repetir 12 mg se preciso.",
+            doseMaxima: "12 mg por dose.",
+            via: "Intravenosa direta, bolus rápido, seguido de flush de SF.",
+            contraindicacoes: "Alergia; hipotensão; bloqueio AV de 2º ou 3º grau e doença do nó sinusal (sem marca-passo); asma ou DPOC com broncoespasmo; síndrome do QT longo.",
+            efeitosAdversos: "Rubor, dispneia, dor ou aperto no peito, pausa sinusal ou bloqueio transitório, broncoespasmo.",
+            interacoes: "Dipiridamol (aumenta o efeito: reduzir a dose); cafeína e teofilina (reduzem); carbamazepina (mais bloqueio).",
+            fonteRevisao: AD_UPA_FONTE("Adenocard (adenosina)", "53")
+        }
+    },
+    "ad_amiodarona_ev": {
+        cat: "ad-cat-cardio", nome: "Amiodarona Injetável", apres: "Ampola 150 mg/3 mL (50 mg/mL)",
+        kw: "amiodarona ancoron atlansil injetavel antiarritmico taquicardia ventricular qrs largo fibrilacao atrial cardioversao quimica",
+        calc: () => ({ v: "150 mg + 24h", r: `${AD_CV_EV}1) AMIODARONA 50 MG/ML: 3 ML (150 MG) + 100 ML DE SG 5%, EV EM 10 MINUTOS, AGORA.\n2) AMIODARONA 50 MG/ML: 18 ML (900 MG) + 482 ML DE SG 5% (500 ML; 1,8 MG/ML), EM BOMBA DE INFUSÃO: 33,3 ML/H NAS PRIMEIRAS 6 HORAS (1 MG/MIN) E DEPOIS 16,7 ML/H NAS 18 HORAS SEGUINTES (0,5 MG/MIN).` }),
+        detalhes: { indicacao: "Taquicardia de QRS largo estável e cardioversão química da fibrilação atrial.", dose: "Ataque 150 mg em 10 minutos; depois 1 mg/min por 6 horas e 0,5 mg/min por 18 horas (Guia da UPA e bula). O guia dilui 900 mg em 250 mL (3,6 mg/mL); o card usa 500 mL (1,8 mg/mL), porque a bula pede no máximo 2 mg/mL em veia periférica.", atencao: "Hipotensão e bradicardia. Só em SG 5%. Contraindicada no choque cardiogênico, bradicardia sinusal importante e bloqueio AV de 2º/3º grau sem marca-passo. Alergia a iodo." },
+        ficha: {
+            apresentacoes: "Solução injetável 50 mg/mL, ampola de 3 mL (150 mg).",
+            indicacoes: "Taquiarritmias ventriculares e supraventriculares graves; fibrilação ventricular e TV sem pulso refratárias.",
+            dose: "Cerca de 1.000 mg nas primeiras 24 horas: 150 mg em 10 minutos (15 mg/min), 360 mg nas 6 horas seguintes (1 mg/min) e 540 mg nas 18 horas restantes (0,5 mg/min). Escape de TV/FV: repetir 150 mg em 10 minutos.",
+            doseMaxima: "Velocidade inicial não deve passar de 30 mg/min.",
+            via: "Intravenosa, em bomba de infusão.",
+            diluicao: "Só em SG 5%. Ataque: 150 mg em 100 mL. Manutenção: 900 mg em 500 mL (1,8 mg/mL). Acima de 2 mg/mL por mais de 1 hora, só em acesso central.",
+            infusao: "Com 1,8 mg/mL: 1 mg/min = 33,3 mL/h; 0,5 mg/min = 16,7 mL/h.",
+            contraindicacoes: "Alergia (inclusive ao iodo); choque cardiogênico; bradicardia sinusal importante; bloqueio AV de 2º ou 3º grau sem marca-passo.",
+            efeitosAdversos: "Hipotensão, bradicardia, flebite, prolongamento do QT; uso longo: tireoide, pulmão e fígado.",
+            interacoes: "Varfarina e digoxina (aumenta o nível); betabloqueadores e verapamil ou diltiazem (bradicardia); outros que alongam o QT; sinvastatina.",
+            fonteRevisao: `Dose e preparo: ${AD_UPA}, p. 53 e 55, conferidos com a bula americana (DailyMed, Amiodarone HCl injection, Fresenius Kabi), consultada em 12/2026 (a bula da amiodarona injetável não está na Consulta Remédios).`
+        }
+    },
+    "ad_diltiazem_ev": {
+        cat: "ad-cat-cardio", nome: "Diltiazem Injetável", apres: "5 mg/mL (frasco 25 mg reconstituído em 5 mL)",
+        kw: "diltiazem balcor injetavel bloqueador de calcio fibrilacao atrial flutter controle de frequencia tsv",
+        opcoes: [{ id: "1", rotulo: "1ª dose 0,25 mg/kg" }, { id: "2", rotulo: "2ª dose 0,35 mg/kg" }, { id: "bic", rotulo: "Manutenção" }],
+        calc: (pac, op) => {
+            if (op === "bic") return { v: "10 mL/h", r: `${AD_CV_EV}1) DILTIAZEM 5 MG/ML: 25 ML (125 MG) + 100 ML DE SF 0,9% OU SG 5% (1 MG/ML), EM BOMBA DE INFUSÃO: 10 ML/H (10 MG/H). PODE SER 5 ML/H SE A FREQUÊNCIA SE MANTIVER; AUMENTAR DE 5 EM 5 ATÉ NO MÁXIMO 15 ML/H (15 MG/H), POR ATÉ 24 HORAS.` };
+            const p = adultoPeso(pac); if (!p) return adultoPedePeso("o diltiazem");
+            const mgkg = op === "2" ? 0.35 : 0.25, mg = Math.round(p * mgkg);
+            return { v: `${mg} mg EV`, r: `${AD_CV_EV}1) DILTIAZEM 5 MG/ML: ${adultoNumBR(mg / 5)} ML (${mg} MG = ${adultoNumBR(mgkg, 2)} MG/KG), EV LENTO EM 2 MINUTOS, AGORA.${op === "2" ? "" : " SE NÃO CONTROLAR EM 15 MINUTOS: 2ª DOSE DE 0,35 MG/KG."}` };
+        },
+        detalhes: { indicacao: "Controle da frequência na fibrilação ou flutter atrial com resposta rápida e na TSV refratária à adenosina.", dose: "0,25 mg/kg em 2 minutos; se preciso, 0,35 mg/kg 15 minutos depois; manutenção 10 mg/h (5 a 15 mg/h) por até 24 horas (Guia da UPA e bula).", atencao: "Não usar com betabloqueador EV nas últimas horas, hipotensão, choque, insuficiência cardíaca descompensada, bloqueio AV, WPW ou taquicardia de QRS largo." },
+        ficha: {
+            apresentacoes: "Pó liófilo 25 mg ou 50 mg para solução injetável (5 mg/mL depois de reconstituído); comprimidos 30 e 60 mg.",
+            indicacoes: "Fibrilação ou flutter atrial (controle da frequência) e reversão de TSV.",
+            dose: "1ª dose 0,25 mg/kg em 2 minutos (cerca de 20 mg); 2ª dose 0,35 mg/kg em 2 minutos após 15 minutos (cerca de 25 mg); infusão 10 mg/h, de 5 a 15 mg/h.",
+            doseMaxima: "Infusão: 15 mg/h, por no máximo 24 horas.",
+            via: "Intravenosa.",
+            diluicao: "125 mg em 100 mL de SF 0,9% ou SG 5% = 1 mg/mL (usar em 24 horas).",
+            infusao: "Com 1 mg/mL: mL/h = mg/h.",
+            contraindicacoes: "Doença do nó sinusal ou bloqueio AV de 2º/3º grau sem marca-passo; hipotensão grave ou choque cardiogênico; betabloqueador EV nas últimas horas; FA ou flutter com via acessória (WPW); taquicardia de QRS largo; alergia.",
+            efeitosAdversos: "Hipotensão, bradicardia, bloqueio AV, rubor, piora da insuficiência cardíaca.",
+            interacoes: "Betabloqueadores (bloqueio, assistolia); amiodarona e digoxina; inibidores do CYP3A4.",
+            fonteRevisao: `Dose e preparo: ${AD_UPA}, p. 53 a 55, conferidos com a bula americana (DailyMed, Diltiazem HCl injection, Hikma), consultada em 12/2026 (a bula do diltiazem injetável não está na Consulta Remédios).`
+        }
+    },
+    "ad_verapamil_ev": {
+        cat: "ad-cat-cardio", nome: "Verapamil Injetável", apres: "Ampola 5 mg/2 mL (2,5 mg/mL)",
+        kw: "verapamil dilacoron injetavel bloqueador de calcio tsv taquicardia supraventricular fibrilacao atrial",
+        calc: pac => {
+            const lento = adultoIdade(pac) !== null && adultoIdade(pac) >= 65 ? "3" : "2";
+            return { v: "5 mg EV", r: `${AD_CV_EV}1) VERAPAMIL 2,5 MG/ML: 2 ML (5 MG), EV LENTO EM NO MÍNIMO ${lento} MINUTOS, COM MONITOR E PA, AGORA.\n2) SE A RESPOSTA NÃO FOR ADEQUADA EM 30 MINUTOS: VERAPAMIL 2,5 MG/ML 4 ML (10 MG), EV LENTO DO MESMO JEITO.` };
+        },
+        detalhes: { indicacao: "TSV refratária à adenosina e controle da frequência na fibrilação ou flutter atrial (sem insuficiência cardíaca).", dose: "5 a 10 mg (0,075 a 0,15 mg/kg) em pelo menos 2 minutos (3 minutos no idoso); se preciso, 10 mg após 30 minutos (Guia da UPA e bula). O guia também cita infusão contínua (0,005 mg/kg/min): a bula não traz infusão, não entrou.", atencao: "Não usar com betabloqueador EV, hipotensão, choque, insuficiência cardíaca grave, bloqueio AV, WPW ou taquicardia de QRS largo." },
+        ficha: {
+            apresentacoes: "Solução injetável 2,5 mg/mL, ampola de 2 mL (5 mg); comprimidos 80, 120 e 240 mg.",
+            indicacoes: "Taquiarritmias supraventriculares: reversão de TSV e controle da frequência na fibrilação ou flutter atrial.",
+            dose: "5 a 10 mg (0,075 a 0,15 mg/kg) em bolus de pelo menos 2 minutos; repetir 10 mg (0,15 mg/kg) após 30 minutos se preciso.",
+            via: "Intravenosa lenta, com ECG e PA contínuos.",
+            idosos: "Injetar em pelo menos 3 minutos.",
+            contraindicacoes: "Hipotensão grave ou choque cardiogênico; bloqueio AV de 2º/3º grau ou doença do nó sinusal sem marca-passo; insuficiência cardíaca grave; betabloqueador EV nas últimas horas; FA ou flutter com via acessória (WPW, LGL); taquicardia de QRS largo; alergia.",
+            efeitosAdversos: "Hipotensão, bradicardia, bloqueio AV, assistolia, tontura.",
+            interacoes: "Betabloqueadores; digoxina (aumenta o nível); amiodarona; inibidores do CYP3A4.",
+            fonteRevisao: `Dose: ${AD_UPA}, p. 53 e 55, conferida com a bula americana (DailyMed, Verapamil HCl injection, Hospira), consultada em 12/2026 (a bula do verapamil injetável não está na Consulta Remédios).`
+        }
+    },
+    "ad_alteplase": {
+        cat: "ad-cat-cardio", nome: "Alteplase (Actilyse)", apres: "Frasco 50 mg (1 mg/mL reconstituído)",
+        kw: "alteplase actilyse rtpa trombolise trombolitico avc isquemico tep embolia pulmonar iam infarto",
+        opcoes: [{ id: "avc", rotulo: "AVC isquêmico" }, { id: "tep", rotulo: "TEP" }, { id: "iam", rotulo: "IAM (90 min)" }],
+        calc: (pac, op) => {
+            if (op === "tep") return { v: "10 mg + 90 mg/2h", r: `${AD_CV_EV}1) ALTEPLASE 1 MG/ML (RECONSTITUÍDA): 10 ML (10 MG) EV EM BOLUS EM 1 A 2 MINUTOS.\n2) EM SEGUIDA, ALTEPLASE 1 MG/ML: 90 ML (90 MG) EM BOMBA DE INFUSÃO EM 2 HORAS (45 ML/H). TOTAL 100 MG.` };
+            const p = adultoPeso(pac); if (!p) return adultoPedePeso("a alteplase");
+            if (op === "iam") {
+                if (p >= 65) return { v: "15 + 50 + 35 mg", r: `${AD_CV_EV}1) ALTEPLASE 1 MG/ML: 15 ML (15 MG) EV EM BOLUS.\n2) EM SEGUIDA, 50 ML (50 MG) EM 30 MINUTOS (100 ML/H).\n3) EM SEGUIDA, 35 ML (35 MG) EM 60 MINUTOS (35 ML/H). TOTAL 100 MG.` };
+                const a = Math.min(Math.round(p * 0.75), 50), b = Math.min(Math.round(p * 0.5), 35);
+                return { v: `15 + ${a} + ${b} mg`, r: `${AD_CV_EV}1) ALTEPLASE 1 MG/ML: 15 ML (15 MG) EV EM BOLUS.\n2) EM SEGUIDA, ${a} ML (${a} MG = 0,75 MG/KG) EM 30 MINUTOS (${a * 2} ML/H).\n3) EM SEGUIDA, ${b} ML (${b} MG = 0,5 MG/KG) EM 60 MINUTOS (${b} ML/H). TOTAL ${15 + a + b} MG.` };
+            }
+            const total = Math.min(Math.round(p * 0.9), 90), bolus = Math.round(total / 10), resto = total - bolus;
+            return { v: `${total} mg total`, r: `${AD_CV_EV}1) ALTEPLASE 1 MG/ML: ${bolus} ML (${bolus} MG = 10% DA DOSE) EV EM BOLUS EM 1 MINUTO.\n2) EM SEGUIDA, ${resto} ML (${resto} MG) EM BOMBA DE INFUSÃO EM 60 MINUTOS (${resto} ML/H). TOTAL ${total} MG (0,9 MG/KG${total === 90 ? ", DOSE MÁXIMA" : ""}).\nPA ABAIXO DE 185/110 ANTES E ABAIXO DE 180/105 NAS 24 HORAS SEGUINTES. SEM ANTIAGREGANTE OU ANTICOAGULANTE POR 24 HORAS.` };
+        },
+        detalhes: { indicacao: "AVC isquêmico até 4 horas e 30 minutos do início; TEP com instabilidade; IAM com supra sem acesso ao cateterismo (até 6 horas no esquema de 90 minutos).", dose: "AVC: 0,9 mg/kg (máximo 90 mg), 10% em bolus e o resto em 60 minutos. TEP: 10 mg em bolus + 90 mg em 2 horas. IAM: 15 mg + 0,75 mg/kg em 30 min (até 50) + 0,5 mg/kg em 60 min (até 35) (Guia da UPA e bula).", atencao: "Conferir contraindicações (sangramento ativo, AVC hemorrágico prévio, AVC ou TCE recentes, cirurgia grande recente, PA não controlada). Monitorar sinais neurológicos e sangramento." },
+        ficha: {
+            apresentacoes: "Pó liófilo 10, 20 e 50 mg + diluente (1 mg/mL depois de reconstituído).",
+            indicacoes: "IAM, embolia pulmonar maciça e AVC isquêmico agudo.",
+            dose: "IAM até 6 h: 15 mg em bolus + 50 mg em 30 min + 35 mg em 60 min (abaixo de 65 kg: 0,75 mg/kg até 50 mg e 0,5 mg/kg até 35 mg). TEP: 10 mg em 1 a 2 min + 90 mg em 2 horas. AVC: 0,9 mg/kg (máximo 90 mg), 10% em bolus em 1 minuto e o resto em 60 minutos.",
+            doseMaxima: "IAM e TEP: 100 mg; AVC: 90 mg.",
+            via: "Intravenosa.",
+            diluicao: "Reconstituir com o diluente que acompanha: 1 mg/mL (1 mL = 1 mg).",
+            contraindicacoes: "Sangramento importante atual ou nos últimos 6 meses; coagulopatia; lesão do sistema nervoso central (tumor, aneurisma, cirurgia); hemorragia intracraniana atual ou prévia; hipertensão grave não controlada; cirurgia grande ou trauma recente; anticoagulante oral em uso com efeito.",
+            efeitosAdversos: "Sangramento (inclusive intracraniano), arritmia de reperfusão, angioedema.",
+            interacoes: "Anticoagulantes e antiagregantes (sangramento); IECA (angioedema).",
+            fonteRevisao: `${AD_UPA_FONTE("Actilyse (alteplase)", "55, 56 e 89")} Dose no AVC conferida também com a bula americana (DailyMed, Activase), porque a bula na Consulta Remédios está incompleta nessa parte.`
+        }
+    },
+    "ad_tenecteplase": {
+        cat: "ad-cat-cardio", nome: "Tenecteplase (Metalyse)", apres: "Frasco 40 ou 50 mg (5 mg/mL reconstituído)",
+        kw: "tenecteplase metalyse tnk trombolise trombolitico iam infarto com supra tep",
+        calc: pac => {
+            const p = adultoPeso(pac); if (!p) return adultoPedePeso("a tenecteplase");
+            const ml = p < 60 ? 6 : p < 70 ? 7 : p < 80 ? 8 : p < 90 ? 9 : 10;
+            return { v: `${ml * 5} mg (${ml} mL)`, r: `${AD_CV_EV}1) TENECTEPLASE 5 MG/ML (RECONSTITUÍDA): ${ml} ML (${ml * 5} MG = ${(ml * 1000).toLocaleString("pt-BR")} U), EV EM BOLUS ÚNICO EM 5 A 10 SEGUNDOS, EM ACESSO SÓ COM SF 0,9%. LAVAR O ACESSO DEPOIS.` };
+        },
+        detalhes: { indicacao: "IAM com supra quando o cateterismo não sai a tempo (até 12 horas dos sintomas, porta-agulha até 30 minutos).", dose: "Por peso, em bolus único: < 60 kg 30 mg; 60 a 69 kg 35 mg; 70 a 79 kg 40 mg; 80 a 89 kg 45 mg; ≥ 90 kg 50 mg (Guia da UPA e bula).", atencao: "Junto com AAS, clopidogrel e anticoagulante. Conferir contraindicações da trombólise. Não misturar com SG no mesmo acesso." },
+        ficha: {
+            apresentacoes: "Pó liófilo 40 mg ou 50 mg + seringa com diluente (5 mg/mL depois de reconstituído).",
+            indicacoes: "Trombólise no IAM com supra de ST.",
+            dose: "Bolus único por peso: < 60 kg 30 mg (6 mL); 60 a < 70 kg 35 mg (7 mL); 70 a < 80 kg 40 mg (8 mL); 80 a < 90 kg 45 mg (9 mL); ≥ 90 kg 50 mg (10 mL).",
+            doseMaxima: "50 mg (10.000 U).",
+            via: "Intravenosa, bolus de 5 a 10 segundos.",
+            diluicao: "Reconstituir com o diluente da seringa; incompatível com glicose.",
+            contraindicacoes: "Sangramento importante atual ou nos últimos 6 meses; anticoagulante oral com efeito; lesão do sistema nervoso central; hipertensão grave não controlada; cirurgia grande, trauma ou TCE recentes; AVC hemorrágico ou de causa desconhecida.",
+            efeitosAdversos: "Sangramento (inclusive intracraniano), arritmia de reperfusão, hipotensão.",
+            interacoes: "Anticoagulantes e antiagregantes (sangramento).",
+            fonteRevisao: AD_UPA_FONTE("Metalyse (tenecteplase)", "45 e 56")
+        }
     }
 });
