@@ -474,8 +474,8 @@ registrarMedicamentosAdulto({
     "ad_budesonida_nasal_100": {
         cat: "ad-cat-antialergicos", nome: "Budesonida Spray Nasal 100 mcg (Busonid)", apres: "100 mcg/jato",
         kw: "budesonida busonid 100 spray nasal corticoide rinite",
-        calc: pac => adultoAvisoIdade(pac, 6, "Budesonida nasal 100 mcg") || { v: "1 jato 12/12h", r: `${AD_ALG_UN}1) BUDESONIDA SPRAY NASAL 100 MCG/JATO --------- 1 FR\nAPLICAR 1 JATO EM CADA NARINA DE 12/12 HORAS. AGITAR ANTES DE USAR.` },
-        detalhes: { indicacao: "Rinite alérgica.", dose: "1 jato em cada narina de 12/12 horas (bula: 1 jato 2 vezes ao dia ou 2 jatos 1 vez ao dia, 400 mcg por dia). O Guia da UPA permite 2 jatos de 12/12 horas: acima da bula, ficou a bula.", atencao: "Efeito pleno em alguns dias: uso diário. Lavar o nariz antes." },
+        calc: pac => adultoAvisoIdade(pac, 6, "Budesonida nasal 100 mcg") || { v: "2 jatos 12/12h", r: `${AD_ALG_UN}1) BUDESONIDA SPRAY NASAL 100 MCG/JATO --------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA DE 12/12 HORAS. AGITAR ANTES DE USAR.` },
+        detalhes: { indicacao: "Rinite alérgica.", dose: "2 jatos em cada narina de 12/12 horas (Guia da UPA, confirmado pelo Dr. Jonas em 12/2026). A bula traz 400 mcg por dia (1 jato 2 vezes ao dia ou 2 jatos 1 vez ao dia): este esquema (800 mcg por dia) fica acima da bula.", atencao: "Efeito pleno em alguns dias: uso diário. Lavar o nariz antes." },
         ficha: {
             apresentacoes: "Suspensão nasal 32, 50, 64 e 100 mcg por jato, 60 ou 120 doses.",
             indicacoes: "Rinite alérgica e não alérgica; pólipos nasais.",
