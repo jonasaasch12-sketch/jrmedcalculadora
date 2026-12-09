@@ -137,6 +137,16 @@ const categoriasAdulto = [
         ]
     },
     {
+        id: "ad-cat-cardio", titulo: "Cardiovasculares", curto: "Cardio", cor: "tarja-sintomaticos", icone: "cat-pals",
+        patologias: [
+            { nome: "Urgência Hipertensiva", remedios: ["ad_captopril_25", "ad_anlodipino_5", "ad_furosemida_40_vo"] },
+            { nome: "Emergência Hipertensiva (Hospitalar)", remedios: ["ad_nitroprussiato", "ad_nitroglicerina_ev", "ad_metoprolol_ev"] },
+            { nome: "Síndrome Coronariana Aguda (Hospitalar)", remedios: ["ad_aas_100@ataque", "ad_clopidogrel_75@300", "ad_isordil_sl", "ad_nitroglicerina_ev", "ad_morfina_ev", "ad_enoxaparina@pleno", "ad_heparina_ev", "ad_atorvastatina_80", "ad_metoprolol_vo", "ad_ondansetrona_ev"] },
+            { nome: "Edema Agudo de Pulmão (Hospitalar)", remedios: ["ad_furosemida_ev@1", "ad_nitroglicerina_ev", "ad_nitroprussiato", "ad_morfina_ev"] },
+            { nome: "Anticoagulação (Hospitalar)", remedios: ["ad_enoxaparina@pleno", "ad_heparina_ev"] }
+        ]
+    },
+    {
         id: "ad-cat-miscelanea", titulo: "Miscelânea", curto: "Outros", cor: "tarja-exame", icone: "cat-equipe",
         patologias: [
             { nome: "Dengue (Sem Sinal de Alarme)", remedios: ["ad_sro", "ad_dipirona_vo@1g", "ad_paracetamol_vo@750"], ver: [["Coceira e alergia", "ad-cat-antialergicos", 0]] },
