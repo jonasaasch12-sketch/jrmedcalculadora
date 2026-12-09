@@ -501,6 +501,43 @@ registrarMedicamentosAdulto({
         }
     },
 
+    "ad_tranexamico_ev": {
+        cat: "ad-cat-cardio", nome: "Ácido Tranexâmico Injetável (Transamin)", apres: "Ampola 250 mg/5 mL (50 mg/mL)",
+        kw: "acido tranexamico transamin hemoblock injetavel ev antifibrinolitico sangramento hemorragia epistaxe fibrinolise reversao trombolitico",
+        opcoes: [
+            { id: "local", rotulo: "Sangramento (fibrinólise local)" },
+            { id: "sistemica", rotulo: "Fibrinólise sistêmica (dose única)" },
+            { id: "trombolitico", rotulo: "Reverter trombolítico" }
+        ],
+        calc: (pac, op) => {
+            if (op === "trombolitico") {
+                const p = adultoPeso(pac); if (!p) return adultoPedePeso("o ácido tranexâmico");
+                const mg = Math.round(p * 10 / 50) * 50, min = Math.max(Math.ceil(mg / 50), 10);
+                return { v: `${mg} mg EV`, r: `${AD_CV_EV}1) ÁCIDO TRANEXÂMICO 50 MG/ML: ${adultoNumBR(mg / 50)} ML (${mg} MG = 10 MG/KG) + 100 ML DE SF 0,9%, EV EM ${min} MINUTOS (NO MÁXIMO 50 MG/MIN), AGORA.` };
+            }
+            if (op === "sistemica") return { v: "1 g EV dose única", r: `${AD_CV_EV}1) ÁCIDO TRANEXÂMICO 50 MG/ML: 20 ML (1.000 MG) + 100 ML DE SF 0,9%, EV EM 20 MINUTOS (NO MÁXIMO 50 MG/MIN), DOSE ÚNICA.` };
+            return { v: "1 g EV 8/8h", r: `${AD_CV_EV}1) ÁCIDO TRANEXÂMICO 50 MG/ML: 20 ML (1.000 MG) + 100 ML DE SF 0,9%, EV EM 20 MINUTOS (NO MÁXIMO 50 MG/MIN), DE 8/8 HORAS.` };
+        },
+        detalhes: {
+            indicacao: "Escolha no card: sangramento por fibrinólise local (epistaxe, sangramento ginecológico, pós-operatório, hemorragia digestiva); fibrinólise sistêmica (dose única); reversão do efeito de um trombolítico.",
+            dose: "Fibrinólise local: 500 a 1.000 mg EV lento 3 vezes ao dia (o card usa 1.000 mg); depois, se preciso, 25 a 50 mg/kg/dia em infusão; passando de 3 dias, trocar para via oral. Fibrinólise sistêmica: 1.000 mg dose única. Reversão de trombolítico: 10 mg/kg EV lento. Máximo 3 g/dia (até 4,5 g/dia em casos selecionados, com supervisão) (Whitebook).",
+            atencao: "Nunca passar de 50 mg/min (1 mL/min da ampola). Também pode ser feito sem diluir, EV bem lento. Hematúria: risco de obstrução das vias urinárias por coágulo. Uso prolongado: exame oftalmológico."
+        },
+        ficha: {
+            apresentacoes: "Solução injetável 50 mg/mL, ampola de 5 mL (250 mg). Comprimidos de 250 e 500 mg (ver o card oral).",
+            indicacoes: "Hemorragias por hiperfibrinólise (local ou sistêmica): epistaxe, sangramento uterino, hemorragia pós-parto, hemorragia digestiva, cirurgias (cardíaca, ortopédica, urológica, ginecológica, otorrino, odontológica), hemofilia e doença de von Willebrand, angioedema hereditário; neutralização de trombolítico.",
+            dose: "Fibrinólise local: 500 a 1.000 mg EV lento 3 vezes ao dia; depois 25 a 50 mg/kg/dia. Fibrinólise sistêmica: 1.000 mg dose única. Neutralização de trombolítico: 10 mg/kg. Prostatectomia: 25 a 50 mg/kg/dia EV. Hemofilia (extração dentária): 25 mg/kg/dia EV.",
+            doseMaxima: "3 g/dia (até 4,5 g/dia em alguns casos, sob supervisão).",
+            via: "Intravenosa lenta, sem diluir ou diluída.",
+            diluicao: "SF 0,9%, SG 5% ou Ringer; volume conforme a necessidade de líquido do paciente.",
+            infusao: "No máximo 50 mg/min (1 mL/min da ampola de 50 mg/mL).",
+            contraindicacoes: "Alergia; doença tromboembólica ativa; coagulação intravascular disseminada (bula do ácido tranexâmico).",
+            gestacao: "Categoria B. Amamentação: liberado (risco muito baixo).",
+            idosos: "Sem restrições.",
+            efeitosAdversos: "Náusea, vômito, diarreia; tontura e hipotensão se feito rápido; trombose (raro).",
+            fonteRevisao: "Dose, diluição e cuidados: Whitebook, telas enviadas pelo Dr. Jonas em 12/2026 (a bula do ácido tranexâmico injetável não trazia a posologia na Consulta Remédios)."
+        }
+    },
     "ad_protamina": {
         cat: "ad-cat-cardio", nome: "Protamina (Antídoto da Heparina)", apres: "Ampola 50 mg/5 mL (10 mg/mL)",
         kw: "protamina cloridrato de protamina antidoto heparina sangramento reversao",
