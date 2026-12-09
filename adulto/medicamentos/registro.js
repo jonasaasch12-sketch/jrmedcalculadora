@@ -46,3 +46,12 @@ function adultoAvisoIdade(paciente, minimo, nome) {
    Dose do guia só entra quando cabe na bula; o que passou da bula fica na bula e vai para a lista de conferência. */
 const AD_UPA = "Guia da UPA 2026 (Médicos do Futuro), enviado pelo Dr. Jonas em 12/2026";
 const AD_UPA_FONTE = (bula, pags) => `Dose e duração: ${AD_UPA}${pags ? ", p. " + pags : ""}, conferidas com a bula. Ficha: bula ${bula}, via Consulta Remédios, consultada em 12/2026.`;
+
+/* Cards hospitalares por peso (grupo B do Guia da UPA, 12/2026): sem peso, o card não prescreve. */
+function adultoPeso(paciente) {
+    const p = paciente && Number(paciente.peso);
+    return p > 0 ? p : null;
+}
+const adultoPedePeso = nome => ({ v: "Peso?", r: `ATENÇÃO: Insira o peso do paciente para calcular ${nome}.` });
+/* número com vírgula, sem zeros sobrando (ex.: 6,3) */
+const adultoNumBR = (x, casas = 1) => (Math.round(x * 10 ** casas) / 10 ** casas).toLocaleString("pt-BR", { maximumFractionDigits: casas });
