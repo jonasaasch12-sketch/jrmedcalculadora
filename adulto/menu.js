@@ -93,6 +93,7 @@ const categoriasAdulto = [
             { nome: "Hemorroida", remedios: ["ad_proctyl", "ad_psyllium"], ver: [["Dor e febre", "ad-cat-sintomaticos", 0]] },
             { nome: "Diarreia Aguda", remedios: ["ad_sro", "ad_racecadotrila_100", "ad_floratil_200", "ad_loperamida_2"], ver: [["Náusea e vômito", "ad-cat-antiemeticos", 0]] },
             { nome: "Diarreia Infecciosa (Disenteria)", remedios: ["ad_ciprofloxacino_500", "ad_azitromicina@5d", "ad_nitazoxanida_500", "ad_sro"] },
+            { nome: "Cirrose e Ascite", remedios: ["ad_espironolactona_50", "ad_furosemida_ev@20", "ad_lactulose", "ad_albumina_20@5"] },
             { nome: "Verminoses e Protozoários", remedios: ["ad_albendazol_400@1", "ad_secnidazol_1g@unica", "ad_nitazoxanida_500", "ad_ivermectina_6"] },
             { nome: "Diverticulite (Alta)", remedios: ["ad_amoxclav_875@10d", "ad_ciprofloxacino_500@10", "ad_smx_tmp_800@10", "ad_metronidazol@400"], ver: [["Cólica e gases", "ad-cat-sintomaticos", 1]] },
             { nome: "Refluxo e Dispepsia", remedios: ["ad_omeprazol_20@40x8s", "ad_pantoprazol_40", "ad_domperidona_10", "ad_mylanta_plus"], ver: [["Cólica e gases", "ad-cat-sintomaticos", 1]] },
@@ -102,7 +103,9 @@ const categoriasAdulto = [
     {
         id: "ad-cat-neuro", titulo: "Neurológicas e Psiquiátricas", curto: "Neuro", cor: "tarja-neuro", icone: "cat-neuro",
         patologias: [
-            { nome: "Agitação Psicomotora (Hospitalar)", remedios: ["ad_haloperidol_im", "ad_midazolam_5", "ad_diazepam_ev", "ad_prometazina_im"] },
+            { nome: "Agitação Psicomotora (Hospitalar)", remedios: ["ad_haloperidol_im", "ad_midazolam_5", "ad_diazepam_ev", "ad_prometazina_im", "ad_clorpromazina_im", "ad_olanzapina_im@10"] },
+            { nome: "Crise Convulsiva e Estado de Mal (Hospitalar)", remedios: ["ad_diazepam_ev", "ad_midazolam_5", "ad_fenitoina_ev@ataque", "ad_glicose_50"] },
+            { nome: "Hemorragia Subaracnóidea (Hospitalar)", remedios: ["ad_nimodipino_30", "ad_fenitoina_ev@ataque", "ad_nitroprussiato", "ad_protamina"] },
             { nome: "Cefaleia e Enxaqueca (Hospitalar)", remedios: ["ad_dipirona_ev", "ad_cetoprofeno_ev", "ad_dexametasona_inj", "ad_metoclopramida_ev", "ad_ondansetrona_ev"] },
             { nome: "Cefaleia e Enxaqueca (Alta)", remedios: ["ad_sumatriptano_50", "ad_cefalium", "ad_naproxeno@12h-4"], ver: [["Dor e febre", "ad-cat-sintomaticos", 0]] },
             { nome: "Crise de Ansiedade", remedios: ["ad_diazepam_vo", "ad_clonazepam_vo", "ad_alprazolam_05", "ad_passiflora"] },
@@ -144,7 +147,7 @@ const categoriasAdulto = [
             { nome: "Síndrome Coronariana Aguda (Hospitalar)", remedios: ["ad_aas_100@ataque", "ad_clopidogrel_75@300", "ad_isordil_sl", "ad_nitroglicerina_ev", "ad_morfina_ev", "ad_enoxaparina@pleno", "ad_heparina_ev", "ad_atorvastatina_80", "ad_metoprolol_vo", "ad_ondansetrona_ev"] },
             { nome: "Edema Agudo de Pulmão (Hospitalar)", remedios: ["ad_furosemida_ev@1", "ad_nitroglicerina_ev", "ad_nitroprussiato", "ad_morfina_ev"] },
             { nome: "Taquiarritmias (Hospitalar)", remedios: ["ad_adenosina", "ad_amiodarona_ev", "ad_metoprolol_ev", "ad_diltiazem_ev@1", "ad_verapamil_ev"] },
-            { nome: "Anticoagulação (Hospitalar)", remedios: ["ad_enoxaparina@pleno", "ad_heparina_ev"] },
+            { nome: "Anticoagulação (Hospitalar)", remedios: ["ad_enoxaparina@pleno", "ad_heparina_ev", "ad_protamina"] },
             { nome: "Trombólise (Hospitalar)", remedios: ["ad_tenecteplase", "ad_alteplase@iam", "ad_aas_100@ataque", "ad_clopidogrel_75@75"] },
             { nome: "AVC Isquêmico (Hospitalar)", remedios: ["ad_alteplase@avc", "ad_aas_100@ataque", "ad_atorvastatina_80"] },
             { nome: "Tromboembolismo Pulmonar (Hospitalar)", remedios: ["ad_enoxaparina@pleno", "ad_heparina_ev", "ad_alteplase@tep"] }

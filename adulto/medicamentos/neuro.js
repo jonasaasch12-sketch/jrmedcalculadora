@@ -335,5 +335,91 @@ registrarMedicamentosAdulto({
             interacoes: "Indutor enzimático: reduz anticoncepcional, varfarina, outros anticonvulsivantes; macrolídeos, fluconazol, verapamil e diltiazem aumentam o nível; IMAO (contraindicado).",
             fonteRevisao: AD_UPA_FONTE("Tegretol (carbamazepina)", "93 e 94")
         }
+    },
+
+    "ad_fenitoina_ev": {
+        cat: "ad-cat-neuro", nome: "Fenitoína Injetável (Hidantal)", apres: "Ampola 250 mg/5 mL (50 mg/mL)",
+        kw: "fenitoina hidantal injetavel anticonvulsivante estado de mal epileptico convulsao crise convulsiva hemorragia subaracnoidea",
+        opcoes: [{ id: "ataque", rotulo: "Ataque 15 mg/kg" }, { id: "manut", rotulo: "Manutenção 100 mg 8/8h" }],
+        calc: (pac, op) => {
+            if (op === "manut") return { v: "100 mg EV 8/8h", r: `VIA ENDOVENOSA\n\n1) FENITOÍNA 50 MG/ML: 2 ML (100 MG), EV LENTO (NO MÁXIMO 50 MG/MIN), DE 8/8 HORAS. LAVAR A VEIA COM SF 0,9% ANTES E DEPOIS.` };
+            const p = adultoPeso(pac); if (!p) return adultoPedePeso("a fenitoína");
+            const mg = Math.min(Math.round(p * 15 / 50) * 50, 1500), min = Math.ceil(mg / 50);
+            return { v: `${mg} mg EV`, r: `VIA ENDOVENOSA\n\n1) FENITOÍNA 50 MG/ML: ${adultoNumBR(mg / 50)} ML (${mg} MG = 15 MG/KG) + 100 ML DE SF 0,9% (NUNCA EM SORO GLICOSADO), EV EM NO MÍNIMO ${Math.max(min, 20)} MINUTOS (NO MÁXIMO 50 MG/MIN), COM MONITOR CARDÍACO E PA. USAR LOGO APÓS PREPARAR.` };
+        },
+        detalhes: { indicacao: "Estado de mal epiléptico depois do benzodiazepínico; convulsão na hemorragia subaracnóidea.", dose: "Ataque 10 a 15 mg/kg EV (bula); o card usa 15 mg/kg. O Guia da UPA usa 20 mg/kg: acima da bula, ficou a bula. Manutenção 100 mg de 8/8 horas (guia e bula: 300 a 400 mg/dia, máximo 600 mg).", atencao: "Infusão rápida causa hipotensão e arritmia: no máximo 50 mg/min, com monitor. Só em SF 0,9% (precipita no soro glicosado). Contraindicada no bloqueio AV de 2º/3º grau, bloqueio sinoatrial, bradicardia sinusal e Adams-Stokes. Não usar na abstinência alcoólica." },
+        ficha: {
+            apresentacoes: "Solução injetável 50 mg/mL, ampola de 5 mL (250 mg).",
+            indicacoes: "Estado de mal epiléptico; crises tônico-clônicas e parciais; crises na neurocirurgia.",
+            dose: "Estado de mal: ataque de 10 a 15 mg/kg EV. Manutenção: 100 mg 3 vezes ao dia (300 a 400 mg/dia).",
+            doseMaxima: "Manutenção: 600 mg/dia.",
+            via: "Intravenosa lenta (preferida) ou intramuscular.",
+            diluicao: "De preferência sem diluir; se diluir, só em SF 0,9%, usar logo e com filtro de 0,22 micra. Lavar a veia com SF antes e depois.",
+            infusao: "No máximo 50 mg por minuto no adulto.",
+            contraindicacoes: "Reação grave prévia a hidantoínas; injetável: Adams-Stokes, bloqueio AV de 2º ou 3º grau, bloqueio sinoatrial, bradicardia sinusal.",
+            efeitosAdversos: "Hipotensão e arritmia (infusão rápida), flebite e síndrome da luva roxa, nistagmo, ataxia, exantema grave.",
+            interacoes: "Muitas: varfarina, anticoncepcionais, corticoides, carbamazepina, ácido valproico, amiodarona, fluconazol.",
+            fonteRevisao: AD_UPA_FONTE("Hidantal injetável (fenitoína)", "89")
+        }
+    },
+    "ad_clorpromazina_im": {
+        cat: "ad-cat-neuro", nome: "Clorpromazina Injetável (Amplictil)", apres: "Ampola 25 mg/5 mL",
+        kw: "clorpromazina amplictil antipsicotico agitacao psicomotora surto psicotico intramuscular",
+        calc: pac => {
+            const idoso = adultoIdade(pac) !== null && adultoIdade(pac) >= 65;
+            return idoso
+                ? { v: "12,5 mg IM", r: `VIA INTRAMUSCULAR\n\n1) CLORPROMAZINA 25 MG/5 ML: 2,5 ML (12,5 MG), IM PROFUNDO, AGORA (IDOSO: METADE DA DOSE). PACIENTE DEITADO E PA DEPOIS.` }
+                : { v: "25 mg IM", r: `VIA INTRAMUSCULAR\n\n1) CLORPROMAZINA 25 MG/5 ML: 1 AMPOLA (25 MG), IM PROFUNDO, AGORA. PODE REPETIR EM 1 A 4 HORAS SE PRECISO. PACIENTE DEITADO E PA DEPOIS.` };
+        },
+        detalhes: { indicacao: "Agitação psicomotora, surto psicótico.", dose: "25 mg IM (Guia da UPA; bula: 25 a 100 mg IM, repetir em 1 a 4 horas; idoso ou debilitado: 1/2 a 1/3 da dose).", atencao: "Hipotensão postural (manter deitado), sedação, sintomas extrapiramidais. Contraindicada no glaucoma de ângulo fechado, retenção urinária e com levodopa. Evitar na intoxicação alcoólica e na abstinência (baixa o limiar convulsivo)." },
+        ficha: {
+            apresentacoes: "Solução injetável 5 mg/mL, ampola de 5 mL (25 mg); comprimidos 25 e 100 mg; gotas 40 mg/mL.",
+            indicacoes: "Psicoses, agitação, náusea e vômito, soluço incoercível.",
+            dose: "IM: 25 a 100 mg, repetir em 1 a 4 horas até controlar; depois passar para via oral.",
+            via: "Intramuscular profunda.",
+            idosos: "1/2 a 1/3 da dose do adulto.",
+            contraindicacoes: "Glaucoma de ângulo fechado; risco de retenção urinária; uso com levodopa.",
+            efeitosAdversos: "Hipotensão, sedação, distonia aguda, acatisia, boca seca, prolongamento do QT, síndrome neuroléptica maligna.",
+            interacoes: "Álcool e depressores do SNC; anti-hipertensivos; levodopa; drogas que alongam o QT.",
+            fonteRevisao: AD_UPA_FONTE("Amplictil injetável (clorpromazina)", "94 e 95")
+        }
+    },
+    "ad_olanzapina_im": {
+        cat: "ad-cat-neuro", nome: "Olanzapina Injetável (Zyprexa IM)", apres: "Frasco 10 mg (pó)",
+        kw: "olanzapina zyprexa im antipsicotico agitacao surto psicotico mania esquizofrenia",
+        opcoes: [{ id: "10", rotulo: "10 mg (psicose/mania)" }, { id: "demencia", rotulo: "2,5 mg (demência)" }],
+        calc: (pac, op) => op === "demencia"
+            ? { v: "2,5 mg IM", r: `VIA INTRAMUSCULAR\n\n1) OLANZAPINA 10 MG: RECONSTITUIR COM 2,1 ML DE ÁGUA PARA INJEÇÃO E APLICAR 0,5 ML (2,5 MG), IM, AGORA.` }
+            : { v: "10 mg IM", r: `VIA INTRAMUSCULAR\n\n1) OLANZAPINA 10 MG: RECONSTITUIR COM 2,1 ML DE ÁGUA PARA INJEÇÃO E APLICAR TODO O FRASCO (10 MG), IM, AGORA. SE PRECISO, MAIS 10 MG APÓS 2 HORAS E MAIS 10 MG 4 HORAS DEPOIS (MÁXIMO 30 MG/DIA).` },
+        detalhes: { indicacao: "Agitação na esquizofrenia ou na mania (10 mg) e na demência (2,5 mg).", dose: "10 mg IM (Guia da UPA e bula); 2ª dose após 2 horas e 3ª após mais 4 horas; máximo 30 mg/dia. Demência: 2,5 mg.", atencao: "Não misturar na seringa com diazepam ou haloperidol. Não associar com benzodiazepínico parenteral (hipotensão, depressão respiratória). Menores de 18 anos: contraindicada." },
+        ficha: {
+            apresentacoes: "Pó para solução injetável 10 mg (reconstituir com 2,1 mL de água = 5 mg/mL).",
+            indicacoes: "Controle rápido da agitação na esquizofrenia, na mania e na demência.",
+            dose: "Psicose ou mania: 10 mg IM, mais até 10 mg após 2 horas e até 10 mg após mais 4 horas. Demência: 2,5 mg.",
+            doseMaxima: "30 mg por dia.",
+            via: "Só intramuscular. Usar até 1 hora depois de reconstituir.",
+            contraindicacoes: "Alergia à olanzapina; menores de 18 anos.",
+            idosos: "Demência: 2,5 mg (aumento de mortalidade com antipsicóticos na demência).",
+            efeitosAdversos: "Sonolência, hipotensão postural, bradicardia, tontura.",
+            interacoes: "Benzodiazepínicos parenterais (hipotensão, depressão respiratória); álcool; anti-hipertensivos.",
+            fonteRevisao: AD_UPA_FONTE("Zyprexa IM (olanzapina)", "95")
+        }
+    },
+    "ad_nimodipino_30": {
+        cat: "ad-cat-neuro", nome: "Nimodipino 30 mg", apres: "Comprimido 30 mg",
+        kw: "nimodipino oxigen nimotop hemorragia subaracnoidea vasoespasmo",
+        calc: () => ({ v: "2 cp 4/4h", r: `${AD_NEU_UO}1) NIMODIPINO 30 MG: 2 COMPRIMIDOS (60 MG), VIA ORAL OU PELA SONDA, DE 4/4 HORAS, 1 HORA ANTES OU 2 HORAS DEPOIS DA DIETA. SUSPENDER SE PAS < 90.` }),
+        detalhes: { indicacao: "Prevenção do vasoespasmo na hemorragia subaracnóidea.", dose: "60 mg de 4/4 horas (Guia da UPA e bula: 6 × 60 mg ao dia por via oral; a bula começa com a solução EV e depois passa para via oral).", atencao: "Hipotensão: reduzir ou suspender. Contraindicado na insuficiência hepática. Rifampicina e anticonvulsivantes indutores reduzem o efeito." },
+        ficha: {
+            apresentacoes: "Comprimido revestido 30 mg; solução para infusão.",
+            indicacoes: "Hemorragia subaracnóidea (aneurismática ou traumática); alterações cerebrais do envelhecimento.",
+            dose: "HSA: solução EV por 5 a 14 dias, depois 60 mg 6 vezes ao dia (4/4 horas) por 7 dias.",
+            via: "Oral, longe das refeições; intervalo mínimo de 4 horas entre as doses.",
+            contraindicacoes: "Alergia ao nimodipino; insuficiência hepática.",
+            ajusteHepatico: "Contraindicado na insuficiência hepática; na cirrose reduzir pela pressão.",
+            efeitosAdversos: "Hipotensão, cefaleia, rubor, taquicardia.",
+            interacoes: "Anti-hipertensivos (somam); rifampicina, fenitoína, carbamazepina e fenobarbital (reduzem muito o efeito).",
+            fonteRevisao: AD_UPA_FONTE("Oxigen (nimodipino)", "89")
+        }
     }
 });

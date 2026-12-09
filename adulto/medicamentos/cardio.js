@@ -431,5 +431,22 @@ registrarMedicamentosAdulto({
             interacoes: "Anticoagulantes e antiagregantes (sangramento).",
             fonteRevisao: AD_UPA_FONTE("Metalyse (tenecteplase)", "45 e 56")
         }
+    },
+
+    "ad_protamina": {
+        cat: "ad-cat-cardio", nome: "Protamina (Antídoto da Heparina)", apres: "Ampola 50 mg/5 mL (10 mg/mL)",
+        kw: "protamina cloridrato de protamina antidoto heparina sangramento reversao",
+        calc: () => ({ v: "1 mg/100 UI", r: `VIA ENDOVENOSA\n\n1) PROTAMINA 10 MG/ML: 0,1 ML (1 MG) PARA CADA 100 UI DE HEPARINA A NEUTRALIZAR, EV LENTO EM 10 MINUTOS. MÁXIMO 5 ML (50 MG) POR VEZ. SE A QUANTIDADE DE HEPARINA NÃO FOR CONHECIDA: NO MÁXIMO 1 ML.` }),
+        detalhes: { indicacao: "Sangramento grave ou hemorragia intracraniana em uso de heparina.", dose: "1 mL (10 mg) neutraliza 1.000 UI de heparina; máximo 50 mg em 10 minutos (Guia da UPA e bula).", atencao: "Injeção rápida: hipotensão, bradicardia e anafilaxia. Excesso de protamina também anticoagula. Neutraliza só parte da enoxaparina." },
+        ficha: {
+            apresentacoes: "Solução injetável 10 mg/mL (1.000 UI antiheparina por mL), ampola de 5 mL.",
+            indicacoes: "Neutralização da heparina (superdosagem, sangramento, fim de circulação extracorpórea).",
+            dose: "1 mL neutraliza 1.000 UI de heparina; dose conforme a heparina circulante e o tempo desde a última dose. Sem esse dado, não mais que 1 mL.",
+            doseMaxima: "50 mg (5.000 UI) em cerca de 10 minutos.",
+            via: "Intravenosa direta, lenta.",
+            contraindicacoes: "Intolerância prévia à protamina.",
+            efeitosAdversos: "Hipotensão, bradicardia, rubor, dispneia, anafilaxia (risco maior em quem usou insulina NPH ou alergia a peixe).",
+            fonteRevisao: AD_UPA_FONTE("Cloridrato de Protamina", "89")
+        }
     }
 });
