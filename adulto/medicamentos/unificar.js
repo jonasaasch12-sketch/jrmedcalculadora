@@ -150,6 +150,10 @@ adultoUnirCards("ad_formoterol_budesonida", { nome: "Formoterol + Budesonida (Al
     { de: "ad_formoterol_budesonida_12_400", chave: "400", rotulo: "12/400 mcg" },
     { de: "ad_formoterol_budesonida_6", chave: "6", rotulo: "", sub: { "200": "6/200 mcg", "100": "6/100 mcg" } }
 ]);
+adultoUnirCards("ad_aciclovir", { nome: "Aciclovir", apres: "Comprimido 400 mg ou 200 mg" }, [
+    { de: "ad_aciclovir_400", chave: "400", rotulo: "400 mg 8/8h · 7 dias" },
+    { de: "ad_aciclovir_200", chave: "200", rotulo: "", sub: { "10d": "200 mg 5x/dia · 10 dias", "supr": "200 mg 12/12h (supressão)" } }
+]);
 adultoUnirCards("ad_amoxicilina", { nome: "Amoxicilina", apres: "Comprimido 875 mg ou 500 mg" }, [
     { de: "ad_amoxicilina_875", chave: "875", rotulo: "875 mg 12/12h · 10 dias (sinusite)" },
     { de: "ad_amoxicilina_500", chave: "500", rotulo: "", sub: { "10d": "500 mg 8/8h · 10 dias", "14d": "500 mg 8/8h · 14 dias" } }

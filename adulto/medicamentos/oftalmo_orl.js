@@ -108,5 +108,52 @@ registrarMedicamentosAdulto({
             interacoes: "Anticoagulantes, antiagregantes, corticoides, outros AINEs; lítio; metotrexato.",
             fonteRevisao: AD_ORL_FONTE("Bi-Profenid (cetoprofeno)")
         }
+    },
+
+    // ---------- Guia da UPA 2026: olhos e ouvido ----------
+    "ad_tobramicina_colirio": {
+        cat: "ad-cat-oftalmo-orl", nome: "Tobramicina 0,3% Colírio (Tobrex)", apres: "Solução oftálmica 3 mg/mL",
+        kw: "tobramicina tobrex colirio antibiotico conjuntivite bacteriana",
+        calc: () => ({ v: "1 gota 6/6h", r: `${AD_ORL_OFT}1) TOBRAMICINA 3 MG/ML COLÍRIO ---------------- 1 FR\nPINGAR 1 GOTA EM CADA OLHO AFETADO, DE 6/6 HORAS, POR 7 DIAS.` }),
+        detalhes: { indicacao: "Conjuntivite bacteriana.", dose: "1 gota de 6/6 horas por 7 dias (Guia da UPA; bula: 1 a 2 gotas a cada 4 horas nos casos leves a moderados; nos graves, 2 gotas de hora em hora).", atencao: "Não encostar o bico no olho. Lente de contato: tirar durante o tratamento." },
+        ficha: {
+            apresentacoes: "Solução oftálmica 3 mg/mL (frasco 5 mL); pomada oftálmica 3 mg/g.",
+            indicacoes: "Infecções externas do olho por bactérias sensíveis (conjuntivite, blefarite).",
+            dose: "Colírio: casos leves a moderados 1 a 2 gotas a cada 4 horas; graves 2 gotas de hora em hora até melhorar, depois reduzir. Pomada: 1 cm 2 a 3 vezes ao dia.",
+            via: "Oftálmica.",
+            contraindicacoes: "Alergia à tobramicina ou aos componentes.",
+            efeitosAdversos: "Ardor, coceira e vermelhidão no olho; alergia a aminoglicosídeo.",
+            fonteRevisao: AD_UPA_FONTE("Tobrex (tobramicina)", "25")
+        }
+    },
+    "ad_tobradex_colirio": {
+        cat: "ad-cat-oftalmo-orl", nome: "Tobramicina + Dexametasona Colírio (Tobradex)", apres: "Suspensão oftálmica 3 + 1 mg/mL",
+        kw: "tobradex tobramicina dexametasona colirio corticoide conjuntivite",
+        calc: () => ({ v: "1 gota 6/6h", r: `${AD_ORL_OFT}1) TOBRAMICINA 3 MG/ML + DEXAMETASONA 1 MG/ML COLÍRIO --- 1 FR\nAGITAR. PINGAR 1 GOTA EM CADA OLHO AFETADO, DE 6/6 HORAS, POR 7 DIAS.` }),
+        detalhes: { indicacao: "Conjuntivite bacteriana com muita inflamação (após afastar herpes e glaucoma).", dose: "1 gota de 6/6 horas por 7 dias (Guia da UPA; bula: 1 a 2 gotas a cada 4 a 6 horas).", atencao: "Tem corticoide: contraindicado na ceratite por herpes, varicela, fungo e micobactéria; uso longo sobe a pressão do olho (glaucoma) e causa catarata. Reavaliar antes de repetir a receita." },
+        ficha: {
+            apresentacoes: "Suspensão oftálmica tobramicina 3 mg/mL + dexametasona 1 mg/mL (5 mL); pomada oftálmica.",
+            indicacoes: "Inflamação ocular que responde a corticoide, com infecção bacteriana ou risco dela.",
+            dose: "Suspensão: 1 a 2 gotas a cada 4 a 6 horas (nas primeiras 24 a 48 horas pode ser a cada 2 horas). Pomada: 1,5 cm até 3 a 4 vezes ao dia.",
+            via: "Oftálmica; agitar antes de usar.",
+            contraindicacoes: "Alergia; ceratite por herpes simples, varíola, varicela/zóster e outras viroses da córnea e conjuntiva; micobactérias; fungos; parasitas oculares não tratados.",
+            efeitosAdversos: "Aumento da pressão intraocular, catarata com uso longo, ardor, infecção secundária por fungo.",
+            fonteRevisao: AD_UPA_FONTE("Tobradex (tobramicina + dexametasona)", "26")
+        }
+    },
+    "ad_otosporin": {
+        cat: "ad-cat-oftalmo-orl", nome: "Neomicina + Polimixina B + Hidrocortisona (Otosporin)", apres: "Suspensão otológica",
+        kw: "otosporin neomicina polimixina hidrocortisona gotas ouvido otite externa",
+        calc: () => ({ v: "3 gotas 6/6h", r: `${AD_ORL_OTO}1) NEOMICINA + POLIMIXINA B + HIDROCORTISONA (OTOSPORIN) --- 1 FR\nAGITAR. DEITADO DE LADO, PINGAR 3 GOTAS NO OUVIDO AFETADO, DE 6/6 HORAS, POR 10 DIAS. FICAR DEITADO 30 SEGUNDOS.` }),
+        detalhes: { indicacao: "Otite externa.", dose: "3 gotas de 6/6 horas por 10 dias (bula: 3 gotas 3 a 4 vezes ao dia por 7 a 10 dias). O Guia da UPA usa 4 gotas: acima da bula, ficou a bula.", atencao: "Contraindicado com perfuração do tímpano (suspeita ou certeza), otite média, fungo ou herpes no ouvido e alergia a aminoglicosídeo." },
+        ficha: {
+            apresentacoes: "Suspensão otológica neomicina 5 mg/mL + polimixina B 10.000 UI/mL + hidrocortisona 10 mg/mL, frasco 10 mL.",
+            indicacoes: "Otite externa bacteriana com inflamação.",
+            dose: "Adulto e maior de 12 anos: 3 gotas 3 a 4 vezes ao dia por 7 a 10 dias.",
+            via: "Otológica; limpar e secar o canal antes; deitar com o ouvido para cima por 30 segundos.",
+            contraindicacoes: "Otite externa por fungo; herpes simples ou zóster no ouvido; perfuração da membrana timpânica; otite média; alergia a canamicina, gentamicina ou outro aminoglicosídeo; alergia aos componentes.",
+            efeitosAdversos: "Ardor, coceira, dermatite de contato; ototoxicidade se houver perfuração.",
+            fonteRevisao: AD_UPA_FONTE("Otosporin (neomicina + polimixina B + hidrocortisona)", "67")
+        }
     }
 });
