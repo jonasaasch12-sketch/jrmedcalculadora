@@ -148,8 +148,8 @@ const categoriasAdulto = [
             { nome: "Síndrome Coronariana Aguda (Hospitalar)", remedios: ["ad_aas_100@ataque", "ad_clopidogrel_75@300", "ad_isordil_sl@crise", "ad_nitroglicerina_ev@angina", "ad_morfina_ev", "ad_enoxaparina@pleno", "ad_heparina_ev@sca", "ad_atorvastatina_80", "ad_metoprolol_vo", "ad_ondansetrona_ev"] },
             { nome: "Edema Agudo de Pulmão (Hospitalar)", remedios: ["ad_furosemida_ev@1", "ad_nitroglicerina_ev@icc", "ad_nitroprussiato", "ad_isordil_sl@icca", "ad_morfina_ev"] },
             { nome: "Taquiarritmias (Hospitalar)", remedios: ["ad_adenosina", "ad_amiodarona_ev@vent", "ad_metoprolol_ev", "ad_diltiazem_ev@1", "ad_verapamil_ev"] },
-            { nome: "Anticoagulação (Hospitalar)", remedios: ["ad_enoxaparina@pleno", "ad_heparina_ev@anticoag", "ad_protamina"] },
-            { nome: "Trombólise (Hospitalar)", remedios: ["ad_tenecteplase", "ad_alteplase@iam", "ad_aas_100@ataque", "ad_clopidogrel_75@300", "ad_heparina_ev@iamcsst"] },
+            { nome: "Anticoagulação (Hospitalar)", remedios: ["ad_enoxaparina@pleno", "ad_heparina_ev@anticoag", "ad_protamina", "ad_tranexamico_ev@local"] },
+            { nome: "Trombólise (Hospitalar)", remedios: ["ad_tenecteplase", "ad_alteplase@iam", "ad_aas_100@ataque", "ad_clopidogrel_75@300", "ad_heparina_ev@iamcsst", "ad_tranexamico_ev@trombolitico"] },
             { nome: "AVC Isquêmico (Hospitalar)", remedios: ["ad_alteplase@avc", "ad_aas_100@ataque", "ad_atorvastatina_80"] },
             { nome: "Tromboembolismo Pulmonar (Hospitalar)", remedios: ["ad_enoxaparina@pleno", "ad_heparina_ev@tep", "ad_alteplase@tep"] }
         ]

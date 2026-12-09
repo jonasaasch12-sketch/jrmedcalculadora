@@ -1793,6 +1793,20 @@
   "peso 60, idade 80, clcr 25 [50]": "[50 mg] VIA ENDOVENOSA\n\n1) CLORIDRATO DE TRAMADOL 50 MG/ML: 1 ML (50 MG) + 100 ML DE SF 0,9%, EV LENTO, DE 6/6 HORAS, SE DOR. NÃO PASSAR DE 400 MG POR DIA.",
   "peso 65, idade 28, gestante true [50]": "[50 mg] VIA ENDOVENOSA\n\n1) CLORIDRATO DE TRAMADOL 50 MG/ML: 1 ML (50 MG) + 100 ML DE SF 0,9%, EV LENTO, DE 6/6 HORAS, SE DOR. NÃO PASSAR DE 400 MG POR DIA."
  },
+ "ad_tranexamico_ev": {
+  "sem dados": "[1 g EV 8/8h] VIA ENDOVENOSA\n\n1) ÁCIDO TRANEXÂMICO 50 MG/ML: 20 ML (1.000 MG) + 100 ML DE SF 0,9%, EV EM 20 MINUTOS (NO MÁXIMO 50 MG/MIN), DE 8/8 HORAS.",
+  "peso 70, idade 40": "[1 g EV 8/8h] VIA ENDOVENOSA\n\n1) ÁCIDO TRANEXÂMICO 50 MG/ML: 20 ML (1.000 MG) + 100 ML DE SF 0,9%, EV EM 20 MINUTOS (NO MÁXIMO 50 MG/MIN), DE 8/8 HORAS.",
+  "peso 60, idade 80, clcr 25": "[1 g EV 8/8h] VIA ENDOVENOSA\n\n1) ÁCIDO TRANEXÂMICO 50 MG/ML: 20 ML (1.000 MG) + 100 ML DE SF 0,9%, EV EM 20 MINUTOS (NO MÁXIMO 50 MG/MIN), DE 8/8 HORAS.",
+  "peso 65, idade 28, gestante true": "[1 g EV 8/8h] VIA ENDOVENOSA\n\n1) ÁCIDO TRANEXÂMICO 50 MG/ML: 20 ML (1.000 MG) + 100 ML DE SF 0,9%, EV EM 20 MINUTOS (NO MÁXIMO 50 MG/MIN), DE 8/8 HORAS.",
+  "sem dados [sistemica]": "[1 g EV dose única] VIA ENDOVENOSA\n\n1) ÁCIDO TRANEXÂMICO 50 MG/ML: 20 ML (1.000 MG) + 100 ML DE SF 0,9%, EV EM 20 MINUTOS (NO MÁXIMO 50 MG/MIN), DOSE ÚNICA.",
+  "peso 70, idade 40 [sistemica]": "[1 g EV dose única] VIA ENDOVENOSA\n\n1) ÁCIDO TRANEXÂMICO 50 MG/ML: 20 ML (1.000 MG) + 100 ML DE SF 0,9%, EV EM 20 MINUTOS (NO MÁXIMO 50 MG/MIN), DOSE ÚNICA.",
+  "peso 60, idade 80, clcr 25 [sistemica]": "[1 g EV dose única] VIA ENDOVENOSA\n\n1) ÁCIDO TRANEXÂMICO 50 MG/ML: 20 ML (1.000 MG) + 100 ML DE SF 0,9%, EV EM 20 MINUTOS (NO MÁXIMO 50 MG/MIN), DOSE ÚNICA.",
+  "peso 65, idade 28, gestante true [sistemica]": "[1 g EV dose única] VIA ENDOVENOSA\n\n1) ÁCIDO TRANEXÂMICO 50 MG/ML: 20 ML (1.000 MG) + 100 ML DE SF 0,9%, EV EM 20 MINUTOS (NO MÁXIMO 50 MG/MIN), DOSE ÚNICA.",
+  "sem dados [trombolitico]": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular o ácido tranexâmico.",
+  "peso 70, idade 40 [trombolitico]": "[700 mg EV] VIA ENDOVENOSA\n\n1) ÁCIDO TRANEXÂMICO 50 MG/ML: 14 ML (700 MG = 10 MG/KG) + 100 ML DE SF 0,9%, EV EM 14 MINUTOS (NO MÁXIMO 50 MG/MIN), AGORA.",
+  "peso 60, idade 80, clcr 25 [trombolitico]": "[600 mg EV] VIA ENDOVENOSA\n\n1) ÁCIDO TRANEXÂMICO 50 MG/ML: 12 ML (600 MG = 10 MG/KG) + 100 ML DE SF 0,9%, EV EM 12 MINUTOS (NO MÁXIMO 50 MG/MIN), AGORA.",
+  "peso 65, idade 28, gestante true [trombolitico]": "[650 mg EV] VIA ENDOVENOSA\n\n1) ÁCIDO TRANEXÂMICO 50 MG/ML: 13 ML (650 MG = 10 MG/KG) + 100 ML DE SF 0,9%, EV EM 13 MINUTOS (NO MÁXIMO 50 MG/MIN), AGORA."
+ },
  "ad_tranexamico_vo": {
   "sem dados": "[2 cp 8/8h] USO ORAL\n\n1) ÁCIDO TRANEXÂMICO 250 MG ---------------- 24 CP\nTOMAR 2 COMPRIMIDOS, VIA ORAL, DE 8/8 HORAS, POR 4 DIAS.",
   "peso 70, idade 40": "[2 cp 8/8h] USO ORAL\n\n1) ÁCIDO TRANEXÂMICO 250 MG ---------------- 24 CP\nTOMAR 2 COMPRIMIDOS, VIA ORAL, DE 8/8 HORAS, POR 4 DIAS.",
