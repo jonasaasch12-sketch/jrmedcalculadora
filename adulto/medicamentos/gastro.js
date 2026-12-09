@@ -265,5 +265,85 @@ registrarMedicamentosAdulto({
             interacoes: "Outros paracetamóis; álcool; varfarina; anticolinérgicos.",
             fonteRevisao: AD_GI_FONTE("BuscoDuo")
         }
+    },
+
+    // ---------- Guia da UPA 2026: gastro e parasitoses ----------
+    "ad_omeprazol_20": {
+        cat: "ad-cat-gastro", nome: "Omeprazol 20 mg", apres: "Cápsula 20 mg",
+        kw: "omeprazol ibp protetor gastrico gastrite refluxo drge dispepsia",
+        opcoes: [{ id: "20x10", rotulo: "20 mg · 10 dias" }, { id: "40x8s", rotulo: "40 mg · 8 semanas (DRGE)" }],
+        calc: (pac, op) => op === "40x8s"
+            ? { v: "2 cáps em jejum", r: `${AD_GI_UO}1) OMEPRAZOL 20 MG -------------------------- 112 CÁPS\nTOMAR 2 CÁPSULAS, VIA ORAL, PELA MANHÃ, EM JEJUM, 30 MINUTOS ANTES DO CAFÉ, POR 8 SEMANAS.` }
+            : { v: "1 cáps em jejum", r: `${AD_GI_UO}1) OMEPRAZOL 20 MG -------------------------- 10 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, PELA MANHÃ, EM JEJUM, POR 10 DIAS.` },
+        detalhes: { indicacao: "Proteção gástrica (junto com anti-inflamatório ou corticoide) e gastrite/DRGE.", dose: "20 mg 1 vez ao dia por 10 dias, ou 40 mg em jejum por 8 semanas na gastrite/DRGE (Guia da UPA; bula: 20 mg por dia, 40 mg nos casos que respondem pouco, por 4 a 8 semanas).", atencao: "Uso longo: risco de falta de B12 e magnésio, fratura e infecção intestinal. Diminui o efeito do clopidogrel." },
+        ficha: {
+            apresentacoes: "Cápsula ou comprimido 10, 20 e 40 mg; injetável.",
+            indicacoes: "Úlcera gástrica e duodenal, esofagite de refluxo, sintomas de refluxo, dispepsia, prevenção de lesão por AINE, H. pylori (com antibióticos).",
+            dose: "Úlcera e esofagite: 20 mg 1 vez ao dia por 4 a 8 semanas; casos que respondem pouco: 40 mg por dia.",
+            via: "Oral, pela manhã, inteiro, com meio copo de água; não mastigar.",
+            contraindicacoes: "Alergia ao omeprazol ou a benzimidazóis.",
+            efeitosAdversos: "Cefaleia, dor abdominal, diarreia, náusea, flatulência; uso prolongado: hipomagnesemia, déficit de B12, fraturas.",
+            interacoes: "Clopidogrel (menos efeito); atazanavir e nelfinavir (evitar); cetoconazol, itraconazol (menos absorção); diazepam, fenitoína, varfarina (mais nível); metotrexato.",
+            fonteRevisao: AD_UPA_FONTE("Losec Mups (omeprazol)", "14, 16, 19 e 29")
+        }
+    },
+    "ad_loperamida_2": {
+        cat: "ad-cat-gastro", nome: "Loperamida 2 mg (Imosec)", apres: "Comprimido 2 mg",
+        kw: "loperamida imosec antidiarreico diarreia aguda",
+        calc: pac => adultoAvisoIdade(pac, 18, "Loperamida") || { v: "2 cp e 1 por evacuação", r: `${AD_GI_UO}1) LOPERAMIDA 2 MG ------------------------- 1 CX\nTOMAR 2 COMPRIMIDOS, VIA ORAL, E DEPOIS 1 COMPRIMIDO A CADA EVACUAÇÃO LÍQUIDA. NO MÁXIMO 8 COMPRIMIDOS POR DIA. PARAR SE AS FEZES FICAREM FIRMES OU SE PASSAR 24 HORAS SEM EVACUAR.` },
+        detalhes: { indicacao: "Diarreia aguda com mais de 5 evacuações por dia, sem sangue, sem febre e sem suspeita de E. coli.", dose: "4 mg e depois 2 mg a cada evacuação líquida, até 16 mg por dia (bula e Guia da UPA, opção 2; a opção 1 do guia, 2 mg até de 6/6 horas, também cabe na bula).", atencao: "Não usar com sangue nas fezes, febre, colite ou suspeita de E. coli (megacólon tóxico, SHU). Só adulto." },
+        ficha: {
+            apresentacoes: "Comprimido 2 mg.",
+            indicacoes: "Diarreia aguda e crônica no adulto.",
+            dose: "Aguda: 4 mg (2 comprimidos) e depois 2 mg após cada evacuação líquida. Crônica: 4 mg por dia, ajustando para 2 a 12 mg por dia.",
+            doseMaxima: "16 mg (8 comprimidos) por dia.",
+            via: "Oral, com líquido.",
+            contraindicacoes: "Crianças; diarreia com sangue ou com febre; colite ulcerativa aguda; colite pseudomembranosa; enterocolite bacteriana (Salmonella, Shigella, Campylobacter); quando a constipação deve ser evitada; alergia.",
+            idosos: "Sem ajuste.",
+            ajusteRenal: "Sem ajuste.",
+            ajusteHepatico: "Usar com cuidado.",
+            efeitosAdversos: "Constipação, náusea, flatulência, tontura; dose alta: arritmia (QT longo).",
+            interacoes: "Itraconazol, cetoconazol, ritonavir, quinidina, genfibrozila (aumentam o nível).",
+            fonteRevisao: AD_UPA_FONTE("Imosec (loperamida)", "31")
+        }
+    },
+    "ad_albendazol_400": {
+        cat: "ad-cat-gastro", nome: "Albendazol 400 mg (Zentel)", apres: "Comprimido mastigável 400 mg",
+        kw: "albendazol zentel verme verminose parasitose ascaris ancilostomo oxiuro estrongiloides tenia",
+        opcoes: [{ id: "1", rotulo: "Dose única" }, { id: "3", rotulo: "3 dias" }],
+        calc: (pac, op) => adultoAvisoIdade(pac, 2, "Albendazol") || (pac && pac.gestante ? { v: "—", r: "ATENÇÃO: Albendazol é contraindicado na gestação." } : (op === "3"
+            ? { v: "1 cp/dia por 3 dias", r: `${AD_GI_UO}1) ALBENDAZOL 400 MG ----------------------- 3 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, NO MESMO HORÁRIO, POR 3 DIAS.` }
+            : { v: "1 cp dose única", r: `${AD_GI_UO}1) ALBENDAZOL 400 MG ----------------------- 1 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, EM DOSE ÚNICA.` })),
+        detalhes: { indicacao: "Dose única: áscaris, ancilostomíase, tricuríase, oxiúros. 3 dias: estrongiloidíase, teníase, H. nana.", dose: "400 mg em dose única ou 1 vez ao dia por 3 dias (bula). O Guia da UPA repete após 10 dias e também usa 5 dias no adulto: fora da bula, não entrou.", atencao: "Contraindicado na gestação (afastar gravidez). Sem melhora em 3 semanas: novo ciclo." },
+        ficha: {
+            apresentacoes: "Comprimido mastigável 400 mg; suspensão oral 40 mg/mL.",
+            indicacoes: "Verminoses intestinais e larva migrans cutânea.",
+            dose: "Áscaris, ancilóstomo, tricúris, oxiúros: 400 mg dose única. Estrongiloides, tênia, H. nana: 400 mg por dia por 3 dias. Larva migrans: 400 mg por dia por 1 a 3 dias. Giardíase (2 a 12 anos): 400 mg por dia por 5 dias.",
+            via: "Oral; pode engolir ou mastigar.",
+            contraindicacoes: "Alergia ao albendazol ou a benzimidazóis (mebendazol, tiabendazol); gestação ou suspeita de gravidez.",
+            gestacao: "Contraindicado.",
+            efeitosAdversos: "Dor abdominal, náusea, diarreia, cefaleia, tontura; aumento de transaminases.",
+            interacoes: "Cimetidina, praziquantel e dexametasona (aumentam o nível); carbamazepina, fenitoína e fenobarbital (diminuem).",
+            fonteRevisao: AD_UPA_FONTE("Zentel (albendazol)", "35 e 36")
+        }
+    },
+    "ad_secnidazol_1g": {
+        cat: "ad-cat-gastro", nome: "Secnidazol 1 g (Secnidal)", apres: "Comprimido 1.000 mg",
+        kw: "secnidazol secnidal amebiase giardiase tricomoniase protozoario diarreia",
+        opcoes: [{ id: "unica", rotulo: "2 g dose única" }, { id: "5d", rotulo: "2 g/dia · 5 dias (amebíase hepática)" }],
+        calc: (pac, op) => (pac && pac.gestante ? { v: "—", r: "ATENÇÃO: Secnidazol é contraindicado na gestação e na amamentação." } : (op === "5d"
+            ? { v: "2 cp/dia por 5 dias", r: `${AD_GI_UO}1) SECNIDAZOL 1.000 MG ---------------------- 10 CP\nTOMAR 2 COMPRIMIDOS, VIA ORAL, 1 VEZ AO DIA, APÓS O JANTAR, POR 5 DIAS. NÃO TOMAR BEBIDA ALCOÓLICA DURANTE O TRATAMENTO E ATÉ 4 DIAS DEPOIS.` }
+            : { v: "2 cp dose única", r: `${AD_GI_UO}1) SECNIDAZOL 1.000 MG ---------------------- 2 CP\nTOMAR 2 COMPRIMIDOS JUNTOS, VIA ORAL, EM DOSE ÚNICA, APÓS O JANTAR. NÃO TOMAR BEBIDA ALCOÓLICA ATÉ 4 DIAS DEPOIS.` })),
+        detalhes: { indicacao: "Diarreia por protozoário (amebíase intestinal, giardíase) e tricomoníase: dose única. Amebíase hepática: 5 dias.", dose: "2 g em dose única; amebíase hepática 2 g por dia por 5 dias (Guia da UPA e bula: 1,5 a 2 g por dia por 5 a 7 dias).", atencao: "Sem álcool até 4 dias depois (efeito antabuse). Contraindicado na gestação e na amamentação. Na tricomoníase, tratar o parceiro." },
+        ficha: {
+            apresentacoes: "Comprimido revestido 1.000 mg (caixas com 2 ou 4).",
+            indicacoes: "Tricomoníase, amebíase intestinal e hepática, giardíase.",
+            dose: "Tricomoníase, amebíase intestinal e giardíase: 2 g em dose única (tratar o parceiro na tricomoníase). Amebíase hepática: 1,5 a 2 g por dia por 5 a 7 dias.",
+            via: "Oral, com líquido, numa refeição (de preferência após o jantar); não partir nem mastigar.",
+            contraindicacoes: "Alergia a derivados imidazólicos; gestação ou suspeita; amamentação.",
+            efeitosAdversos: "Náusea, gosto metálico, dor abdominal, glossite; leucopenia, tontura (raros).",
+            interacoes: "Álcool (efeito antabuse); dissulfiram; varfarina (aumenta o INR).",
+            fonteRevisao: AD_UPA_FONTE("Secnidal (secnidazol)", "34 a 36")
+        }
     }
 });

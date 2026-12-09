@@ -635,5 +635,26 @@ registrarMedicamentosAdulto({
             contraindicacoes: "Alergia aos componentes.",
             fonteRevisao: AD_UPA_FONTE("Maresis (cloreto de sódio 0,9%)", "16")
         }
+    },
+
+    "ad_moxifloxacino_400": {
+        cat: "ad-cat-respiratorio", nome: "Moxifloxacino 400 mg (Avalox)", apres: "Comprimido 400 mg",
+        kw: "moxifloxacino avalox quinolona respiratoria pneumonia pac",
+        calc: pac => adultoAvisoIdade(pac, 18, "Moxifloxacino") || { v: "1 cp/dia", r: `${AD_RSP_UO}1) MOXIFLOXACINO 400 MG --------------------- 7 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, NO MESMO HORÁRIO, POR 7 DIAS.` },
+        detalhes: { indicacao: "Pneumonia adquirida na comunidade leve (alternativa).", dose: "400 mg 1 vez ao dia por 7 dias (Guia da UPA; bula: 400 mg 1 vez ao dia, 10 dias na pneumonia, 7 na sinusite, 5 na bronquite).", atencao: "Não passar de 1 comprimido por dia. Contraindicado em menor de 18 anos, gestação e amamentação. QT longo, tendinite, piora da miastenia." },
+        ficha: {
+            apresentacoes: "Comprimido revestido 400 mg; solução injetável.",
+            indicacoes: "Pneumonia adquirida na comunidade, sinusite aguda, exacerbação da bronquite crônica, infecções de pele, DIP não complicada, infecções intra-abdominais complicadas.",
+            dose: "400 mg 1 vez ao dia. Duração: bronquite 5 dias; pneumonia 10 dias; sinusite 7 dias; pele não complicada 7 dias; DIP 14 dias.",
+            doseMaxima: "400 mg por dia.",
+            via: "Oral, com líquido, com ou sem alimento; não partir nem mastigar.",
+            contraindicacoes: "Alergia a quinolonas; gestação e amamentação; menores de 18 anos.",
+            idosos: "Sem ajuste de dose.",
+            ajusteRenal: "Sem ajuste (inclusive em diálise).",
+            ajusteHepatico: "Sem ajuste.",
+            efeitosAdversos: "Náusea, diarreia, tontura, cefaleia; prolongamento do QT, tendinite e ruptura de tendão, neuropatia, alteração da glicemia, colite por C. difficile.",
+            interacoes: "Antiácidos, ferro, zinco e sucralfato (tomar o moxifloxacino 4 horas antes ou 8 horas depois); outros remédios que prolongam o QT; varfarina.",
+            fonteRevisao: AD_UPA_FONTE("Avalox (moxifloxacino)", "19")
+        }
     }
 });

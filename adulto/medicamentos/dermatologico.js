@@ -434,5 +434,26 @@ registrarMedicamentosAdulto({
             efeitosAdversos: "Coceira, ardência, vermelhidão.",
             fonteRevisao: AD_DRM_FONTE("Cetonax (cetoconazol creme)")
         }
+    },
+
+    "ad_clindamicina_300": {
+        cat: "ad-cat-dermatologico", nome: "Clindamicina 300 mg (Dalacin C)", apres: "Cápsula 300 mg",
+        kw: "clindamicina dalacin antibiotico celulite erisipela alergia penicilina",
+        calc: pac => adultoAvisoIdade(pac, 18, "Clindamicina cápsula") || { v: "2 cáps 8/8h", r: `${AD_DRM_UO}1) CLINDAMICINA 300 MG ----------------------- 42 CÁPS\nTOMAR 2 CÁPSULAS, VIA ORAL, DE 8/8 HORAS, POR 7 DIAS, COM UM COPO CHEIO DE ÁGUA (NÃO DEITAR LOGO DEPOIS).` },
+        detalhes: { indicacao: "Celulite e erisipela em alérgico a betalactâmico.", dose: "600 mg de 8/8 horas por 7 dias (Guia da UPA; bula: 600 a 1.800 mg por dia em 2 a 4 tomadas).", atencao: "Dose do guia = teto da bula (1.800 mg por dia). Diarreia: pensar em colite por C. difficile e suspender. Tomar com um copo cheio de água, 30 minutos antes de deitar." },
+        ficha: {
+            apresentacoes: "Cápsula 150 mg e 300 mg; solução injetável.",
+            indicacoes: "Infecções por germes sensíveis (anaeróbios, estreptococos, estafilococos): pele e partes moles, vias aéreas, ossos, ginecológicas.",
+            dose: "Adulto: 600 a 1.800 mg por dia, em 2, 3 ou 4 tomadas iguais. Faringite estreptocócica: 300 mg 2 vezes ao dia por 10 dias.",
+            doseMaxima: "1.800 mg por dia (oral).",
+            via: "Oral, com um copo cheio de água, pelo menos 30 minutos antes de deitar (irritação do esôfago).",
+            contraindicacoes: "Alergia à clindamicina ou à lincomicina.",
+            idosos: "Sem ajuste com rim e fígado normais.",
+            ajusteRenal: "Sem ajuste.",
+            ajusteHepatico: "Sem ajuste.",
+            efeitosAdversos: "Diarreia, colite pseudomembranosa (C. difficile), dor abdominal, náusea, exantema.",
+            interacoes: "Bloqueadores neuromusculares (potencializa); eritromicina (antagonismo).",
+            fonteRevisao: AD_UPA_FONTE("Dalacin C (clindamicina)", "78")
+        }
     }
 });
