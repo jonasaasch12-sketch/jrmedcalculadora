@@ -400,5 +400,146 @@ registrarMedicamentosAdulto({
             interacoes: "IMAO (não usar junto); carbamazepina e ondansetrona podem reduzir o efeito. Incompatível na mesma solução com diclofenaco, indometacina, fenilbutazona, diazepam, flunitrazepam, midazolam e nitroglicerina.",
             fonteRevisao: `Bula Tramal (solução injetável), ${AD_FONTE_CR}.`
         }
+    },
+
+    // ---------- Guia da UPA 2026: dor moderada a intensa e anti-inflamatórios (via oral) ----------
+    "ad_paracetamol_codeina": {
+        cat: "ad-cat-sintomaticos", nome: "Paracetamol 500 mg + Codeína 30 mg (Tylex 30)", apres: "Comprimido 500 mg + 30 mg",
+        kw: "paracetamol codeina tylex 30 opioide dor intensa trauma",
+        calc: pac => adultoAvisoIdade(pac, 12, "Paracetamol + codeína") || { v: "1 cp", r: `${AD_USO_ORAL}1) PARACETAMOL 500 MG + CODEÍNA 30 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR INTENSA. USAR O MENOR TEMPO POSSÍVEL.` },
+        detalhes: { indicacao: "Dor moderada a intensa (trauma, cólica, pós-procedimento).", dose: "1 comprimido de 6/6 horas, se dor intensa (Guia da UPA; bula: 1 comprimido a cada 4 horas, ou 2 a cada 6 horas na dor intensa).", atencao: "Máximo 8 comprimidos por dia (codeína 240 mg e paracetamol 4 g). Sonolência e constipação. Não usar com álcool. Contraindicada em metabolizador ultrarrápido do CYP2D6 e na amamentação." },
+        ficha: {
+            apresentacoes: "Comprimido paracetamol 500 mg + fosfato de codeína 7,5 mg ou 30 mg.",
+            indicacoes: "Dor moderada a intensa.",
+            dose: "1 comprimido a cada 4 horas; dor mais intensa: 2 comprimidos a cada 6 horas.",
+            doseMaxima: "8 comprimidos por dia (codeína 240 mg; paracetamol 4 g).",
+            via: "Oral; não partir nem mastigar.",
+            contraindicacoes: "Alergia aos componentes; menores de 12 anos; menores de 18 após amigdalectomia ou adenoidectomia; metabolizador ultrarrápido do CYP2D6; amamentação.",
+            efeitosAdversos: "Sonolência, tontura, náusea, vômito, constipação; depressão respiratória em dose alta.",
+            interacoes: "Álcool, benzodiazepínicos e outros depressores do SNC (sedação e depressão respiratória); outros remédios com paracetamol.",
+            fonteRevisao: AD_UPA_FONTE("Tylex (paracetamol + codeína)", "10, 11 e 67")
+        }
+    },
+    "ad_codeina_30": {
+        cat: "ad-cat-sintomaticos", nome: "Codeína 30 mg (Codein)", apres: "Comprimido 30 mg",
+        kw: "codeina codein opioide dor moderada intensa",
+        calc: pac => adultoAvisoIdade(pac, 18, "Codeína comprimido") || { v: "1 cp", r: `${AD_USO_ORAL}1) FOSFATO DE CODEÍNA 30 MG ------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE DOR INTENSA. USAR O MENOR TEMPO POSSÍVEL (RISCO DE DEPENDÊNCIA).` },
+        detalhes: { indicacao: "Dor moderada (junto com anti-inflamatório).", dose: "30 mg de 8/8 horas, se dor intensa (Guia da UPA; bula: 30 mg, de 15 a 60 mg, a cada 4 a 6 horas).", atencao: "Máximo 360 mg por dia. Na bula a indicação é dor; o guia também usa na tosse seca (fora da bula, não entrou). Sonolência, constipação; não usar com álcool." },
+        ficha: {
+            apresentacoes: "Comprimido 30 mg e 60 mg; solução oral; solução injetável.",
+            indicacoes: "Alívio da dor moderada.",
+            dose: "30 mg (15 a 60 mg) a cada 4 a 6 horas.",
+            doseMaxima: "360 mg por dia.",
+            via: "Oral.",
+            contraindicacoes: "Alergia a opioides; dependência de álcool ou drogas; insuficiência respiratória; hipertensão intracraniana ou convulsões; diarreia por intoxicação ou colite pseudomembranosa; metabolizador ultrarrápido do CYP2D6; comprimido: só adulto.",
+            efeitosAdversos: "Sonolência, tontura, náusea, vômito, constipação; depressão respiratória.",
+            interacoes: "Álcool, benzodiazepínicos e depressores do SNC; IMAO.",
+            fonteRevisao: AD_UPA_FONTE("Codein (fosfato de codeína)", "100")
+        }
+    },
+    "ad_cetorolaco_sl": {
+        cat: "ad-cat-sintomaticos", nome: "Cetorolaco 10 mg Sublingual (Toragesic)", apres: "Comprimido sublingual 10 mg",
+        kw: "cetorolaco toragesic sublingual aine dor aguda intensa colica renal trauma",
+        opcoes: [{ id: "6h", rotulo: "6/6h até 5 dias" }, { id: "8h", rotulo: "8/8h até 3 dias" }],
+        calc: (pac, op) => adultoAvisoIdade(pac, 18, "Cetorolaco sublingual") || (op === "8h"
+            ? { v: "1 cp SL 8/8h", r: `USO SUBLINGUAL\n\n1) CETOROLACO DE TROMETAMOL 10 MG ------------ 1 CX\nCOLOCAR 1 COMPRIMIDO EMBAIXO DA LÍNGUA E DEIXAR DISSOLVER, DE 8/8 HORAS, POR ATÉ 3 DIAS.` }
+            : { v: "1 cp SL 6/6h", r: `USO SUBLINGUAL\n\n1) CETOROLACO DE TROMETAMOL 10 MG ------------ 1 CX\nCOLOCAR 1 COMPRIMIDO EMBAIXO DA LÍNGUA E DEIXAR DISSOLVER, DE 6/6 HORAS, SE DOR, POR ATÉ 5 DIAS.` }),
+        detalhes: { indicacao: "Dor aguda moderada a intensa (cólica renal, trauma, lombalgia).", dose: "10 mg sublingual de 6/6 horas por até 5 dias ou de 8/8 horas por até 3 dias (Guia da UPA; bula: 10 mg a cada 6 a 8 horas, no máximo 5 dias).", atencao: "Máximo 60 mg por dia (acima de 65 anos, menos de 50 kg ou rim ruim: 40 mg). Contraindicado com úlcera ou sangramento, anticoagulante, insuficiência renal, suspeita de dengue, gestação e amamentação." },
+        ficha: {
+            apresentacoes: "Comprimido sublingual 10 mg.",
+            indicacoes: "Dor aguda moderada a intensa, por curto prazo.",
+            dose: "10 a 20 mg em dose única ou 10 mg a cada 6 a 8 horas.",
+            doseMaxima: "60 mg por dia; acima de 65 anos, menos de 50 kg ou insuficiência renal: 40 mg. Máximo 5 dias.",
+            via: "Sublingual: deixar dissolver embaixo da língua; não partir nem mastigar.",
+            contraindicacoes: "Úlcera ou sangramento digestivo; sangramento cerebral; distúrbio de coagulação; uso de anticoagulante (inclusive heparina profilática); pós-operatório de revascularização; risco alto de sangramento; alergia a AINE ou AAS; insuficiência renal; gestação, parto e amamentação; menores de 16 anos.",
+            idosos: "No máximo 40 mg por dia.",
+            efeitosAdversos: "Dispepsia, dor abdominal, náusea, cefaleia, sonolência; sangramento digestivo e lesão renal.",
+            interacoes: "AAS e outros AINEs, anticoagulantes, probenecida, pentoxifilina (contraindicados); lítio, metotrexato, diuréticos, IECA.",
+            fonteRevisao: AD_UPA_FONTE("Toragesic (cetorolaco de trometamol sublingual)", "73 e 101")
+        }
+    },
+    "ad_diclofenaco_50_vo": {
+        cat: "ad-cat-sintomaticos", nome: "Diclofenaco Sódico 50 mg Comprimido", apres: "Comprimido 50 mg",
+        kw: "diclofenaco sodico voltaren comprimido 50 mg aine anti-inflamatorio dor trauma lombalgia otite",
+        calc: pac => adultoAvisoIdade(pac, 14, "Diclofenaco 50 mg") || { v: "1 cp 8/8h", r: `${AD_USO_ORAL}1) DICLOFENACO SÓDICO 50 MG ------------------ 15 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, POR 5 DIAS.` },
+        detalhes: { indicacao: "Dor e inflamação (trauma, lombalgia, otite, faringite, herpes zóster).", dose: "50 mg de 8/8 horas por 5 dias (Guia da UPA; bula: 100 a 150 mg por dia em 2 a 3 tomadas).", atencao: "Máximo 150 mg por dia. Não usar com úlcera, sangramento, insuficiência renal, hepática ou cardíaca grave, suspeita de dengue ou no 3º trimestre." },
+        ficha: {
+            apresentacoes: "Comprimido revestido 50 mg (sódico, liberação retardada).",
+            indicacoes: "Dor e inflamação: reumáticas, pós-trauma, pós-operatório, dismenorreia.",
+            dose: "100 a 150 mg por dia em 2 ou 3 tomadas; casos leves 75 a 100 mg por dia.",
+            doseMaxima: "150 mg por dia (dismenorreia: até 200 mg).",
+            via: "Oral, inteiro, com água, de preferência antes das refeições.",
+            contraindicacoes: "Úlcera ou sangramento digestivo; asma, urticária ou rinite com AAS ou AINE; insuficiência renal, hepática ou cardíaca grave; doença arterial; 3º trimestre.",
+            idosos: "Menor dose eficaz.",
+            efeitosAdversos: "Dor abdominal, náusea, diarreia, cefaleia, tontura, aumento de transaminases; sangramento digestivo; risco cardiovascular.",
+            interacoes: "Anticoagulantes e antiagregantes; outros AINEs; lítio, digoxina, metotrexato; diuréticos e anti-hipertensivos; ciclosporina.",
+            fonteRevisao: AD_UPA_FONTE("Voltaren (diclofenaco sódico)", "10, 68, 81, 87, 98 a 101")
+        }
+    },
+    "ad_celecoxibe_100": {
+        cat: "ad-cat-sintomaticos", nome: "Celecoxibe 100 mg", apres: "Cápsula 100 mg",
+        kw: "celecoxibe celebra cox-2 aine anti-inflamatorio dor bursite",
+        calc: pac => adultoAvisoIdade(pac, 18, "Celecoxibe") || { v: "1 cáps 12/12h", r: `${AD_USO_ORAL}1) CELECOXIBE 100 MG ------------------------ 10 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, DE 12/12 HORAS, POR 5 DIAS.` },
+        detalhes: { indicacao: "Dor e inflamação musculoesquelética (bursite, tendinite).", dose: "100 mg de 12/12 horas por 5 dias (Guia da UPA; bula: dor aguda 400 mg no 1º dia e depois 200 mg de 12/12 horas; artrose 100 mg de 12/12 horas).", atencao: "Contraindicado na alergia a sulfa, a AAS ou AINE, após cirurgia de revascularização e na doença cardiovascular grave." },
+        ficha: {
+            apresentacoes: "Cápsula 100 mg e 200 mg.",
+            indicacoes: "Artrose, artrite reumatoide, espondilite, dor aguda, dismenorreia.",
+            dose: "Dor aguda: 400 mg no 1º dia (+200 mg em 12 horas, se preciso) e depois 200 mg de 12/12 horas. Artrose: 200 mg por dia ou 100 mg de 12/12 horas.",
+            via: "Oral, com ou sem alimento.",
+            contraindicacoes: "Alergia ao celecoxibe ou a sulfonamidas; asma, urticária ou alergia com AAS ou AINE; pós-operatório de revascularização miocárdica; úlcera ativa ou sangramento; insuficiência cardíaca, hepática ou renal grave.",
+            efeitosAdversos: "Dispepsia, dor abdominal, edema, hipertensão; risco cardiovascular aumentado com dose e tempo.",
+            interacoes: "Anticoagulantes (sangramento); lítio; fluconazol (aumenta o nível); anti-hipertensivos e diuréticos.",
+            fonteRevisao: AD_UPA_FONTE("Celecoxibe (genérico, referência Celebra)", "99")
+        }
+    },
+    "ad_meloxicam_75": {
+        cat: "ad-cat-sintomaticos", nome: "Meloxicam 7,5 mg", apres: "Comprimido 7,5 mg",
+        kw: "meloxicam movatec aine anti-inflamatorio dismenorreia colica menstrual dor",
+        calc: pac => adultoAvisoIdade(pac, 12, "Meloxicam comprimido") || { v: "1 cp/dia", r: `${AD_USO_ORAL}1) MELOXICAM 7,5 MG ------------------------- 5 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, COM ALIMENTO, SE DOR, POR ATÉ 5 DIAS.` },
+        detalhes: { indicacao: "Dismenorreia e dor inflamatória.", dose: "7,5 mg 1 vez ao dia por até 5 dias (Guia da UPA e bula: 7,5 a 15 mg por dia em dose única).", atencao: "Máximo 15 mg por dia. Não usar com úlcera, doença inflamatória intestinal ativa, insuficiência hepática ou renal grave, ou asma com AAS." },
+        ficha: {
+            apresentacoes: "Comprimido 7,5 mg e 15 mg.",
+            indicacoes: "Artrite reumatoide, artrose e dor inflamatória.",
+            dose: "7,5 a 15 mg por dia, em dose única, com alimento.",
+            doseMaxima: "15 mg por dia.",
+            via: "Oral, com água e alimento.",
+            contraindicacoes: "Alergia; asma, pólipos, angioedema ou urticária com AAS ou AINE; úlcera ou perfuração; doença inflamatória intestinal ativa; insuficiência hepática grave; insuficiência renal grave sem diálise; sangramento; insuficiência cardíaca grave; menores de 12 anos.",
+            efeitosAdversos: "Dispepsia, náusea, dor abdominal, diarreia, cefaleia.",
+            interacoes: "Outros AINEs e AAS; anticoagulantes; lítio; metotrexato; diuréticos e anti-hipertensivos.",
+            fonteRevisao: AD_UPA_FONTE("Meloxicam (genérico, referência Movatec)", "103")
+        }
+    },
+    "ad_piroxicam_20": {
+        cat: "ad-cat-sintomaticos", nome: "Piroxicam 20 mg", apres: "Cápsula 20 mg",
+        kw: "piroxicam feldene aine anti-inflamatorio dismenorreia colica menstrual",
+        calc: pac => adultoAvisoIdade(pac, 18, "Piroxicam") || { v: "1 cáps/dia", r: `${AD_USO_ORAL}1) PIROXICAM 20 MG -------------------------- 5 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, 1 VEZ AO DIA, SE DOR, POR ATÉ 5 DIAS.` },
+        detalhes: { indicacao: "Dismenorreia e dor inflamatória.", dose: "20 mg 1 vez ao dia por até 5 dias (bula: 20 mg por dia em dose única). O Guia da UPA usa de 12/12 horas: acima da bula, ficou a bula.", atencao: "Não usar mais de 14 dias em quadro agudo. Contraindicado com úlcera, sangramento, asma com AAS e insuficiência renal, hepática ou cardíaca grave." },
+        ficha: {
+            apresentacoes: "Cápsula 20 mg.",
+            indicacoes: "Artrite reumatoide, artrose, espondilite; dor aguda musculoesquelética; dismenorreia.",
+            dose: "20 mg por dia em dose única.",
+            via: "Oral, inteira, com água.",
+            contraindicacoes: "Úlcera, sangramento ou perfuração (atual ou passada); alergia ao piroxicam; asma, pólipos, angioedema ou urticária com AAS ou AINE; insuficiência renal, hepática ou cardíaca grave; 3º trimestre.",
+            efeitosAdversos: "Dispepsia, dor abdominal, náusea; sangramento digestivo; reações de pele graves (raras).",
+            interacoes: "Outros AINEs, AAS, anticoagulantes, corticoides, ISRS; lítio; diuréticos e anti-hipertensivos.",
+            fonteRevisao: AD_UPA_FONTE("Piroxicam (genérico, referência Feldene)", "103")
+        }
+    },
+    "ad_nimesulida_bcd_400": {
+        cat: "ad-cat-sintomaticos", nome: "Nimesulida Betaciclodextrina 400 mg (Maxsulid)", apres: "Comprimido 400 mg",
+        kw: "nimesulida betaciclodextrina maxsulid aine anti-inflamatorio dor lombalgia gota",
+        calc: pac => adultoAvisoIdade(pac, 12, "Nimesulida") || { v: "1 cp 12/12h", r: `${AD_USO_ORAL}1) NIMESULIDA BETACICLODEXTRINA 400 MG ------ 6 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR ATÉ 3 DIAS.` },
+        detalhes: { indicacao: "Dor inflamatória aguda (lombalgia, gota).", dose: "400 mg de 12/12 horas por até 3 dias (Guia da UPA e bula: 1 comprimido 2 vezes ao dia).", atencao: "Máximo 2 comprimidos (800 mg) por dia. Contraindicada no 1º trimestre, na lesão hepática grave, na úlcera e em menores de 12 anos." },
+        ficha: {
+            apresentacoes: "Comprimido 400 mg (equivale a 100 mg de nimesulida).",
+            indicacoes: "Dor e inflamação.",
+            dose: "1 comprimido 2 vezes ao dia.",
+            doseMaxima: "2 comprimidos (800 mg) por dia.",
+            via: "Oral, sem mastigar.",
+            contraindicacoes: "Lesão ou sensibilidade gástrica; intolerância ao AAS; lesão hepática grave; hemofilia; menores de 12 anos; 1º trimestre da gestação.",
+            efeitosAdversos: "Dispepsia, náusea, diarreia; lesão hepática (rara).",
+            interacoes: "Anticoagulantes; outros AINEs; diuréticos; lítio; metotrexato.",
+            fonteRevisao: AD_UPA_FONTE("Maxsulid (nimesulida betaciclodextrina)", "100 e 101")
+        }
     }
 });

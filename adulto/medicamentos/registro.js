@@ -41,3 +41,8 @@ function adultoAvisoIdade(paciente, minimo, nome) {
     if (i !== null && i < minimo) return { v: "Contraind.", r: `ATENÇÃO: ${nome} só a partir de ${minimo} anos (bula). Para menores, usar a Prescrição da pediatria.` };
     return null;
 }
+
+/* Guia da UPA 2026 (Médicos do Futuro), enviado pelo Dr. Jonas em 12/2026: 2ª referência de conferência do PS (como o manual Medroute).
+   Dose do guia só entra quando cabe na bula; o que passou da bula fica na bula e vai para a lista de conferência. */
+const AD_UPA = "Guia da UPA 2026 (Médicos do Futuro), enviado pelo Dr. Jonas em 12/2026";
+const AD_UPA_FONTE = (bula, pags) => `Dose e duração: ${AD_UPA}${pags ? ", p. " + pags : ""}, conferidas com a bula. Ficha: bula ${bula}, via Consulta Remédios, consultada em 12/2026.`;
