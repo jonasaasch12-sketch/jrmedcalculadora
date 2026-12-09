@@ -337,6 +337,32 @@ registrarMedicamentosAdulto({
         }
     },
 
+    "ad_fenobarbital_ev": {
+        cat: "ad-cat-neuro", nome: "Fenobarbital Injetável (Fenocris)", apres: "Ampola 200 mg/2 mL (100 mg/mL)",
+        kw: "fenobarbital fenocris gardenal injetavel barbiturico anticonvulsivante estado de mal epileptico convulsao crise convulsiva",
+        opcoes: [{ id: "mal", rotulo: "Estado de mal epiléptico" }, { id: "crise", rotulo: "Crise convulsiva aguda" }],
+        calc: (pac, op) => op === "crise"
+            ? { v: "100 mg EV/IM", r: `VIA ENDOVENOSA\n\n1) FENOBARBITAL 100 MG/ML: 1 ML (100 MG), EV LENTO (NO MÁXIMO 60 MG/MIN) OU IM, AGORA. PODE REPETIR SE NECESSÁRIO, ATÉ NO MÁXIMO 400 MG EM 24 HORAS.\nMONITORAR PA E RESPIRAÇÃO.` }
+            : { v: "200 mg EV", r: `VIA ENDOVENOSA\n\n1) FENOBARBITAL 100 MG/ML: 2 ML (200 MG), EV DIRETO LENTO, EM NO MÍNIMO 4 MINUTOS (NO MÁXIMO 60 MG/MIN), AGORA. PODE REPETIR DE 6/6 HORAS SE NECESSÁRIO.\nMONITORAR PA, RESPIRAÇÃO E FUNÇÃO CARDÍACA; REAVALIAR O EFEITO APÓS 15 MINUTOS.` },
+        detalhes: {
+            indicacao: "Escolha no card: estado de mal epiléptico (depois do benzodiazepínico e da fenitoína) ou crise convulsiva aguda.",
+            dose: "Estado de mal epiléptico: 200 a 320 mg EV, repetir de 6/6 horas se preciso; o card usa 200 mg (1 ampola). Crise convulsiva aguda: 30 a 120 mg IM ou EV, repetir se preciso, no máximo 400 mg em 24 horas; o card usa 100 mg (Whitebook).",
+            atencao: "Depressão respiratória e hipotensão, sobretudo junto com benzodiazepínico: ter material de via aérea pronto. Velocidade máxima de 60 mg/min. IM: músculo grande, menos de 5 mL de cada lado. Gestação: contraindicado (categoria X). Idoso: dose menor. Receita de controle especial (C1)."
+        },
+        ficha: {
+            apresentacoes: "Solução injetável 100 mg/mL, ampola de 2 mL. Comprimidos de 50 e 100 mg; solução oral 40 mg/mL.",
+            indicacoes: "Crise convulsiva; estado de mal epiléptico; epilepsia; medicação pré-anestésica.",
+            dose: "Estado de mal: 200 a 320 mg EV, repetir de 6/6 horas se necessário. Crise aguda: 30 a 120 mg IM ou EV, repetir se necessário. Pré-anestésico: 100 a 200 mg IM 60 a 90 minutos antes. Via oral (epilepsia): 2 a 3 mg/kg/dia.",
+            doseMaxima: "Crise aguda: 400 mg em 24 horas.",
+            via: "Intravenosa direta lenta ou intramuscular profunda (EV só quando necessário: inconsciência ou sem outra via).",
+            infusao: "No máximo 60 mg/min.",
+            gestacao: "Categoria X: contraindicado. Amamentação: contraindicado.",
+            idosos: "Potencialmente inadequado; se precisar, dose menor.",
+            efeitosAdversos: "Sonolência, depressão respiratória, hipotensão; reações de pele graves; comportamento ou ideação suicida.",
+            interacoes: "Álcool, benzodiazepínicos e outros depressores do SNC (depressão respiratória); reduz o efeito de anticoncepcionais, varfarina e corticoides.",
+            fonteRevisao: "Dose, via e cuidados: Whitebook, telas enviadas pelo Dr. Jonas em 12/2026 (a bula do fenobarbital injetável não trazia a posologia na Consulta Remédios)."
+        }
+    },
     "ad_fenitoina_ev": {
         cat: "ad-cat-neuro", nome: "Fenitoína Injetável (Hidantal)", apres: "Ampola 250 mg/5 mL (50 mg/mL)",
         kw: "fenitoina hidantal injetavel anticonvulsivante estado de mal epileptico convulsao crise convulsiva hemorragia subaracnoidea",

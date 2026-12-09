@@ -105,7 +105,7 @@ const categoriasAdulto = [
         id: "ad-cat-neuro", titulo: "Neurológicas e Psiquiátricas", curto: "Neuro", cor: "tarja-neuro", icone: "cat-neuro",
         patologias: [
             { nome: "Agitação Psicomotora (Hospitalar)", remedios: ["ad_haloperidol_im", "ad_midazolam_5", "ad_diazepam_ev", "ad_prometazina_im", "ad_clorpromazina_im", "ad_olanzapina_im@10"] },
-            { nome: "Crise Convulsiva e Estado de Mal (Hospitalar)", remedios: ["ad_diazepam_ev", "ad_midazolam_5", "ad_fenitoina_ev@ataque", "ad_glicose_50"] },
+            { nome: "Crise Convulsiva e Estado de Mal (Hospitalar)", remedios: ["ad_diazepam_ev", "ad_midazolam_5", "ad_fenitoina_ev@ataque", "ad_fenobarbital_ev@mal", "ad_glicose_50"] },
             { nome: "Hemorragia Subaracnóidea (Hospitalar)", remedios: ["ad_nimodipino_30", "ad_fenitoina_ev@ataque", "ad_nitroprussiato", "ad_protamina"] },
             { nome: "Cefaleia e Enxaqueca (Hospitalar)", remedios: ["ad_dipirona_ev", "ad_cetoprofeno_ev", "ad_dexametasona_inj", "ad_metoclopramida_ev", "ad_ondansetrona_ev"] },
             { nome: "Cefaleia e Enxaqueca (Alta)", remedios: ["ad_sumatriptano_50", "ad_cefalium", "ad_naproxeno@12h-4"], ver: [["Dor e febre", "ad-cat-sintomaticos", 0]] },
