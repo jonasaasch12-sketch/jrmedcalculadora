@@ -455,5 +455,130 @@ registrarMedicamentosAdulto({
             interacoes: "Bloqueadores neuromusculares (potencializa); eritromicina (antagonismo).",
             fonteRevisao: AD_UPA_FONTE("Dalacin C (clindamicina)", "78")
         }
+    },
+
+    // ---------- Guia da UPA 2026: pele ----------
+    "ad_colagenase_pomada": {
+        cat: "ad-cat-dermatologico", nome: "Colagenase Pomada (Iruxol Mono)", apres: "Pomada 1,2 U/g",
+        kw: "colagenase iruxol pomada desbridamento ulcera ferida necrose curativo",
+        calc: () => ({ v: "2x/dia", r: `${AD_DRM_UT}1) COLAGENASE 1,2 U/G POMADA (IRUXOL MONO) ---- 1 BISNAGA\nLAVAR A FERIDA COM SORO FISIOLÓGICO, SECAR AS BORDAS, APLICAR UMA CAMADA DE CERCA DE 2 MM SOBRE A ÁREA AFETADA E COBRIR COM GAZE, 2 VEZES AO DIA, ATÉ A FERIDA FICAR LIMPA.` }),
+        detalhes: { indicacao: "Úlcera de perna e feridas com tecido morto (limpeza enzimática).", dose: "2 vezes ao dia até a ferida limpar (Guia da UPA; bula: 1 vez ao dia, 2 vezes quando precisa de mais ação).", atencao: "Não lavar com sabão ou detergente (inativam a enzima). Ferida infectada: associar antibiótico. Contraindicada em queimaduras extensas." },
+        ficha: {
+            apresentacoes: "Pomada 1,2 U/g, bisnagas de 15 e 30 g.",
+            indicacoes: "Limpeza enzimática de úlceras e feridas com necrose ou fibrina.",
+            dose: "Camada de cerca de 2 mm sobre a ferida úmida, 1 vez ao dia (2 vezes, se preciso); trocar o curativo todo dia. Parar quando a ferida estiver limpa e com granulação.",
+            via: "Tópica.",
+            contraindicacoes: "Alergia à colagenase; queimaduras extensas.",
+            efeitosAdversos: "Ardor e vermelhidão na borda da ferida.",
+            interacoes: "Sabões, detergentes, metais pesados (prata, mercúrio) e antissépticos inativam a enzima. Compatível com cloranfenicol, neomicina, gentamicina e bacitracina.",
+            fonteRevisao: AD_UPA_FONTE("Iruxol Mono (colagenase)", "81")
+        }
+    },
+    "ad_daflon_500": {
+        cat: "ad-cat-dermatologico", nome: "Diosmina 450 mg + Hesperidina 50 mg (Daflon 500)", apres: "Comprimido 500 mg",
+        kw: "daflon diosmina hesperidina varizes insuficiencia venosa ulcera venosa hemorroida",
+        calc: () => ({ v: "1 cp 12/12h", r: `${AD_DRM_UO}1) DIOSMINA 450 MG + HESPERIDINA 50 MG (DAFLON 500) --- 14 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, NAS REFEIÇÕES, POR 7 DIAS.` }),
+        detalhes: { indicacao: "Doença venosa da perna (úlcera venosa, edema, dor).", dose: "1 comprimido de 12/12 horas por 7 dias (Guia da UPA; bula: 2 comprimidos ao dia, por pelo menos 6 meses na doença venosa crônica).", atencao: "Na crise de hemorroida a bula usa outro esquema (6 por dia nos primeiros 4 dias)." },
+        ficha: {
+            apresentacoes: "Comprimido 500 mg (diosmina 450 mg + hesperidina 50 mg) e 1.000 mg.",
+            indicacoes: "Doença venosa crônica, crise hemorroidária, antes e depois de safenectomia e hemorroidectomia, dor pélvica crônica.",
+            dose: "Doença venosa crônica: 2 comprimidos ao dia (manhã e noite). Crise hemorroidária: 6 por dia por 4 dias, 4 por dia por 3 dias e depois 2 por dia.",
+            via: "Oral, de preferência nas refeições.",
+            efeitosAdversos: "Náusea, dispepsia, diarreia, cefaleia, tontura.",
+            fonteRevisao: AD_UPA_FONTE("Daflon (diosmina + hesperidina)", "81")
+        }
+    },
+    "ad_betametasona_creme": {
+        cat: "ad-cat-dermatologico", nome: "Betametasona 0,1% Creme (Betnovate)", apres: "Creme 1 mg/g",
+        kw: "betametasona betnovate creme corticoide topico eczema dermatite contato",
+        calc: () => ({ v: "2x/dia", r: `${AD_DRM_UT}1) VALERATO DE BETAMETASONA 0,1% CREME ------ 1 BISNAGA\nAPLICAR UMA CAMADA FINA NA ÁREA AFETADA 2 VEZES AO DIA, ATÉ MELHORAR (NO MÁXIMO 4 SEMANAS). NÃO USAR NO ROSTO.` }),
+        detalhes: { indicacao: "Eczema (dermatite) de contato leve e outras dermatoses que respondem a corticoide.", dose: "Camada fina 2 vezes ao dia (Guia da UPA e bula: 1 a 2 vezes ao dia por até 4 semanas).", atencao: "Corticoide potente: não usar em infecção de pele, acne, rosácea, região genital ou perianal. Reduzir aos poucos." },
+        ficha: {
+            apresentacoes: "Creme e pomada 1 mg/g (0,1%), 30 g; loção capilar.",
+            indicacoes: "Dermatoses que respondem a corticoide: eczemas, dermatite de contato, psoríase (exceto em placas disseminadas), líquen, picada de inseto.",
+            dose: "1 a 2 vezes ao dia por até 4 semanas, reduzindo a frequência com a melhora.",
+            via: "Tópica.",
+            contraindicacoes: "Alergia; infecções de pele (bactéria, fungo, vírus); acne; rosácea; dermatite perioral; prurido sem inflamação; prurido anal ou genital; menores de 1 ano.",
+            efeitosAdversos: "Atrofia e afinamento da pele, estrias, telangiectasias, hipopigmentação; uso extenso: efeitos sistêmicos.",
+            fonteRevisao: AD_UPA_FONTE("Betnovate (valerato de betametasona)", "83")
+        }
+    },
+    "ad_terbinafina_250": {
+        cat: "ad-cat-dermatologico", nome: "Terbinafina 250 mg (Lamisil)", apres: "Comprimido 250 mg",
+        kw: "terbinafina lamisil antifungico micose tinha corporis tinea onicomicose",
+        calc: pac => adultoAvisoIdade(pac, 18, "Terbinafina comprimido") || { v: "1 cp/dia", r: `${AD_DRM_UO}1) TERBINAFINA 250 MG ----------------------- 28 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, NO MESMO HORÁRIO, POR 28 DIAS.` },
+        detalhes: { indicacao: "Tinha do corpo extensa (tinea corporis).", dose: "250 mg 1 vez ao dia por 28 dias (Guia da UPA; bula: tinha do corpo 2 a 4 semanas; unhas 6 a 12 semanas).", atencao: "Contraindicada em doença do fígado ou dos rins. Parar e procurar o médico se icterícia, urina escura ou cansaço intenso." },
+        ficha: {
+            apresentacoes: "Comprimido 250 mg (14 ou 28).",
+            indicacoes: "Micoses de pele e unhas por dermatófitos; candidíase cutânea.",
+            dose: "250 mg 1 vez ao dia. Duração: pé 2 a 6 semanas; corpo e virilha 2 a 4 semanas; candidíase de pele 2 a 4 semanas; unhas das mãos 6 semanas, dos pés 12 semanas.",
+            via: "Oral, com água, com ou sem alimento.",
+            contraindicacoes: "Alergia; doença do fígado atual ou passada; doença renal.",
+            efeitosAdversos: "Cefaleia, náusea, diarreia, perda do paladar, exantema; lesão hepática (rara).",
+            interacoes: "Antidepressivos tricíclicos, betabloqueadores, ISRS e outros metabolizados pelo CYP2D6 (aumentam o nível); rifampicina (diminui); cimetidina (aumenta).",
+            fonteRevisao: AD_UPA_FONTE("Lamisil (terbinafina)", "85")
+        }
+    },
+    "ad_terbinafina_creme": {
+        cat: "ad-cat-dermatologico", nome: "Terbinafina 1% Creme (Lamisilate)", apres: "Creme 10 mg/g",
+        kw: "terbinafina lamisilate creme antifungico micose tinha corporis cruris pe de atleta",
+        calc: pac => adultoAvisoIdade(pac, 12, "Terbinafina creme") || { v: "1x/dia", r: `${AD_DRM_UT}1) TERBINAFINA 1% CREME ---------------------- 1 BISNAGA\nAPLICAR UMA CAMADA FINA NA LESÃO E AO REDOR, 1 VEZ AO DIA, POR 1 SEMANA, MESMO QUE MELHORE ANTES.` },
+        detalhes: { indicacao: "Tinha do corpo, da virilha e do pé.", dose: "1 vez ao dia por 1 semana (bula). O Guia da UPA usa de 12/12 horas por cerca de 28 dias: acima da bula, ficou a bula.", atencao: "Micose de praia e candidíase de pele: 1 a 2 vezes ao dia por 1 a 2 semanas (bula). Não usar nos olhos." },
+        ficha: {
+            apresentacoes: "Creme 10 mg/g; spray.",
+            indicacoes: "Micoses de pele (dermatófitos), pitiríase versicolor e candidíase cutânea.",
+            dose: "Pé, virilha e corpo: 1 vez ao dia por 1 semana. Pitiríase versicolor: 1 a 2 vezes ao dia por 2 semanas. Candidíase de pele: 1 a 2 vezes ao dia por 1 a 2 semanas.",
+            via: "Tópica.",
+            contraindicacoes: "Alergia à terbinafina; gestação só com orientação médica; menores de 12 anos.",
+            efeitosAdversos: "Ardor, vermelhidão e coceira no local.",
+            fonteRevisao: AD_UPA_FONTE("Lamisilate (terbinafina creme)", "85")
+        }
+    },
+    "ad_griseofulvina_500": {
+        cat: "ad-cat-dermatologico", nome: "Griseofulvina 500 mg (Fulcin)", apres: "Comprimido 500 mg",
+        kw: "griseofulvina fulcin antifungico tinha capitis couro cabeludo micose",
+        calc: pac => pac && pac.gestante ? { v: "—", r: "ATENÇÃO: Griseofulvina é contraindicada na gestação e na amamentação." } : { v: "1 cp/dia", r: `${AD_DRM_UO}1) GRISEOFULVINA 500 MG --------------------- 56 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, APÓS UMA REFEIÇÃO, POR 8 SEMANAS.` },
+        detalhes: { indicacao: "Tinha do couro cabeludo (tinea capitis).", dose: "500 mg 1 vez ao dia por 8 semanas (Guia da UPA e bula: 500 mg por dia, até 1 g nos casos graves).", atencao: "Contraindicada na gestação, amamentação, lúpus, porfiria e insuficiência hepática. Evitar gravidez durante o uso. Fotossensibilidade." },
+        ficha: {
+            apresentacoes: "Comprimido 500 mg.",
+            indicacoes: "Micoses por dermatófitos de pele, couro cabeludo e unhas.",
+            dose: "Adulto: 500 mg por dia em 1 ou mais tomadas, após as refeições; casos graves: até 1.000 mg por dia.",
+            doseMaxima: "1.000 mg por dia.",
+            via: "Oral, após as refeições.",
+            contraindicacoes: "Alergia; porfiria; insuficiência hepatocelular; lúpus eritematoso; gestação e amamentação.",
+            gestacao: "Contraindicada; evitar engravidar durante o uso.",
+            efeitosAdversos: "Cefaleia, náusea, diarreia, fotossensibilidade, exantema.",
+            interacoes: "Anticoncepcional oral (menos eficaz); varfarina (menos efeito); álcool (efeito antabuse); fenobarbital (diminui o nível).",
+            fonteRevisao: AD_UPA_FONTE("Fulcin (griseofulvina)", "84")
+        }
+    },
+    "ad_sulfadiazina_prata": {
+        cat: "ad-cat-dermatologico", nome: "Sulfadiazina de Prata 1% (Dermazine)", apres: "Creme 10 mg/g",
+        kw: "sulfadiazina de prata dermazine queimadura curativo creme",
+        calc: pac => pac && pac.gestante ? { v: "—", r: "ATENÇÃO: Sulfadiazina de prata é contraindicada no final da gestação; avaliar outra opção." } : { v: "2x/dia", r: `${AD_DRM_UT}1) SULFADIAZINA DE PRATA 1% CREME ----------- 1 BISNAGA\nLIMPAR A LESÃO, APLICAR UMA CAMADA DO CREME E COBRIR COM GAZE, 2 VEZES AO DIA, ATÉ MELHORAR.` },
+        detalhes: { indicacao: "Queimadura (curativo).", dose: "2 vezes ao dia (Guia da UPA; bula: 1 vez ao dia, 2 vezes nas lesões muito úmidas).", atencao: "Contraindicada na alergia a sulfa, no final da gestação e na amamentação. Não aplicar nos olhos." },
+        ficha: {
+            apresentacoes: "Creme 10 mg/g, bisnagas de 15 a 100 g.",
+            indicacoes: "Prevenção e tratamento de infecção em queimaduras e feridas.",
+            dose: "1 vez ao dia, coberto com gaze; 2 vezes ao dia se a lesão for muito exsudativa.",
+            via: "Tópica.",
+            contraindicacoes: "Alergia a sulfas; final da gestação; prematuros e menores de 2 meses; amamentação (não recomendado).",
+            efeitosAdversos: "Ardor e coceira no local; leucopenia transitória em queimaduras extensas.",
+            fonteRevisao: AD_UPA_FONTE("Dermazine (sulfadiazina de prata)", "85")
+        }
+    },
+    "ad_contractubex": {
+        cat: "ad-cat-dermatologico", nome: "Contractubex Gel", apres: "Gel (extrato de cebola + heparina + alantoína)",
+        kw: "contractubex gel cicatriz queloide hipertrofica estetica",
+        calc: () => ({ v: "2x/dia", r: `${AD_DRM_UT}1) CONTRACTUBEX GEL ------------------------- 1 BISNAGA\nAPLICAR UMA CAMADA FINA NA CICATRIZ 2 VEZES AO DIA, MASSAGEANDO ATÉ ABSORVER, POR PELO MENOS 1 MÊS (IDEAL 3 MESES). SÓ DEPOIS QUE A FERIDA FECHAR OU OS PONTOS FOREM RETIRADOS.` }),
+        detalhes: { indicacao: "Melhora estética da cicatriz depois de ferimento, cirurgia ou queimadura.", dose: "2 vezes ao dia (Guia da UPA e bula), por pelo menos 1 mês.", atencao: "Não usar em ferida aberta ou úlcera." },
+        ficha: {
+            apresentacoes: "Gel, bisnagas de 20 e 50 g.",
+            indicacoes: "Cicatrizes hipertróficas e queloides; prevenção de cicatriz após pequenos traumas, cirurgias e queimaduras.",
+            dose: "2 vezes ao dia com massagem, só com a ferida fechada; mínimo 1 mês, melhor 3 meses.",
+            via: "Tópica.",
+            contraindicacoes: "Alergia aos componentes; cicatriz aberta ou úlcera.",
+            fonteRevisao: AD_UPA_FONTE("Contractubex Gel", "86")
+        }
     }
 });
