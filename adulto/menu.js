@@ -27,7 +27,7 @@ const categoriasAdulto = [
     {
         id: "ad-cat-antialergicos", titulo: "Antialérgicos", curto: "Alerg.", cor: "tarja-alergias",
         patologias: [
-            { nome: "Prurido e Rinite (Vias Orais)", remedios: ["ad_hidroxizina_25_cp", "ad_dexclorfeniramina_2_cp", "ad_desloratadina_5_cp", "ad_fexofenadina_180_cp", "ad_loratadina_10_cp", "ad_levocetirizina_5", "ad_bilastina_20_cp", "ad_prednisolona_vo@20x5-20"] },
+            { nome: "Prurido e Rinite (Vias Orais)", remedios: ["ad_hidroxizina_25_cp", "ad_dexclorfeniramina_2_cp", "ad_desloratadina_5_cp", "ad_fexofenadina@180", "ad_allegra_d", "ad_celestrat", "ad_loratadina_10_cp", "ad_levocetirizina_5", "ad_bilastina_20_cp", "ad_prednisolona_vo@20x5-20"] },
             { nome: "Rinite: Corticoide Nasal (Spray)", remedios: ["ad_budesonida_nasal@64", "ad_mometasona_nasal", "ad_fluticasona_furoato_nasal", "ad_fluticasona_propionato_nasal"] },
             { nome: "Anafilaxia (Emergência)", remedios: ["ad_adrenalina_im", "ad_sf_anafilaxia"] },
             { nome: "Urticária / Reação Alérgica (Hospitalar)", remedios: ["ad_prometazina_im", "ad_difenidramina_inj", "ad_hidrocortisona_ev", "ad_metilprednisolona_ev", "ad_dexametasona_inj"] }
@@ -37,13 +37,13 @@ const categoriasAdulto = [
         id: "ad-cat-respiratorio", titulo: "Respiratório", curto: "Resp.", cor: "tarja-respiratorio",
         patologias: [
             { nome: "Asma e DPOC: Crise (Hospitalar)", remedios: ["ad_salbutamol@crise", "ad_ipratropio@spray", "ad_prednisona_vo@ps", "ad_prednisolona_vo@ps", "ad_hidrocortisona_ev", "ad_metilprednisolona_ev", "ad_sulfato_magnesio_asma"] },
-            { nome: "Asma e DPOC: Alta para Casa", remedios: ["ad_formoterol_budesonida_12_400", "ad_beclometasona_250", "ad_salbutamol@casa", "ad_prednisolona_vo@40x5"] },
-            { nome: "DPOC: Antibiótico na Exacerbação", remedios: ["ad_amoxclav_875@7d", "ad_levofloxacino_750@7d", "ad_azitromicina@5d"] },
-            { nome: "Faringoamigdalite", remedios: ["ad_penicilina_benzatina@faringite", "ad_amoxclav_875@10d", "ad_prednisolona_vo@40x4", "ad_flurbiprofeno_pastilha"] },
+            { nome: "Asma e DPOC: Alta para Casa", remedios: ["ad_formoterol_budesonida@400", "ad_beclometasona@250", "ad_salbutamol@casa", "ad_prednisolona_vo@40x5"] },
+            { nome: "DPOC: Antibiótico na Exacerbação", remedios: ["ad_amoxicilina@500-10d", "ad_amoxclav_875@7d", "ad_levofloxacino_750@7d", "ad_azitromicina@5d"] },
+            { nome: "Faringoamigdalite", remedios: ["ad_penicilina_benzatina@faringite", "ad_amoxicilina@500-10d", "ad_amoxclav_875@10d", "ad_prednisolona_vo@40x4", "ad_flurbiprofeno_pastilha"] },
             { nome: "Influenza (Alto Risco)", remedios: ["ad_oseltamivir_75"] },
-            { nome: "Pneumonia Adquirida na Comunidade", remedios: ["ad_amoxclav_875@10d", "ad_levofloxacino_750@7d", "ad_cefuroxima@c500-7", "ad_azitromicina@7d", "ad_claritromicina_500", "ad_acetilcisteina"] },
-            { nome: "Resfriado e Rinossinusite", remedios: ["ad_lavagem_nasal_sf", "ad_budesonida_nasal@50", "ad_oximetazolina_nasal", "ad_amoxicilina_875", "ad_amoxclav_875@10d", "ad_levofloxacino_750@10d"] },
-            { nome: "Tosse", remedios: ["ad_cloperastina_xarope", "ad_pastilha_difenidramina"] }
+            { nome: "Pneumonia Adquirida na Comunidade", remedios: ["ad_amoxicilina@500-10d", "ad_amoxclav_875@10d", "ad_levofloxacino_750@7d", "ad_cefuroxima@c500-7", "ad_azitromicina@7d", "ad_claritromicina_500", "ad_acetilcisteina"] },
+            { nome: "Resfriado e Rinossinusite", remedios: ["ad_lavagem_nasal_sf", "ad_budesonida_nasal@50", "ad_oximetazolina_nasal", "ad_maresis", "ad_amoxicilina@875", "ad_amoxclav_875@10d", "ad_levofloxacino_750@10d"] },
+            { nome: "Tosse", remedios: ["ad_cloperastina_xarope", "ad_levodropropizina", "ad_ambroxol_xarope", "ad_pastilha_difenidramina"] }
         ]
     },
     {
@@ -123,7 +123,7 @@ const categoriasAdulto = [
             { nome: "Terçol e Calázio", remedios: ["ad_maxiflox_d_pomada"] },
             { nome: "Cerume Impactado", remedios: ["ad_cerumin"] },
             { nome: "Otite Externa", remedios: ["ad_otociriax", "ad_cetoprofeno_150_lp"] },
-            { nome: "Otite Média", remedios: ["ad_amoxclav_875@7d", "ad_cefuroxima@c500-10", "ad_azitromicina@5d", "ad_cetoprofeno_150_lp", "ad_lavagem_nasal_sf"] },
+            { nome: "Otite Média", remedios: ["ad_amoxicilina@500-10d", "ad_amoxclav_875@7d", "ad_cefuroxima@c500-10", "ad_azitromicina@5d", "ad_cetoprofeno_150_lp", "ad_lavagem_nasal_sf"] },
             { nome: "Abscesso Dentário", remedios: ["ad_amoxclav_875@7d", "ad_naproxeno@12h-4"], ver: [["Dor e febre", "ad-cat-sintomaticos", 0]] }
         ]
     },
