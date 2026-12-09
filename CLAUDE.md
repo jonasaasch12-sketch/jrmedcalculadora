@@ -222,6 +222,10 @@ o maior risco é um card ou uma receita de adulto aparecer numa tela de criança
   `#aplicativo-principal`) e sai sozinho quando a tela inicial ou a pediatria aparecem. O Menu (configurações) da pediatria vem emprestado e volta ao fechar.
 - **Só no teste até o Dr. Jonas liberar:** `ADULTO_LIBERADO = false` (adulto/adulto.js, combinada com `MODO_TESTE` em `adultoAtivo()`). No oficial continua "Em breve":
   `abrirAdulto()` não faz nada e o bloco não tem botão.
+- **Sala vermelha do adulto** (`adulto/sala-vermelha.js`, 12/2026; tela inicial → Adulto → "Sala vermelha", `ADULTO_AREAS.sala_vermelha`): cópia da Sala vermelha da pediatria
+  (mesma página e classes `sv-*`/`fx-*`, ids próprios `svaPeso`/`data-sva-*`). SRI em passos, PCR (RCP de alta qualidade, choque a choque, assistolia/AESP, Hs e Ts),
+  cuidados pós-PCR, fluxogramas de taquicardia e bradicardia, choque, anafilaxia, convulsão, hipoglicemia/hipercalemia. Nenhuma dose escrita: `SVA_BLOCOS` lista
+  `"id@opção"` de `farmaciaAdulto`. Sequência e energia: diretriz AHA 2025 (Partes 7, 9 e 11 e algoritmos, PDFs enviados pelo Dr. Jonas), com palavras nossas.
 - **Testes próprios:** `node testes/verificar-adulto.js` (separação da pediatria, cálculo em 8 pacientes de teste, menu, fotografia em `testes/referencia-doses-adulto.json`;
   `--atualizar` aceita doses novas). Ainda não roda na publicação automática (não trava nada): rodar à mão antes de publicar. Um erro no adulto não pode travar a publicação da pediatria;
   `testes/verificar.js` (pediatria) não carrega nada de `adulto/`. Toda mudança no adulto confere também que a fotografia das doses da pediatria não mudou.
