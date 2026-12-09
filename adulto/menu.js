@@ -12,7 +12,8 @@ const categoriasAdulto = [
         patologias: [
             { nome: "Febre e Dor (Vias Orais)", remedios: ["ad_dipirona_vo@500", "ad_paracetamol_vo@500", "ad_ibuprofeno_600_cp", "ad_cetoprofeno_100_cp", "ad_nimesulida_100_cp"] },
             { nome: "Cólicas e Gases", remedios: ["ad_escopolamina_vo@simples", "ad_simeticona_40_cp"] },
-            { nome: "Dor Moderada a Intensa (Via Oral)", remedios: ["ad_tramadol_50_cp"] },
+            { nome: "Dor Moderada a Intensa (Via Oral)", remedios: ["ad_tramadol_50_cp", "ad_paracetamol_codeina", "ad_codeina_30", "ad_cetorolaco_sl@6h"] },
+            { nome: "Anti-inflamatórios (Via Oral)", remedios: ["ad_diclofenaco_50_vo", "ad_nimesulida_bcd_400", "ad_meloxicam_75", "ad_piroxicam_20", "ad_celecoxibe_100"] },
             { nome: "Analgesia e Antitérmico Hospitalar", remedios: ["ad_dipirona_ev", "ad_escopolamina_inj@composto", "ad_cetoprofeno_ev", "ad_tramadol_ev"] }
         ]
     },
@@ -76,7 +77,8 @@ const categoriasAdulto = [
             { nome: "Lombalgia e Dor Muscular (Hospitalar)", remedios: ["ad_diclofenaco_im", "ad_cetoprofeno_ev", "ad_dipirona_ev", "ad_tiocolchicosideo_im", "ad_dexametasona_inj", "ad_tramadol_ev"] },
             { nome: "Lombalgia e Dor Muscular (Alta)", remedios: ["ad_naproxeno@12h-4", "ad_ciclobenzaprina_cafeina"], ver: [["Dor e febre", "ad-cat-sintomaticos", 0]] },
             { nome: "Gota (Crise)", remedios: ["ad_colchicina_05", "ad_naproxeno@12h-5", "ad_prednisolona_vo@40x5", "ad_dexametasona_inj"] },
-            { nome: "Costocondrite", remedios: ["ad_naproxeno@12h-4"], ver: [["Dor e febre", "ad-cat-sintomaticos", 0]] }
+            { nome: "Costocondrite", remedios: ["ad_naproxeno@12h-4"], ver: [["Dor e febre", "ad-cat-sintomaticos", 0]] },
+            { nome: "Relaxantes Musculares (Via Oral)", remedios: ["ad_ciclobenzaprina@10", "ad_dorflex", "ad_dorilax", "ad_torsilax", "ad_alginac"], ver: [["Anti-inflamatórios", "ad-cat-sintomaticos", 3]] }
         ]
     },
     {

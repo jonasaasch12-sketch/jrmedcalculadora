@@ -107,5 +107,92 @@ registrarMedicamentosAdulto({
             interacoes: "AINEs e paracetamol (hepatite); benzodiazepínicos.",
             fonteRevisao: AD_MSK_FONTE("Coltrax (tiocolchicosídeo)")
         }
+    },
+
+    // ---------- Guia da UPA 2026: relaxantes musculares e associações ----------
+    "ad_ciclobenzaprina": {
+        cat: "ad-cat-musculo", nome: "Ciclobenzaprina (Miosan)", apres: "Comprimido 5 mg ou 10 mg",
+        kw: "ciclobenzaprina miosan relaxante muscular lombalgia torcicolo contratura",
+        opcoes: [{ id: "10", rotulo: "10 mg" }, { id: "5", rotulo: "5 mg" }],
+        calc: (pac, op) => adultoAvisoIdade(pac, 18, "Ciclobenzaprina") || { v: `1 cp ${op === "5" ? 5 : 10} mg à noite`, r: `${AD_MSK_UO}1) CLORIDRATO DE CICLOBENZAPRINA ${op === "5" ? 5 : 10} MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, À NOITE, ANTES DE DORMIR, POR 5 DIAS.` },
+        detalhes: { indicacao: "Contratura muscular (lombalgia, torcicolo).", dose: "5 ou 10 mg à noite por 5 dias (Guia da UPA; bula: 20 a 40 mg por dia em 2 a 4 tomadas).", atencao: "Máximo 60 mg por dia. Dá sono e boca seca. Contraindicada no glaucoma, retenção urinária, pós-infarto, arritmia, hipertireoidismo e com IMAO." },
+        ficha: {
+            apresentacoes: "Comprimido revestido 5 mg e 10 mg.",
+            indicacoes: "Espasmo muscular de origem musculoesquelética.",
+            dose: "20 a 40 mg por dia, em 2 a 4 tomadas.",
+            doseMaxima: "60 mg por dia; mais de 2 a 3 semanas, só com acompanhamento.",
+            via: "Oral.",
+            contraindicacoes: "Alergia; glaucoma; retenção urinária; pós-infarto; arritmia, bloqueio ou insuficiência cardíaca; hipertireoidismo; IMAO nos últimos 14 dias.",
+            idosos: "Mais sonolência e confusão.",
+            efeitosAdversos: "Sonolência, boca seca, tontura, fadiga.",
+            interacoes: "IMAO (contraindicado); álcool e depressores do SNC; tramadol e antidepressivos (síndrome serotoninérgica).",
+            fonteRevisao: AD_UPA_FONTE("Miosan (ciclobenzaprina)", "98 a 101")
+        }
+    },
+    "ad_dorflex": {
+        cat: "ad-cat-musculo", nome: "Dipirona + Orfenadrina + Cafeína (Dorflex)", apres: "Comprimido 300 mg + 35 mg + 50 mg",
+        kw: "dorflex dipirona orfenadrina cafeina relaxante muscular dor muscular lombalgia torcicolo",
+        calc: pac => adultoAvisoIdade(pac, 18, "Dorflex") || { v: "2 cp 6/6h", r: `${AD_MSK_UO}1) DIPIRONA 300 MG + ORFENADRINA 35 MG + CAFEÍNA 50 MG (DORFLEX) --- 1 CX\nTOMAR 2 COMPRIMIDOS, VIA ORAL, DE 6/6 HORAS, SE DOR.` },
+        detalhes: { indicacao: "Dor muscular e contratura (lombalgia, torcicolo).", dose: "2 comprimidos de 6/6 horas, se dor (Guia da UPA e bula: 1 a 2 comprimidos 3 a 4 vezes ao dia).", atencao: "Não passar de 8 comprimidos por dia. Contraindicado no glaucoma, retenção urinária, miastenia, obstrução intestinal e alergia à dipirona." },
+        ficha: {
+            apresentacoes: "Comprimido dipirona 300 mg + citrato de orfenadrina 35 mg + cafeína 50 mg; gotas.",
+            indicacoes: "Dor associada a contratura muscular, inclusive cefaleia tensional.",
+            dose: "1 a 2 comprimidos, 3 a 4 vezes ao dia.",
+            via: "Oral, com meio a um copo de líquido.",
+            contraindicacoes: "Alergia à dipirona ou pirazolonas (inclusive agranulocitose prévia); glaucoma; obstrução pilórica ou intestinal; acalasia; hipertrofia prostática ou obstrução vesical; miastenia gravis; porfiria; deficiência de G6PD.",
+            efeitosAdversos: "Boca seca, sonolência, taquicardia, náusea; agranulocitose e queda da pressão (raros).",
+            interacoes: "Álcool; clorpromazina (hipotermia); ciclosporina; metotrexato.",
+            fonteRevisao: AD_UPA_FONTE("Dorflex (dipirona + orfenadrina + cafeína)", "99 e 100")
+        }
+    },
+    "ad_dorilax": {
+        cat: "ad-cat-musculo", nome: "Paracetamol + Carisoprodol + Cafeína (Dorilax)", apres: "Comprimido 350 mg + 150 mg + 50 mg",
+        kw: "dorilax paracetamol carisoprodol cafeina relaxante muscular lombalgia torcicolo dor muscular",
+        calc: pac => adultoAvisoIdade(pac, 18, "Dorilax") || { v: "2 cp 6/6h", r: `${AD_MSK_UO}1) PARACETAMOL 350 MG + CARISOPRODOL 150 MG + CAFEÍNA 50 MG (DORILAX) --- 1 CX\nTOMAR 2 COMPRIMIDOS, VIA ORAL, DE 6/6 HORAS, SE DOR.` },
+        detalhes: { indicacao: "Dor muscular e contratura (lombalgia, torcicolo, trauma).", dose: "2 comprimidos de 6/6 horas, se dor (Guia da UPA e bula: 1 a 2 comprimidos 2 a 4 vezes ao dia).", atencao: "Máximo 8 comprimidos por dia. Não somar com outro remédio que tenha paracetamol. Contraindicado na miastenia, porfiria e discrasia sanguínea." },
+        ficha: {
+            apresentacoes: "Comprimido paracetamol 350 mg + carisoprodol 150 mg + cafeína 50 mg.",
+            indicacoes: "Dor e contratura musculares.",
+            dose: "1 a 2 comprimidos, 2 a 4 vezes ao dia.",
+            doseMaxima: "8 comprimidos por dia.",
+            via: "Oral, com líquido.",
+            contraindicacoes: "Alergia aos componentes; miastenia gravis; discrasias sanguíneas; porfiria aguda intermitente; insuficiência hepática ou renal grave; menores de 12 anos.",
+            efeitosAdversos: "Sonolência, tontura, náusea, taquicardia.",
+            interacoes: "Álcool e depressores do SNC; outros remédios com paracetamol.",
+            fonteRevisao: AD_UPA_FONTE("Dorilax (paracetamol + carisoprodol + cafeína)", "98 a 100")
+        }
+    },
+    "ad_torsilax": {
+        cat: "ad-cat-musculo", nome: "Carisoprodol + Diclofenaco + Paracetamol + Cafeína (Torsilax)", apres: "Comprimido 125 + 50 + 300 + 30 mg",
+        kw: "torsilax tandrilax beserol carisoprodol diclofenaco paracetamol cafeina relaxante muscular lombalgia",
+        calc: pac => adultoAvisoIdade(pac, 18, "Torsilax") || { v: "1 cp 12/12h", r: `${AD_MSK_UO}1) CARISOPRODOL 125 MG + DICLOFENACO 50 MG + PARACETAMOL 300 MG + CAFEÍNA 30 MG --- 10 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, JUNTO DAS REFEIÇÕES, POR ATÉ 5 DIAS.` },
+        detalhes: { indicacao: "Dor e contratura muscular com inflamação (lombalgia, torcicolo).", dose: "1 comprimido de 12/12 horas por até 5 dias (Guia da UPA; bula: 1 comprimido a cada 12 horas, no máximo a cada 8 horas, até 10 dias).", atencao: "Tem diclofenaco: mesmas contraindicações dos AINEs (úlcera, rim, coração, dengue, 3º trimestre). Não somar com outro paracetamol ou AINE." },
+        ficha: {
+            apresentacoes: "Comprimido carisoprodol 125 mg + diclofenaco sódico 50 mg + paracetamol 300 mg + cafeína 30 mg.",
+            indicacoes: "Reumatismo, lombalgia, crise aguda de gota, contratura muscular e dor inflamatória.",
+            dose: "1 comprimido a cada 12 horas; no máximo 1 a cada 8 horas (3 por dia). Sempre que possível, até 10 dias.",
+            doseMaxima: "3 comprimidos por dia.",
+            via: "Oral, inteiro, junto às refeições.",
+            contraindicacoes: "Alergia aos componentes ou a AINE/AAS (asma, urticária, rinite); úlcera; insuficiência cardíaca, hepática ou renal grave; hipertensão grave; discrasias, porfiria, miastenia; gestação e amamentação; menores de 14 anos.",
+            efeitosAdversos: "Dispepsia, náusea, sonolência, tontura; sangramento digestivo.",
+            interacoes: "Anticoagulantes, outros AINEs, lítio, metotrexato, diuréticos; álcool e depressores do SNC.",
+            fonteRevisao: AD_UPA_FONTE("Torsilax (carisoprodol + diclofenaco + paracetamol + cafeína)", "99 e 100")
+        }
+    },
+    "ad_alginac": {
+        cat: "ad-cat-musculo", nome: "Diclofenaco + Vitaminas B1, B6 e B12 (Alginac 1000)", apres: "Comprimido 50 mg + 50 mg + 50 mg + 1.000 mcg",
+        kw: "alginac diclofenaco tiamina piridoxina cianocobalamina vitamina b dor lombalgia ciatalgia",
+        calc: pac => adultoAvisoIdade(pac, 18, "Alginac") || { v: "1 cp 8/8h", r: `${AD_MSK_UO}1) DICLOFENACO SÓDICO 50 MG + VITAMINAS B1, B6 E B12 (ALGINAC 1000) --- 15 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, APÓS AS REFEIÇÕES, POR 5 DIAS.` },
+        detalhes: { indicacao: "Lombalgia e lombociatalgia.", dose: "1 comprimido de 8/8 horas por 5 dias (Guia da UPA e bula: 1 comprimido 2 a 3 vezes ao dia).", atencao: "Tem diclofenaco: contraindicado na úlcera, sangramento, asma com AINE, insuficiência renal (ClCr abaixo de 30) ou hepática grave." },
+        ficha: {
+            apresentacoes: "Comprimido revestido diclofenaco sódico 50 mg + tiamina 50 mg + piridoxina 50 mg + cianocobalamina 1.000 mcg; liberação retardada; injetável.",
+            indicacoes: "Dor e inflamação com componente neurítico (lombalgia, ciatalgia).",
+            dose: "1 comprimido 2 a 3 vezes ao dia, após as refeições.",
+            via: "Oral, inteiro, com líquido.",
+            contraindicacoes: "Broncoespasmo, asma, rinite ou urticária com AINE; úlcera ou sangramento; sangramento cerebral; insuficiência renal grave (ClCr < 30) ou hepática grave; insuficiência cardíaca grave; 3º trimestre.",
+            efeitosAdversos: "Dispepsia, náusea, dor abdominal, cefaleia, tontura.",
+            interacoes: "Levodopa (piridoxina reduz o efeito); anticoagulantes; outros AINEs; lítio; metotrexato.",
+            fonteRevisao: AD_UPA_FONTE("Alginac (diclofenaco + vitaminas do complexo B)", "98 e 101")
+        }
     }
 });
