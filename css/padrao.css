@@ -404,3 +404,20 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #tela-inicio .svp-ritmo-tit + .svp-ritmo { margin-top: 6px; }
 #tela-inicio .svp-tag { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 20px; font-size: 11px; font-weight: 700; background: var(--p-seguro-claro); color: var(--p-seguro); }
 #tela-inicio .svp-tag.choque { background: var(--p-perigo-claro); color: var(--p-perigo-texto); }
+/* remédio na hora certa (pedido do Dr. Jonas, 12/2026): pisca laranja na janela de 3–5 min, vermelho quando é já ou atrasou */
+#tela-inicio .svp-painel { margin-top: 10px; display: grid; gap: 6px; }
+#tela-inicio .svp-agora { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 2px solid var(--p-borda); border-radius: var(--p-r-cartao); background: var(--p-cartao); }
+#tela-inicio .svp-agora > div { flex: 1; min-width: 0; }
+#tela-inicio .svp-agora b { display: block; font-size: 16px; color: var(--p-texto); }
+#tela-inicio .svp-agora small { display: block; font-size: 13px; color: var(--p-legenda); font-variant-numeric: tabular-nums; }
+#tela-inicio .svp-agora button { flex: 0 0 auto; min-height: 44px; padding: 6px 12px; border: 1px solid var(--p-campo); border-radius: var(--p-r-campo); background: var(--p-cartao); color: var(--p-texto); font: 700 14px var(--p-fonte); cursor: pointer; }
+#tela-inicio .svp-agora .svp-feita { background: var(--p-seguro); border-color: var(--p-seguro); color: #fff; }
+#tela-inicio .svp-agora.janela { border-color: var(--p-atencao); background: var(--p-atencao-claro); animation: svp-pisca-forte 0.9s steps(2) infinite; }
+#tela-inicio .svp-agora.janela small { color: var(--p-atencao-texto); font-weight: 700; }
+#tela-inicio .svp-agora.atraso { border-color: var(--p-perigo); background: var(--p-perigo-claro); animation: svp-pisca-forte 0.6s steps(2) infinite; }
+#tela-inicio .svp-agora.atraso small { color: var(--p-perigo-texto); font-weight: 700; }
+#tela-inicio .svp-agora.feito { border-color: var(--p-seguro); background: var(--p-seguro-claro); }
+@keyframes svp-pisca-forte { 50% { background: var(--p-cartao); } }
+#tela-inicio .svp-rem.agora { padding: 0 4px; border-radius: 4px; background: var(--p-perigo); color: #fff; animation: svp-pisca 0.7s steps(2) infinite; }
+#tela-inicio .svp-rem.feito { color: var(--p-seguro); }
+#tela-inicio .svp-agora b::first-letter { text-transform: uppercase; }
