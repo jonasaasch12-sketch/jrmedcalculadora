@@ -93,24 +93,26 @@ registrarMedicamentosAdulto({
         }
     },
     "ad_succinilcolina": {
-        cat: "ad-cat-emergencia", nome: "Succinilcolina (Suxametônio)", apres: "Frasco 100 mg (pó) + 10 mL = 10 mg/mL",
+        cat: "ad-cat-emergencia", nome: "Succinilcolina (Suxametônio)", apres: "Frasco 100 mg ou 500 mg (pó), reconstituído a 50 mg/mL",
         kw: "succinilcolina suxametonio succitrat quelicin bloqueador neuromuscular despolarizante intubacao sequencia rapida",
-        calc: pac => {
+        opcoes: [{ id: "1.5", rotulo: "IOT 1,5 mg/kg" }, { id: "1", rotulo: "IOT 1 mg/kg" }],
+        calc: (pac, op) => {
             const p = adultoPeso(pac); if (!p) return adultoPedePeso("a succinilcolina");
-            const mg = Math.round(p * 1);
-            return { v: `${mg} mg EV`, r: `${AD_EM_EV}1) SUCCINILCOLINA 100 MG: RECONSTITUIR EM 10 ML (10 MG/ML). FAZER ${adultoNumBR(mg / 10)} ML (${mg} MG = 1 MG/KG) EV EM BOLUS, LOGO APÓS O INDUTOR.` };
+            const kg = op === "1" ? 1 : 1.5, mg = Math.round(p * kg), fr = Math.ceil(mg / 100);
+            return { v: `${mg} mg EV`, r: `${AD_EM_EV}1) SUCCINILCOLINA 100 MG: RECONSTITUIR CADA FRASCO EM 2 ML DE SF 0,9% (50 MG/ML)${fr > 1 ? `, USAR ${fr} FRASCOS` : ""}. FAZER ${adultoNumBR(mg / 50)} ML (${mg} MG = ${adultoNumBR(kg)} MG/KG) EV EM BOLUS, LOGO APÓS O INDUTOR.` };
         },
-        detalhes: { indicacao: "Bloqueador neuromuscular de início rápido para a intubação.", dose: "1 mg/kg (bula: 0,3 a 1,1 mg/kg, média 0,6). O Guia da UPA usa 1,5 mg/kg: acima da bula, ficou a bula.", atencao: "Não usar na hipercalemia, queimadura grave ou esmagamento depois de 24 a 48 horas, doença neuromuscular, imobilização prolongada, história de hipertermia maligna. Pode causar bradicardia." },
+        detalhes: { indicacao: "Bloqueador neuromuscular de início rápido para a intubação em sequência rápida.", dose: "Intubação: 1 a 1,5 mg/kg EV em bolus (Whitebook; o Guia da UPA usa 1,5 mg/kg). Anestesia de curta duração: 0,6 mg/kg. Bloqueio em 45 segundos a 1 minuto, máximo por 2 minutos, recuperação em 4 a 6 minutos.", atencao: "Não usar na hipercalemia, queimadura grave, trauma múltiplo ou lesão medular, doença neuromuscular, paraplegia, história pessoal ou familiar de hipertermia maligna. Pode causar bradicardia, arritmia e parada cardíaca." },
         ficha: {
             apresentacoes: "Pó para solução injetável 100 mg e 500 mg.",
-            indicacoes: "Relaxamento muscular para intubação traqueal e procedimentos curtos.",
-            dose: "Média 0,6 mg/kg EV; varia de 0,3 a 1,1 mg/kg. Bloqueio em cerca de 1 minuto, dura poucos minutos.",
-            via: "Intravenosa.",
-            diluicao: "100 mg em 10 mL = 10 mg/mL (ou em 2 mL = 50 mg/mL).",
-            contraindicacoes: "História pessoal ou familiar de hipertermia maligna; miopatias; queimaduras graves, trauma extenso, desnervação; hipercalemia; alergia.",
-            efeitosAdversos: "Hipercalemia, bradicardia, fasciculações, mialgia, hipertermia maligna, aumento da pressão intraocular.",
+            indicacoes: "Intubação em sequência rápida; bloqueio neuromuscular em anestesia de curta duração.",
+            dose: "Intubação: 1 a 1,5 mg/kg EV. Anestesia de curta duração: 0,6 mg/kg EV.",
+            via: "Intravenosa, em bolus.",
+            diluicao: "Reconstituir 100 mg em 2 mL ou 500 mg em 10 mL de SF 0,9% (50 mg/mL). Compatível com SF 0,9% e SG 5%.",
+            ajusteRenal: "Sem ajuste.",
+            contraindicacoes: "Alergia; história pessoal ou familiar de hipertermia maligna; miopatias; doença da medula espinhal ou trauma múltiplo; queimaduras graves; doença neuromuscular degenerativa ou distrófica; paraplegia; hipercalemia.",
+            efeitosAdversos: "Parada cardíaca, arritmia, bradicardia ou taquicardia, hiper ou hipotensão; apneia prolongada; aumento da pressão intraocular; hipertermia maligna; fasciculações, rigidez de mandíbula, dor muscular, rabdomiólise; salivação; rash; hipercalemia e mioglobinúria.",
             interacoes: "Neostigmina e organofosforados (prolongam o bloqueio); digitálicos (arritmia).",
-            fonteRevisao: AD_UPA_FONTE("Succitrat (suxametônio)", "22 e 23")
+            fonteRevisao: `${AD_UPA_FONTE("Succitrat (suxametônio)", "22 e 23")} Doses, reconstituição e cuidados: Whitebook, telas enviadas pelo Dr. Jonas em 12/2026.`
         }
     },
     "ad_rocuronio": {
