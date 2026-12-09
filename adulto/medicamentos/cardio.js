@@ -185,10 +185,14 @@ registrarMedicamentosAdulto({
         cat: "ad-cat-cardio", nome: "Clopidogrel 75 mg", apres: "Comprimido 75 mg",
         kw: "clopidogrel plavix antiagregante infarto sindrome coronariana dupla antiagregacao",
         opcoes: [{ id: "300", rotulo: "Ataque 300 mg" }, { id: "75", rotulo: "75 mg (sem ataque)" }],
-        calc: (pac, op) => op === "75"
-            ? { v: "1 cp/dia", r: `${AD_CV_UO}1) CLOPIDOGREL 75 MG: 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA.` }
-            : { v: "4 cp agora", r: `${AD_CV_UO}1) CLOPIDOGREL 75 MG: 4 COMPRIMIDOS (300 MG), VIA ORAL, AGORA. DEPOIS 75 MG 1 VEZ AO DIA.` },
-        detalhes: { indicacao: "Síndrome coronariana aguda junto com o AAS. Acima de 75 anos com trombólise: 75 mg sem ataque.", dose: "Ataque 300 mg e depois 75 mg por dia (Guia da UPA e bula). O guia usa 600 mg se o cateterismo for em menos de 24 horas: dose fora da bula, não entrou.", atencao: "Contraindicado com sangramento ativo, hemorragia intracraniana e úlcera péptica. Omeprazol reduz o efeito (preferir pantoprazol)." },
+        calc: (pac, op) => {
+            const idade = adultoIdade(pac);
+            if (op !== "75" && idade !== null && idade > 75) return { v: "1 cp (sem ataque)", r: `${AD_CV_UO}1) CLOPIDOGREL 75 MG: 1 COMPRIMIDO, VIA ORAL, AGORA E DEPOIS 1 VEZ AO DIA (ACIMA DE 75 ANOS: SEM DOSE DE ATAQUE).` };
+            return op === "75"
+                ? { v: "1 cp/dia", r: `${AD_CV_UO}1) CLOPIDOGREL 75 MG: 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA.` }
+                : { v: "4 cp agora", r: `${AD_CV_UO}1) CLOPIDOGREL 75 MG: 4 COMPRIMIDOS (300 MG), VIA ORAL, AGORA. DEPOIS 75 MG 1 VEZ AO DIA.` };
+        },
+        detalhes: { indicacao: "Síndrome coronariana aguda junto com o AAS. Acima de 75 anos: o card trava o ataque e prescreve 75 mg (pedido do Dr. Jonas, 12/2026; no guia e na bula a regra é para o infarto com supra trombolisado).", dose: "Ataque 300 mg e depois 75 mg por dia (Guia da UPA e bula). O guia usa 600 mg se o cateterismo for em menos de 24 horas: dose fora da bula, não entrou.", atencao: "Contraindicado com sangramento ativo, hemorragia intracraniana e úlcera péptica. Omeprazol reduz o efeito (preferir pantoprazol)." },
         ficha: {
             apresentacoes: "Comprimido 75 mg.",
             indicacoes: "Síndrome coronariana aguda (com e sem supra), infarto e AVC recentes, doença arterial periférica, fibrilação atrial (quando não pode anticoagular).",

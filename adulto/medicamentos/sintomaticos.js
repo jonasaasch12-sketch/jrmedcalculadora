@@ -512,8 +512,8 @@ registrarMedicamentosAdulto({
     "ad_piroxicam_20": {
         cat: "ad-cat-sintomaticos", nome: "Piroxicam 20 mg", apres: "Cápsula 20 mg",
         kw: "piroxicam feldene aine anti-inflamatorio dismenorreia colica menstrual",
-        calc: pac => adultoAvisoIdade(pac, 18, "Piroxicam") || { v: "1 cáps/dia", r: `${AD_USO_ORAL}1) PIROXICAM 20 MG -------------------------- 5 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, 1 VEZ AO DIA, SE DOR, POR ATÉ 5 DIAS.` },
-        detalhes: { indicacao: "Dismenorreia e dor inflamatória.", dose: "20 mg 1 vez ao dia por até 5 dias (bula: 20 mg por dia em dose única). O Guia da UPA usa de 12/12 horas: acima da bula, ficou a bula.", atencao: "Não usar mais de 14 dias em quadro agudo. Contraindicado com úlcera, sangramento, asma com AAS e insuficiência renal, hepática ou cardíaca grave." },
+        calc: pac => adultoAvisoIdade(pac, 18, "Piroxicam") || { v: "1 cáps 12/12h", r: `${AD_USO_ORAL}1) PIROXICAM 20 MG -------------------------- 10 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, DE 12/12 HORAS, POR 5 DIAS, APÓS AS REFEIÇÕES.` },
+        detalhes: { indicacao: "Dismenorreia e dor inflamatória.", dose: "20 mg de 12/12 horas por 5 dias (Guia da UPA, confirmado pelo Dr. Jonas em 12/2026). A bula traz 20 mg por dia em dose única: este esquema fica acima da bula.", atencao: "Não usar mais de 14 dias em quadro agudo. Contraindicado com úlcera, sangramento, asma com AAS e insuficiência renal, hepática ou cardíaca grave." },
         ficha: {
             apresentacoes: "Cápsula 20 mg.",
             indicacoes: "Artrite reumatoide, artrose, espondilite; dor aguda musculoesquelética; dismenorreia.",
