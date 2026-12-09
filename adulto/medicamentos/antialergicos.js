@@ -487,5 +487,24 @@ registrarMedicamentosAdulto({
             interacoes: "Cetoconazol e itraconazol (aumentam a budesonida).",
             fonteRevisao: AD_UPA_FONTE("Busonid (budesonida)", "18")
         }
+    },
+
+    "ad_cetirizina_10": {
+        cat: "ad-cat-antialergicos", nome: "Cetirizina 10 mg (Zyrtec)", apres: "Comprimido 10 mg",
+        kw: "cetirizina zyrtec antialergico rinite urticaria coceira",
+        calc: pac => adultoAvisoIdade(pac, 12, "Cetirizina comprimido") || { v: "1 cp/dia", r: `${AD_ALG_UO}1) CETIRIZINA 10 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, NO MESMO HORÁRIO, POR 5 DIAS.` },
+        detalhes: { indicacao: "Alergia, rinite e coceira.", dose: "10 mg 1 vez ao dia por 5 dias (Guia da UPA e bula: 10 mg 1 vez ao dia).", atencao: "Contraindicada na insuficiência renal grave e na alergia à hidroxizina. Pode dar sono." },
+        ficha: {
+            apresentacoes: "Comprimido revestido 10 mg; solução oral 1 mg/mL.",
+            indicacoes: "Rinite alérgica e urticária.",
+            dose: "Adulto e maior de 12 anos: 10 mg 1 vez ao dia.",
+            via: "Oral, com líquido; não partir nem mastigar.",
+            contraindicacoes: "Alergia à cetirizina, à hidroxizina ou a derivados piperazínicos; insuficiência renal grave.",
+            idosos: "Sem ajuste com função renal normal.",
+            ajusteHepatico: "Sem ajuste na insuficiência hepática isolada.",
+            efeitosAdversos: "Sonolência, cansaço, boca seca, cefaleia.",
+            interacoes: "Álcool e sedativos.",
+            fonteRevisao: AD_UPA_FONTE("Zyrtec (cetirizina)", "79 e 85")
+        }
     }
 });

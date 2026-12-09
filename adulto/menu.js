@@ -27,7 +27,7 @@ const categoriasAdulto = [
     {
         id: "ad-cat-antialergicos", titulo: "Antialérgicos", curto: "Alerg.", cor: "tarja-alergias",
         patologias: [
-            { nome: "Prurido e Rinite (Vias Orais)", remedios: ["ad_hidroxizina_25_cp", "ad_dexclorfeniramina_2_cp", "ad_desloratadina_5_cp", "ad_fexofenadina@180", "ad_allegra_d", "ad_celestrat", "ad_loratadina_10_cp", "ad_levocetirizina_5", "ad_bilastina_20_cp", "ad_prednisolona_vo@20x5-20"] },
+            { nome: "Prurido e Rinite (Vias Orais)", remedios: ["ad_hidroxizina_25_cp", "ad_dexclorfeniramina_2_cp", "ad_desloratadina_5_cp", "ad_fexofenadina@180", "ad_cetirizina_10", "ad_allegra_d", "ad_celestrat", "ad_loratadina_10_cp", "ad_levocetirizina_5", "ad_bilastina_20_cp", "ad_prednisolona_vo@20x5-20"] },
             { nome: "Rinite: Corticoide Nasal (Spray)", remedios: ["ad_budesonida_nasal@64", "ad_mometasona_nasal", "ad_fluticasona_furoato_nasal", "ad_fluticasona_propionato_nasal"] },
             { nome: "Anafilaxia (Emergência)", remedios: ["ad_adrenalina_im", "ad_sf_anafilaxia"] },
             { nome: "Urticária / Reação Alérgica (Hospitalar)", remedios: ["ad_prometazina_im", "ad_difenidramina_inj", "ad_hidrocortisona_ev", "ad_metilprednisolona_ev", "ad_dexametasona_inj"] }
@@ -58,7 +58,11 @@ const categoriasAdulto = [
             { nome: "Dermatite Atópica", remedios: ["ad_tacrolimo_01", "ad_hidrocortisona_creme", "ad_prednisolona_vo@40x5"], ver: [["Coceira e alergia", "ad-cat-antialergicos", 0]] },
             { nome: "Afta", remedios: ["ad_triancinolona_orabase", "ad_prednisolona_vo@20x5-20"] },
             { nome: "Queimadura Solar (Insolação)", remedios: ["ad_calamina_locao"] },
-            { nome: "Micose do Pé (Tinea Pedis)", remedios: ["ad_cetoconazol_creme"] }
+            { nome: "Micose do Pé (Tinea Pedis)", remedios: ["ad_cetoconazol_creme", "ad_terbinafina_creme"] },
+            { nome: "Tinha do Corpo e do Couro Cabeludo", remedios: ["ad_terbinafina_250", "ad_terbinafina_creme", "ad_griseofulvina_500"], ver: [["Coceira e alergia", "ad-cat-antialergicos", 0]] },
+            { nome: "Eczema de Contato", remedios: ["ad_betametasona_creme", "ad_prednisolona_vo@40x5"], ver: [["Coceira e alergia", "ad-cat-antialergicos", 0]] },
+            { nome: "Úlcera de Perna (Venosa)", remedios: ["ad_colagenase_pomada", "ad_cefalexina_500", "ad_daflon_500"] },
+            { nome: "Queimadura e Cicatriz", remedios: ["ad_sulfadiazina_prata", "ad_contractubex"], ver: [["Dor e febre", "ad-cat-sintomaticos", 0]] }
         ]
     },
     {
