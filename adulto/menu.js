@@ -144,11 +144,11 @@ const categoriasAdulto = [
         patologias: [
             { nome: "Urgência Hipertensiva", remedios: ["ad_captopril_25", "ad_anlodipino_5", "ad_furosemida_40_vo"] },
             { nome: "Emergência Hipertensiva (Hospitalar)", remedios: ["ad_nitroprussiato", "ad_nitroglicerina_ev", "ad_metoprolol_ev"] },
-            { nome: "Síndrome Coronariana Aguda (Hospitalar)", remedios: ["ad_aas_100@ataque", "ad_clopidogrel_75@300", "ad_isordil_sl", "ad_nitroglicerina_ev", "ad_morfina_ev", "ad_enoxaparina@pleno", "ad_heparina_ev", "ad_atorvastatina_80", "ad_metoprolol_vo", "ad_ondansetrona_ev"] },
-            { nome: "Edema Agudo de Pulmão (Hospitalar)", remedios: ["ad_furosemida_ev@1", "ad_nitroglicerina_ev", "ad_nitroprussiato", "ad_morfina_ev"] },
+            { nome: "Síndrome Coronariana Aguda (Hospitalar)", remedios: ["ad_aas_100@ataque", "ad_clopidogrel_75@300", "ad_isordil_sl@crise", "ad_nitroglicerina_ev", "ad_morfina_ev", "ad_enoxaparina@pleno", "ad_heparina_ev", "ad_atorvastatina_80", "ad_metoprolol_vo", "ad_ondansetrona_ev"] },
+            { nome: "Edema Agudo de Pulmão (Hospitalar)", remedios: ["ad_furosemida_ev@1", "ad_nitroglicerina_ev", "ad_nitroprussiato", "ad_isordil_sl@icca", "ad_morfina_ev"] },
             { nome: "Taquiarritmias (Hospitalar)", remedios: ["ad_adenosina", "ad_amiodarona_ev", "ad_metoprolol_ev", "ad_diltiazem_ev@1", "ad_verapamil_ev"] },
             { nome: "Anticoagulação (Hospitalar)", remedios: ["ad_enoxaparina@pleno", "ad_heparina_ev", "ad_protamina"] },
-            { nome: "Trombólise (Hospitalar)", remedios: ["ad_tenecteplase", "ad_alteplase@iam", "ad_aas_100@ataque", "ad_clopidogrel_75@75"] },
+            { nome: "Trombólise (Hospitalar)", remedios: ["ad_tenecteplase", "ad_alteplase@iam", "ad_aas_100@ataque", "ad_clopidogrel_75@300"] },
             { nome: "AVC Isquêmico (Hospitalar)", remedios: ["ad_alteplase@avc", "ad_aas_100@ataque", "ad_atorvastatina_80"] },
             { nome: "Tromboembolismo Pulmonar (Hospitalar)", remedios: ["ad_enoxaparina@pleno", "ad_heparina_ev", "ad_alteplase@tep"] }
         ]

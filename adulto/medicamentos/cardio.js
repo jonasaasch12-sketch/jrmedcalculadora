@@ -184,27 +184,27 @@ registrarMedicamentosAdulto({
     "ad_clopidogrel_75": {
         cat: "ad-cat-cardio", nome: "Clopidogrel 75 mg", apres: "Comprimido 75 mg",
         kw: "clopidogrel plavix antiagregante infarto sindrome coronariana dupla antiagregacao",
-        opcoes: [{ id: "300", rotulo: "Ataque 300 mg" }, { id: "75", rotulo: "75 mg (sem ataque)" }],
+        opcoes: [{ id: "300", rotulo: "Fibrinólise: ataque 300 mg" }, { id: "angio", rotulo: "Angioplastia primária: 300 mg" }, { id: "75", rotulo: "Manutenção 75 mg/dia" }],
         calc: (pac, op) => {
             const idade = adultoIdade(pac);
-            if (op !== "75" && idade !== null && idade > 75) return { v: "1 cp (sem ataque)", r: `${AD_CV_UO}1) CLOPIDOGREL 75 MG: 1 COMPRIMIDO, VIA ORAL, AGORA E DEPOIS 1 VEZ AO DIA (ACIMA DE 75 ANOS: SEM DOSE DE ATAQUE).` };
-            return op === "75"
-                ? { v: "1 cp/dia", r: `${AD_CV_UO}1) CLOPIDOGREL 75 MG: 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA.` }
-                : { v: "4 cp agora", r: `${AD_CV_UO}1) CLOPIDOGREL 75 MG: 4 COMPRIMIDOS (300 MG), VIA ORAL, AGORA. DEPOIS 75 MG 1 VEZ AO DIA.` };
+            if (op === "75") return { v: "1 cp/dia", r: `${AD_CV_UO}1) CLOPIDOGREL 75 MG: 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, POR NO MÍNIMO 30 DIAS.` };
+            if (op === "angio") return { v: "4 cp agora", r: `${AD_CV_UO}1) CLOPIDOGREL 75 MG: 4 COMPRIMIDOS (300 MG), VIA ORAL, AGORA (ANGIOPLASTIA PRIMÁRIA, QUALQUER IDADE). DEPOIS 75 MG 1 VEZ AO DIA, POR NO MÍNIMO 30 DIAS.` };
+            if (idade !== null && idade >= 75) return { v: "1 cp (sem ataque)", r: `${AD_CV_UO}1) CLOPIDOGREL 75 MG: 1 COMPRIMIDO, VIA ORAL, AGORA E DEPOIS 1 VEZ AO DIA, POR NO MÍNIMO 30 DIAS (75 ANOS OU MAIS: SEM DOSE DE ATAQUE).` };
+            return { v: "4 cp agora", r: `${AD_CV_UO}1) CLOPIDOGREL 75 MG: 4 COMPRIMIDOS (300 MG), VIA ORAL, AGORA. DEPOIS 75 MG 1 VEZ AO DIA, POR NO MÍNIMO 30 DIAS.` };
         },
-        detalhes: { indicacao: "Síndrome coronariana aguda junto com o AAS. Acima de 75 anos: o card trava o ataque e prescreve 75 mg (pedido do Dr. Jonas, 12/2026; no guia e na bula a regra é para o infarto com supra trombolisado).", dose: "Ataque 300 mg e depois 75 mg por dia (Guia da UPA e bula). O guia usa 600 mg se o cateterismo for em menos de 24 horas: dose fora da bula, não entrou.", atencao: "Contraindicado com sangramento ativo, hemorragia intracraniana e úlcera péptica. Omeprazol reduz o efeito (preferir pantoprazol)." },
+        detalhes: { indicacao: "Síndrome coronariana aguda junto com o AAS. Escolha no card: fibrinólise (300 mg se menos de 75 anos; 75 mg sem ataque se 75 anos ou mais, o card trava sozinho pela idade), angioplastia primária (ataque em qualquer idade) ou manutenção.", dose: "Fibrinólise: 300 mg se < 75 anos; 75 mg se ≥ 75 anos. Angioplastia primária: 300 a 600 mg em qualquer idade (o card usa 300 mg, dose da bula). Manutenção: 75 mg 1 vez ao dia por no mínimo 30 dias (Whitebook e bula).", atencao: "Contraindicado com sangramento ativo, hemorragia intracraniana e úlcera péptica. Omeprazol reduz o efeito (preferir pantoprazol)." },
         ficha: {
             apresentacoes: "Comprimido 75 mg.",
             indicacoes: "Síndrome coronariana aguda (com e sem supra), infarto e AVC recentes, doença arterial periférica, fibrilação atrial (quando não pode anticoagular).",
             dose: "SCA sem supra: ataque 300 mg e depois 75 mg por dia, com AAS. Infarto com supra: 75 mg por dia, com ou sem ataque, com AAS, com ou sem trombolítico.",
             via: "Oral, com ou sem alimento.",
             contraindicacoes: "Alergia; sangramento ativo (úlcera péptica, hemorragia intracraniana).",
-            idosos: "Sem ajuste (no infarto com trombólise acima de 75 anos, o guia não faz ataque).",
+            idosos: "Na fibrinólise, 75 anos ou mais: sem dose de ataque (75 mg). Na angioplastia primária, ataque em qualquer idade.",
             ajusteRenal: "Sem ajuste.",
             ajusteHepatico: "Sem ajuste.",
             efeitosAdversos: "Sangramento, dispepsia, diarreia, exantema; púrpura trombocitopênica trombótica (rara).",
             interacoes: "Omeprazol e esomeprazol (menos efeito); anticoagulantes, AAS, AINEs e ISRS (sangramento).",
-            fonteRevisao: AD_UPA_FONTE("Plavix (clopidogrel)", "45 e 46")
+            fonteRevisao: `${AD_UPA_FONTE("Plavix (clopidogrel)", "45 e 46")} Doses por indicação e regra da idade: Whitebook, tela enviada pelo Dr. Jonas em 12/2026.`
         }
     },
     "ad_atorvastatina_80": {
@@ -226,19 +226,38 @@ registrarMedicamentosAdulto({
         }
     },
     "ad_isordil_sl": {
-        cat: "ad-cat-cardio", nome: "Dinitrato de Isossorbida 5 mg Sublingual (Isordil)", apres: "Comprimido sublingual 5 mg",
-        kw: "isordil dinitrato de isossorbida nitrato sublingual angina dor toracica infarto",
-        calc: () => ({ v: "1 cp SL", r: `${AD_CV_SL}1) DINITRATO DE ISOSSORBIDA 5 MG: 1 COMPRIMIDO SUBLINGUAL, AGORA, SE DOR TORÁCICA E PAS ≥ 90 MMHG.` }),
-        detalhes: { indicacao: "Dor anginosa na síndrome coronariana.", dose: "5 mg sublingual (bula: 5 a 10 mg a cada 2 a 3 horas). O Guia da UPA repete a cada 5 minutos até 3 comprimidos: intervalo menor que o da bula, ficou a bula.", atencao: "Não usar com PAS < 90, infarto de VD, FC < 50 ou > 100, ou uso de sildenafil (24 h) ou tadalafila (48 h)." },
+        cat: "ad-cat-cardio", nome: "Dinitrato de Isossorbida (Isordil)", apres: "Comprimido sublingual 5 mg ou comprimido 10 mg",
+        kw: "isordil dinitrato de isossorbida nitrato sublingual angina dor toracica infarto insuficiencia cardiaca icc profilaxia",
+        opcoes: [
+            { id: "crise", rotulo: "Crise de angina (SL)" },
+            { id: "profsl", rotulo: "Profilaxia: antes do esforço (SL)" },
+            { id: "profvo", rotulo: "Profilaxia: angina estável (VO)" },
+            { id: "icca", rotulo: "ICC aguda" },
+            { id: "iccc", rotulo: "ICC crônica (manutenção)" }
+        ],
+        calc: (pac, op) => {
+            if (op === "profsl") return { v: "1 cp SL antes", r: `${AD_CV_SL}1) DINITRATO DE ISOSSORBIDA 5 MG: 1 COMPRIMIDO SUBLINGUAL ANTES DE ESFORÇO OU SITUAÇÃO QUE COSTUMA PROVOCAR DOR NO PEITO. PODE USAR 2 COMPRIMIDOS (10 MG) SE 1 NÃO BASTAR.` };
+            if (op === "profvo") return { v: "1 cp 6/6h", r: `${AD_CV_UO}1) DINITRATO DE ISOSSORBIDA 10 MG: 1 COMPRIMIDO, VIA ORAL, DE 6 EM 6 HORAS, SEM MASTIGAR, COM UM POUCO DE ÁGUA, DE PREFERÊNCIA EM JEJUM. USO CONTÍNUO.` };
+            if (op === "icca") return { v: "1 cp SL 2/2h", r: `${AD_CV_SL}1) DINITRATO DE ISOSSORBIDA 5 MG: 1 COMPRIMIDO SUBLINGUAL, AGORA E DE 2 EM 2 HORAS, SE PAS ≥ 90 MMHG.` };
+            if (op === "iccc") return { v: "2 cp 6/6h", r: `${AD_CV_UO}1) DINITRATO DE ISOSSORBIDA 10 MG: 2 COMPRIMIDOS (20 MG), VIA ORAL, DE 6 EM 6 HORAS, SEM MASTIGAR. USO CONTÍNUO.` };
+            return { v: "1 cp SL", r: `${AD_CV_SL}1) DINITRATO DE ISOSSORBIDA 5 MG: 1 COMPRIMIDO SUBLINGUAL, AGORA, SE DOR TORÁCICA E PAS ≥ 90 MMHG. PODE REPETIR DE 2 EM 2 OU DE 3 EM 3 HORAS.` };
+        },
+        detalhes: {
+            indicacao: "Escolha a indicação no card: crise de angina (sublingual); profilaxia da angina estável, antes do esforço (sublingual) ou contínua (oral); insuficiência cardíaca aguda; insuficiência cardíaca crônica (manutenção).",
+            dose: "Crise de angina: 5 a 10 mg sublingual a cada 2 a 3 horas (o comprimido oral não serve para crise). Profilaxia: 5 a 10 mg sublingual antes do esforço, ou 5 a 30 mg via oral de 6/6 horas. ICC aguda: 5 a 10 mg sublingual de 2/2 horas (ou 10 a 40 mg via oral de 6/6 horas). ICC crônica: começar com 5 a 10 mg sublingual de 2/2 horas e manter com 20 a 40 mg via oral de 6/6 horas.",
+            atencao: "Não usar com PAS < 90, infarto de VD, FC < 50 ou > 100, ou uso de sildenafil (24 h) ou tadalafila (48 h). Medir a PA com frequência, principalmente após infarto recente. O Guia da UPA repete o sublingual a cada 5 minutos: intervalo menor que o da bula e do Whitebook, ficou o da bula."
+        },
         ficha: {
             apresentacoes: "Comprimido sublingual 5 mg; comprimido oral 10 mg.",
-            indicacoes: "Crise de angina e profilaxia; insuficiência cardíaca.",
-            dose: "Sublingual: 5 a 10 mg a cada 2 a 3 horas na crise; 5 a 10 mg antes de esforço que cause angina.",
-            via: "Sublingual: deixar dissolver embaixo da língua (cerca de 20 segundos).",
+            indicacoes: "Crise de angina; profilaxia da angina estável crônica; insuficiência cardíaca congestiva aguda e crônica.",
+            dose: "Crise: 5 a 10 mg sublingual a cada 2 a 3 horas. Profilaxia: 5 a 10 mg sublingual antes do esforço ou 5 a 30 mg via oral de 6/6 horas. ICC aguda: 5 a 10 mg sublingual de 2/2 horas ou 10 a 40 mg via oral de 6/6 horas. ICC crônica: manutenção com 20 a 40 mg via oral de 6/6 horas.",
+            via: "Sublingual: deixar dissolver embaixo da língua (cerca de 20 segundos). Oral: engolir sem mastigar, com um pouco de líquido, de preferência em jejum.",
             contraindicacoes: "Alergia ao dinitrato de isossorbida.",
+            gestacao: "Categoria C: usar só se o benefício justificar. Amamentação: não se sabe se passa para o leite; decidir entre suspender a amamentação ou o remédio.",
+            idosos: "Sem restrições específicas.",
             efeitosAdversos: "Cefaleia, hipotensão, tontura, taquicardia reflexa.",
             interacoes: "Sildenafil, tadalafila e vardenafila (hipotensão grave); outros vasodilatadores e álcool.",
-            fonteRevisao: AD_UPA_FONTE("Isordil (dinitrato de isossorbida)", "45 e 47")
+            fonteRevisao: `${AD_UPA_FONTE("Isordil (dinitrato de isossorbida)", "45 e 47")} Doses por indicação: Whitebook, telas enviadas pelo Dr. Jonas em 12/2026.`
         }
     },
     "ad_enoxaparina": {
