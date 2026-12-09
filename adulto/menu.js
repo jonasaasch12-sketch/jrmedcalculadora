@@ -151,6 +151,15 @@ const categoriasAdulto = [
         ]
     },
     {
+        id: "ad-cat-emergencia", titulo: "Emergência (IOT e Choque)", curto: "Emerg.", cor: "tarja-rsi", icone: "cat-rsi",
+        patologias: [
+            { nome: "Intubação em Sequência Rápida (Hospitalar)", remedios: ["ad_fentanil_ev@iot", "ad_etomidato", "ad_cetamina@racemica", "ad_propofol", "ad_succinilcolina", "ad_rocuronio"] },
+            { nome: "Bradicardia Instável (Hospitalar)", remedios: ["ad_atropina", "ad_dopamina@bradi", "ad_adrenalina_bic@bradi", "ad_fentanil_ev@analg"] },
+            { nome: "Choque Séptico (Hospitalar)", remedios: ["ad_noradrenalina", "ad_vasopressina", "ad_dobutamina", "ad_dopamina@choque"] },
+            { nome: "Choque Anafilático Refratário (Hospitalar)", remedios: ["ad_adrenalina_im", "ad_adrenalina_bic@choque", "ad_noradrenalina", "ad_hidrocortisona_ev", "ad_difenidramina_inj", "ad_prometazina_im"] }
+        ]
+    },
+    {
         id: "ad-cat-miscelanea", titulo: "Miscelânea", curto: "Outros", cor: "tarja-exame", icone: "cat-equipe",
         patologias: [
             { nome: "Dengue (Sem Sinal de Alarme)", remedios: ["ad_sro", "ad_dipirona_vo@1g", "ad_paracetamol_vo@750"], ver: [["Coceira e alergia", "ad-cat-antialergicos", 0]] },
