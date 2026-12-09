@@ -345,5 +345,42 @@ registrarMedicamentosAdulto({
             interacoes: "Álcool (efeito antabuse); dissulfiram; varfarina (aumenta o INR).",
             fonteRevisao: AD_UPA_FONTE("Secnidal (secnidazol)", "34 a 36")
         }
+    },
+
+    "ad_espironolactona_50": {
+        cat: "ad-cat-gastro", nome: "Espironolactona 50 mg", apres: "Comprimido 50 mg",
+        kw: "espironolactona aldactone diuretico cirrose ascite",
+        calc: () => ({ v: "1 cp 12/12h", r: `${AD_GI_UO}1) ESPIRONOLACTONA 50 MG: 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS. DOSAR POTÁSSIO E CREATININA EM 1 SEMANA.` }),
+        detalhes: { indicacao: "Ascite da cirrose (junto com furosemida).", dose: "100 mg por dia (Guia da UPA: 50 mg de 12/12 horas, até 400 mg/dia; bula na cirrose: 100 a 400 mg/dia conforme sódio e potássio urinários).", atencao: "Hipercalemia: cuidado com IECA, BRA e potássio. Contraindicada na insuficiência renal aguda ou importante, anúria, hipercalemia e doença de Addison. Ginecomastia." },
+        ficha: {
+            apresentacoes: "Comprimidos 25, 50 e 100 mg.",
+            indicacoes: "Hipertensão, insuficiência cardíaca, cirrose com ascite, síndrome nefrótica, hiperaldosteronismo, hipocalemia por diurético.",
+            dose: "Cirrose: 100 mg/dia (Na/K urinário > 1) ou 200 a 400 mg/dia (Na/K < 1). Insuficiência cardíaca: 25 a 200 mg/dia.",
+            doseMaxima: "400 mg por dia.",
+            via: "Oral, dose única ou fracionada.",
+            contraindicacoes: "Insuficiência renal aguda ou importante; anúria; hipercalemia; doença de Addison; uso de eplerenona.",
+            efeitosAdversos: "Hipercalemia, ginecomastia, distúrbio menstrual, piora da função renal.",
+            interacoes: "IECA, BRA, suplemento de potássio, AINEs, trimetoprima (hipercalemia); digoxina; lítio.",
+            fonteRevisao: AD_UPA_FONTE("Aldactone (espironolactona)", "39")
+        }
+    },
+    "ad_albumina_20": {
+        cat: "ad-cat-gastro", nome: "Albumina Humana 20% (Paracentese)", apres: "Frasco 50 mL (10 g)",
+        kw: "albumina humana 20 paracentese de alivio cirrose ascite",
+        opcoes: [{ id: "5", rotulo: "5 L retirados" }, { id: "6", rotulo: "6 L" }, { id: "8", rotulo: "8 L" }, { id: "10", rotulo: "10 L" }],
+        calc: (pac, op) => {
+            const l = Number(op) || 5, fr = Math.ceil(l * 0.8);
+            return { v: `${fr} frascos`, r: `VIA ENDOVENOSA\n\n1) ALBUMINA HUMANA 20% (10 G/50 ML): ${fr} FRASCOS (${fr * 10} G, CERCA DE 8 G POR LITRO RETIRADO NOS ${l} LITROS), EV, CADA FRASCO EM 40 MINUTOS, DURANTE OU LOGO APÓS A PARACENTESE.` };
+        },
+        detalhes: { indicacao: "Paracentese de alívio com mais de 5 litros retirados.", dose: "8 a 10 g de albumina por litro retirado; frascos = litros × 0,8; cada frasco em 40 minutos (Guia da UPA). Bula: dose conforme o quadro, albumina 20% a 35 a 70 gotas/min.", atencao: "Sobrecarga de volume em cardiopata. A bula do Albumax lista varizes de esôfago entre as contraindicações: pesar risco e benefício." },
+        ficha: {
+            apresentacoes: "Solução injetável 20% (0,2 g/mL), frasco de 50 mL (10 g).",
+            indicacoes: "Hipovolemia, hipoalbuminemia, cirrose com ascite, queimaduras, edema cerebral.",
+            dose: "Individual. Cirrose: albumina 20% sem diluir a 35 a 70 gotas/min ou diluída 1:4 em SF.",
+            via: "Intravenosa. Usar até 4 horas depois de aberto o frasco.",
+            contraindicacoes: "Alergia à albumina; insuficiência cardíaca; varizes de esôfago (bula); edema pulmonar; diátese hemorrágica; anúria; anemia grave; desidratação sem reposição.",
+            efeitosAdversos: "Sobrecarga de volume, edema pulmonar, febre, reação alérgica.",
+            fonteRevisao: AD_UPA_FONTE("Albumax (albumina humana 20%)", "39")
+        }
     }
 });
