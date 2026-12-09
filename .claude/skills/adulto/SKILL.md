@@ -79,3 +79,5 @@ O Dr. Jonas não deve precisar ditar padrão de tela de novo.
 - Menu: `"ad_x@opção"` abre o card já no botão certo daquela seção. O teste acusa botão inexistente, card repetido na mesma seção e seção vazia.
 - Sintomáticos de casa só nas categorias deles; na seção da doença, linha de atalho `ver: [[rótulo, categoria, nº da seção]]` (padrão visual: `.atalhos-secao`, css/padrao.css).
   Seções hospitalares mantêm os EV. Exceções: dengue (dipirona/paracetamol) e vertigem (Dramin).
+- Sala vermelha do adulto: `adulto/sala-vermelha.js` (cópia da pediatria, `SVA_BLOCOS` com `"id@opção"` dos cards; nenhuma dose escrita lá). Card novo de emergência
+  que deva aparecer nela: acrescentar o id no bloco certo de `SVA_BLOCOS`. PCR e arritmias seguem a diretriz AHA 2025 (PDFs do Dr. Jonas).

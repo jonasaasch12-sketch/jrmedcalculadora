@@ -44,7 +44,7 @@ const INICIO_PEDIATRIA = [
 const INICIO_ADULTO = [
     { d: "prescricao", ic: "pilula", t: "Prescrição", s: "Doses padrão do adulto" },
     { ic: "livro", t: "Condutas", s: "Emergência e enfermaria" },
-    { ic: "pulso", t: "Emergência", s: "ACLS, sequência rápida" },
+    { d: "sala_vermelha", ic: "pulso", t: "Sala vermelha", s: "PCR, sequência rápida, arritmias" },
     { ic: "prancheta", t: "Exame físico e orientações", s: "Modelos do adulto" }
 ];
 

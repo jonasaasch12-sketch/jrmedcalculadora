@@ -153,6 +153,44 @@ registrarMedicamentosAdulto({
             fonteRevisao: AD_UPA_FONTE("Sulfato de atropina", "51")
         }
     },
+    /* PCR do adulto (sala vermelha, pedido do Dr. Jonas, 12/2026): doses da diretriz AHA 2025, Parte 9 (algoritmo de PCR do adulto) */
+    "ad_adrenalina_pcr": {
+        cat: "ad-cat-emergencia", nome: "Adrenalina 1 mg (PCR)", apres: "Ampola 1 mg/mL (1:1000)",
+        kw: "adrenalina epinefrina pcr parada cardiaca parada cardiorrespiratoria assistolia aesp atividade eletrica sem pulso fibrilacao ventricular acls rcp",
+        calc: () => ({ v: "1 mg EV/IO", r: `${AD_EM_EV}1) ADRENALINA 1 MG/ML: 1 ML (1 MG), EV OU IO EM BOLUS, SEGUIDA DE 20 ML DE SF 0,9% EM FLUSH E ELEVAÇÃO DO MEMBRO. REPETIR A CADA 3 A 5 MINUTOS ENQUANTO DURAR A PARADA.` }),
+        detalhes: { indicacao: "Parada cardiorrespiratória. Assistolia e AESP: assim que tiver acesso. FV e TV sem pulso: depois que os primeiros choques não reverteram (no algoritmo, após o 2º choque).", dose: "1 mg EV ou IO a cada 3 a 5 minutos (AHA 2025). Dose alta não é recomendada.", atencao: "Não parar as compressões para fazer a droga. Acesso venoso primeiro; intraósseo se não conseguir veia. Não misturar com bicarbonato na mesma via." },
+        ficha: {
+            apresentacoes: "Solução injetável 1 mg/mL (1:1000), ampola de 1 mL.",
+            indicacoes: "Parada cardiorrespiratória; choque; anafilaxia; crise asmática grave sem resposta ao tratamento habitual.",
+            dose: "PCR do adulto: 1 mg EV ou IO a cada 3 a 5 minutos (AHA 2025). A bula sugere 1 mg EV, repetido quantas vezes for preciso durante a reanimação.",
+            via: "Intravenosa ou intraóssea na PCR (também IM e SC em outras indicações).",
+            diluicao: "Na PCR: em bolus, seguido de flush de 20 mL de SF 0,9%. A bula também descreve 1 mg diluído em 10 mL (1:10.000). Estável 24 h em SG 5% ou SF 0,9%; proteger da luz.",
+            contraindicacoes: "Na emergência, qualquer contraindicação é relativa (bula). Alergia aos componentes.",
+            efeitosAdversos: "Taquicardia, arritmias, hipertensão grave após o retorno da circulação, isquemia e necrose no extravasamento.",
+            interacoes: "Betabloqueadores (hipertensão grave); bicarbonato na mesma via (inativa a adrenalina); uso de cocaína (arritmia).",
+            fonteRevisao: "Dose: Diretriz AHA 2025 de RCP e Cuidados Cardiovasculares de Emergência, Parte 9 (Suporte Avançado de Vida do Adulto) e algoritmo de PCR do adulto, material enviado pelo Dr. Jonas em 12/2026. Ficha: bula da epinefrina, via Consulta Remédios, consultada em 12/2026."
+        }
+    },
+    "ad_lidocaina_pcr": {
+        cat: "ad-cat-emergencia", nome: "Lidocaína 2% sem Vasoconstritor (PCR)", apres: "Frasco-ampola 2% (20 mg/mL)",
+        kw: "lidocaina xylocaina xylestesin antiarritmico pcr parada cardiaca fibrilacao ventricular taquicardia ventricular sem pulso refrataria acls",
+        calc: pac => {
+            const p = adultoPeso(pac); if (!p) return adultoPedePeso("a lidocaína");
+            const mg = (d) => Math.round(d * p), ml = (d) => adultoNumBR(d * p / 20);
+            return { v: `${mg(1)} a ${mg(1.5)} mg EV/IO`, r: `${AD_EM_EV}1) LIDOCAÍNA 2% SEM VASOCONSTRITOR (20 MG/ML): ${ml(1)} A ${ml(1.5)} ML (${mg(1)} A ${mg(1.5)} MG = 1 A 1,5 MG/KG), EV OU IO EM BOLUS, SEM DILUIR, AGORA.\n2) SE A FV OU TV SEM PULSO CONTINUAR: LIDOCAÍNA 2% ${ml(0.5)} A ${ml(0.75)} ML (${mg(0.5)} A ${mg(0.75)} MG = 0,5 A 0,75 MG/KG), EV OU IO EM BOLUS, 5 A 10 MINUTOS DEPOIS DA 1ª DOSE.` };
+        },
+        detalhes: { indicacao: "FV ou TV sem pulso que não reverteu com os choques (alternativa à amiodarona).", dose: "1 a 1,5 mg/kg EV ou IO; depois 0,5 a 0,75 mg/kg (AHA 2025), 5 a 10 minutos após a 1ª (manual ACLS).", atencao: "Só a lidocaína SEM vasoconstritor. Usar amiodarona OU lidocaína, não as duas." },
+        ficha: {
+            apresentacoes: "Cloridrato de lidocaína 2% (20 mg/mL) sem vasoconstritor, frasco-ampola de 20 mL.",
+            indicacoes: "Na bula brasileira: anestesia local (infiltração e bloqueios). Uso antiarrítmico na PCR: diretriz AHA 2025.",
+            dose: "PCR (FV ou TV sem pulso refratária): 1 a 1,5 mg/kg EV ou IO; doses seguintes de 0,5 a 0,75 mg/kg (AHA 2025).",
+            via: "Intravenosa ou intraóssea, em bolus.",
+            contraindicacoes: "Alergia a anestésicos locais do tipo amida.",
+            efeitosAdversos: "Sonolência, confusão, convulsão, bradicardia e depressão cardiovascular (toxicidade com níveis altos).",
+            interacoes: "Antiarrítmicos (ex.: amiodarona) e betabloqueadores: efeitos somados.",
+            fonteRevisao: "Dose: Diretriz AHA 2025 de RCP e Cuidados Cardiovasculares de Emergência, Parte 9 (Suporte Avançado de Vida do Adulto) e algoritmo de PCR do adulto, material enviado pelo Dr. Jonas em 12/2026; intervalo entre as doses: manual ACLS enviado pelo Dr. Jonas. Ficha: bula Xylestesin sem vasoconstritor (lidocaína 2%), via Consulta Remédios, consultada em 12/2026."
+        }
+    },
     "ad_noradrenalina": {
         cat: "ad-cat-emergencia", nome: "Noradrenalina (Norepinefrina)", apres: "Ampola 4 mg/4 mL (1 mg/mL de base)",
         kw: "noradrenalina norepinefrina hyponor vasopressor droga vasoativa choque septico hipotensao bic",
