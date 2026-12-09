@@ -356,21 +356,35 @@ registrarMedicamentosAdulto({
     },
     "ad_amiodarona_ev": {
         cat: "ad-cat-cardio", nome: "Amiodarona Injetável", apres: "Ampola 150 mg/3 mL (50 mg/mL)",
-        kw: "amiodarona ancoron atlansil injetavel antiarritmico taquicardia ventricular qrs largo fibrilacao atrial cardioversao quimica",
-        calc: () => ({ v: "150 mg + 24h", r: `${AD_CV_EV}1) AMIODARONA 50 MG/ML: 3 ML (150 MG) + 100 ML DE SG 5%, EV EM 10 MINUTOS, AGORA.\n2) AMIODARONA 50 MG/ML: 18 ML (900 MG) + 482 ML DE SG 5% (500 ML; 1,8 MG/ML), EM BOMBA DE INFUSÃO: 33,3 ML/H NAS PRIMEIRAS 6 HORAS (1 MG/MIN) E DEPOIS 16,7 ML/H NAS 18 HORAS SEGUINTES (0,5 MG/MIN).` }),
-        detalhes: { indicacao: "Taquicardia de QRS largo estável e cardioversão química da fibrilação atrial.", dose: "Ataque 150 mg em 10 minutos; depois 1 mg/min por 6 horas e 0,5 mg/min por 18 horas (Guia da UPA e bula). O guia dilui 900 mg em 250 mL (3,6 mg/mL); o card usa 500 mL (1,8 mg/mL), porque a bula pede no máximo 2 mg/mL em veia periférica.", atencao: "Hipotensão e bradicardia. Só em SG 5%. Contraindicada no choque cardiogênico, bradicardia sinusal importante e bloqueio AV de 2º/3º grau sem marca-passo. Alergia a iodo." },
+        kw: "amiodarona ancoron atlansil injetavel antiarritmico taquicardia ventricular qrs largo fibrilacao atrial supraventricular cardioversao quimica pcr parada fibrilacao ventricular",
+        opcoes: [
+            { id: "supra", rotulo: "Arritmia supraventricular" },
+            { id: "vent", rotulo: "Arritmia ventricular" },
+            { id: "pcr", rotulo: "PCR (FV ou TV sem pulso)" }
+        ],
+        calc: (pac, op) => {
+            if (op === "pcr") return { v: "300 mg bolus", r: `${AD_CV_EV}1) AMIODARONA 50 MG/ML: 6 ML (300 MG), EV EM BOLUS RÁPIDO, SEM DILUIR, AGORA.\n2) SE A FV OU TV SEM PULSO PERSISTIR APÓS NOVO CHOQUE OU VOLTAR: AMIODARONA 50 MG/ML 3 ML (150 MG), EV EM BOLUS.` };
+            if (op === "vent") return { v: "150 mg + 24h", r: `${AD_CV_EV}1) AMIODARONA 50 MG/ML: 3 ML (150 MG) + 100 ML DE SG 5%, EV EM 10 MINUTOS, AGORA. PODE REPETIR SE NECESSÁRIO.\n2) AMIODARONA 50 MG/ML: 18 ML (900 MG) + 232 ML DE SG 5% (250 ML; 3,6 MG/ML), EM BOMBA DE INFUSÃO: 16,7 ML/H NAS PRIMEIRAS 6 HORAS (1 MG/MIN) E DEPOIS 8,3 ML/H NAS 18 HORAS SEGUINTES (0,5 MG/MIN).` };
+            return { v: "150 mg + 24h", r: `${AD_CV_EV}1) AMIODARONA 50 MG/ML: 3 ML (150 MG) + 100 ML DE SG 5%, EV EM 10 A 30 MINUTOS, AGORA.\n2) AMIODARONA 50 MG/ML: 18 ML (900 MG) + 232 ML DE SG 5% (250 ML; 3,6 MG/ML), EM BOMBA DE INFUSÃO: 16,7 ML/H NAS PRIMEIRAS 6 HORAS (1 MG/MIN) E DEPOIS 8,3 ML/H NAS 18 HORAS SEGUINTES (0,5 MG/MIN).` };
+        },
+        detalhes: {
+            indicacao: "Escolha no card: arritmia supraventricular (fibrilação atrial, taquicardia supraventricular, Wolff-Parkinson-White), arritmia ventricular (taquicardia de QRS largo estável) ou PCR em FV/TV sem pulso.",
+            dose: "Supraventricular: ataque 150 mg em 10 a 30 minutos (ou 300 mg em 60 minutos, ou 5 mg/kg). Ventricular: ataque 150 mg em 10 minutos, repetir se preciso. Manutenção nas duas: 1 mg/min por 6 horas e 0,5 mg/min por 18 horas (opcional 10 a 20 mg/kg/dia, em geral 600 a 1.200 mg/dia). PCR: 300 mg em bolus, depois 150 mg se persistir (Whitebook, Guia da UPA e bula).",
+            atencao: "Manutenção em 250 mL (3,6 mg/mL), como no Whitebook e no Guia da UPA: preferir acesso central. Em veia periférica, para reduzir flebite, pode diluir os 900 mg em 482 mL (500 mL; 1,8 mg/mL) e dobrar a velocidade (33,3 mL/h e depois 16,7 mL/h). Hipotensão e bradicardia. Só em SG 5%. Monitorar PA, FC e ECG."
+        },
         ficha: {
             apresentacoes: "Solução injetável 50 mg/mL, ampola de 3 mL (150 mg).",
-            indicacoes: "Taquiarritmias ventriculares e supraventriculares graves; fibrilação ventricular e TV sem pulso refratárias.",
-            dose: "Cerca de 1.000 mg nas primeiras 24 horas: 150 mg em 10 minutos (15 mg/min), 360 mg nas 6 horas seguintes (1 mg/min) e 540 mg nas 18 horas restantes (0,5 mg/min). Escape de TV/FV: repetir 150 mg em 10 minutos.",
-            doseMaxima: "Velocidade inicial não deve passar de 30 mg/min.",
-            via: "Intravenosa, em bomba de infusão.",
-            diluicao: "Só em SG 5%. Ataque: 150 mg em 100 mL. Manutenção: 900 mg em 500 mL (1,8 mg/mL). Acima de 2 mg/mL por mais de 1 hora, só em acesso central.",
-            infusao: "Com 1,8 mg/mL: 1 mg/min = 33,3 mL/h; 0,5 mg/min = 16,7 mL/h.",
-            contraindicacoes: "Alergia (inclusive ao iodo); choque cardiogênico; bradicardia sinusal importante; bloqueio AV de 2º ou 3º grau sem marca-passo.",
-            efeitosAdversos: "Hipotensão, bradicardia, flebite, prolongamento do QT; uso longo: tireoide, pulmão e fígado.",
+            indicacoes: "Taquicardia ventricular e supraventricular sintomáticas; arritmias do Wolff-Parkinson-White; FV e TV sem pulso refratárias ao choque.",
+            dose: "Ataque: 150 mg em 10 minutos (ventricular) ou em 10 a 30 minutos (supraventricular; ou 300 mg em 60 minutos). Manutenção: 1 mg/min por 6 horas e 0,5 mg/min por 18 horas. PCR: 300 mg em bolus e mais 150 mg se persistir.",
+            doseMaxima: "Em geral até 1.200 mg em 24 horas; velocidade inicial não deve passar de 30 mg/min.",
+            via: "Intravenosa, em bomba de infusão (na PCR, em bolus sem diluir).",
+            diluicao: "Só em SG 5%. Ataque: 150 a 300 mg em 100 mL. Manutenção: 900 mg em 232 mL (250 mL; 3,6 mg/mL), de preferência em acesso central; em veia periférica, 900 mg em 482 mL (1,8 mg/mL).",
+            infusao: "Com 3,6 mg/mL: 1 mg/min = 16,7 mL/h; 0,5 mg/min = 8,3 mL/h. Com 1,8 mg/mL: 33,3 e 16,7 mL/h.",
+            contraindicacoes: "Alergia (inclusive ao iodo); bradicardia sinusal, doença do nó sinusal ou bloqueio AV de 2º ou 3º grau sem marca-passo; hipotensão grave, choque, insuficiência respiratória grave; uso com remédios que causam torsades de pointes; doença da tireoide; gestação e amamentação. Na PCR por FV resistente ao choque, nenhuma contraindicação vale.",
+            ajusteRenal: "Sem ajuste.",
+            efeitosAdversos: "Hipotensão, bradicardia, flebite e reação no local, prolongamento do QT; náusea; uso longo: tireoide, pulmão, fígado, depósitos na córnea, fotossensibilidade, pele acinzentada.",
             interacoes: "Varfarina e digoxina (aumenta o nível); betabloqueadores e verapamil ou diltiazem (bradicardia); outros que alongam o QT; sinvastatina.",
-            fonteRevisao: `Dose e preparo: ${AD_UPA}, p. 53 e 55, conferidos com a bula americana (DailyMed, Amiodarone HCl injection, Fresenius Kabi), consultada em 12/2026 (a bula da amiodarona injetável não está na Consulta Remédios).`
+            fonteRevisao: `Doses por indicação, diluição e cuidados: Whitebook, telas enviadas pelo Dr. Jonas em 12/2026. Conferido com ${AD_UPA}, p. 53 e 55, e com a bula americana (DailyMed, Amiodarone HCl injection, Fresenius Kabi), consultada em 12/2026.`
         }
     },
     "ad_diltiazem_ev": {
