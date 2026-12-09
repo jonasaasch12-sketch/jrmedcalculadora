@@ -160,6 +160,16 @@ const categoriasAdulto = [
         ]
     },
     {
+        id: "ad-cat-metabolico", titulo: "Metabólicas e Eletrólitos", curto: "Metab.", cor: "tarja-urinario", icone: "cat-urinario",
+        patologias: [
+            { nome: "Hiperglicemia (Diabetes Descompensado)", remedios: ["ad_insulina_regular@escala", "ad_glicose_50"] },
+            { nome: "Hipoglicemia", remedios: ["ad_glicose_50", "ad_glucagon"] },
+            { nome: "Hipocalemia", remedios: ["ad_kcl_ev", "ad_slow_k", "ad_magnesio_reposicao@leve"] },
+            { nome: "Hipercalemia (Hospitalar)", remedios: ["ad_gluconato_calcio@hiperk", "ad_insulina_regular@hiperk", "ad_salbutamol@neb", "ad_bicarbonato_ev", "ad_furosemida_ev@1"] },
+            { nome: "Hipocalcemia e Hipomagnesemia (Hospitalar)", remedios: ["ad_gluconato_calcio@hipoca", "ad_magnesio_reposicao@grave"] }
+        ]
+    },
+    {
         id: "ad-cat-miscelanea", titulo: "Miscelânea", curto: "Outros", cor: "tarja-exame", icone: "cat-equipe",
         patologias: [
             { nome: "Dengue (Sem Sinal de Alarme)", remedios: ["ad_sro", "ad_dipirona_vo@1g", "ad_paracetamol_vo@750"], ver: [["Coceira e alergia", "ad-cat-antialergicos", 0]] },
