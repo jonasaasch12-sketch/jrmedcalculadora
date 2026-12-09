@@ -340,26 +340,30 @@ registrarMedicamentosAdulto({
     "ad_fenitoina_ev": {
         cat: "ad-cat-neuro", nome: "Fenitoína Injetável (Hidantal)", apres: "Ampola 250 mg/5 mL (50 mg/mL)",
         kw: "fenitoina hidantal injetavel anticonvulsivante estado de mal epileptico convulsao crise convulsiva hemorragia subaracnoidea",
-        opcoes: [{ id: "ataque", rotulo: "Ataque 15 mg/kg" }, { id: "manut", rotulo: "Manutenção 100 mg 8/8h" }],
+        opcoes: [{ id: "ataque", rotulo: "Ataque 15 mg/kg" }, { id: "adicional", rotulo: "Dose adicional 5 mg/kg" }, { id: "manut", rotulo: "Manutenção 100 mg 8/8h" }],
         calc: (pac, op) => {
-            if (op === "manut") return { v: "100 mg EV 8/8h", r: `VIA ENDOVENOSA\n\n1) FENITOÍNA 50 MG/ML: 2 ML (100 MG), EV LENTO (NO MÁXIMO 50 MG/MIN), DE 8/8 HORAS. LAVAR A VEIA COM SF 0,9% ANTES E DEPOIS.` };
+            if (op === "manut") return { v: "100 mg EV 8/8h", r: `VIA ENDOVENOSA\n\n1) FENITOÍNA 50 MG/ML: 2 ML (100 MG) + 100 ML DE SF 0,9%, EV EM 20 A 30 MINUTOS, DE 8/8 HORAS. COMEÇAR 8 A 12 HORAS APÓS O ATAQUE.` };
             const p = adultoPeso(pac); if (!p) return adultoPedePeso("a fenitoína");
+            if (op === "adicional") {
+                const ad = Math.min(Math.round(p * 5 / 50) * 50, 500);
+                return { v: `${ad} mg EV`, r: `VIA ENDOVENOSA\n\n1) FENITOÍNA 50 MG/ML: ${adultoNumBR(ad / 50)} ML (${ad} MG = 5 MG/KG) + 100 ML DE SF 0,9% (NUNCA EM SORO GLICOSADO), EV EM NO MÍNIMO 20 MINUTOS (NO MÁXIMO 50 MG/MIN), SE A CRISE CONTINUAR APÓS O ATAQUE. MONITOR CARDÍACO E PA.` };
+            }
             const mg = Math.min(Math.round(p * 15 / 50) * 50, 1500), min = Math.ceil(mg / 50);
-            return { v: `${mg} mg EV`, r: `VIA ENDOVENOSA\n\n1) FENITOÍNA 50 MG/ML: ${adultoNumBR(mg / 50)} ML (${mg} MG = 15 MG/KG) + 100 ML DE SF 0,9% (NUNCA EM SORO GLICOSADO), EV EM NO MÍNIMO ${Math.max(min, 20)} MINUTOS (NO MÁXIMO 50 MG/MIN), COM MONITOR CARDÍACO E PA. USAR LOGO APÓS PREPARAR.` };
+            return { v: `${mg} mg EV`, r: `VIA ENDOVENOSA\n\n1) FENITOÍNA 50 MG/ML: ${adultoNumBR(mg / 50)} ML (${mg} MG = 15 MG/KG) + 100 ML DE SF 0,9% (NUNCA EM SORO GLICOSADO), EV EM ${Math.max(min, 30)} A 60 MINUTOS (NO MÁXIMO 50 MG/MIN), COM MONITOR CARDÍACO E PA. USAR LOGO APÓS PREPARAR.` };
         },
-        detalhes: { indicacao: "Estado de mal epiléptico depois do benzodiazepínico; convulsão na hemorragia subaracnóidea.", dose: "Ataque 10 a 15 mg/kg EV (bula); o card usa 15 mg/kg. O Guia da UPA usa 20 mg/kg: acima da bula, ficou a bula. Manutenção 100 mg de 8/8 horas (guia e bula: 300 a 400 mg/dia, máximo 600 mg).", atencao: "Infusão rápida causa hipotensão e arritmia: no máximo 50 mg/min, com monitor. Só em SF 0,9% (precipita no soro glicosado). Contraindicada no bloqueio AV de 2º/3º grau, bloqueio sinoatrial, bradicardia sinusal e Adams-Stokes. Não usar na abstinência alcoólica." },
+        detalhes: { indicacao: "Estado de mal epiléptico depois do benzodiazepínico; convulsão na hemorragia subaracnóidea.", dose: "Ataque 10 a 15 mg/kg EV em 30 a 60 minutos (bula e Whitebook); o card usa 15 mg/kg. Se a crise continuar: dose adicional de 5 a 10 mg/kg (o card usa 5 mg/kg). O Guia da UPA usa 20 mg/kg: acima da bula e do Whitebook, ficou 15. Manutenção: 100 mg de 6/6 ou 8/8 horas, começando 8 a 12 horas depois do ataque (máximo 600 mg/dia). Nível terapêutico: 10 a 20 mcg/mL (total) ou 1 a 2 mcg/mL (livre), corrigir pela albumina.", atencao: "Infusão rápida causa hipotensão e arritmia: no máximo 50 mg/min, com monitor. Só em SF 0,9% (precipita no soro glicosado). Contraindicada no bloqueio AV de 2º/3º grau, bloqueio sinoatrial, bradicardia sinusal e Adams-Stokes. Não usar na abstinência alcoólica. Albumina baixa aumenta o risco de intoxicação. Atenção à flebite." },
         ficha: {
             apresentacoes: "Solução injetável 50 mg/mL, ampola de 5 mL (250 mg).",
             indicacoes: "Estado de mal epiléptico; crises tônico-clônicas e parciais; crises na neurocirurgia.",
-            dose: "Estado de mal: ataque de 10 a 15 mg/kg EV. Manutenção: 100 mg 3 vezes ao dia (300 a 400 mg/dia).",
+            dose: "Estado de mal: ataque de 10 a 15 mg/kg EV em 30 minutos; dose adicional de 5 a 10 mg/kg se preciso. Manutenção: 100 mg EV de 6/6 ou 8/8 horas, 8 a 12 horas após o ataque.",
             doseMaxima: "Manutenção: 600 mg/dia.",
             via: "Intravenosa lenta (preferida) ou intramuscular.",
-            diluicao: "De preferência sem diluir; se diluir, só em SF 0,9%, usar logo e com filtro de 0,22 micra. Lavar a veia com SF antes e depois.",
+            diluicao: "Só em SF 0,9% (é mais estável em soro salino). Ataque: 15 a 30 mL em 100 mL de SF em 30 a 60 minutos. Manutenção: 2 mL em 100 mL de SF em 20 a 30 minutos. Usar filtro de 0,22 micra; lavar a veia com SF antes e depois.",
             infusao: "No máximo 50 mg por minuto no adulto.",
             contraindicacoes: "Reação grave prévia a hidantoínas; injetável: Adams-Stokes, bloqueio AV de 2º ou 3º grau, bloqueio sinoatrial, bradicardia sinusal.",
             efeitosAdversos: "Hipotensão e arritmia (infusão rápida), flebite e síndrome da luva roxa, nistagmo, ataxia, exantema grave.",
-            interacoes: "Muitas: varfarina, anticoncepcionais, corticoides, carbamazepina, ácido valproico, amiodarona, fluconazol.",
-            fonteRevisao: AD_UPA_FONTE("Hidantal injetável (fenitoína)", "89")
+            interacoes: "Muitas. Reduz o efeito de anticoncepcionais, albendazol, mebendazol, ivabradina, lamotrigina, topiramato, ciclosporina, varfarina e corticoides. Aumentam o nível da fenitoína: topiramato, cimetidina, omeprazol, fluoxetina, amiodarona, fluconazol.",
+            fonteRevisao: `${AD_UPA_FONTE("Hidantal injetável (fenitoína)", "89")} Doses, diluição e cuidados conferidos no Whitebook, telas enviadas pelo Dr. Jonas em 12/2026.`
         }
     },
     "ad_clorpromazina_im": {
