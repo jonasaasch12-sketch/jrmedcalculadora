@@ -9,6 +9,9 @@
 // =====================================================
 
 const SVA_BLOCOS = [
+    /* PCR e arritmias (escolha do Dr. Jonas, 12/2026, opção C): abas PCR | Taquicardia | Bradicardia. PCR = cronômetro com ciclos de 2 min,
+       som de compressão a 120/min e alerta de checar o ritmo; taquicardia e bradicardia = pergunta por pergunta (svaDecisao) */
+    { titulo: "PCR e arritmias", cor: "#ff3b30", decisao: true, ids: ["ad_adrenalina_pcr", "ad_amiodarona_ev@pcr", "ad_lidocaina_pcr"] },
     { titulo: "Sequência rápida de intubação", cor: "#0a84ff", passos: [
         { titulo: "Preparar o paciente", texto: [
             "Monitorizar (FC, SpO₂, PA, capnografia), 2 acessos venosos calibrosos.",
@@ -27,9 +30,6 @@ const SVA_BLOCOS = [
             "Capnografia com curva (padrão), ausculta e expansão do tórax. Fixar o tubo e iniciar a sedação contínua."
         ] }
     ] },
-    { titulo: "Parada cardiorrespiratória", cor: "#ff3b30", pcr: true, ids: ["ad_adrenalina_pcr", "ad_amiodarona_ev@pcr", "ad_lidocaina_pcr"] },
-    { titulo: "Cuidados após o retorno da circulação", cor: "#ff6b3d", posPcr: true },
-    { titulo: "Arritmias com pulso: estável ou instável", cor: "#ff9f0a", fluxo: true },
     { titulo: "Choque", cor: "#ff9f0a", ids: ["ad_noradrenalina", "ad_vasopressina", "ad_dobutamina", "ad_adrenalina_bic@choque"] },
     { titulo: "Anafilaxia", cor: "#af52de", ids: ["ad_adrenalina_im", "ad_sf_anafilaxia", "ad_hidrocortisona_ev", "ad_difenidramina_inj@ev"] },
     { titulo: "Crise convulsiva", cor: "#5856d6", ids: ["ad_diazepam_ev", "ad_midazolam_5@im", "ad_fenitoina_ev@ataque", "ad_fenobarbital_ev@mal"] },
@@ -58,28 +58,6 @@ function svaFrase(t) {
 }
 const svaLimpar = t => String(t || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "");
 
-/* PCR do adulto (AHA 2025): energia e o que fazer em cada volta de 2 minutos */
-function svaPcr() {
-    let tab = (cab, ls) => `<table class="sv-choques"><thead><tr>${cab.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${ls.map(l => `<tr>${l.map((c, k) => k === 2 ? `<td><b>${c}</b></td>` : `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-    return `<div class="sv-energia">
-        <div class="sv-energia-item"><span>RCP de alta qualidade</span>
-            <em>Comprimir pelo menos 5 cm, 100 a 120 por minuto, deixando o tórax voltar todo; trocar quem comprime a cada 2 minutos. Sem via aérea avançada: 30 compressões para 2 ventilações. Com via aérea avançada: 1 ventilação a cada 6 segundos, sem parar as compressões. Capnografia: ETCO₂ baixo ou caindo = melhorar a RCP.</em></div>
-        <div class="sv-energia-item"><span>FV / TV sem pulso: choque a choque</span>
-            ${tab(["Etapa", "Choque", "Energia", "Depois do choque"], [
-                ["1º choque", "Bifásico", "120 a 200 J", "RCP 2 min · acesso IV/IO"],
-                ["2º choque", "Igual ou maior", "120 a 200 J ou mais", "RCP 2 min · adrenalina 1 mg (repetir a cada 3–5 min) · via aérea avançada e capnografia"],
-                ["3º choque", "Igual ou maior", "120 a 200 J ou mais", "RCP 2 min · amiodarona ou lidocaína · tratar causas"],
-                ["Seguintes", "Igual ou maior", "120 a 200 J ou mais", "RCP 2 min · adrenalina a cada 3–5 min · 2ª dose de amiodarona ou lidocaína"]
-            ])}
-            <em>Energia do bifásico: a do fabricante do aparelho; se não souber, a máxima. Monofásico: 360 J em todos os choques.</em></div>
-        <div class="sv-energia-item"><span>Assistolia / AESP (sem choque)</span>
-            <em>Adrenalina 1 mg o quanto antes e a cada 3–5 min · RCP 2 min e checar o ritmo · via aérea avançada e capnografia · tratar causas. Virou FV/TV: ir para o choque.</em></div>
-        <div class="sv-energia-item"><span>Causas reversíveis (5 Hs e 5 Ts)</span>
-            <em>Hipovolemia, hipóxia, H⁺ (acidose), hipo/hipercalemia, hipotermia · pneumotórax hipertensivo, tamponamento, tóxicos, trombose pulmonar, trombose coronária.</em></div>
-        <div class="sv-fonte">Energia e sequência: ${SVA_FONTE_AHA}</div>
-    </div>`;
-}
-
 function svaPosPcr() {
     return `<div class="sv-energia">
         <div class="sv-energia-item"><span>Assim que a circulação voltar</span>
@@ -92,45 +70,238 @@ function svaPosPcr() {
     </div>`;
 }
 
-/* Fluxogramas de taquicardia e de bradicardia com pulso do adulto (AHA 2025). As doses vêm dos cards (calc). */
-function svaFluxoArritmias(pac) {
+/* ===================== PCR e arritmias (opção C escolhida pelo Dr. Jonas, 12/2026) =====================
+   Abas PCR | Taquicardia | Bradicardia. Sequência, energia e intervalos: diretriz AHA 2025 (algoritmo de PCR do adulto).
+   Doses: tiradas do texto dos cards (svpDose), nunca escritas aqui. */
+let svpAba = "pcr";
+let svpResp = { taqui: [], bradi: [] };
+/* estado da PCR: guarda horários (Date.now()), sobrevive ao redesenho da tela (peso digitado) e à saída da página */
+let svp = { rodando: false, t0: 0, c0: 0, ciclo: 1, ritmo: "choque", feitos: {}, som: true, aviso10: false, aviso0: false, ultimoAlarme: 0, rosc: false };
+const SVP_CICLO_S = 120;      /* AHA: checar o ritmo a cada 2 minutos */
+const SVP_BPM = 120;          /* pedido do Dr. Jonas: som de compressão a 120/min (AHA: 100 a 120/min) */
+let svpRelogio = null, svpAudio = null, svpMetro = null, svpProxBatida = 0, svpTrava = null;
+
+/* "(300 MG)" ou "(70 A 105 MG = ...)" da linha n da receita do card → "300 mg" / "70 a 105 mg"; card travado (sem peso) → "" */
+function svpDose(chave, pac, linha) {
+    let r = svaCalc(chave, pac); if (!r) return "";
+    let txt = svaLimpar(r.r); if (typeof textoNaoPrescreve === "function" && textoNaoPrescreve(txt)) return "";
+    let l = txt.split("\n").map(x => x.trim()).find(x => x.startsWith(linha + ")")) || "";
+    let m = l.match(/\(([\d.,]+(?: A [\d.,]+)? MG)(?!\/)/);  /* "(20 MG/ML)" é a concentração, não a dose */
+    return m ? m[1].toLowerCase() : "";
+}
+
+/* lista de ciclos de 2 min, conforme o ritmo (AHA 2025): adrenalina a cada 2 ciclos (≈ 4 min, dentro dos 3–5 min) */
+function svpCiclos(pac, ritmo, quantos) {
+    let adr = svpDose("ad_adrenalina_pcr", pac, 1) || "1 mg";
+    let am1 = svpDose("ad_amiodarona_ev@pcr", pac, 1), am2 = svpDose("ad_amiodarona_ev@pcr", pac, 2);
+    let li1 = svpDose("ad_lidocaina_pcr", pac, 1), li2 = svpDose("ad_lidocaina_pcr", pac, 2);
+    let lido = d => d ? `ou lidocaína ${d}` : "ou lidocaína (digite o peso)";
+    let lista = [];
+    for (let n = 1; n <= quantos; n++) {
+        if (ritmo === "choque") {
+            if (n === 1) lista.push({ t: "Choque", d: "RCP 2 min · acesso IV/IO" });
+            else if (n === 2) lista.push({ t: `Choque + adrenalina ${adr}`, d: "RCP 2 min · via aérea avançada e capnografia" });
+            else if (n === 3) lista.push({ t: `Choque + amiodarona ${am1}`, d: `${lido(li1)} · tratar causas (Hs e Ts)` });
+            else if (n === 5) lista.push({ t: `Choque + amiodarona ${am2}`, d: lido(li2) });
+            else if (n % 2 === 0) lista.push({ t: `Choque + adrenalina ${adr}`, d: "3 a 5 min depois da anterior" });
+            else lista.push({ t: "Choque", d: "RCP 2 min · tratar causas (Hs e Ts)" });
+        } else {
+            if (n % 2 === 1) lista.push({ t: `Adrenalina ${adr}${n === 1 ? " o quanto antes" : ""}`, d: n === 1 ? "RCP 2 min · acesso IV/IO" : "RCP 2 min · 3 a 5 min depois da anterior" });
+            else lista.push({ t: "RCP 2 min", d: n === 2 ? "via aérea avançada e capnografia · tratar causas" : "tratar causas (Hs e Ts)" });
+        }
+    }
+    return lista;
+}
+
+const svpMMSS = s => { let a = Math.abs(Math.round(s)); return `${Math.floor(a / 60)}:${String(a % 60).padStart(2, "0")}`; };
+
+function svpHtmlPcr(pac, itensPcr) {
     let e = escaparHtml;
-    let d = chave => { let r = svaCalc(chave, pac); return r ? `<span class="fx-d">${e(svaLimpar(r.v))}</span>` : ""; };
-    return `<div class="fx">
-<h3>Taquicardia com pulso (FC em geral ≥ 150)</h3>
-<div class="fx-caixa">Via aérea e O₂ se saturação baixa · monitor, PA e oxímetro · acesso venoso · ECG de 12 derivações se não atrasar · tratar causas</div>
-<div class="fx-pergunta">Instável? (hipotensão, alteração aguda da consciência, sinais de choque, dor torácica isquêmica, insuficiência cardíaca aguda)</div>
-<div class="fx-2">
- <div class="fx-ramo fx-inst"><b class="t">SIM · Instável</b><ol>
-  <li><b>Cardioversão sincronizada</b>, sedar sempre que der (ex.: ${d("ad_fentanil_ev@analg")})</li>
-  <li>FA e flutter: <span class="fx-d fx-j">200 J</span> · QRS estreito regular e TV monomórfica: <span class="fx-d fx-j">100 J</span></li>
-  <li>TV polimórfica: <b>desfibrilar</b> (choque não sincronizado, energia alta)</li>
-  <li>QRS estreito regular: pode tentar adenosina ${d("ad_adenosina")} enquanto prepara</li>
-  <li>Não reverteu: aumentar a energia, tratar a causa, antiarrítmico, chamar especialista</li></ol></div>
- <div class="fx-ramo fx-est"><b class="t">NÃO · Estável</b><ol>
-  <li><b>QRS estreito (&lt; 0,12 s):</b> manobra vagal; se regular, adenosina ${d("ad_adenosina")} em bolus rápido + flush</li>
-  <li>Depois: betabloqueador ${d("ad_metoprolol_ev")} ou bloqueador de canal de cálcio (diltiazem ${d("ad_diltiazem_ev@1")} ou verapamil ${d("ad_verapamil_ev")})</li>
-  <li><b>QRS largo (≥ 0,12 s):</b> adenosina só se regular e monomórfica; não usar verapamil nem diltiazem</li>
-  <li>Antiarrítmico: amiodarona ${d("ad_amiodarona_ev@vent")} em 10 min (repetir se voltar), depois 1 mg/min por 6 h; chamar especialista</li></ol></div>
-</div>
-<h3>Bradicardia com pulso (FC em geral &lt; 50)</h3>
-<div class="fx-caixa">Via aérea e O₂ · monitor, PA e oxímetro · acesso venoso · ECG de 12 derivações · procurar a causa (isquemia, remédios como betabloqueador, bloqueador de canal de cálcio e digoxina, hipóxia, hipercalemia)</div>
-<div class="fx-pergunta">Instável? (hipotensão, alteração aguda da consciência, sinais de choque, dor torácica isquêmica, insuficiência cardíaca aguda)</div>
-<div class="fx-2">
- <div class="fx-ramo fx-inst"><b class="t">SIM · Instável</b><ol>
-  <li><b>Atropina</b> ${d("ad_atropina")} a cada 3–5 min</li>
-  <li>Não melhorou: <b>marca-passo transcutâneo</b> (analgesia e sedação) e/ou</li>
-  <li><b>Dopamina</b> ${d("ad_dopamina@bradi")} ou <b>adrenalina</b> em bomba ${d("ad_adrenalina_bic@bradi")}</li>
-  <li>Considerar marca-passo transvenoso e chamar especialista</li>
-  <li>Bloqueio AV avançado sem acesso venoso: marca-passo transcutâneo logo</li>
-  <li>Perdeu o pulso: seguir a parada cardiorrespiratória (bloco acima)</li></ol></div>
- <div class="fx-ramo fx-est"><b class="t">NÃO · Estável</b><ol>
-  <li>Manter ABC e O₂ se precisar, observar</li>
-  <li>ECG de 12 derivações</li>
-  <li>Tratar a causa</li></ol></div>
-</div>
-<div class="sv-fonte">Fluxogramas de taquicardia, cardioversão e bradicardia com pulso: ${SVA_FONTE_AHA} Doses dos cards da Prescrição do adulto.</div>
-</div>`;
+    let total = svp.rodando ? (Date.now() - svp.t0) / 1000 : 0;
+    let resta = svp.rodando ? SVP_CICLO_S - (Date.now() - svp.c0) / 1000 : SVP_CICLO_S;
+    let ciclos = svpCiclos(pac, svp.ritmo, Math.max(5, svp.ciclo + 2));
+    let relogio = svp.rodando
+        ? `<div class="svp-relogio${resta <= 0 ? " checar" : resta <= 10 ? " quase" : ""}" id="svpRelogio">
+            <div><span>Tempo de PCR</span><b id="svpTotal">${svpMMSS(total)}</b></div>
+            <div class="svp-ciclo"><span id="svpCicloN">${svp.ciclo}º ciclo</span><b id="svpResta">${resta > 0 ? svpMMSS(resta) : "CHECAR RITMO"}</b><span id="svpRestaTxt">${resta > 0 ? "para checar o ritmo" : "pausa curta: ritmo e pulso"}</span></div>
+           </div>
+           <div class="svp-botoes">
+            <button type="button" class="svp-prox" data-svp="proximo">Próximo ciclo (${svp.ciclo + 1}º)</button>
+            <button type="button" class="svp-som${svp.som ? " on" : ""}" data-svp="som">${svp.som ? "Som 120/min: ligado" : "Som 120/min: desligado"}</button>
+            <button type="button" data-svp="encerrar">Encerrar</button>
+           </div>`
+        : `<button type="button" class="svp-iniciar" data-svp="iniciar">Iniciar PCR<small>cronômetro, som de compressão 120/min e alerta a cada 2 min</small></button>`;
+    return `<div class="svp" id="svaPcrCaixa">
+        ${relogio}
+        <div class="svp-ritmo">
+            <button type="button" class="${svp.ritmo === "choque" ? "on" : ""}" data-svp="ritmo-choque">Chocável<small>FV / TV sem pulso</small></button>
+            <button type="button" class="${svp.ritmo === "nao" ? "on" : ""}" data-svp="ritmo-nao">Não chocável<small>Assistolia / AESP</small></button>
+        </div>
+        ${svp.ritmo === "choque" ? `<div class="svp-energia">Choque: <b>bifásico 120 a 200 J</b> (o do fabricante; sem saber, o máximo) · monofásico <b>360 J</b></div>` : ""}
+        <div class="svp-ciclos">${ciclos.map((c, k) => {
+            let n = k + 1, feito = !!svp.feitos[svp.ritmo + n], agora = svp.rodando && n === svp.ciclo;
+            return `<div class="svp-c${feito ? " feito" : ""}${agora ? " agora" : ""}"><span class="svp-n">${n}</span><div><b>${e(c.t)}</b><small>${e(c.d)}</small></div>
+                <button type="button" class="svp-marcar" data-svp="marcar-${n}">${feito ? "✓ feito" : "marcar"}</button></div>`;
+        }).join("")}</div>
+        <details class="svp-mais"><summary>RCP de alta qualidade · causas reversíveis</summary>
+            <p>Comprimir pelo menos 5 cm, 100 a 120/min, deixando o tórax voltar; trocar quem comprime a cada 2 min. Sem via aérea avançada: 30:2. Com via aérea avançada: 1 ventilação a cada 6 s, sem parar. ETCO₂ baixo ou caindo: melhorar a RCP.</p>
+            <p><b>5 Hs:</b> hipovolemia, hipóxia, H⁺ (acidose), hipo/hipercalemia, hipotermia. <b>5 Ts:</b> pneumotórax hipertensivo, tamponamento, tóxicos, trombose pulmonar, trombose coronária.</p></details>
+        <button type="button" class="svp-rosc" data-svp="rosc">Voltou a circulação → cuidados pós-PCR</button>
+        <details class="svp-mais" id="svpPos"${svp.rosc ? " open" : ""}><summary>Cuidados após o retorno da circulação</summary>${svaPosPcr()}</details>
+        <div class="svp-sub">Remédios da PCR (toque para ver e copiar)</div>
+        ${itensPcr}
+        <div class="sv-fonte svp-fonte">Sequência, energia e intervalos: ${SVA_FONTE_AHA}</div>
+    </div>`;
+}
+
+/* Taquicardia e bradicardia: pergunta por pergunta (opção A dentro da C) */
+const SVP_INSTAVEL = "Hipotensão, alteração aguda da consciência, sinais de choque, dor torácica isquêmica ou insuficiência cardíaca aguda.";
+function svpHtmlArritmia(tipo, pac) {
+    let e = escaparHtml, r = svpResp[tipo];
+    let d = ch => { let x = svaCalc(ch, pac); return x ? `<span class="fx-d">${e(svaLimpar(x.v))}</span>` : ""; };
+    let pergunta = (titulo, txt, simTxt, naoTxt) => `<div class="svp-perg"><h3>${titulo}</h3><p>${txt}</p>
+        <div class="svp-duas"><button type="button" class="svp-sim" data-sva-resp="${tipo}:sim">SIM<small>${simTxt}</small></button>
+        <button type="button" class="svp-nao" data-sva-resp="${tipo}:nao">NÃO<small>${naoTxt}</small></button></div></div>`;
+    let conduta = (cls, titulo, passos) => `<div class="svp-conduta ${cls}"><h3>${titulo}</h3><ol>${passos.map(p => `<li>${p}</li>`).join("")}</ol></div>`;
+    let corpo, trilha = [];
+    if (tipo === "taqui") {
+        let caixa = `<div class="fx-caixa">FC em geral ≥ 150 · O₂ se saturação baixa · monitor, PA e oxímetro · acesso venoso · ECG de 12 derivações se não atrasar</div>`;
+        if (!r.length) corpo = caixa + pergunta("O paciente está instável?", SVP_INSTAVEL, "Cardioversão", "Ver o QRS");
+        else if (r[0] === "sim") { trilha = ["Instável"]; corpo = conduta("inst", "Instável: cardioversão sincronizada", [
+            `Sedar sempre que der (ex.: fentanil ${d("ad_fentanil_ev@analg")})`,
+            `FA e flutter: <span class="fx-d fx-j">200 J</span> · QRS estreito regular e TV monomórfica: <span class="fx-d fx-j">100 J</span>`,
+            "TV polimórfica: <b>desfibrilar</b> (choque não sincronizado, energia alta)",
+            `QRS estreito regular: pode tentar adenosina ${d("ad_adenosina")} enquanto prepara`,
+            "Não reverteu: aumentar a energia, tratar a causa, antiarrítmico, chamar especialista"]); }
+        else if (r.length === 1) { trilha = ["Estável"]; corpo = pergunta("O QRS é largo (≥ 0,12 s)?", "Olhe o ECG de 12 derivações.", "QRS largo", "QRS estreito"); }
+        else if (r[1] === "sim") { trilha = ["Estável", "QRS largo"]; corpo = conduta("est", "Estável, QRS largo", [
+            "Adenosina só se regular e monomórfica; <b>não</b> usar verapamil nem diltiazem",
+            `Amiodarona ${d("ad_amiodarona_ev@vent")} em 10 min (repetir se voltar), depois 1 mg/min por 6 h`,
+            "Chamar especialista; se ficar instável: cardioversão"]); }
+        else { trilha = ["Estável", "QRS estreito"]; corpo = conduta("est", "Estável, QRS estreito", [
+            "Manobra vagal",
+            `Se regular: adenosina ${d("ad_adenosina")} em bolus rápido + flush`,
+            `Depois: betabloqueador (metoprolol ${d("ad_metoprolol_ev")}) ou bloqueador de canal de cálcio (diltiazem ${d("ad_diltiazem_ev@1")} ou verapamil ${d("ad_verapamil_ev")})`,
+            "Chamar especialista"]); }
+    } else {
+        let caixa = `<div class="fx-caixa">FC em geral &lt; 50 · O₂ · monitor, PA e oxímetro · acesso venoso · ECG de 12 derivações · procurar a causa (isquemia, betabloqueador, bloqueador de canal de cálcio, digoxina, hipóxia, hipercalemia)</div>`;
+        if (!r.length) corpo = caixa + pergunta("O paciente está instável?", SVP_INSTAVEL, "Atropina e marca-passo", "Observar");
+        else if (r[0] === "sim") { trilha = ["Instável"]; corpo = conduta("inst", "Bradicardia instável", [
+            `<b>Atropina</b> ${d("ad_atropina")} a cada 3–5 min`,
+            "Não melhorou: <b>marca-passo transcutâneo</b> (com analgesia e sedação) e/ou",
+            `<b>Dopamina</b> ${d("ad_dopamina@bradi")} ou <b>adrenalina</b> em bomba ${d("ad_adrenalina_bic@bradi")}`,
+            "Considerar marca-passo transvenoso e chamar especialista",
+            "Bloqueio AV avançado sem acesso venoso: marca-passo transcutâneo logo",
+            "Perdeu o pulso: aba PCR"]); }
+        else { trilha = ["Estável"]; corpo = conduta("est", "Bradicardia estável", ["Manter ABC e O₂ se precisar e observar", "ECG de 12 derivações", "Tratar a causa"]); }
+    }
+    let topo = r.length ? `<div class="svp-trilha">${trilha.map(t => `<span>${t}</span>`).join("")}<button type="button" data-sva-resp="${tipo}:voltar">‹ Voltar</button><button type="button" data-sva-resp="${tipo}:recomecar">Recomeçar</button></div>` : "";
+    return topo + corpo + `<div class="sv-fonte svp-fonte">Algoritmos de ${tipo === "taqui" ? "taquicardia e cardioversão" : "bradicardia"} com pulso: ${SVA_FONTE_AHA} Doses dos cards da Prescrição do adulto.</div>`;
+}
+
+function svaDecisao(pac, itensPcr) {
+    let abas = [["pcr", "PCR"], ["taqui", "Taquicardia"], ["bradi", "Bradicardia"]];
+    return `<div class="svp-abas">${abas.map(([id, t]) => `<button type="button" class="${svpAba === id ? "on" : ""}" data-sva-aba="${id}">${t}</button>`).join("")}</div>
+        <div class="svp-corpo">${svpAba === "pcr" ? svpHtmlPcr(pac, itensPcr) : svpHtmlArritmia(svpAba, pac)}</div>`;
+}
+
+/* ---------- som (Web Audio: funciona sem arquivo e sem internet) ---------- */
+function svpAudioCtx() {
+    if (!svpAudio) { let C = window.AudioContext || window.webkitAudioContext; if (!C) return null; svpAudio = new C(); }
+    if (svpAudio.state === "suspended") svpAudio.resume();
+    return svpAudio;
+}
+function svpBipe(quando, freq, dur, vol) {
+    let ctx = svpAudioCtx(); if (!ctx) return;
+    let o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "square"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, quando); g.gain.exponentialRampToValueAtTime(vol, quando + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, quando + dur);
+    o.connect(g); g.connect(ctx.destination); o.start(quando); o.stop(quando + dur + 0.02);
+}
+/* alarme de checar o ritmo: 3 bipes longos e graves, diferentes do clique da compressão */
+function svpAlarme() {
+    let ctx = svpAudioCtx(); if (ctx) [0, 0.35, 0.7].forEach(t => svpBipe(ctx.currentTime + t, 520, 0.28, 0.5));
+    try { if (navigator.vibrate) navigator.vibrate([300, 120, 300, 120, 300]); } catch (e) { }
+}
+function svpAviso10() {
+    let ctx = svpAudioCtx(); if (ctx) [0, 0.18].forEach(t => svpBipe(ctx.currentTime + t, 1320, 0.1, 0.35));
+}
+/* metrônomo: agenda os cliques com folga (preciso mesmo com o celular ocupado); para durante a checagem do ritmo */
+function svpMetronomo(ligar) {
+    if (svpMetro) { clearInterval(svpMetro); svpMetro = null; }
+    if (!ligar) return;
+    let ctx = svpAudioCtx(); if (!ctx) return;
+    svpProxBatida = ctx.currentTime + 0.05;
+    svpMetro = setInterval(() => {
+        let resta = SVP_CICLO_S - (Date.now() - svp.c0) / 1000;
+        if (!svp.rodando || !svp.som || resta <= 0) { svpProxBatida = ctx.currentTime + 0.05; return; }
+        while (svpProxBatida < ctx.currentTime + 0.12) { svpBipe(svpProxBatida, 1000, 0.035, 0.4); svpProxBatida += 60 / SVP_BPM; }
+    }, 25);
+}
+
+/* ---------- relógio ---------- */
+function svpGarantirRelogio() {
+    if (!svp.rodando) return;
+    if (!svpRelogio) svpRelogio = setInterval(svpTique, 250);
+    if (!svpMetro && svp.som) svpMetronomo(true);
+}
+function svpTique() {
+    if (!document.getElementById("svaConteudo") || !svp.rodando) {
+        /* saiu da Sala vermelha: para o som; o tempo continua guardado e volta ao reabrir */
+        clearInterval(svpRelogio); svpRelogio = null; svpMetronomo(false); return;
+    }
+    let total = (Date.now() - svp.t0) / 1000, resta = SVP_CICLO_S - (Date.now() - svp.c0) / 1000;
+    /* nas abas Taquicardia/Bradicardia o relógio não aparece, mas o som e os alertas continuam */
+    let caixa = document.getElementById("svpRelogio");
+    if (caixa) {
+        document.getElementById("svpTotal").textContent = svpMMSS(total);
+        document.getElementById("svpResta").textContent = resta > 0 ? svpMMSS(resta) : "CHECAR RITMO";
+        document.getElementById("svpRestaTxt").textContent = resta > 0 ? "para checar o ritmo" : `pausa curta: ritmo e pulso · ${svpMMSS(-resta)}`;
+        caixa.classList.toggle("quase", resta <= 10 && resta > 0);
+        caixa.classList.toggle("checar", resta <= 0);
+    }
+    if (resta <= 10 && !svp.aviso10) { svp.aviso10 = true; if (svp.som) svpAviso10(); }
+    if (resta <= 0 && !svp.aviso0) { svp.aviso0 = true; svp.ultimoAlarme = Date.now(); svpAlarme(); }
+    /* ninguém tocou em "Próximo ciclo": repete o alarme a cada 10 s */
+    if (resta <= 0 && Date.now() - svp.ultimoAlarme >= 10000) { svp.ultimoAlarme = Date.now(); svpAlarme(); }
+}
+async function svpManterTelaLigada(ligar) {
+    try {
+        if (ligar && "wakeLock" in navigator && !svpTrava) svpTrava = await navigator.wakeLock.request("screen");
+        if (!ligar && svpTrava) { await svpTrava.release(); svpTrava = null; }
+    } catch (e) { svpTrava = null; }
+}
+
+function svpClique(b) {
+    if (b.dataset.svaAba) { svpAba = b.dataset.svaAba; svaAtualizar(); return; }
+    if (b.dataset.svaResp) {
+        let [tipo, r] = b.dataset.svaResp.split(":");
+        if (r === "voltar") svpResp[tipo].pop(); else if (r === "recomecar") svpResp[tipo] = []; else svpResp[tipo].push(r);
+        svaAtualizar(); return;
+    }
+    let a = b.dataset.svp;
+    if (a === "iniciar") {
+        svpAudioCtx();  /* o som só pode começar com um toque */
+        svp = Object.assign(svp, { rodando: true, t0: Date.now(), c0: Date.now(), ciclo: 1, feitos: {}, aviso10: false, aviso0: false, rosc: false });
+        svpManterTelaLigada(true);
+    } else if (a === "proximo") {
+        svp.feitos[svp.ritmo + svp.ciclo] = true;
+        svp.ciclo++; svp.c0 = Date.now(); svp.aviso10 = false; svp.aviso0 = false;
+    } else if (a === "som") {
+        svp.som = !svp.som; svpMetronomo(svp.som && svp.rodando);
+    } else if (a === "encerrar") {
+        if (!confirm("Encerrar o cronômetro da PCR?")) return;
+        svp.rodando = false; svpMetronomo(false); svpManterTelaLigada(false);
+    } else if (a === "rosc") {
+        svp.rodando = false; svp.rosc = true; svpMetronomo(false); svpManterTelaLigada(false);
+    } else if (a === "ritmo-choque" || a === "ritmo-nao") {
+        svp.ritmo = a === "ritmo-choque" ? "choque" : "nao";
+    } else if (a && a.startsWith("marcar-")) {
+        let k = svp.ritmo + a.slice(7); svp.feitos[k] = !svp.feitos[k];
+    }
+    svaAtualizar();
+    if (a === "rosc") { let p = document.getElementById("svpPos"); if (p) p.scrollIntoView({ behavior: "smooth", block: "start" }); }
 }
 
 let svaEscutando = false;
@@ -187,10 +358,11 @@ function svaAtualizar() {
         let corpo = b.passos
             ? b.passos.map((ps, n) => `<div class="sv-passo"><div class="sv-passo-tit"><span class="sv-passo-n">${n + 1}</span>${e(ps.titulo)}</div>
                 ${ps.texto ? `<ul class="sv-passo-txt">${ps.texto.map(x => `<li>${e(x)}</li>`).join("")}</ul>` : ""}${ps.ids ? itens(ps.ids) : ""}</div>`).join("")
-            : b.fluxo ? svaFluxoArritmias(pac) : b.posPcr ? svaPosPcr() : itens(b.ids);
-        html += `<section class="sv-bloco" style="--sv-cor:${b.cor}"><h2>${e(b.titulo)}</h2>${b.pcr ? svaPcr() : ""}${corpo}</section>`;
+            : b.decisao ? svaDecisao(pac, itens(b.ids)) : itens(b.ids);
+        html += `<section class="sv-bloco" style="--sv-cor:${b.cor}"><h2>${e(b.titulo)}</h2>${corpo}</section>`;
     });
     caixa.innerHTML = html;
+    svpGarantirRelogio();
 }
 
 function svaDigitou(ev) {
@@ -206,7 +378,8 @@ function svaDigitou(ev) {
 }
 
 function svaClique(ev) {
-    let b = ev.target.closest("[data-sva-acao],[data-sva-copiar]"); if (!b) return;
+    let b = ev.target.closest("[data-sva-acao],[data-sva-copiar],[data-svp],[data-sva-aba],[data-sva-resp]"); if (!b) return;
+    if (b.dataset.svp || b.dataset.svaAba || b.dataset.svaResp) { svpClique(b); return; }
     if (b.dataset.svaAcao === "fechar") { if (typeof voltarDaPagina === "function") voltarDaPagina(); return; }
     if (b.dataset.svaCopiar) {
         let t = (document.getElementById("sva-r-" + b.dataset.svaCopiar) || {}).textContent || "";
