@@ -173,6 +173,15 @@ const categoriasAdulto = [
         ]
     },
     {
+        id: "ad-cat-infeccao", titulo: "Infecções Graves (Antibióticos EV)", curto: "ATB EV", cor: "tarja-antibioticos", icone: "cat-antibioticos",
+        patologias: [
+            { nome: "Pneumonia Comunitária Grave (Internação)", remedios: ["ad_ceftriaxona@1gev", "ad_claritromicina_ev", "ad_clindamicina_ev"] },
+            { nome: "Pneumonia Hospitalar ou Risco de Pseudomonas", remedios: ["ad_cefepima_ev", "ad_ceftazidima_ev", "ad_piperacilina_tazobactam", "ad_meropenem_ev", "ad_vancomicina_ev"] },
+            { nome: "Sepse: Antibiótico por Foco (Hospitalar)", remedios: ["ad_ceftriaxona@1gev", "ad_claritromicina_ev", "ad_piperacilina_tazobactam", "ad_cefepima_ev", "ad_metronidazol_ev", "ad_oxacilina_ev", "ad_clindamicina_ev", "ad_vancomicina_ev"] },
+            { nome: "Pele e Partes Moles Graves (Hospitalar)", remedios: ["ad_oxacilina_ev", "ad_clindamicina_ev", "ad_cefazolina_ev", "ad_vancomicina_ev"] }
+        ]
+    },
+    {
         id: "ad-cat-miscelanea", titulo: "Miscelânea", curto: "Outros", cor: "tarja-exame", icone: "cat-equipe",
         patologias: [
             { nome: "Dengue (Sem Sinal de Alarme)", remedios: ["ad_sro", "ad_dipirona_vo@1g", "ad_paracetamol_vo@750"], ver: [["Coceira e alergia", "ad-cat-antialergicos", 0]] },
