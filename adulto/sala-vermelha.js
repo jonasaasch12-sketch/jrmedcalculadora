@@ -304,6 +304,32 @@ function svpBipe(quando, freq, dur, vol) {
     g.gain.exponentialRampToValueAtTime(0.0001, quando + dur);
     o.connect(g); g.connect(ctx.destination); o.start(quando); o.stop(quando + dur + 0.02);
 }
+/* "tac" de madeira das compressões (escolha do Dr. Jonas, 12/2026): batida de madeira (3 tons que somem rápido) + estalo curto de ruído,
+   passados por uma saturação suave (tanh) para soar alto sem estourar */
+let svpSaida = null, svpRuido = null;
+function svpSaidaTac(ctx) {
+    if (svpSaida) return svpSaida;
+    let sat = ctx.createWaveShaper(), curva = new Float32Array(1024);
+    for (let i = 0; i < 1024; i++) { let x = i / 511.5 - 1; curva[i] = Math.tanh(2.2 * x); }
+    sat.curve = curva; sat.connect(ctx.destination); svpSaida = sat;
+    svpRuido = ctx.createBuffer(1, Math.round(ctx.sampleRate * 0.03), ctx.sampleRate);
+    let d = svpRuido.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return sat;
+}
+function svpTac(quando) {
+    let ctx = svpAudioCtx(); if (!ctx) return;
+    let saida = svpSaidaTac(ctx);
+    [[950, 0.6, 0.022], [2350, 0.35, 0.010], [520, 0.25, 0.03]].forEach(([f, v, tau]) => {
+        let o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(v, quando); g.gain.setTargetAtTime(0.0001, quando, tau);
+        o.connect(g); g.connect(saida); o.start(quando); o.stop(quando + 0.15);
+    });
+    let n = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), gn = ctx.createGain();
+    n.buffer = svpRuido; bp.type = "bandpass"; bp.frequency.value = 2000; bp.Q.value = 0.8;
+    gn.gain.setValueAtTime(0.9, quando); gn.gain.setTargetAtTime(0.0001, quando, 0.003);
+    n.connect(bp); bp.connect(gn); gn.connect(saida); n.start(quando);
+}
 /* alarme de checar o ritmo: 3 bipes longos e graves, diferentes do clique da compressão */
 function svpAlarme() {
     let ctx = svpAudioCtx(); if (ctx) [0, 0.4, 0.8].forEach((t, k) => svpBipe(ctx.currentTime + t, k % 2 ? 750 : 1000, 0.32, 1));
@@ -321,7 +347,7 @@ function svpMetronomo(ligar) {
     svpMetro = setInterval(() => {
         let resta = SVP_CICLO_S - (Date.now() - svp.c0) / 1000;
         if (!svp.rodando || !svp.som || resta <= 0) { svpProxBatida = ctx.currentTime + 0.05; return; }
-        while (svpProxBatida < ctx.currentTime + 0.12) { svpBipe(svpProxBatida, 2000, 0.06, 1); svpProxBatida += 60 / SVP_BPM; }
+        while (svpProxBatida < ctx.currentTime + 0.12) { svpTac(svpProxBatida); svpProxBatida += 60 / SVP_BPM; }
     }, 25);
 }
 
