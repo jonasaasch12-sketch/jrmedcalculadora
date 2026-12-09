@@ -357,18 +357,18 @@ registrarMedicamentosAdulto({
     "ad_adenosina": {
         cat: "ad-cat-cardio", nome: "Adenosina (Adenocard)", apres: "Ampola 6 mg/2 mL (3 mg/mL)",
         kw: "adenosina adenocard taquicardia supraventricular tsv reversao qrs estreito",
-        calc: () => ({ v: "6 mg EV bolus", r: `${AD_CV_EV}1) ADENOSINA 3 MG/ML: 2 ML (6 MG), EV EM BOLUS RÁPIDO (1 A 2 SEGUNDOS), EM VEIA CALIBROSA, SEGUIDO DE 20 ML DE SF 0,9% EM FLUSH E ELEVAÇÃO DO BRAÇO.\n2) SE NÃO REVERTER EM 1 A 2 MINUTOS: ADENOSINA 3 MG/ML 4 ML (12 MG), DO MESMO JEITO. PODE REPETIR 12 MG MAIS UMA VEZ.` }),
-        detalhes: { indicacao: "Taquicardia supraventricular estável, QRS estreito e regular, após manobra vagal.", dose: "6 mg em bolus rápido; se não reverter, 12 mg; pode repetir 12 mg (Guia da UPA e bula: doses acima de 12 mg não são recomendadas).", atencao: "Monitor e desfibrilador ao lado: pode dar pausa curta ou assistolia de segundos. Evitar na asma grave, bloqueio AV de 2º/3º grau e doença do nó sinusal sem marca-passo. Dipiridamol potencializa; cafeína e teofilina reduzem o efeito." },
+        calc: () => ({ v: "6 mg EV bolus", r: `${AD_CV_EV}1) ADENOSINA 3 MG/ML: 2 ML (6 MG), EV EM BOLUS RÁPIDO (1 A 2 SEGUNDOS), EM VEIA CALIBROSA, SEGUIDO DE 20 ML DE SF 0,9% EM FLUSH E ELEVAÇÃO DO BRAÇO.\n2) SE NÃO REVERTER EM 1 A 2 MINUTOS: ADENOSINA 3 MG/ML 4 ML (12 MG), DO MESMO JEITO.` }),
+        detalhes: { indicacao: "Taquicardia supraventricular estável, QRS estreito e regular, após manobra vagal.", dose: "6 mg em bolus rápido; se não reverter, 12 mg (AHA 2025: duas doses; o Guia da UPA permitia mais uma de 12 mg). Doses acima de 12 mg não são recomendadas (bula).", atencao: "Monitor e desfibrilador ao lado: pode dar pausa curta ou assistolia de segundos. Em acesso central ou transplantado cardíaco, 1 mg pode bastar (AHA 2025). Evitar na asma grave, bloqueio AV de 2º/3º grau e doença do nó sinusal sem marca-passo. Dipiridamol potencializa; cafeína e teofilina reduzem o efeito." },
         ficha: {
             apresentacoes: "Solução injetável 3 mg/mL, ampola de 2 mL (6 mg).",
             indicacoes: "Reversão de taquicardia supraventricular paroxística (inclusive com via acessória).",
-            dose: "6 mg em bolus em 1 a 2 segundos; se não reverter em 1 a 2 minutos, 12 mg; repetir 12 mg se preciso.",
+            dose: "6 mg em bolus em 1 a 2 segundos; se não reverter em 1 a 2 minutos, 12 mg (AHA 2025).",
             doseMaxima: "12 mg por dose.",
             via: "Intravenosa direta, bolus rápido, seguido de flush de SF.",
             contraindicacoes: "Alergia; hipotensão; bloqueio AV de 2º ou 3º grau e doença do nó sinusal (sem marca-passo); asma ou DPOC com broncoespasmo; síndrome do QT longo.",
             efeitosAdversos: "Rubor, dispneia, dor ou aperto no peito, pausa sinusal ou bloqueio transitório, broncoespasmo.",
             interacoes: "Dipiridamol (aumenta o efeito: reduzir a dose); cafeína e teofilina (reduzem); carbamazepina (mais bloqueio).",
-            fonteRevisao: AD_UPA_FONTE("Adenocard (adenosina)", "53")
+            fonteRevisao: `Dose: Diretriz AHA 2025 de RCP e Cuidados Cardiovasculares de Emergência, Parte 9 (Suporte Avançado de Vida do Adulto), material enviado pelo Dr. Jonas em 12/2026 (algoritmo de taquicardia com pulso). ${AD_UPA_FONTE("Adenocard (adenosina)", "53")}`
         }
     },
     "ad_amiodarona_ev": {
@@ -409,12 +409,12 @@ registrarMedicamentosAdulto({
         kw: "diltiazem balcor injetavel bloqueador de calcio fibrilacao atrial flutter controle de frequencia tsv",
         opcoes: [{ id: "1", rotulo: "1ª dose 0,25 mg/kg" }, { id: "2", rotulo: "2ª dose 0,35 mg/kg" }, { id: "bic", rotulo: "Manutenção" }],
         calc: (pac, op) => {
-            if (op === "bic") return { v: "10 mL/h", r: `${AD_CV_EV}1) DILTIAZEM 5 MG/ML: 25 ML (125 MG) + 100 ML DE SF 0,9% OU SG 5% (1 MG/ML), EM BOMBA DE INFUSÃO: 10 ML/H (10 MG/H). PODE SER 5 ML/H SE A FREQUÊNCIA SE MANTIVER; AUMENTAR DE 5 EM 5 ATÉ NO MÁXIMO 15 ML/H (15 MG/H), POR ATÉ 24 HORAS.` };
+            if (op === "bic") return { v: "5 a 10 mL/h", r: `${AD_CV_EV}1) DILTIAZEM 5 MG/ML: 25 ML (125 MG) + 100 ML DE SF 0,9% OU SG 5% (1 MG/ML), EM BOMBA DE INFUSÃO: 5 A 10 ML/H (5 A 10 MG/H), CONFORME A FREQUÊNCIA, POR ATÉ 24 HORAS.` };
             const p = adultoPeso(pac); if (!p) return adultoPedePeso("o diltiazem");
             const mgkg = op === "2" ? 0.35 : 0.25, mg = Math.round(p * mgkg);
             return { v: `${mg} mg EV`, r: `${AD_CV_EV}1) DILTIAZEM 5 MG/ML: ${adultoNumBR(mg / 5)} ML (${mg} MG = ${adultoNumBR(mgkg, 2)} MG/KG), EV LENTO EM 2 MINUTOS, AGORA.${op === "2" ? "" : " SE NÃO CONTROLAR EM 15 MINUTOS: 2ª DOSE DE 0,35 MG/KG."}` };
         },
-        detalhes: { indicacao: "Controle da frequência na fibrilação ou flutter atrial com resposta rápida e na TSV refratária à adenosina.", dose: "0,25 mg/kg em 2 minutos; se preciso, 0,35 mg/kg 15 minutos depois; manutenção 10 mg/h (5 a 15 mg/h) por até 24 horas (Guia da UPA e bula).", atencao: "Não usar com betabloqueador EV nas últimas horas, hipotensão, choque, insuficiência cardíaca descompensada, bloqueio AV, WPW ou taquicardia de QRS largo." },
+        detalhes: { indicacao: "Controle da frequência na fibrilação ou flutter atrial com resposta rápida e na TSV refratária à adenosina.", dose: "0,25 mg/kg em 2 minutos; se preciso, 0,35 mg/kg 15 minutos depois; manutenção 5 a 10 mg/h por até 24 horas (AHA 2025; Guia da UPA e bula: até 15 mg/h).", atencao: "Não usar com betabloqueador EV nas últimas horas, hipotensão, choque, insuficiência cardíaca descompensada, bloqueio AV, WPW ou taquicardia de QRS largo." },
         ficha: {
             apresentacoes: "Pó liófilo 25 mg ou 50 mg para solução injetável (5 mg/mL depois de reconstituído); comprimidos 30 e 60 mg.",
             indicacoes: "Fibrilação ou flutter atrial (controle da frequência) e reversão de TSV.",
@@ -426,7 +426,7 @@ registrarMedicamentosAdulto({
             contraindicacoes: "Doença do nó sinusal ou bloqueio AV de 2º/3º grau sem marca-passo; hipotensão grave ou choque cardiogênico; betabloqueador EV nas últimas horas; FA ou flutter com via acessória (WPW); taquicardia de QRS largo; alergia.",
             efeitosAdversos: "Hipotensão, bradicardia, bloqueio AV, rubor, piora da insuficiência cardíaca.",
             interacoes: "Betabloqueadores (bloqueio, assistolia); amiodarona e digoxina; inibidores do CYP3A4.",
-            fonteRevisao: `Dose e preparo: ${AD_UPA}, p. 53 a 55, conferidos com a bula americana (DailyMed, Diltiazem HCl injection, Hikma), consultada em 12/2026 (a bula do diltiazem injetável não está na Consulta Remédios).`
+            fonteRevisao: `Dose em bolus e infusão: Diretriz AHA 2025 de RCP e Cuidados Cardiovasculares de Emergência, Parte 9 (Suporte Avançado de Vida do Adulto), material enviado pelo Dr. Jonas em 12/2026 (tabela de controle da frequência na FA e no flutter). Preparo e 2ª dose: ${AD_UPA}, p. 53 a 55, conferidos com a bula americana (DailyMed, Diltiazem HCl injection, Hikma), consultada em 12/2026 (a bula do diltiazem injetável não está na Consulta Remédios).`
         }
     },
     "ad_verapamil_ev": {

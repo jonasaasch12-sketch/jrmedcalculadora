@@ -139,18 +139,18 @@ registrarMedicamentosAdulto({
     "ad_atropina": {
         cat: "ad-cat-emergencia", nome: "Atropina Injetável", apres: "Ampola 0,5 mg/mL (1 mL)",
         kw: "atropina sulfato de atropina bradicardia sintomatica bradiarritmia",
-        calc: () => ({ v: "0,5 mg EV", r: `${AD_EM_EV}1) ATROPINA 0,5 MG/ML: 1 ML (0,5 MG), EV EM BOLUS, AGORA. REPETIR A CADA 3 A 5 MINUTOS SE PRECISO, ATÉ O TOTAL DE 3 MG (6 AMPOLAS).` }),
-        detalhes: { indicacao: "Bradicardia sintomática (FC < 50 com hipotensão, alteração mental, dor torácica ou insuficiência cardíaca).", dose: "0,5 mg EV a cada 3 a 5 minutos, máximo 3 mg (Guia da UPA e bula).", atencao: "No BAV de 2º grau Mobitz II ou BAV total costuma não funcionar: ir direto para marca-passo ou dopamina/adrenalina. Cuidado na isquemia miocárdica." },
+        calc: () => ({ v: "1 mg EV", r: `${AD_EM_EV}1) ATROPINA 0,5 MG/ML: 2 ML (1 MG = 2 AMPOLAS), EV EM BOLUS, AGORA. REPETIR A CADA 3 A 5 MINUTOS SE PRECISO, ATÉ O TOTAL DE 3 MG (3 DOSES = 6 AMPOLAS).` }),
+        detalhes: { indicacao: "Bradicardia sintomática (FC < 50 com hipotensão, alteração mental, dor torácica ou insuficiência cardíaca).", dose: "1 mg EV a cada 3 a 5 minutos, máximo 3 mg (AHA 2025, pedido do Dr. Jonas: doses do ACLS). Guia da UPA: 0,5 mg.", atencao: "No BAV de 2º grau Mobitz II ou BAV total costuma não funcionar: ir direto para marca-passo ou dopamina/adrenalina. Cuidado na isquemia miocárdica." },
         ficha: {
             apresentacoes: "Solução injetável 0,25 mg/mL e 0,5 mg/mL, ampola de 1 mL.",
             indicacoes: "Bradicardia sintomática, pré-anestesia (antissialagogo), intoxicação por organofosforados.",
-            dose: "Bradicardia: 0,5 mg EV; máximo total 3 mg. Antivagal: 0,5 a 1 mg. Organofosforados: 1 a 6 mg, repetir a cada 3 a 5 minutos, sem dose máxima.",
+            dose: "Bradicardia: 1 mg EV a cada 3 a 5 minutos (AHA 2025; Guia da UPA e bula: 0,5 mg); máximo total 3 mg. Antivagal: 0,5 a 1 mg. Organofosforados: 1 a 6 mg, repetir a cada 3 a 5 minutos, sem dose máxima.",
             doseMaxima: "Bradicardia: 3 mg no total.",
             via: "Intravenosa (também IM, SC, endotraqueal e intraóssea).",
             contraindicacoes: "Alergia; glaucoma; taquicardia; isquemia miocárdica; obstrução digestiva ou urinária; íleo paralítico (relativas na emergência).",
             efeitosAdversos: "Taquicardia, boca seca, retenção urinária, midríase, confusão.",
             interacoes: "Outros anticolinérgicos (somam o efeito).",
-            fonteRevisao: AD_UPA_FONTE("Sulfato de atropina", "51")
+            fonteRevisao: `Dose na bradicardia: Diretriz AHA 2025 de RCP e Cuidados Cardiovasculares de Emergência, Parte 9 (Suporte Avançado de Vida do Adulto), material enviado pelo Dr. Jonas em 12/2026 (algoritmo de bradicardia com pulso). ${AD_UPA_FONTE("Sulfato de atropina", "51")}`
         }
     },
     /* PCR do adulto (sala vermelha, pedido do Dr. Jonas, 12/2026): doses da diretriz AHA 2025, Parte 9 (algoritmo de PCR do adulto) */
@@ -258,10 +258,10 @@ registrarMedicamentosAdulto({
         opcoes: [{ id: "bradi", rotulo: "Bradicardia" }, { id: "choque", rotulo: "Choque" }],
         calc: (pac, op) => {
             const p = adultoPeso(pac); if (!p) return adultoPedePeso("a dopamina");
-            const ini = op === "choque" ? 5 : 2, max = op === "choque" ? 20 : 10;
+            const ini = 5, max = 20;
             return { v: `${adultoMlh(ini, p, 1000)} mL/h`, r: `${AD_EM_EV}1) DOPAMINA 50 MG/10 ML: 5 AMPOLAS (50 ML = 250 MG) + 200 ML DE SG 5% (1.000 MCG/ML), EM BOMBA DE INFUSÃO.\nINICIAR ${ini} MCG/KG/MIN = ${adultoMlh(ini, p, 1000)} ML/H E AJUSTAR ${op === "choque" ? "PELA PRESSÃO" : "PELA FREQUÊNCIA E PRESSÃO"} ATÉ ${max} MCG/KG/MIN = ${adultoMlh(max, p, 1000)} ML/H.` };
         },
-        detalhes: { indicacao: "Bradicardia instável que não respondeu à atropina (2 a 10 mcg/kg/min) e choque (5 a 20 mcg/kg/min) quando não há noradrenalina.", dose: "2 a 10 mcg/kg/min na bradicardia e 5 a 20 no choque (Guia da UPA; bula americana: início 2 a 5, até no máximo 50 mcg/kg/min).", atencao: "Taquiarritmia é comum. No choque séptico a noradrenalina é preferida. Extravasamento causa necrose." },
+        detalhes: { indicacao: "Bradicardia instável que não respondeu à atropina e choque quando não há noradrenalina (5 a 20 mcg/kg/min nos dois).", dose: "Bradicardia: 5 a 20 mcg/kg/min (AHA 2025; Guia da UPA: 2 a 10). Choque: 5 a 20 (Guia da UPA). Bula americana: início 2 a 5, até no máximo 50 mcg/kg/min.", atencao: "Taquiarritmia é comum. No choque séptico a noradrenalina é preferida. Extravasamento causa necrose." },
         ficha: {
             apresentacoes: "Solução injetável 5 mg/mL, ampola de 10 mL (50 mg).",
             indicacoes: "Choque e hipotensão com débito baixo; bradicardia sintomática refratária.",
@@ -273,7 +273,7 @@ registrarMedicamentosAdulto({
             contraindicacoes: "Feocromocitoma; hipertireoidismo; taquiarritmia não tratada ou fibrilação ventricular; alergia.",
             efeitosAdversos: "Taquicardia, arritmias, náusea, isquemia periférica, necrose no extravasamento.",
             interacoes: "IMAO (reduzir muito a dose); fenitoína EV (hipotensão); anestésicos halogenados (arritmia).",
-            fonteRevisao: `${AD_UPA_FONTE("Cloridrato de dopamina (Teuto)", "51 e 112")} Faixa de dose conferida na bula americana (DailyMed, Dopamine HCl).`
+            fonteRevisao: `Dose na bradicardia: Diretriz AHA 2025 de RCP e Cuidados Cardiovasculares de Emergência, Parte 9 (Suporte Avançado de Vida do Adulto), material enviado pelo Dr. Jonas em 12/2026 (algoritmo de bradicardia com pulso). ${AD_UPA_FONTE("Cloridrato de dopamina (Teuto)", "51 e 112")} Faixa de dose conferida na bula americana (DailyMed, Dopamine HCl).`
         }
     },
     "ad_adrenalina_bic": {
