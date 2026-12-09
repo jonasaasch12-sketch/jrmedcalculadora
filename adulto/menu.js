@@ -53,11 +53,12 @@ const categoriasAdulto = [
             { nome: "Celulite e Erisipela: Antibiótico EV (Hospitalar)", remedios: ["ad_oxacilina_ev", "ad_cefazolina_ev", "ad_ceftriaxona@1gev", "ad_permanganato_banho"] },
             { nome: "Furúnculo e Impetigo", remedios: ["ad_cefalexina_500", "ad_mupirocina_2"] },
             { nome: "Unha Encravada", remedios: ["ad_nebacetin", "ad_naproxeno@1x", "ad_cefalexina_500"] },
-            { nome: "Herpes Simples e Zóster", remedios: ["ad_aciclovir_400", "ad_valaciclovir@simples", "ad_naproxeno@1x"], ver: [["Dor e febre", "ad-cat-sintomaticos", 0]] },
+            { nome: "Herpes Simples e Zóster", remedios: ["ad_aciclovir@400", "ad_valaciclovir@simples", "ad_naproxeno@1x"], ver: [["Dor e febre", "ad-cat-sintomaticos", 0]] },
             { nome: "Sarna, Piolho, Bicho Geográfico e Bicho de Pé", remedios: ["ad_ivermectina_6", "ad_permetrina@5"], ver: [["Coceira e alergia", "ad-cat-antialergicos", 0]] },
             { nome: "Dermatite Atópica", remedios: ["ad_tacrolimo_01", "ad_hidrocortisona_creme", "ad_prednisolona_vo@40x5"], ver: [["Coceira e alergia", "ad-cat-antialergicos", 0]] },
             { nome: "Afta", remedios: ["ad_triancinolona_orabase", "ad_prednisolona_vo@20x5-20"] },
             { nome: "Queimadura Solar (Insolação)", remedios: ["ad_calamina_locao"] },
+            { nome: "Intertrigo e Candidíase de Pele", remedios: ["ad_trok_n", "ad_itraconazol_100"] },
             { nome: "Micose do Pé (Tinea Pedis)", remedios: ["ad_cetoconazol_creme", "ad_terbinafina_creme"] },
             { nome: "Tinha do Corpo e do Couro Cabeludo", remedios: ["ad_terbinafina_250", "ad_terbinafina_creme", "ad_griseofulvina_500"], ver: [["Coceira e alergia", "ad-cat-antialergicos", 0]] },
             { nome: "Eczema de Contato", remedios: ["ad_betametasona_creme", "ad_prednisolona_vo@40x5"], ver: [["Coceira e alergia", "ad-cat-antialergicos", 0]] },
@@ -103,10 +104,12 @@ const categoriasAdulto = [
         patologias: [
             { nome: "Agitação Psicomotora (Hospitalar)", remedios: ["ad_haloperidol_im", "ad_midazolam_5", "ad_diazepam_ev", "ad_prometazina_im"] },
             { nome: "Cefaleia e Enxaqueca (Hospitalar)", remedios: ["ad_dipirona_ev", "ad_cetoprofeno_ev", "ad_dexametasona_inj", "ad_metoclopramida_ev", "ad_ondansetrona_ev"] },
-            { nome: "Cefaleia e Enxaqueca (Alta)", remedios: ["ad_sumatriptano_50", "ad_naproxeno@12h-4"], ver: [["Dor e febre", "ad-cat-sintomaticos", 0]] },
+            { nome: "Cefaleia e Enxaqueca (Alta)", remedios: ["ad_sumatriptano_50", "ad_cefalium", "ad_naproxeno@12h-4"], ver: [["Dor e febre", "ad-cat-sintomaticos", 0]] },
             { nome: "Crise de Ansiedade", remedios: ["ad_diazepam_vo", "ad_clonazepam_vo", "ad_alprazolam_05", "ad_passiflora"] },
             { nome: "Paralisia de Bell", remedios: ["ad_prednisona_vo@bell", "ad_valaciclovir@zoster", "ad_hialuronato_colirio", "ad_retinol_pomada_oftalmica"] },
-            { nome: "Vertigem", remedios: ["ad_flunarizina_10", "ad_dramin_vo@b6"] }
+            { nome: "Vertigem", remedios: ["ad_flunarizina_10", "ad_cinarizina_25", "ad_dramin_vo@b6"] },
+            { nome: "Depressão e Ansiedade (Início até a Consulta)", remedios: ["ad_fluoxetina_20", "ad_citalopram_20", "ad_amitriptilina_25"] },
+            { nome: "Abstinência Alcoólica (Alta)", remedios: ["ad_carbamazepina_200", "ad_diazepam_vo"] }
         ]
     },
     {
@@ -116,18 +119,19 @@ const categoriasAdulto = [
             { nome: "Vaginose Bacteriana", remedios: ["ad_metronidazol@250-7"] },
             { nome: "Tricomoníase", remedios: ["ad_metronidazol@2g"] },
             { nome: "Doença Inflamatória Pélvica (Alta)", remedios: ["ad_ceftriaxona@500im", "ad_doxiciclina_100", "ad_metronidazol@250-14"] },
-            { nome: "Herpes Genital", remedios: ["ad_aciclovir_400", "ad_valaciclovir@simples"] },
+            { nome: "Herpes Genital", remedios: ["ad_aciclovir@200-10d", "ad_valaciclovir@simples"] },
             { nome: "Sífilis", remedios: ["ad_penicilina_benzatina@sifilis", "ad_doxiciclina_100"] },
-            { nome: "Contracepção de Emergência", remedios: ["ad_levonorgestrel"] }
+            { nome: "Contracepção de Emergência", remedios: ["ad_levonorgestrel"] },
+            { nome: "Sangramento Uterino Anormal", remedios: ["ad_tranexamico_vo@sua", "ad_meloxicam_75", "ad_piroxicam_20"] }
         ]
     },
     {
         id: "ad-cat-oftalmo-orl", titulo: "Olhos e Ouvido", curto: "Olho/Ouv.", cor: "tarja-especialidades", icone: "cat-especialidades",
         patologias: [
-            { nome: "Conjuntivite", remedios: ["ad_moxifloxacino_colirio", "ad_carmelose_colirio"], ver: [["Coceira e alergia", "ad-cat-antialergicos", 0]] },
+            { nome: "Conjuntivite", remedios: ["ad_moxifloxacino_colirio", "ad_tobramicina_colirio", "ad_tobradex_colirio", "ad_carmelose_colirio"], ver: [["Coceira e alergia", "ad-cat-antialergicos", 0]] },
             { nome: "Terçol e Calázio", remedios: ["ad_maxiflox_d_pomada"] },
             { nome: "Cerume Impactado", remedios: ["ad_cerumin"] },
-            { nome: "Otite Externa", remedios: ["ad_otociriax", "ad_cetoprofeno_150_lp"] },
+            { nome: "Otite Externa", remedios: ["ad_otociriax", "ad_otosporin", "ad_cetoprofeno_150_lp"] },
             { nome: "Otite Média", remedios: ["ad_amoxicilina@500-10d", "ad_amoxclav_875@7d", "ad_cefuroxima@c500-10", "ad_azitromicina@5d", "ad_cetoprofeno_150_lp", "ad_lavagem_nasal_sf"] },
             { nome: "Abscesso Dentário", remedios: ["ad_amoxclav_875@7d", "ad_naproxeno@12h-4"], ver: [["Dor e febre", "ad-cat-sintomaticos", 0]] }
         ]

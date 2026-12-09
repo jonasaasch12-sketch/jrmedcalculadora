@@ -139,5 +139,46 @@ registrarMedicamentosAdulto({
             interacoes: "Metotrexato, probenecida, tetraciclinas, anticoncepcional.",
             fonteRevisao: AD_GIN_FONTE("Benzetacil (penicilina benzatina)")
         }
+    },
+
+    // ---------- Guia da UPA 2026: mulher ----------
+    "ad_tranexamico_vo": {
+        cat: "ad-cat-gineco", nome: "Ácido Tranexâmico 250 mg (Transamin)", apres: "Comprimido 250 mg",
+        kw: "acido tranexamico transamin antifibrinolitico sangramento uterino menorragia epistaxe",
+        opcoes: [{ id: "sua", rotulo: "Sangramento uterino (4 dias)" }, { id: "epistaxe", rotulo: "Epistaxe (5 dias)" }],
+        calc: (pac, op) => op === "epistaxe"
+            ? { v: "2 cp 8/8h", r: `${AD_GIN_UO}1) ÁCIDO TRANEXÂMICO 250 MG ---------------- 30 CP\nTOMAR 2 COMPRIMIDOS, VIA ORAL, DE 8/8 HORAS, POR 5 DIAS.` }
+            : { v: "2 cp 8/8h", r: `${AD_GIN_UO}1) ÁCIDO TRANEXÂMICO 250 MG ---------------- 24 CP\nTOMAR 2 COMPRIMIDOS, VIA ORAL, DE 8/8 HORAS, POR 4 DIAS.` },
+        detalhes: { indicacao: "Sangramento uterino anormal (menstruação excessiva) e epistaxe recorrente ou volumosa.", dose: "500 mg de 8/8 horas: 4 dias no sangramento uterino; 3 a 5 dias na epistaxe (Guia da UPA; bula: menstruação excessiva 2 a 3 comprimidos 3 a 4 vezes ao dia por 3 a 4 dias; epistaxe 2 comprimidos 3 vezes ao dia por 7 dias).", atencao: "Contraindicado com trombose ativa ou passada e coagulação intravascular. Rim ruim: reduzir a dose (bula)." },
+        ficha: {
+            apresentacoes: "Comprimido 250 mg; solução injetável 50 mg/mL.",
+            indicacoes: "Sangramentos por aumento da fibrinólise: menstruação excessiva, epistaxe, cirurgia de próstata, extração dentária em hemofílico.",
+            dose: "Sangramento localizado: 15 a 25 mg/kg (2 a 3 comprimidos) 2 a 3 vezes ao dia. Menstruação excessiva: 2 a 3 comprimidos 3 a 4 vezes ao dia por 3 a 4 dias. Epistaxe: 2 comprimidos 3 vezes ao dia por 7 dias.",
+            via: "Oral, com líquido.",
+            contraindicacoes: "Alergia; doença tromboembólica ativa; coagulação intravascular disseminada.",
+            ajusteRenal: "Creatinina 120 a 250 micromol/L: 25 mg/kg 2 vezes ao dia; 250 a 500: 25 mg/kg 1 vez ao dia; acima de 500: 12,5 mg/kg 1 vez ao dia.",
+            efeitosAdversos: "Náusea, diarreia, tontura; trombose (rara); alteração da visão de cores (parar).",
+            interacoes: "Anticoncepcional hormonal e outros pró-trombóticos (mais risco de trombose).",
+            fonteRevisao: AD_UPA_FONTE("Transamin (ácido tranexâmico)", "21 e 102")
+        }
+    },
+    "ad_aciclovir_200": {
+        cat: "ad-cat-gineco", nome: "Aciclovir 200 mg (Herpes Genital)", apres: "Comprimido 200 mg",
+        kw: "aciclovir zovirax 200 herpes genital primeiro episodio supressao",
+        opcoes: [{ id: "10d", rotulo: "5x/dia · 10 dias" }, { id: "supr", rotulo: "Supressão 12/12h" }],
+        calc: (pac, op) => op === "supr"
+            ? { v: "1 cp 12/12h", r: `${AD_GIN_UO}1) ACICLOVIR 200 MG ------------------------- 60 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, CONTINUAMENTE. REAVALIAR EM 6 A 12 MESES.` }
+            : { v: "1 cp 5x/dia", r: `${AD_GIN_UO}1) ACICLOVIR 200 MG ------------------------- 50 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 4/4 HORAS, PULANDO A DOSE DA MADRUGADA (5 VEZES AO DIA), POR 10 DIAS.` },
+        detalhes: { indicacao: "Herpes genital: primeiro episódio (10 dias) e supressão quando mais de 6 crises por ano.", dose: "200 mg 5 vezes ao dia por 10 dias; supressão 200 mg de 12/12 horas (Guia da UPA; bula: 200 mg 5 vezes ao dia por 5 dias, mais tempo na infecção inicial grave; supressão 200 mg 4 vezes ao dia ou 400 mg 2 vezes, podendo reduzir até 200 mg 2 vezes ao dia).", atencao: "Começar o quanto antes. Beber bastante água. Rim ruim: ajustar a dose." },
+        ficha: {
+            apresentacoes: "Comprimido 200 e 400 mg; creme 50 mg/g; injetável.",
+            indicacoes: "Herpes simples (tratamento, supressão e prevenção) e herpes zóster.",
+            dose: "Herpes simples: 200 mg 5 vezes ao dia (de 4/4 horas, pulando a noite) por 5 dias, prolongar na infecção inicial grave. Supressão (imunocompetente): 200 mg 4 vezes ao dia ou 400 mg 2 vezes ao dia; algumas pessoas ficam bem com 200 mg 2 a 3 vezes ao dia; interromper a cada 6 a 12 meses para reavaliar.",
+            via: "Oral.",
+            contraindicacoes: "Alergia ao aciclovir ou ao valaciclovir.",
+            efeitosAdversos: "Náusea, vômito, diarreia, cefaleia; lesão renal e sintomas neurológicos em dose alta ou rim ruim.",
+            interacoes: "Probenecida e cimetidina (aumentam o nível); outros nefrotóxicos.",
+            fonteRevisao: AD_UPA_FONTE("Zovirax comprimido (aciclovir)", "106")
+        }
     }
 });

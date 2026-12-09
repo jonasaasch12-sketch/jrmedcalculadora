@@ -580,5 +580,37 @@ registrarMedicamentosAdulto({
             contraindicacoes: "Alergia aos componentes; cicatriz aberta ou úlcera.",
             fonteRevisao: AD_UPA_FONTE("Contractubex Gel", "86")
         }
+    },
+
+    "ad_trok_n": {
+        cat: "ad-cat-dermatologico", nome: "Cetoconazol + Betametasona + Neomicina Creme (Trok-N)", apres: "Creme",
+        kw: "trok-n trok n cetoconazol betametasona neomicina creme intertrigo micose candidiase",
+        calc: () => ({ v: "2x/dia", r: `${AD_DRM_UT}1) CETOCONAZOL + BETAMETASONA + NEOMICINA CREME (TROK-N) --- 1 BISNAGA\nLAVAR E SECAR BEM A REGIÃO. APLICAR UMA CAMADA FINA NAS LESÕES 2 VEZES AO DIA, POR NO MÁXIMO 2 SEMANAS.` }),
+        detalhes: { indicacao: "Intertrigo e candidíase de pele com inflamação.", dose: "2 vezes ao dia até melhorar (Guia da UPA; bula: 1 vez ao dia, 2 vezes nos casos mais graves, no máximo 2 semanas).", atencao: "Tem corticoide potente: não passar de 2 semanas nem de 45 g por semana; não usar nos olhos nem no rosto por muito tempo." },
+        ficha: {
+            apresentacoes: "Creme cetoconazol 20 mg/g + dipropionato de betametasona 0,64 mg/g + sulfato de neomicina 2,5 mg/g; pomada.",
+            indicacoes: "Dermatoses inflamatórias com infecção por fungo e bactéria.",
+            dose: "Camada fina 1 vez ao dia; casos graves 2 vezes ao dia. Máximo 2 semanas e 45 g por semana.",
+            via: "Tópica, só na pele.",
+            contraindicacoes: "Alergia aos componentes; uso nos olhos e ao redor.",
+            efeitosAdversos: "Ardor, atrofia da pele, estrias, telangiectasia, acne; absorção do corticoide em áreas grandes.",
+            fonteRevisao: AD_UPA_FONTE("Trok-N (cetoconazol + betametasona + neomicina)", "69")
+        }
+    },
+    "ad_itraconazol_100": {
+        cat: "ad-cat-dermatologico", nome: "Itraconazol 100 mg (Sporanox)", apres: "Cápsula 100 mg",
+        kw: "itraconazol sporanox antifungico candidiase intertrigo micose",
+        calc: pac => adultoAvisoIdade(pac, 18, "Itraconazol") || (pac && pac.gestante ? { v: "—", r: "ATENÇÃO: Itraconazol não deve ser usado na gestação." } : { v: "1 cáps 12/12h", r: `${AD_DRM_UO}1) ITRACONAZOL 100 MG ----------------------- 10 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, DE 12/12 HORAS, LOGO APÓS UMA REFEIÇÃO COMPLETA, POR 5 DIAS.` }),
+        detalhes: { indicacao: "Intertrigo e candidíase de pele extensa.", dose: "100 mg de 12/12 horas por 5 dias (Guia da UPA e bula: infecção de pele 100 a 200 mg 1 a 2 vezes ao dia por 5 a 15 dias).", atencao: "Contraindicado na insuficiência cardíaca e com sinvastatina, midazolam oral e vários outros (interações graves). Tomar logo após comer." },
+        ficha: {
+            apresentacoes: "Cápsula 100 mg.",
+            indicacoes: "Candidíase vaginal, oral e de pele; dermatofitoses; pitiríase versicolor; onicomicose; micoses sistêmicas.",
+            dose: "Pele: 1 a 2 cápsulas 1 a 2 vezes ao dia por 5 a 15 dias (palmas e plantas, até 30 dias). Vaginal: 2 cápsulas 2 vezes ao dia por 1 dia, ou 2 por dia por 3 dias. Oral: 1 cápsula por dia por 15 dias.",
+            via: "Oral, logo após uma refeição completa, inteira.",
+            contraindicacoes: "Alergia; insuficiência cardíaca (exceto infecção grave); gestação (exceto risco de vida); uso de sinvastatina, lovastatina, midazolam oral, triazolam, ergotamínicos, cisaprida, pimozida e outros listados na bula.",
+            efeitosAdversos: "Náusea, dor abdominal, cefaleia, aumento de transaminases; insuficiência cardíaca; lesão hepática (rara).",
+            interacoes: "Inibidor forte do CYP3A4: estatinas, benzodiazepínicos, ergotamínicos, anticoagulantes, bloqueadores de cálcio; antiácidos reduzem a absorção.",
+            fonteRevisao: AD_UPA_FONTE("Sporanox (itraconazol)", "69")
+        }
     }
 });
