@@ -372,15 +372,17 @@ registrarMedicamentosAdulto({
             const l = Number(op) || 5, fr = Math.ceil(l * 0.8);
             return { v: `${fr} frascos`, r: `VIA ENDOVENOSA\n\n1) ALBUMINA HUMANA 20% (10 G/50 ML): ${fr} FRASCOS (${fr * 10} G, CERCA DE 8 G POR LITRO RETIRADO NOS ${l} LITROS), EV, CADA FRASCO EM 40 MINUTOS, DURANTE OU LOGO APÓS A PARACENTESE.` };
         },
-        detalhes: { indicacao: "Paracentese de alívio com mais de 5 litros retirados.", dose: "8 a 10 g de albumina por litro retirado; frascos = litros × 0,8; cada frasco em 40 minutos (Guia da UPA). Bula: dose conforme o quadro, albumina 20% a 35 a 70 gotas/min.", atencao: "Sobrecarga de volume em cardiopata. A bula do Albumax lista varizes de esôfago entre as contraindicações: pesar risco e benefício." },
+        detalhes: { indicacao: "Paracentese de alívio com mais de 5 litros retirados.", dose: "8 a 10 g de albumina por litro retirado; frascos = litros × 0,8; cada frasco em 40 minutos (Guia da UPA). Bula: dose conforme o quadro, albumina 20% a 35 a 70 gotas/min.", atencao: "Sobrecarga de volume: cuidado na insuficiência cardíaca, hipertensão, varizes de esôfago, edema pulmonar, diátese hemorrágica, anemia grave e anúria (Whitebook: usar com cautela; a bula do Albumax põe varizes de esôfago entre as contraindicações). Albumina 20% devagar: no máximo 1 a 2 mL/min (cada frasco em 40 minutos dá cerca de 1,25 mL/min). Parar se surgir dispneia, cefaleia, turgência jugular ou subida da PA." },
         ficha: {
             apresentacoes: "Solução injetável 20% (0,2 g/mL), frasco de 50 mL (10 g).",
             indicacoes: "Hipovolemia, hipoalbuminemia, cirrose com ascite, queimaduras, edema cerebral.",
-            dose: "Individual. Cirrose: albumina 20% sem diluir a 35 a 70 gotas/min ou diluída 1:4 em SF.",
-            via: "Intravenosa. Usar até 4 horas depois de aberto o frasco.",
-            contraindicacoes: "Alergia à albumina; insuficiência cardíaca; varizes de esôfago (bula); edema pulmonar; diátese hemorrágica; anúria; anemia grave; desidratação sem reposição.",
-            efeitosAdversos: "Sobrecarga de volume, edema pulmonar, febre, reação alérgica.",
-            fonteRevisao: AD_UPA_FONTE("Albumax (albumina humana 20%)", "39")
+            dose: "Individual, conforme o quadro, o peso e a perda de líquido. Paracentese: 8 a 10 g por litro retirado (Guia da UPA). Velocidade da albumina 20%: no máximo 1 a 2 mL/min (Whitebook).",
+            via: "Intravenosa. Não precisa diluir; se diluir, SF 0,9% ou SG 5%. Usar até 4 horas depois de aberto o frasco.",
+            contraindicacoes: "Alergia à albumina ou a hemoderivados; desidratação sem reposição de líquido junto. Usar com cautela (risco de hipervolemia): insuficiência cardíaca, hipertensão, varizes de esôfago (contraindicação na bula do Albumax), edema pulmonar, diátese hemorrágica, anemia grave, anúria.",
+            gestacao: "Categoria C. Amamentação: liberado (risco muito baixo).",
+            idosos: "Usar com cautela (risco de sobrecarga de volume).",
+            efeitosAdversos: "Sobrecarga de volume, edema pulmonar; raros: náusea, rubor, exantema, febre, reação alérgica ou anafilática.",
+            fonteRevisao: `${AD_UPA_FONTE("Albumax (albumina humana 20%)", "39")} Velocidade, diluição e cuidados: Whitebook, telas enviadas pelo Dr. Jonas em 12/2026.`
         }
     }
 });
