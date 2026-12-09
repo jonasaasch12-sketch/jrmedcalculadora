@@ -268,6 +268,38 @@ registrarMedicamentosAdulto({
     },
 
     // ---------- Guia da UPA 2026: gastro e parasitoses ----------
+    "ad_omeprazol_ev": {
+        cat: "ad-cat-gastro", nome: "Omeprazol Injetável 40 mg", apres: "Frasco 40 mg (pó) + ampola diluente 10 mL",
+        kw: "omeprazol injetavel endovenoso ev ibp hemorragia digestiva alta ulcera peptica sangramento profilaxia ulcera de estresse refluxo esofagite",
+        opcoes: [
+            { id: "hda", rotulo: "Úlcera com sangramento" },
+            { id: "ulcera", rotulo: "Úlcera sem sangramento" },
+            { id: "estresse", rotulo: "Profilaxia de úlcera de estresse" },
+            { id: "refluxo", rotulo: "Esofagite de refluxo" }
+        ],
+        calc: (pac, op) => {
+            const freq = op === "hda" ? "DE 12/12 HORAS" : "1 VEZ AO DIA";
+            return { v: op === "hda" ? "40 mg EV 12/12h" : "40 mg EV 1x/dia", r: `VIA ENDOVENOSA\n\n1) OMEPRAZOL 40 MG: RECONSTITUIR COM O DILUENTE (10 ML) E DILUIR EM 100 ML DE SF 0,9%. CORRER EV EM 30 MINUTOS, ${freq}.` };
+        },
+        detalhes: {
+            indicacao: "Escolha no card: úlcera péptica com sangramento ativo (hemorragia digestiva alta); úlcera sem sangramento; profilaxia de úlcera de estresse; esofagite de refluxo sem poder usar via oral.",
+            dose: "Úlcera com sangramento: 40 mg EV de 12/12 horas. Úlcera sem sangramento e profilaxia de úlcera de estresse: 40 mg 1 vez ao dia. Esofagite de refluxo: 20 a 40 mg 1 vez ao dia; o card usa 40 mg, o frasco inteiro (Whitebook).",
+            atencao: "Também pode ser feito direto: 40 mg reconstituídos em 10 mL, EV lento a 2,5 mL/min (máximo 4 mL/min). Usar em até 4 horas depois de reconstituído. Não misturar com outros remédios (solução alcalina)."
+        },
+        ficha: {
+            apresentacoes: "Pó liofilizado 40 mg + ampola de diluente 10 mL.",
+            indicacoes: "Úlcera péptica gástrica ou duodenal; esofagite de refluxo; síndrome de Zollinger-Ellison; profilaxia de aspiração de conteúdo gástrico na anestesia geral em pacientes de risco; profilaxia de úlcera de estresse.",
+            dose: "Úlcera com sangramento ativo: 40 mg de 12/12 horas. Úlcera sem sangramento: 40 mg 1 vez ao dia. Profilaxia de úlcera de estresse: 40 mg 1 vez ao dia. Esofagite de refluxo: 20 a 40 mg 1 vez ao dia.",
+            via: "Intravenosa (direta lenta ou diluída). Hipodermóclise também é possível (diluente de 10 mL em bolus lento, ou em 100 mL em 3 horas).",
+            diluicao: "Direta: 40 mg em 10 mL do diluente, a 2,5 mL/min (máximo 4 mL/min). Diluída: 40 mg em 100 mL de SF 0,9% ou SG 5%, em 30 minutos.",
+            conservacao: "Temperatura ambiente (15 a 30 °C), protegido da luz. Depois de reconstituído, usar em até 4 horas.",
+            contraindicacoes: "Alergia ao omeprazol ou aos componentes.",
+            ajusteRenal: "Sem ajuste.",
+            efeitosAdversos: "Cefaleia, diarreia, constipação, dor abdominal, náusea, vômito, flatulência.",
+            interacoes: "Clopidogrel (menos efeito; preferir pantoprazol); não misturar na mesma seringa ou equipo com outros remédios.",
+            fonteRevisao: "Dose, preparo e cuidados: Whitebook, telas enviadas pelo Dr. Jonas em 12/2026 (a bula do omeprazol injetável não trazia a posologia na Consulta Remédios)."
+        }
+    },
     "ad_omeprazol_20": {
         cat: "ad-cat-gastro", nome: "Omeprazol 20 mg", apres: "Cápsula 20 mg",
         kw: "omeprazol ibp protetor gastrico gastrite refluxo drge dispepsia",
