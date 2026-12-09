@@ -356,15 +356,19 @@ function svpAcharVoz() {
 function svpFalar(txt, naFila, vol) {
     if (!svpTemVoz()) return false;
     try {
-        if (!naFila) speechSynthesis.cancel();
+        let ss = speechSynthesis, cortou = false;
+        /* iPhone: cancelar e falar logo em seguida perde a fala; só cancela se estiver falando, e espera um pouco */
+        if (!naFila && (ss.speaking || ss.pending)) { ss.cancel(); cortou = true; }
         if (!svpVozBR) svpAcharVoz();
         let u = new SpeechSynthesisUtterance(txt);
         u.lang = "pt-BR"; if (svpVozBR) u.voice = svpVozBR; u.rate = 1.05; u.volume = vol === undefined ? 1 : vol;
-        speechSynthesis.speak(u); return true;
+        let vai = () => { try { if (ss.paused) ss.resume(); ss.speak(u); } catch (e) { } };
+        if (cortou) setTimeout(vai, 150); else vai();
+        return true;
     } catch (e) { return false; }
 }
 /* iPhone: a voz só sai depois de um toque; fala "nada" no toque de iniciar para liberar */
-function svpLiberarVoz() { svpAudioCtx(); if (svpVoz) svpFalar(" ", false, 0); }
+function svpLiberarVoz() { svpAudioCtx(); if (svpVoz) svpFalar("ok", false, 0.01); }
 function svpOpcaoVoz() { return SVP_VOZES.find(o => o.id === svpVoz) || SVP_VOZES[0]; }
 function svpAlarme() {
     let o = svpOpcaoVoz();
@@ -380,7 +384,7 @@ function svpAviso10() {
 function svpVozHtml() {
     return `<div class="svp-voz"><span>Alerta de checar o ritmo (aos 10 s e aos 2 min) · toque para ouvir</span>
         <div>${SVP_VOZES.map(o => `<button type="button" class="${svpVoz === o.id ? "on" : ""}" data-svp="voz-${o.id}">${o.t}</button>`).join("")}</div>
-        ${svpTemVoz() ? "" : `<small>Este aparelho não tem voz: fica o bipe.</small>`}</div>`;
+        <small>${svpTemVoz() ? (svpAcharVoz(), svpVozBR ? `Voz do aparelho: ${escaparHtml(svpVozBR.name)} (${escaparHtml(svpVozBR.lang)})` : "Voz em português não encontrada neste aparelho") : "Este navegador não tem voz: fica o bipe."}</small></div>`;
 }
 /* metrônomo: agenda os cliques com folga (preciso mesmo com o celular ocupado); para durante a checagem do ritmo */
 function svpMetronomo(ligar) {
