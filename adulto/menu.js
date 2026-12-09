@@ -97,7 +97,8 @@ const categoriasAdulto = [
             { nome: "Verminoses e Protozoários", remedios: ["ad_albendazol_400@1", "ad_secnidazol_1g@unica", "ad_nitazoxanida_500", "ad_ivermectina_6"] },
             { nome: "Diverticulite (Alta)", remedios: ["ad_amoxclav_875@10d", "ad_ciprofloxacino_500@10", "ad_smx_tmp_800@10", "ad_metronidazol@400"], ver: [["Cólica e gases", "ad-cat-sintomaticos", 1]] },
             { nome: "Refluxo e Dispepsia", remedios: ["ad_omeprazol_20@40x8s", "ad_pantoprazol_40", "ad_domperidona_10", "ad_mylanta_plus"], ver: [["Cólica e gases", "ad-cat-sintomaticos", 1]] },
-            { nome: "Cólica Abdominal", remedios: ["ad_buscoduo"], ver: [["Cólica e gases", "ad-cat-sintomaticos", 1]] }
+            { nome: "Cólica Abdominal", remedios: ["ad_buscoduo"], ver: [["Cólica e gases", "ad-cat-sintomaticos", 1]] },
+            { nome: "Hemorragia Digestiva Alta (Hospitalar)", remedios: ["ad_omeprazol_ev@hda", "ad_ondansetrona_ev"] }
         ]
     },
     {
