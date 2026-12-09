@@ -59,20 +59,35 @@ registrarMedicamentosAdulto({
     },
     "ad_kcl_ev": {
         cat: "ad-cat-metabolico", nome: "Cloreto de Potássio 19,1% EV", apres: "Ampola 10 mL (2,56 mEq/mL = 25,6 mEq)",
-        kw: "cloreto de potassio kcl 19,1 hipocalemia hipopotassemia reposicao venosa",
-        calc: () => ({ v: "10 mL em 500 mL", r: `${AD_MT_EV}1) CLORETO DE POTÁSSIO 19,1%: 10 ML (25,6 MEQ) + 500 ML DE SF 0,9%, EV EM BOMBA DE INFUSÃO EM 4 HORAS (125 ML/H; 6,4 MEQ/H). NUNCA EM BOLUS.\nDOSAR POTÁSSIO AO FINAL; MONITOR SE HIPOCALEMIA GRAVE.` }),
-        detalhes: { indicacao: "Hipocalemia grave (K < 3,0) ou com sintomas, ou sem via oral.", dose: "Bula: no máximo 4 g de KCl por litro (cerca de 50 mEq/L) e infusão lenta. O Guia da UPA usa 16 mL em 500 mL (cerca de 6 g/L) e 10 mL em 250 mL no acesso central: acima da concentração da bula, ficou a bula (10 mL em 500 mL = 3,8 g/L). Velocidade máxima de 10 mEq/h em veia periférica (guia).", atencao: "Nunca EV direto. Contraindicado na hipercalemia, insuficiência renal grave e insuficiência adrenal aguda. Corrigir magnésio junto." },
+        kw: "cloreto de potassio kcl 19,1 hipocalemia hipopotassemia reposicao venosa cetoacidose",
+        opcoes: [
+            { id: "perif", rotulo: "Acesso periférico" },
+            { id: "central", rotulo: "Acesso central" },
+            { id: "cad", rotulo: "Cetoacidose (K 3,3 a 5,2)" }
+        ],
+        calc: (pac, op) => {
+            if (op === "central") return { v: "20 mL em 100 mL", r: `${AD_MT_EV}1) CLORETO DE POTÁSSIO 19,1%: 20 ML (51,2 MEQ) + 100 ML DE SF 0,9%, EV EM BOMBA DE INFUSÃO EM 4 HORAS (30 ML/H; 12,5 MEQ/H), POR ACESSO VENOSO CENTRAL. NUNCA EM BOLUS.\nMONITOR CARDÍACO CONTÍNUO. DOSAR POTÁSSIO AO FINAL.` };
+            if (op === "cad") return { v: "10 mL por litro", r: `${AD_MT_EV}1) CLORETO DE POTÁSSIO 19,1%: 10 ML (25,6 MEQ) EM CADA 1.000 ML DO SORO DE HIDRATAÇÃO (SF 0,9%), NA VELOCIDADE DA HIDRATAÇÃO. NUNCA EM BOLUS.\nMANTER POTÁSSIO ENTRE 4 E 5 MEQ/L. SE K < 3,3: PARAR A INSULINA E REPOR POTÁSSIO ANTES.` };
+            return { v: "10 mL em 500 mL", r: `${AD_MT_EV}1) CLORETO DE POTÁSSIO 19,1%: 10 ML (25,6 MEQ) + 490 ML DE SF 0,9% (50 MEQ/L), EV EM BOMBA DE INFUSÃO EM 2 HORAS (250 ML/H; 12,5 MEQ/H). NUNCA EM BOLUS.\nMONITOR CARDÍACO. DOSAR POTÁSSIO AO FINAL E REPETIR SE NECESSÁRIO.` };
+        },
+        detalhes: {
+            indicacao: "Escolha no card: hipocalemia grave (K < 3) ou com sintomas, por acesso periférico ou central; leve a moderada (K 3 a 3,4) quando não der para usar via oral; prevenção de hipocalemia na cetoacidose diabética (K 3,3 a 5,2).",
+            dose: "Hipocalemia: 20 a 60 mEq no total, no máximo 10 a 20 mEq/h. Periférico: 10 mL de KCl 19,1% em 490 mL de SF em 2 horas (50 mEq/L; 12,5 mEq/h). Central: 20 mL de KCl 19,1% em 100 mL de SF em 4 horas (12,5 mEq/h). Cetoacidose: 20 a 30 mEq em cada litro de hidratação; se K < 3,3, parar a insulina e repor 20 a 60 mEq até K ≥ 3,3 (Whitebook).",
+            atencao: "Nunca EV direto (pode matar na hora). Acima de 10 mEq/h: preferir acesso central e ECG contínuo. Na hipocalemia, não diluir em SG 5%. Oligúria: risco de hipercalemia, usar doses baixas e dosar o potássio com frequência. Corrigir magnésio junto."
+        },
         ficha: {
-            apresentacoes: "Solução injetável 19,1% (2,56 mEq/mL), ampola de 10 mL.",
-            indicacoes: "Hipocalemia e reposição de potássio.",
-            dose: "Adulto: 0,8 a 2 mmol de potássio por kg por dia. 1 g de KCl = 13,4 mmol.",
-            doseMaxima: "Concentração máxima de 4 g/L (cerca de 50 mmol/L), em infusão lenta.",
-            via: "Só intravenosa, diluída e lenta.",
-            diluicao: "SF 0,9% ou SG 5%. 10 mL (1,9 g) em 500 mL = 3,8 g/L.",
+            apresentacoes: "Solução injetável: 10% (1 ampola de 10 mL = 13,4 mEq), 15% (20,1 mEq) e 19,1% (25,6 mEq).",
+            indicacoes: "Hipocalemia moderada a grave; hipocalemia leve sem poder usar via oral; prevenção de hipocalemia na cetoacidose diabética.",
+            dose: "20 a 60 mEq por reposição, depois repetir o exame. Cetoacidose: 20 a 30 mEq por litro de hidratação.",
+            doseMaxima: "Velocidade de 10 a 20 mEq/h, nunca mais que isso. Concentração ideal de 30 a 40 mEq/L, máximo desejável de 80 mEq/L em veia periférica; mais concentrado só em acesso central com restrição de volume.",
+            via: "Só intravenosa, diluída e em bomba. Não fazer IM.",
+            diluicao: "SF 0,9%, SG 5% ou Ringer lactato (na hipocalemia, evitar SG 5%). Exemplos com 10%: 10 mL em 490 mL de SF em 1 hora (periférico); 20 mL em 100 mL de SF em 2 horas (central).",
+            infusao: "Periférico: 10 mL de 19,1% em 500 mL a 250 mL/h (2 horas). Central: 20 mL de 19,1% em 120 mL a 30 mL/h (4 horas).",
+            ajusteRenal: "Risco de hipercalemia na oligúria: tolerar hipocalemia leve ou repor por via oral; na grave, doses baixas e potássio dosado com frequência.",
             contraindicacoes: "Hipercalemia; insuficiência renal grave; insuficiência adrenal aguda; acidose metabólica descompensada.",
             efeitosAdversos: "Flebite e dor no local, hipercalemia, arritmia (infusão rápida).",
-            interacoes: "IECA, BRA, espironolactona e AINEs (hipercalemia).",
-            fonteRevisao: AD_UPA_FONTE("Cloreto de Potássio 19,1% (Farmarin)", "73")
+            interacoes: "IECA, BRA, diuréticos poupadores de potássio, AINEs, betabloqueadores, ciclosporina, tacrolimo e suplementos de potássio (hipercalemia); tiazídicos, corticoides e laxativos (perda de potássio).",
+            fonteRevisao: `${AD_UPA_FONTE("Cloreto de Potássio 19,1% (Farmarin)", "73")} Diluições, velocidades e doses por situação: Whitebook, telas enviadas pelo Dr. Jonas em 12/2026.`
         }
     },
     "ad_slow_k": {

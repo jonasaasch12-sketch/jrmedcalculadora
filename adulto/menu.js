@@ -167,7 +167,7 @@ const categoriasAdulto = [
         patologias: [
             { nome: "Hiperglicemia (Diabetes Descompensado)", remedios: ["ad_insulina_regular@escala", "ad_glicose_50"] },
             { nome: "Hipoglicemia", remedios: ["ad_glicose_50", "ad_glucagon"] },
-            { nome: "Hipocalemia", remedios: ["ad_kcl_ev", "ad_slow_k", "ad_magnesio_reposicao@leve"] },
+            { nome: "Hipocalemia", remedios: ["ad_kcl_ev@perif", "ad_slow_k", "ad_magnesio_reposicao@leve"] },
             { nome: "Hipercalemia (Hospitalar)", remedios: ["ad_gluconato_calcio@hiperk", "ad_insulina_regular@hiperk", "ad_salbutamol@neb", "ad_bicarbonato_ev", "ad_furosemida_ev@1"] },
             { nome: "Hipocalcemia e Hipomagnesemia (Hospitalar)", remedios: ["ad_gluconato_calcio@hipoca", "ad_magnesio_reposicao@grave"] }
         ]
