@@ -110,21 +110,35 @@ registrarMedicamentosAdulto({
     },
     "ad_nitroglicerina_ev": {
         cat: "ad-cat-cardio", nome: "Nitroglicerina Injetável (Tridil)", apres: "Ampola 5 mg/mL (25 mg/5 mL ou 50 mg/10 mL)",
-        kw: "nitroglicerina tridil nitrato venoso bic infusao angina iam sindrome coronariana edema agudo de pulmao",
-        calc: () => ({ v: "1,5 mL/h", r: `${AD_CV_EV}1) NITROGLICERINA 5 MG/ML: 10 ML (50 MG) + 240 ML DE SG 5% OU SF 0,9% (200 MCG/ML), EM BOMBA DE INFUSÃO.\nINICIAR 5 MCG/MIN = 1,5 ML/H. AUMENTAR 5 MCG/MIN (1,5 ML/H) A CADA 3 A 5 MINUTOS CONFORME DOR E PA; ACIMA DE 20 MCG/MIN (6 ML/H), AUMENTAR 10 A 20 MCG/MIN.\nMÁXIMO 200 MCG/MIN = 60 ML/H.` }),
-        detalhes: { indicacao: "Síndrome coronariana com dor persistente ou crise hipertensiva no infarto; edema agudo de pulmão.", dose: "Início 5 mcg/min (1,5 mL/h), até 200 mcg/min (60 mL/h) (Guia da UPA, edema agudo de pulmão, e bula do Tridil). Na síndrome coronariana o guia começa com 3 a 5 mL/h: acima da dose inicial da bula, ficou a bula.", atencao: "Não usar com PAS < 90, infarto de VD ou uso de sildenafil (24 h) ou tadalafila (48 h). Cefaleia é comum." },
+        kw: "nitroglicerina tridil nitrato venoso bic infusao angina iam sindrome coronariana edema agudo de pulmao insuficiencia cardiaca emergencia hipertensiva",
+        opcoes: [
+            { id: "angina", rotulo: "Angina / síndrome coronariana" },
+            { id: "icc", rotulo: "ICC / edema agudo de pulmão" },
+            { id: "has", rotulo: "Emergência hipertensiva" }
+        ],
+        calc: (pac, op) => {
+            if (op === "icc") return { v: "3 mL/h", r: `${AD_CV_EV}1) NITROGLICERINA 5 MG/ML: 10 ML (50 MG) + 240 ML DE SG 5% OU SF 0,9% (200 MCG/ML), EM BOMBA DE INFUSÃO.\nINICIAR 10 MCG/MIN = 3 ML/H. AUMENTAR 5 A 10 MCG/MIN (1,5 A 3 ML/H) A CADA 3 A 5 MINUTOS, CONFORME RESPOSTA E PA.\nMÁXIMO 200 MCG/MIN = 60 ML/H.` };
+            if (op === "has") return { v: "1,5 mL/h", r: `${AD_CV_EV}1) NITROGLICERINA 5 MG/ML: 10 ML (50 MG) + 240 ML DE SG 5% OU SF 0,9% (200 MCG/ML), EM BOMBA DE INFUSÃO.\nINICIAR 5 MCG/MIN = 1,5 ML/H. AUMENTAR 5 MCG/MIN (1,5 ML/H) A CADA 3 A 5 MINUTOS ATÉ 20 MCG/MIN (6 ML/H). SEM RESPOSTA, AUMENTAR 10 A 20 MCG/MIN (3 A 6 ML/H) A CADA 3 A 5 MINUTOS.\nMÁXIMO 200 MCG/MIN = 60 ML/H.` };
+            return { v: "3 mL/h", r: `${AD_CV_EV}1) NITROGLICERINA 5 MG/ML: 10 ML (50 MG) + 240 ML DE SG 5% OU SF 0,9% (200 MCG/ML), EM BOMBA DE INFUSÃO.\nINICIAR 10 MCG/MIN = 3 ML/H. AUMENTAR 5 MCG/MIN (1,5 ML/H) A CADA 5 A 10 MINUTOS ATÉ 20 MCG/MIN (6 ML/H). SE A DOR PERSISTIR, AUMENTAR 10 A 20 MCG/MIN (3 A 6 ML/H) A CADA 3 A 5 MINUTOS.\nMÁXIMO 400 MCG/MIN = 120 ML/H.` };
+        },
+        detalhes: {
+            indicacao: "Escolha no card: angina refratária ao nitrato sublingual na síndrome coronariana; insuficiência cardíaca e edema agudo de pulmão; emergência hipertensiva (2ª escolha depois do nitroprussiato).",
+            dose: "Angina: início 5 a 10 mcg/min, até 400 mcg/min. ICC e edema agudo de pulmão: início 5 a 10 mcg/min, até 200 mcg/min. Emergência hipertensiva: início 5 mcg/min, até 200 mcg/min (Whitebook). O card usa 10 mcg/min (3 mL/h) na angina e na ICC, igual ao início de 3 a 5 mL/h do Guia da UPA.",
+            atencao: "Não usar com PAS < 90, infarto de VD ou uso de sildenafil (24 h) ou tadalafila (48 h). Cefaleia é comum. Tolerância (taquifilaxia) em 24 a 48 horas de infusão: pode precisar subir a dose. Para baixar pós-carga ou PA com mais força, o nitroprussiato é melhor."
+        },
         ficha: {
             apresentacoes: "Solução injetável 5 mg/mL, ampolas de 5 mL (25 mg) e 10 mL (50 mg).",
-            indicacoes: "Angina instável, infarto, insuficiência cardíaca no infarto, hipertensão perioperatória.",
-            dose: "Início 5 mcg/min; aumentar 5 mcg/min a cada 3 a 5 minutos até 20 mcg/min, depois de 10 em 10 (e de 20 em 20) conforme a resposta.",
-            doseMaxima: "Guia da UPA: 200 mcg/min.",
+            indicacoes: "Angina refratária ao nitrato sublingual na síndrome coronariana; insuficiência cardíaca (inclusive no infarto); edema agudo de pulmão; emergência hipertensiva e hipertensão no intraoperatório (2ª escolha após nitroprussiato).",
+            dose: "Angina: 5 a 10 mcg/min; subir 5 mcg/min a cada 5 a 10 minutos até 20, depois 10 a 20 mcg/min a cada 3 a 5 minutos. ICC: 5 a 10 mcg/min; subir 5 a 10 mcg/min a cada 3 a 5 minutos. Emergência hipertensiva: 5 mcg/min; subir 5 a cada 3 a 5 minutos até 20, depois 10 a 20.",
+            doseMaxima: "Angina: 400 mcg/min. ICC e emergência hipertensiva: 200 mcg/min.",
             via: "Intravenosa, só diluída e em bomba (não fazer em bolus).",
-            diluicao: "SG 5% ou SF 0,9%. 50 mg em 250 mL = 200 mcg/mL (tabela da bula); a concentração não deve passar de 400 mcg/mL.",
-            infusao: "Com 200 mcg/mL: mL/h = mcg/min × 0,3.",
-            contraindicacoes: "Alergia; hipotensão ou hipovolemia não corrigida; pericardite constritiva, tamponamento; hipertensão intracraniana; uso de sildenafil, vardenafila ou tadalafila.",
-            efeitosAdversos: "Cefaleia, hipotensão, taquicardia reflexa, rubor, metemoglobinemia (dose alta).",
+            diluicao: "SG 5% ou SF 0,9%. 25 mg em 250 mL = 100 mcg/mL; 50 mg em 250 mL = 200 mcg/mL; 100 mg em 250 mL = 400 mcg/mL (concentração máxima). Preferir equipo sem PVC (o PVC absorve parte do remédio).",
+            infusao: "Com 200 mcg/mL: mL/h = mcg/min × 0,3 (3 mL/h = 10 mcg/min; 6 mL/h = 20; 30 mL/h = 100; 60 mL/h = 200).",
+            contraindicacoes: "Alergia; hipotensão ou hipovolemia não corrigida; anemia grave; glaucoma de ângulo fechado; trauma craniano ou hemorragia cerebral; pericardite constritiva, tamponamento, cardiomiopatia restritiva; uso de sildenafil, vardenafila, tadalafila ou lodenafila.",
+            ajusteRenal: "Sem ajuste.",
+            efeitosAdversos: "Cefaleia, tontura, hipotensão, taquicardia reflexa, rubor, metemoglobinemia (dose alta).",
             interacoes: "Inibidores da fosfodiesterase-5 (hipotensão grave); heparina (pode reduzir o efeito); álcool.",
-            fonteRevisao: AD_UPA_FONTE("Tridil (nitroglicerina)", "45, 47 e 58")
+            fonteRevisao: `${AD_UPA_FONTE("Tridil (nitroglicerina)", "45, 47 e 58")} Doses por indicação, diluições e cuidados: Whitebook, telas enviadas pelo Dr. Jonas em 12/2026.`
         }
     },
     "ad_metoprolol_ev": {
