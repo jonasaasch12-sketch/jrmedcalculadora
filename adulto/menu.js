@@ -41,7 +41,7 @@ const categoriasAdulto = [
             { nome: "DPOC: Antibiótico na Exacerbação", remedios: ["ad_amoxicilina@500-10d", "ad_amoxclav_875@7d", "ad_levofloxacino_750@7d", "ad_azitromicina@5d"] },
             { nome: "Faringoamigdalite", remedios: ["ad_penicilina_benzatina@faringite", "ad_amoxicilina@500-10d", "ad_amoxclav_875@10d", "ad_prednisolona_vo@40x4", "ad_flurbiprofeno_pastilha"] },
             { nome: "Influenza (Alto Risco)", remedios: ["ad_oseltamivir_75"] },
-            { nome: "Pneumonia Adquirida na Comunidade", remedios: ["ad_amoxicilina@500-10d", "ad_amoxclav_875@10d", "ad_levofloxacino_750@7d", "ad_cefuroxima@c500-7", "ad_azitromicina@7d", "ad_claritromicina_500", "ad_acetilcisteina"] },
+            { nome: "Pneumonia Adquirida na Comunidade", remedios: ["ad_amoxicilina@500-10d", "ad_amoxclav_875@10d", "ad_levofloxacino_750@7d", "ad_moxifloxacino_400", "ad_cefuroxima@c500-7", "ad_azitromicina@7d", "ad_claritromicina_500", "ad_acetilcisteina"] },
             { nome: "Resfriado e Rinossinusite", remedios: ["ad_lavagem_nasal_sf", "ad_budesonida_nasal@50", "ad_oximetazolina_nasal", "ad_maresis", "ad_amoxicilina@875", "ad_amoxclav_875@10d", "ad_levofloxacino_750@10d"] },
             { nome: "Tosse", remedios: ["ad_cloperastina_xarope", "ad_levodropropizina", "ad_ambroxol_xarope", "ad_pastilha_difenidramina"] }
         ]
@@ -49,7 +49,7 @@ const categoriasAdulto = [
     {
         id: "ad-cat-dermatologico", titulo: "Dermatológicas", curto: "Pele", cor: "tarja-pele", icone: "cat-pele",
         patologias: [
-            { nome: "Celulite e Erisipela (Alta)", remedios: ["ad_cefalexina_500", "ad_smx_tmp_800", "ad_naproxeno@1x"] },
+            { nome: "Celulite e Erisipela (Alta)", remedios: ["ad_cefalexina_500", "ad_smx_tmp_800", "ad_clindamicina_300", "ad_naproxeno@1x"] },
             { nome: "Celulite e Erisipela: Antibiótico EV (Hospitalar)", remedios: ["ad_oxacilina_ev", "ad_cefazolina_ev", "ad_ceftriaxona@1gev", "ad_permanganato_banho"] },
             { nome: "Furúnculo e Impetigo", remedios: ["ad_cefalexina_500", "ad_mupirocina_2"] },
             { nome: "Unha Encravada", remedios: ["ad_nebacetin", "ad_naproxeno@1x", "ad_cefalexina_500"] },
@@ -64,7 +64,7 @@ const categoriasAdulto = [
     {
         id: "ad-cat-urologico", titulo: "Urológicas", curto: "Uro", cor: "tarja-urinario", icone: "cat-urinario",
         patologias: [
-            { nome: "Cistite", remedios: ["ad_fosfomicina_3g", "ad_nitrofurantoina_100", "ad_cefuroxima@cistite", "ad_fenazopiridina_200"], ver: [["Cólica e gases", "ad-cat-sintomaticos", 1]] },
+            { nome: "Cistite", remedios: ["ad_fosfomicina_3g", "ad_nitrofurantoina_100", "ad_cefuroxima@cistite", "ad_norfloxacino_400", "ad_fenazopiridina_200"], ver: [["Cólica e gases", "ad-cat-sintomaticos", 1]] },
             { nome: "Pielonefrite (Alta)", remedios: ["ad_amoxclav_875@10d", "ad_ciprofloxacino_500"], ver: [["Cólica e gases", "ad-cat-sintomaticos", 1]] },
             { nome: "Cólica Renal (Hospitalar)", remedios: ["ad_tenoxicam_ev", "ad_cetoprofeno_ev", "ad_dipirona_ev", "ad_escopolamina_inj@composto", "ad_tramadol_ev", "ad_morfina_ev", "ad_metoclopramida_ev", "ad_ondansetrona_ev"] },
             { nome: "Cálculo Ureteral (Alta)", remedios: ["ad_tansulosina_04", "ad_naproxeno@1x", "ad_amoxclav_875@10d"], ver: [["Dor e febre", "ad-cat-sintomaticos", 0], ["Cólica e gases", "ad-cat-sintomaticos", 1]] },
@@ -86,10 +86,11 @@ const categoriasAdulto = [
         patologias: [
             { nome: "Constipação", remedios: ["ad_psyllium", "ad_lactulose", "ad_macrogol"] },
             { nome: "Hemorroida", remedios: ["ad_proctyl", "ad_psyllium"], ver: [["Dor e febre", "ad-cat-sintomaticos", 0]] },
-            { nome: "Diarreia Aguda", remedios: ["ad_sro", "ad_racecadotrila_100", "ad_floratil_200"], ver: [["Náusea e vômito", "ad-cat-antiemeticos", 0]] },
+            { nome: "Diarreia Aguda", remedios: ["ad_sro", "ad_racecadotrila_100", "ad_floratil_200", "ad_loperamida_2"], ver: [["Náusea e vômito", "ad-cat-antiemeticos", 0]] },
             { nome: "Diarreia Infecciosa (Disenteria)", remedios: ["ad_ciprofloxacino_500", "ad_azitromicina@5d", "ad_nitazoxanida_500", "ad_sro"] },
+            { nome: "Verminoses e Protozoários", remedios: ["ad_albendazol_400@1", "ad_secnidazol_1g@unica", "ad_nitazoxanida_500", "ad_ivermectina_6"] },
             { nome: "Diverticulite (Alta)", remedios: ["ad_amoxclav_875@10d", "ad_ciprofloxacino_500@10", "ad_smx_tmp_800@10", "ad_metronidazol@400"], ver: [["Cólica e gases", "ad-cat-sintomaticos", 1]] },
-            { nome: "Refluxo e Dispepsia", remedios: ["ad_pantoprazol_40", "ad_domperidona_10", "ad_mylanta_plus"], ver: [["Cólica e gases", "ad-cat-sintomaticos", 1]] },
+            { nome: "Refluxo e Dispepsia", remedios: ["ad_omeprazol_20@40x8s", "ad_pantoprazol_40", "ad_domperidona_10", "ad_mylanta_plus"], ver: [["Cólica e gases", "ad-cat-sintomaticos", 1]] },
             { nome: "Cólica Abdominal", remedios: ["ad_buscoduo"], ver: [["Cólica e gases", "ad-cat-sintomaticos", 1]] }
         ]
     },
