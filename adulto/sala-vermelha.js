@@ -76,7 +76,7 @@ function svaPosPcr() {
 let svpAba = "pcr";
 let svpResp = { taqui: [], bradi: [] };
 /* estado da PCR: guarda horários (Date.now()), sobrevive ao redesenho da tela (peso digitado) e à saída da página */
-let svp = { rodando: false, t0: 0, c0: 0, ciclo: 1, ritmo: "choque", feitos: {}, som: true, aviso10: false, aviso0: false, ultimoAlarme: 0, rosc: false };
+let svp = { rodando: false, t0: 0, c0: 0, ciclo: 1, ritmo: "choque", ritmos: {}, feitos: {}, som: true, aviso10: false, aviso0: false, ultimoAlarme: 0, rosc: false };
 const SVP_CICLO_S = 120;      /* AHA: checar o ritmo a cada 2 minutos */
 const SVP_BPM = 120;          /* pedido do Dr. Jonas: som de compressão a 120/min (AHA: 100 a 120/min) */
 let svpRelogio = null, svpAudio = null, svpMetro = null, svpProxBatida = 0, svpTrava = null;
@@ -90,25 +90,39 @@ function svpDose(chave, pac, linha) {
     return m ? m[1].toLowerCase() : "";
 }
 
-/* lista de ciclos de 2 min, conforme o ritmo (AHA 2025): adrenalina a cada 2 ciclos (≈ 4 min, dentro dos 3–5 min) */
-function svpCiclos(pac, ritmo, quantos) {
+/* ritmo de cada ciclo: os já vividos guardam o seu (svp.ritmos); os próximos seguem o do ciclo atual */
+function svpRitmoDe(n) {
+    if (svp.ritmos[n]) return svp.ritmos[n];
+    let k = Math.min(n, svp.ciclo); while (k > 0 && !svp.ritmos[k]) k--;
+    return svp.ritmos[k] || svp.ritmo;
+}
+/* lista de ciclos de 2 min montada pela HISTÓRIA da parada (pedido do Dr. Jonas, 12/2026: trocou o ritmo, os remédios continuam de onde pararam).
+   AHA 2025: adrenalina no não chocável o quanto antes e, no chocável, depois do 2º choque; depois a cada 2 ciclos (≈ 4 min, dentro dos 3–5 min),
+   seja qual for o ritmo. Amiodarona/lidocaína só em ciclo chocável: 1ª dose no 3º choque, 2ª dose 2 choques depois. */
+function svpCiclos(pac, quantos) {
     let adr = svpDose("ad_adrenalina_pcr", pac, 1) || "1 mg";
-    let am1 = svpDose("ad_amiodarona_ev@pcr", pac, 1), am2 = svpDose("ad_amiodarona_ev@pcr", pac, 2);
-    let li1 = svpDose("ad_lidocaina_pcr", pac, 1), li2 = svpDose("ad_lidocaina_pcr", pac, 2);
-    let lido = d => d ? `ou lidocaína ${d}` : "ou lidocaína (digite o peso)";
-    let lista = [];
+    let am = [svpDose("ad_amiodarona_ev@pcr", pac, 1), svpDose("ad_amiodarona_ev@pcr", pac, 2)];
+    let li = [svpDose("ad_lidocaina_pcr", pac, 1), svpDose("ad_lidocaina_pcr", pac, 2)];
+    let lista = [], choques = 0, adrUlt = null, amio = 0, amioChoque = 0, viaAerea = false;
     for (let n = 1; n <= quantos; n++) {
-        if (ritmo === "choque") {
-            if (n === 1) lista.push({ t: "Choque", d: "RCP 2 min · acesso IV/IO" });
-            else if (n === 2) lista.push({ t: `Choque + adrenalina ${adr}`, d: "RCP 2 min · via aérea avançada e capnografia" });
-            else if (n === 3) lista.push({ t: `Choque + amiodarona ${am1}`, d: `${lido(li1)} · tratar causas (Hs e Ts)` });
-            else if (n === 5) lista.push({ t: `Choque + amiodarona ${am2}`, d: lido(li2) });
-            else if (n % 2 === 0) lista.push({ t: `Choque + adrenalina ${adr}`, d: "3 a 5 min depois da anterior" });
-            else lista.push({ t: "Choque", d: "RCP 2 min · tratar causas (Hs e Ts)" });
-        } else {
-            if (n % 2 === 1) lista.push({ t: `Adrenalina ${adr}${n === 1 ? " o quanto antes" : ""}`, d: n === 1 ? "RCP 2 min · acesso IV/IO" : "RCP 2 min · 3 a 5 min depois da anterior" });
-            else lista.push({ t: "RCP 2 min", d: n === 2 ? "via aérea avançada e capnografia · tratar causas" : "tratar causas (Hs e Ts)" });
+        let R = svpRitmoDe(n), partes = [], det = [];
+        if (R === "choque") { choques++; partes.push("Choque"); }
+        let adrAgora = adrUlt === null ? (R === "nao" || choques >= 2) : n - adrUlt >= 2;
+        if (adrAgora) {
+            partes.push(`adrenalina ${adr}`);
+            det.push(adrUlt === null ? (R === "nao" ? "adrenalina o quanto antes" : "1ª adrenalina") : "3 a 5 min depois da anterior");
+            adrUlt = n;
         }
+        if (R === "choque" && ((amio === 0 && choques >= 3) || (amio === 1 && choques >= amioChoque + 2))) {
+            partes.push(`amiodarona ${am[amio]}`);
+            det.push(li[amio] ? `ou lidocaína ${li[amio]}` : "ou lidocaína (digite o peso)");
+            amio++; amioChoque = choques;
+        }
+        if (n === 1) det.unshift("acesso IV/IO");
+        else if (!viaAerea) { det.push("via aérea avançada e capnografia"); viaAerea = true; }
+        if (n >= 3 && !det.length) det.push("tratar causas (Hs e Ts)");
+        let t = partes.length ? partes.join(" + ") : "Só RCP";
+        lista.push({ t: t.charAt(0).toUpperCase() + t.slice(1), d: ["RCP 2 min", ...det].join(" · "), ritmo: R });
     }
     return lista;
 }
@@ -119,7 +133,8 @@ function svpHtmlPcr(pac, itensPcr) {
     let e = escaparHtml;
     let total = svp.rodando ? (Date.now() - svp.t0) / 1000 : 0;
     let resta = svp.rodando ? SVP_CICLO_S - (Date.now() - svp.c0) / 1000 : SVP_CICLO_S;
-    let ciclos = svpCiclos(pac, svp.ritmo, Math.max(5, svp.ciclo + 2));
+    let ciclos = svpCiclos(pac, Math.max(5, svp.ciclo + 3));
+    let rAgora = svpRitmoDe(svp.ciclo), checando = svp.rodando && resta <= 0;
     let relogio = svp.rodando
         ? `<div class="svp-relogio${resta <= 0 ? " checar" : resta <= 10 ? " quase" : ""}" id="svpRelogio">
             <div><span>Tempo de PCR</span><b id="svpTotal">${svpMMSS(total)}</b></div>
@@ -133,14 +148,15 @@ function svpHtmlPcr(pac, itensPcr) {
         : `<button type="button" class="svp-iniciar" data-svp="iniciar">Iniciar PCR<small>cronômetro, som de compressão 120/min e alerta a cada 2 min</small></button>`;
     return `<div class="svp" id="svaPcrCaixa">
         ${relogio}
-        <div class="svp-ritmo">
-            <button type="button" class="${svp.ritmo === "choque" ? "on" : ""}" data-svp="ritmo-choque">Chocável<small>FV / TV sem pulso</small></button>
-            <button type="button" class="${svp.ritmo === "nao" ? "on" : ""}" data-svp="ritmo-nao">Não chocável<small>Assistolia / AESP</small></button>
+        <div class="svp-ritmo-tit">${checando ? `Qual o ritmo agora? Tocar já começa o ${svp.ciclo + 1}º ciclo` : svp.rodando ? `Ritmo do ${svp.ciclo}º ciclo (mudou na checagem? toque no novo)` : "Ritmo inicial"}</div>
+        <div class="svp-ritmo${checando ? " checando" : ""}">
+            <button type="button" class="${!checando && rAgora === "choque" ? "on" : ""}" data-svp="ritmo-choque">Chocável<small>FV / TV sem pulso</small></button>
+            <button type="button" class="${!checando && rAgora === "nao" ? "on" : ""}" data-svp="ritmo-nao">Não chocável<small>Assistolia / AESP</small></button>
         </div>
-        ${svp.ritmo === "choque" ? `<div class="svp-energia">Choque: <b>bifásico 120 a 200 J</b> (o do fabricante; sem saber, o máximo) · monofásico <b>360 J</b></div>` : ""}
+        ${rAgora === "choque" ? `<div class="svp-energia">Choque: <b>bifásico 120 a 200 J</b> (o do fabricante; sem saber, o máximo) · monofásico <b>360 J</b></div>` : ""}
         <div class="svp-ciclos">${ciclos.map((c, k) => {
-            let n = k + 1, feito = !!svp.feitos[svp.ritmo + n], agora = svp.rodando && n === svp.ciclo;
-            return `<div class="svp-c${feito ? " feito" : ""}${agora ? " agora" : ""}"><span class="svp-n">${n}</span><div><b>${e(c.t)}</b><small>${e(c.d)}</small></div>
+            let n = k + 1, feito = !!svp.feitos[n], agora = svp.rodando && n === svp.ciclo;
+            return `<div class="svp-c${feito ? " feito" : ""}${agora ? " agora" : ""}"><span class="svp-n">${n}</span><div><span class="svp-tag ${c.ritmo}">${c.ritmo === "choque" ? "chocável" : "não chocável"}</span><b>${e(c.t)}</b><small>${e(c.d)}</small></div>
                 <button type="button" class="svp-marcar" data-svp="marcar-${n}">${feito ? "✓ feito" : "marcar"}</button></div>`;
         }).join("")}</div>
         <details class="svp-mais"><summary>RCP de alta qualidade · causas reversíveis</summary>
@@ -209,23 +225,25 @@ function svaDecisao(pac, itensPcr) {
 function svpAudioCtx() {
     if (!svpAudio) { let C = window.AudioContext || window.webkitAudioContext; if (!C) return null; svpAudio = new C(); }
     if (svpAudio.state === "suspended") svpAudio.resume();
+    /* iPhone: tocar mesmo com a chave do silencioso ligada (Safari 17+) */
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { }
     return svpAudio;
 }
 function svpBipe(quando, freq, dur, vol) {
     let ctx = svpAudioCtx(); if (!ctx) return;
     let o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = "square"; o.frequency.value = freq;
+    o.type = "square"; o.frequency.value = freq;  /* onda quadrada no volume máximo: o som mais alto que o navegador consegue */
     g.gain.setValueAtTime(0.0001, quando); g.gain.exponentialRampToValueAtTime(vol, quando + 0.005);
     g.gain.exponentialRampToValueAtTime(0.0001, quando + dur);
     o.connect(g); g.connect(ctx.destination); o.start(quando); o.stop(quando + dur + 0.02);
 }
 /* alarme de checar o ritmo: 3 bipes longos e graves, diferentes do clique da compressão */
 function svpAlarme() {
-    let ctx = svpAudioCtx(); if (ctx) [0, 0.35, 0.7].forEach(t => svpBipe(ctx.currentTime + t, 520, 0.28, 0.5));
+    let ctx = svpAudioCtx(); if (ctx) [0, 0.4, 0.8].forEach((t, k) => svpBipe(ctx.currentTime + t, k % 2 ? 750 : 1000, 0.32, 1));
     try { if (navigator.vibrate) navigator.vibrate([300, 120, 300, 120, 300]); } catch (e) { }
 }
 function svpAviso10() {
-    let ctx = svpAudioCtx(); if (ctx) [0, 0.18].forEach(t => svpBipe(ctx.currentTime + t, 1320, 0.1, 0.35));
+    let ctx = svpAudioCtx(); if (ctx) [0, 0.2].forEach(t => svpBipe(ctx.currentTime + t, 1500, 0.12, 1));
 }
 /* metrônomo: agenda os cliques com folga (preciso mesmo com o celular ocupado); para durante a checagem do ritmo */
 function svpMetronomo(ligar) {
@@ -236,7 +254,7 @@ function svpMetronomo(ligar) {
     svpMetro = setInterval(() => {
         let resta = SVP_CICLO_S - (Date.now() - svp.c0) / 1000;
         if (!svp.rodando || !svp.som || resta <= 0) { svpProxBatida = ctx.currentTime + 0.05; return; }
-        while (svpProxBatida < ctx.currentTime + 0.12) { svpBipe(svpProxBatida, 1000, 0.035, 0.4); svpProxBatida += 60 / SVP_BPM; }
+        while (svpProxBatida < ctx.currentTime + 0.12) { svpBipe(svpProxBatida, 2000, 0.06, 1); svpProxBatida += 60 / SVP_BPM; }
     }, 25);
 }
 
@@ -262,7 +280,7 @@ function svpTique() {
         caixa.classList.toggle("checar", resta <= 0);
     }
     if (resta <= 10 && !svp.aviso10) { svp.aviso10 = true; if (svp.som) svpAviso10(); }
-    if (resta <= 0 && !svp.aviso0) { svp.aviso0 = true; svp.ultimoAlarme = Date.now(); svpAlarme(); }
+    if (resta <= 0 && !svp.aviso0) { svp.aviso0 = true; svp.ultimoAlarme = Date.now(); svpAlarme(); svaAtualizar(); }
     /* ninguém tocou em "Próximo ciclo": repete o alarme a cada 10 s */
     if (resta <= 0 && Date.now() - svp.ultimoAlarme >= 10000) { svp.ultimoAlarme = Date.now(); svpAlarme(); }
 }
@@ -273,6 +291,11 @@ async function svpManterTelaLigada(ligar) {
     } catch (e) { svpTrava = null; }
 }
 
+function svpNovoCiclo(r) {
+    svp.feitos[svp.ciclo] = true;
+    svp.ciclo++; svp.ritmos[svp.ciclo] = r; svp.ritmo = r;
+    svp.c0 = Date.now(); svp.aviso10 = false; svp.aviso0 = false;
+}
 function svpClique(b) {
     if (b.dataset.svaAba) { svpAba = b.dataset.svaAba; svaAtualizar(); return; }
     if (b.dataset.svaResp) {
@@ -283,11 +306,10 @@ function svpClique(b) {
     let a = b.dataset.svp;
     if (a === "iniciar") {
         svpAudioCtx();  /* o som só pode começar com um toque */
-        svp = Object.assign(svp, { rodando: true, t0: Date.now(), c0: Date.now(), ciclo: 1, feitos: {}, aviso10: false, aviso0: false, rosc: false });
+        svp = Object.assign(svp, { rodando: true, t0: Date.now(), c0: Date.now(), ciclo: 1, ritmos: { 1: svpRitmoDe(1) }, feitos: {}, aviso10: false, aviso0: false, rosc: false });
         svpManterTelaLigada(true);
     } else if (a === "proximo") {
-        svp.feitos[svp.ritmo + svp.ciclo] = true;
-        svp.ciclo++; svp.c0 = Date.now(); svp.aviso10 = false; svp.aviso0 = false;
+        svpNovoCiclo(svpRitmoDe(svp.ciclo));
     } else if (a === "som") {
         svp.som = !svp.som; svpMetronomo(svp.som && svp.rodando);
     } else if (a === "encerrar") {
@@ -296,9 +318,12 @@ function svpClique(b) {
     } else if (a === "rosc") {
         svp.rodando = false; svp.rosc = true; svpMetronomo(false); svpManterTelaLigada(false);
     } else if (a === "ritmo-choque" || a === "ritmo-nao") {
-        svp.ritmo = a === "ritmo-choque" ? "choque" : "nao";
+        let r = a === "ritmo-choque" ? "choque" : "nao";
+        /* na checagem (alarme tocando): o ritmo visto abre o próximo ciclo; fora dela: corrige o ritmo do ciclo atual */
+        if (svp.rodando && SVP_CICLO_S - (Date.now() - svp.c0) / 1000 <= 0) svpNovoCiclo(r);
+        else { svp.ritmos[svp.ciclo] = r; svp.ritmo = r; }
     } else if (a && a.startsWith("marcar-")) {
-        let k = svp.ritmo + a.slice(7); svp.feitos[k] = !svp.feitos[k];
+        let k = a.slice(7); svp.feitos[k] = !svp.feitos[k];
     }
     svaAtualizar();
     if (a === "rosc") { let p = document.getElementById("svpPos"); if (p) p.scrollIntoView({ behavior: "smooth", block: "start" }); }
