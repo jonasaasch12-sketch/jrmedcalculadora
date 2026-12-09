@@ -399,3 +399,8 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #tela-inicio .svp-conduta.inst { border-left-color: var(--p-perigo); }
 #tela-inicio .svp-conduta h3 { margin: 0 0 6px; font-size: 17px; color: var(--p-texto); }
 #tela-inicio .svp-conduta ol { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.6; color: var(--p-texto); }
+#tela-inicio .svp-ritmo-tit { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--p-legenda); }
+#tela-inicio .svp-ritmo.checando button { border-color: var(--p-perigo); animation: svp-pisca 1s steps(2) infinite; }
+#tela-inicio .svp-ritmo-tit + .svp-ritmo { margin-top: 6px; }
+#tela-inicio .svp-tag { display: inline-block; margin-bottom: 2px; padding: 1px 7px; border-radius: 20px; font-size: 11px; font-weight: 700; background: var(--p-seguro-claro); color: var(--p-seguro); }
+#tela-inicio .svp-tag.choque { background: var(--p-perigo-claro); color: var(--p-perigo-texto); }

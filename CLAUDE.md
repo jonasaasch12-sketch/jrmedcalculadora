@@ -226,7 +226,7 @@ o maior risco é um card ou uma receita de adulto aparecer numa tela de criança
   (mesma página e classes `sv-*`/`fx-*`, ids próprios `svaPeso`/`data-sva-*`). SRI em passos, PCR (RCP de alta qualidade, choque a choque, assistolia/AESP, Hs e Ts),
   choque, anafilaxia, convulsão, hipoglicemia/hipercalemia. 1º bloco "PCR e arritmias" (opção C escolhida pelo Dr. Jonas, 12/2026): abas PCR | Taquicardia | Bradicardia.
   PCR = "Iniciar PCR" liga o cronômetro (tempo total e ciclo de 2 min), o **som de compressão a 120/min** (Web Audio, `SVP_BPM`; para na checagem do ritmo), aviso aos 10 s
-  e **alarme de checar o ritmo** aos 2 min (repete a cada 10 s até "Próximo ciclo"), vibração e tela sempre acesa (wakeLock); ciclos chocável/não chocável com "marcar",
+  e **alarme de checar o ritmo** aos 2 min (repete a cada 10 s até "Próximo ciclo"), vibração e tela sempre acesa (wakeLock); ciclos montados pela HISTÓRIA da parada (`svp.ritmos`, `svpCiclos`: trocou o ritmo na checagem, adrenalina e amiodarona continuam a contagem; pedido do Dr. Jonas), "marcar", bipe no volume máximo,
   cuidados pós-PCR em "Voltou a circulação". Taquicardia e bradicardia = pergunta por pergunta (SIM/NÃO). Saiu da página: o som para (o tempo fica guardado em `svp`). Nenhuma dose escrita: `SVA_BLOCOS` lista
   `"id@opção"` de `farmaciaAdulto`. Sequência e energia: diretriz AHA 2025 (Partes 7, 9 e 11 e algoritmos, PDFs enviados pelo Dr. Jonas), com palavras nossas.
 - **Testes próprios:** `node testes/verificar-adulto.js` (separação da pediatria, cálculo em 8 pacientes de teste, menu, fotografia em `testes/referencia-doses-adulto.json`;
