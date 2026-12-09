@@ -44,17 +44,19 @@ registrarMedicamentosAdulto({
     "ad_glucagon": {
         cat: "ad-cat-metabolico", nome: "Glucagon 1 mg", apres: "Frasco 1 mg (pó) + seringa com diluente",
         kw: "glucagon glucagen hipoglicemia sem acesso venoso intramuscular",
-        calc: () => ({ v: "1 mg IM", r: `VIA INTRAMUSCULAR\n\n1) GLUCAGON 1 MG: RECONSTITUIR COM O DILUENTE E APLICAR 1 MG, VIA INTRAMUSCULAR, AGORA. AO ACORDAR, DAR CARBOIDRATO VIA ORAL.` }),
-        detalhes: { indicacao: "Hipoglicemia grave sem acesso venoso.", dose: "1 mg IM ou SC (bula). O Guia da UPA cita 1 a 2 mL; a bula do adulto é 1 mg, ficou a bula.", atencao: "Pouco efeito em jejum longo, etilista ou desnutrido (sem glicogênio). Se não responder em 10 minutos: glicose EV. Contraindicado no feocromocitoma." },
+        calc: () => ({ v: "1 mg IM", r: `VIA INTRAMUSCULAR\n\n1) GLUCAGON 1 MG: RECONSTITUIR COM 1 ML DE ÁGUA PARA INJETÁVEIS (SERINGA QUE VEM NA CAIXA) E APLICAR 1 MG, VIA INTRAMUSCULAR, AGORA. SE NÃO MELHORAR EM 10 MINUTOS, FAZER GLICOSE EV. AO ACORDAR, DAR CARBOIDRATO VIA ORAL.` }),
+        detalhes: { indicacao: "Hipoglicemia grave sem acesso venoso.", dose: "1 mg IM ou SC (bula e Whitebook). O Guia da UPA cita 1 a 2 mL; a bula e o Whitebook usam 1 mg, ficou 1 mg.", atencao: "Pouco efeito em jejum longo, etilista ou desnutrido (sem glicogênio). Se não responder em 10 minutos: glicose EV. Contraindicado no feocromocitoma." },
         ficha: {
             apresentacoes: "Pó liófilo 1 mg + seringa com diluente.",
             indicacoes: "Hipoglicemia grave.",
             dose: "Adulto: 1 mg.",
-            via: "Intramuscular ou subcutânea.",
+            via: "Intramuscular ou subcutânea. Reconstituir o pó com 1 mL de água para injetáveis.",
             contraindicacoes: "Alergia; feocromocitoma.",
-            efeitosAdversos: "Náusea, vômito, taquicardia.",
+            gestacao: "Categoria A: seguro na gestação. Amamentação: liberado (risco muito baixo).",
+            idosos: "Sem restrições.",
+            efeitosAdversos: "Náusea, vômito, taquicardia. Monitorar PA e FC em cardiopata.",
             interacoes: "Betabloqueadores; varfarina (aumenta o efeito).",
-            fonteRevisao: AD_UPA_FONTE("Glucagon", "61")
+            fonteRevisao: `${AD_UPA_FONTE("Glucagon", "61")} Dose e reconstituição conferidas no Whitebook, telas enviadas pelo Dr. Jonas em 12/2026.`
         }
     },
     "ad_kcl_ev": {
