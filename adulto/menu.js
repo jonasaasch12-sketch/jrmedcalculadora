@@ -71,6 +71,7 @@ const categoriasAdulto = [
         patologias: [
             { nome: "Cistite", remedios: ["ad_fosfomicina_3g", "ad_nitrofurantoina_100", "ad_cefuroxima@cistite", "ad_norfloxacino_400", "ad_fenazopiridina_200"], ver: [["Cólica e gases", "ad-cat-sintomaticos", 1]] },
             { nome: "Pielonefrite (Alta)", remedios: ["ad_amoxclav_875@10d", "ad_ciprofloxacino_500"], ver: [["Cólica e gases", "ad-cat-sintomaticos", 1]] },
+            { nome: "Pielonefrite (Hospitalar)", remedios: ["ad_ceftriaxona@1gev", "ad_ciprofloxacino_ev@itu"] },
             { nome: "Cólica Renal (Hospitalar)", remedios: ["ad_tenoxicam_ev", "ad_cetoprofeno_ev", "ad_dipirona_ev", "ad_escopolamina_inj@composto", "ad_tramadol_ev", "ad_morfina_ev", "ad_metoclopramida_ev", "ad_ondansetrona_ev"] },
             { nome: "Cálculo Ureteral (Alta)", remedios: ["ad_tansulosina_04", "ad_naproxeno@1x", "ad_amoxclav_875@10d"], ver: [["Dor e febre", "ad-cat-sintomaticos", 0], ["Cólica e gases", "ad-cat-sintomaticos", 1]] },
             { nome: "Uretrite no Homem", remedios: ["ad_ceftriaxona@500im", "ad_azitromicina@1g", "ad_doxiciclina_100"] }
@@ -177,7 +178,7 @@ const categoriasAdulto = [
         id: "ad-cat-infeccao", titulo: "Infecções Graves (Antibióticos EV)", curto: "ATB EV", cor: "tarja-antibioticos", icone: "cat-antibioticos",
         patologias: [
             { nome: "Pneumonia Comunitária Grave (Internação)", remedios: ["ad_ceftriaxona@1gev", "ad_claritromicina_ev", "ad_clindamicina_ev"] },
-            { nome: "Pneumonia Hospitalar ou Risco de Pseudomonas", remedios: ["ad_cefepima_ev", "ad_ceftazidima_ev", "ad_piperacilina_tazobactam", "ad_meropenem_ev", "ad_vancomicina_ev"] },
+            { nome: "Pneumonia Hospitalar ou Risco de Pseudomonas", remedios: ["ad_cefepima_ev", "ad_ceftazidima_ev", "ad_piperacilina_tazobactam", "ad_meropenem_ev", "ad_ciprofloxacino_ev@grave", "ad_vancomicina_ev"] },
             { nome: "Sepse: Antibiótico por Foco (Hospitalar)", remedios: ["ad_ceftriaxona@1gev", "ad_claritromicina_ev", "ad_piperacilina_tazobactam", "ad_cefepima_ev", "ad_metronidazol_ev", "ad_oxacilina_ev", "ad_clindamicina_ev", "ad_vancomicina_ev"] },
             { nome: "Pele e Partes Moles Graves (Hospitalar)", remedios: ["ad_oxacilina_ev", "ad_clindamicina_ev", "ad_cefazolina_ev", "ad_vancomicina_ev"] }
         ]

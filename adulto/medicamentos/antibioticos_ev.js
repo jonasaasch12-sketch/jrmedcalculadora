@@ -138,6 +138,37 @@ registrarMedicamentosAdulto({
             fonteRevisao: AD_UPA_FONTE("Cloridrato de Vancomicina (genérico)", "19 e 23")
         }
     },
+    "ad_ciprofloxacino_ev": {
+        cat: "ad-cat-infeccao", nome: "Ciprofloxacino EV (Cipro Injetável)", apres: "Bolsa 2 mg/mL (100 mL = 200 mg; 200 mL = 400 mg)",
+        kw: "ciprofloxacino cipro injetavel quinolona pielonefrite infeccao urinaria complicada pneumonia pseudomonas infeccao grave",
+        opcoes: [
+            { id: "itu", rotulo: "Infecção urinária complicada" },
+            { id: "resp", rotulo: "Infecção respiratória" },
+            { id: "grave", rotulo: "Infecção grave (Pseudomonas)" }
+        ],
+        calc: (pac, op) => {
+            if (op === "resp") return { v: "400 mg 12/12h", r: `${AD_ATB_EV}1) CIPROFLOXACINO 400 MG/200 ML: 1 BOLSA, EV EM 60 MINUTOS, DE 12/12 HORAS, POR 7 A 14 DIAS.` };
+            if (op === "grave") return { v: "400 mg 8/8h", r: `${AD_ATB_EV}1) CIPROFLOXACINO 400 MG/200 ML: 1 BOLSA, EV EM 60 MINUTOS, DE 8/8 HORAS, POR NO MÍNIMO 10 DIAS.` };
+            return { v: "200 mg 12/12h", r: `${AD_ATB_EV}1) CIPROFLOXACINO 200 MG/100 ML: 1 BOLSA, EV EM 30 A 60 MINUTOS, DE 12/12 HORAS, POR 7 DIAS.` };
+        },
+        detalhes: {
+            indicacao: "Escolha no card: infecção urinária complicada (pielonefrite); infecção respiratória; infecção grave com risco de vida (Pseudomonas, Staphylococcus, Streptococcus).",
+            dose: "Dose usual: 100 a 400 mg EV de 12/12 horas, no máximo 400 mg de 8/8 horas. Infecção urinária complicada: 200 mg de 12/12 horas por 7 dias. Respiratória: 200 a 400 mg de 12/12 horas por 7 a 14 dias (o card usa 400 mg). Grave: 400 mg de 8/8 horas por no mínimo 10 dias (Whitebook).",
+            atencao: "Infusão lenta (30 a 60 minutos). Acompanhar a função renal (ajustar a dose na insuficiência renal), glicemia em diabéticos e o QT. Risco de tendinite e ruptura de tendão (idoso, corticoide, transplantado), neuropatia, convulsão e confusão, dissecção de aorta. Contraindicado na amamentação; usar com cautela no idoso."
+        },
+        ficha: {
+            apresentacoes: "Solução para infusão 2 mg/mL: bolsas de 100 mL (200 mg) e 200 mL (400 mg). Comprimidos de 250 e 500 mg (ver o card oral).",
+            indicacoes: "Infecções respiratórias, urinárias, gonorreia, diarreia, otite média, sinusite e infecções graves com risco de vida; antraz após exposição.",
+            dose: "Usual: 100 a 400 mg EV de 12/12 horas. Respiratória: 200 a 400 mg de 12/12 h por 7 a 14 dias. Urinária não complicada: 100 mg de 12/12 h por 7 dias; complicada: 200 mg de 12/12 h por 7 dias. Diarreia: 200 mg de 12/12 h. Grave: 400 mg de 8/8 h por no mínimo 10 dias. Antraz: 400 mg de 12/12 h por 60 dias.",
+            doseMaxima: "400 mg de 8/8 horas.",
+            via: "Intravenosa, infusão lenta de 30 a 60 minutos.",
+            gestacao: "Categoria C. Amamentação: contraindicado.",
+            idosos: "Usar com cautela (tendão, QT, confusão).",
+            efeitosAdversos: "Náusea, diarreia (inclusive colite por Clostridioides difficile), reação no local da infusão, fotossensibilidade, tendinite e ruptura de tendão, neuropatia periférica, convulsão, confusão, alteração da glicemia, alargamento do QT, reação alérgica.",
+            interacoes: "Teofilina, cafeína, tizanidina, duloxetina e clozapina (inibe o CYP1A2: sobem de nível); remédios que alargam o QT; hipoglicemiantes e insulina.",
+            fonteRevisao: "Dose, tempo de tratamento e cuidados: Whitebook, telas enviadas pelo Dr. Jonas em 12/2026 (a bula do ciprofloxacino injetável não trazia a posologia na Consulta Remédios)."
+        }
+    },
     "ad_metronidazol_ev": {
         cat: "ad-cat-infeccao", nome: "Metronidazol 500 mg EV (Flagyl Injetável)", apres: "Bolsa 100 mL (5 mg/mL = 500 mg)",
         kw: "metronidazol flagyl injetavel anaerobio sepse abdominal diverticulite apendicite",
