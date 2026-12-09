@@ -96,28 +96,31 @@ function svpRitmoDe(n) {
     let k = Math.min(n, svp.ciclo); while (k > 0 && !svp.ritmos[k]) k--;
     return svp.ritmos[k] || svp.ritmo;
 }
-const SVP_ADR_MIN = 180000, SVP_ADR_MAX = 300000;   /* AHA 2025: adrenalina a cada 3 a 5 minutos */
+/* adrenalina a cada 4 min = ciclo sim, ciclo não (pedido do Dr. Jonas, 12/2026; dentro dos 3–5 min da AHA 2025). Depois de 5 min: atrasada */
+const SVP_ADR_MIN = 240000, SVP_ADR_MAX = 300000;
+/* hora em que a adrenalina dada no ciclo k e na hora t fica devida: início do ciclo k + 2 ou 4 min, o que vier antes */
+function svpAdrDevida(t, k) { return Math.min(t + SVP_ADR_MIN, svp.c0 + (k + 2 - svp.ciclo) * SVP_CICLO_S * 1000); }
 /* Plano da parada montado pela HISTÓRIA (pedido do Dr. Jonas, 12/2026):
    - ciclos passados: o que foi REGISTRADO ("✓ Feita", svp.dados[n] = { adr: hora, amio: nº da dose });
    - ciclo atual e próximos: projeção. Adrenalina pelo RELÓGIO: 1ª o quanto antes no não chocável ou depois do 2º choque; depois, no ciclo em que
-     se completam 3 min da última dose de verdade. Amiodarona/lidocaína só em ciclo chocável: 1ª no 3º choque, 2ª dois choques depois da 1ª.
+     começa o 2º ciclo depois da última dose de verdade (ou 4 min, se ninguém trocar de ciclo). Amiodarona/lidocaína só em ciclo chocável: 1ª no 3º choque, 2ª dois choques depois da 1ª.
    Cada remédio vem com estado: "feito" (registrado), "agora" (devido já: pisca) ou "plano". */
 function svpPlano(pac, quantos) {
     let agoraT = Date.now(), c0 = svp.rodando ? svp.c0 : agoraT;
     let inicio = m => c0 + (m - svp.ciclo) * SVP_CICLO_S * 1000;
-    let choques = 0, adrT = null, amio = 0, amioChoque = 0, viaAerea = false, lista = [];
+    let choques = 0, adrT = null, adrK = 0, amio = 0, amioChoque = 0, viaAerea = false, lista = [];
     for (let n = 1; n <= quantos; n++) {
         let R = svpRitmoDe(n), d = svp.dados[n] || {}, rem = [], det = [];
         if (R === "choque") choques++;
         let passado = svp.rodando && n < svp.ciclo, atual = svp.rodando && n === svp.ciclo;
         /* adrenalina */
-        if (d.adr) { rem.push({ tipo: "adr", estado: "feito" }); adrT = d.adr; }
+        if (d.adr) { rem.push({ tipo: "adr", estado: "feito" }); adrT = d.adr; adrK = n; }
         else if (!passado) {
-            let devidaEm = adrT === null ? ((R === "nao" || choques >= 2) ? inicio(n) : null) : adrT + SVP_ADR_MIN;
+            let devidaEm = adrT === null ? ((R === "nao" || choques >= 2) ? inicio(n) : null) : Math.min(adrT + SVP_ADR_MIN, inicio(adrK + 2));
             if (devidaEm !== null && devidaEm < inicio(n) + SVP_CICLO_S * 1000) {
                 let ja = atual && agoraT >= devidaEm;
                 rem.push({ tipo: "adr", estado: ja ? "agora" : "plano", primeira: adrT === null });
-                adrT = Math.max(devidaEm, inicio(n));
+                adrT = Math.max(devidaEm, inicio(n)); adrK = n;
             }
         }
         /* antiarrítmico */
@@ -154,16 +157,16 @@ function svpLinhaHtml(c, nomes) {
 }
 
 /* ---------- painel "Remédios agora": o que fazer e quando, pelo relógio ---------- */
-function svpUltimaAdr() { let t = null; Object.values(svp.dados).forEach(d => { if (d.adr && (t === null || d.adr > t)) t = d.adr; }); return t; }
+function svpUltimaAdr() { let u = null; Object.entries(svp.dados).forEach(([k, d]) => { if (d.adr && (u === null || d.adr > u.t)) u = { t: d.adr, k: +k }; }); return u; }
 function svpEstadoRem(pac) {
     let plano = svpPlano(pac, svp.ciclo), atual = plano[svp.ciclo - 1] || { rem: [] }, ult = svpUltimaAdr(), agora = Date.now();
     let adrAtual = atual.rem.find(r => r.tipo === "adr"), amioAtual = atual.rem.find(r => r.tipo === "amio");
     let adr;
     /* sempre pelo relógio da última dose de verdade (mesmo que ninguém toque em "Próximo ciclo") */
-    if (ult === null) adr = adrAtual && adrAtual.estado === "agora" ? { cat: "atraso", txt: "FAZER AGORA (1ª dose)" } : { cat: "espera", txt: "1ª dose depois do 2º choque" };
+    if (!ult) adr = adrAtual && adrAtual.estado === "agora" ? { cat: "atraso", txt: "FAZER AGORA (1ª dose)" } : { cat: "espera", txt: "1ª dose depois do 2º choque" };
     else {
-        let p = agora - ult;
-        if (p < SVP_ADR_MIN) adr = { cat: adrAtual && adrAtual.estado === "feito" ? "feito" : "espera", txt: `feita há ${svpMMSS(p / 1000)} · próxima em ${svpMMSS((SVP_ADR_MIN - p) / 1000)}` };
+        let p = agora - ult.t, devida = svpAdrDevida(ult.t, ult.k);
+        if (agora < devida) adr = { cat: adrAtual && adrAtual.estado === "feito" ? "feito" : "espera", txt: `feita há ${svpMMSS(p / 1000)} · próxima no ${ult.k + 2}º ciclo (em ${svpMMSS((devida - agora) / 1000)})` };
         else if (p < SVP_ADR_MAX) adr = { cat: "janela", txt: `FAZER AGORA · última há ${svpMMSS(p / 1000)} · até 5 min: resta ${svpMMSS((SVP_ADR_MAX - p) / 1000)}` };
         else adr = { cat: "atraso", txt: `ATRASADA · última há ${svpMMSS(p / 1000)}` };
     }
