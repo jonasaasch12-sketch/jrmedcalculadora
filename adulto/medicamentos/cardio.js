@@ -313,28 +313,45 @@ registrarMedicamentosAdulto({
         }
     },
     "ad_heparina_ev": {
-        cat: "ad-cat-cardio", nome: "Heparina Não Fracionada EV (Plena)", apres: "Frasco 5.000 UI/mL (5 mL = 25.000 UI)",
-        kw: "heparina nao fracionada hnf anticoagulacao plena bic infusao sindrome coronariana tep fibrilacao",
-        calc: pac => {
+        cat: "ad-cat-cardio", nome: "Heparina Não Fracionada (EV e SC)", apres: "Frasco 5.000 UI/mL (5 mL = 25.000 UI); ampola SC 5.000 UI/0,25 mL",
+        kw: "heparina nao fracionada hnf anticoagulacao plena bic infusao sindrome coronariana tep tvp trombose fibrilacao profilaxia subcutanea",
+        opcoes: [
+            { id: "tep", rotulo: "TEP / TVP" },
+            { id: "sca", rotulo: "Angina instável / IAM sem supra" },
+            { id: "iamcsst", rotulo: "IAM com supra + fibrinolítico" },
+            { id: "anticoag", rotulo: "Anticoagulação (outras)" },
+            { id: "prof", rotulo: "Profilaxia (SC)" }
+        ],
+        calc: (pac, op) => {
+            if (op === "prof") return { v: "5.000 UI SC 8/8h", r: `USO SUBCUTÂNEO\n\n1) HEPARINA 5.000 UI/0,25 ML: 0,25 ML (5.000 UI), SUBCUTÂNEO, DE 8 EM 8 HORAS (OU DE 12 EM 12 HORAS), NO ABDOME, ALTERNANDO OS LADOS.` };
             const p = adultoPeso(pac); if (!p) return adultoPedePeso("a heparina");
-            const ataqueBruto = Math.round(p * 60 / 100) * 100, ataque = Math.min(ataqueBruto, 4000);
-            const uihBruto = Math.round(p * 12 / 10) * 10, uih = Math.min(uihBruto, 1000);
-            const txA = ataque < ataqueBruto ? "DOSE MÁXIMA; 60 UI/KG PASSARIA DE 4.000 UI" : "60 UI/KG, MÁXIMO 4.000 UI";
-            const txI = uih < uihBruto ? "DOSE MÁXIMA; 12 UI/KG/H PASSARIA DE 1.000 UI/H" : "12 UI/KG/H, MÁXIMO 1.000 UI/H";
-            return { v: `${ataque.toLocaleString("pt-BR")} UI + ${adultoNumBR(uih / 100)} mL/h`, r: `${AD_CV_EV}1) HEPARINA 5.000 UI/ML: ${adultoNumBR(ataque / 5000, 2)} ML (${ataque.toLocaleString("pt-BR")} UI = ${txA}), EV EM BOLUS, AGORA.\n2) HEPARINA 5.000 UI/ML: 5 ML (25.000 UI) + 245 ML DE SG 5% (100 UI/ML), EM BOMBA DE INFUSÃO: ${adultoNumBR(uih / 100)} ML/H (${uih.toLocaleString("pt-BR")} UI/H = ${txI}).\nTTPA EM 6 HORAS E AJUSTAR PARA 1,5 A 2,5 VEZES O CONTROLE.` };
+            const R = { tep: [80, null, 18, null], sca: [60, 5000, 12, 1000], iamcsst: [60, 4000, 12, 1000], anticoag: [80, 5000, 18, 1000] };
+            const [bkg, bmax, ikg, imax] = R[op] || R.tep;
+            const ataqueBruto = Math.round(p * bkg / 100) * 100, ataque = bmax ? Math.min(ataqueBruto, bmax) : ataqueBruto;
+            const uihBruto = Math.round(p * ikg / 10) * 10, uih = imax ? Math.min(uihBruto, imax) : uihBruto;
+            const fmt = x => x.toLocaleString("pt-BR");
+            const txA = ataque < ataqueBruto ? `DOSE MÁXIMA; ${bkg} UI/KG PASSARIA DE ${fmt(bmax)} UI` : `${bkg} UI/KG${bmax ? ", MÁXIMO " + fmt(bmax) + " UI" : ""}`;
+            const txI = uih < uihBruto ? `DOSE MÁXIMA; ${ikg} UI/KG/H PASSARIA DE ${fmt(imax)} UI/H` : `${ikg} UI/KG/H${imax ? ", MÁXIMO " + fmt(imax) + " UI/H" : ""}`;
+            return { v: `${fmt(ataque)} UI + ${adultoNumBR(uih / 100)} mL/h`, r: `${AD_CV_EV}1) HEPARINA 5.000 UI/ML: ${adultoNumBR(ataque / 5000, 2)} ML (${fmt(ataque)} UI = ${txA}), EV EM BOLUS, AGORA.\n2) HEPARINA 5.000 UI/ML: 5 ML (25.000 UI) + 245 ML DE SG 5% (100 UI/ML), EM BOMBA DE INFUSÃO: ${adultoNumBR(uih / 100)} ML/H (${fmt(uih)} UI/H = ${txI}).\nTTPA DE 6 EM 6 HORAS E AJUSTAR PARA 1,5 A 2,5 VEZES O CONTROLE.` };
         },
-        detalhes: { indicacao: "Anticoagulação plena (síndrome coronariana, TEP, fibrilação atrial), sobretudo se rim ruim ou chance de procedimento.", dose: "Ataque 60 UI/kg (máximo 4.000 UI) e 12 UI/kg/h (máximo 1.000 UI/h); TTPA 1,5 a 2,5 vezes o controle (Guia da UPA; bula: dose individual guiada pelo TTPA, plena 24.000 a 32.000 UI por dia).", atencao: "Preparo de 100 UI/mL é a sugestão do card (o guia não traz diluição; a bula prefere SG 5% ou Ringer). Antídoto: protamina 1 mg para cada 100 UI. Dosar plaquetas (plaquetopenia por heparina)." },
+        detalhes: {
+            indicacao: "Escolha no card: TEP ou TVP; angina instável ou infarto sem supra; infarto com supra que recebeu fibrinolítico; outras anticoagulações plenas (como fibrilação atrial); profilaxia de TEP/TVP subcutânea.",
+            dose: "TEP/TVP: 80 UI/kg em bolus e 18 UI/kg/h. Angina instável/IAM sem supra: 60 a 70 UI/kg (máximo 5.000 UI) e 12 a 15 UI/kg/h (máximo 1.000 UI/h); o card usa 60 e 12. IAM com supra + fibrinolítico: 60 UI/kg (máximo 4.000 UI) e 12 UI/kg/h (máximo 1.000 UI/h). Outras anticoagulações: 60 a 80 UI/kg (máximo 5.000 UI) e 12 a 18 UI/kg/h (máximo 1.000 UI/h); o card usa 80 e 18. Profilaxia: 5.000 UI SC de 8/8 ou 12/12 horas (Whitebook).",
+            atencao: "TTPA de 6/6 horas, alvo 1,5 a 2,5 vezes o controle (TTPA de 50 a 70 segundos). Sangramento grave: parar a infusão e considerar protamina (1 mg neutraliza 100 UI). Suspender 6 horas antes de cirurgia grande. Dosar plaquetas (plaquetopenia por heparina). Na angioplastia primária a dose é da hemodinâmica, não entrou."
+        },
         ficha: {
-            apresentacoes: "Frasco-ampola 5.000 UI/mL (5 mL); ampola SC 5.000 UI/0,25 mL.",
-            indicacoes: "Tratamento e profilaxia de trombose e embolia, infarto, circulação extracorpórea e diálise.",
-            dose: "Dose plena: 24.000 a 32.000 UI em 24 horas, de preferência em infusão contínua, guiada pelo TTPA; bolus inicial de 5.000 a 10.000 UI (bula). Guia da UPA: 60 UI/kg + 12 UI/kg/h.",
-            via: "Intravenosa (bolus e infusão); a de 5.000 UI/0,25 mL é subcutânea.",
-            diluicao: "Bula: SG 5% ou 10% ou Ringer são as soluções mais adequadas; inverter a bolsa pelo menos 6 vezes para misturar.",
-            infusao: "Com 100 UI/mL: mL/h = UI/h ÷ 100.",
-            contraindicacoes: "Alergia; plaquetopenia grave; endocardite bacteriana subaguda; suspeita de hemorragia intracraniana; sangramento ativo incontrolável; hemofilia; retinopatia; falta de condições para controlar a coagulação.",
-            efeitosAdversos: "Sangramento, plaquetopenia induzida por heparina, hipercalemia, osteoporose (uso longo).",
+            apresentacoes: "Frasco-ampola 5.000 UI/mL (5 mL), uso EV; ampola 5.000 UI/0,25 mL, uso SC.",
+            indicacoes: "Infarto agudo do miocárdio; TEP; TVP; anticoagulação; profilaxia de TVP.",
+            dose: "TEP/TVP: 80 UI/kg + 18 UI/kg/h. Angina instável/IAM sem supra: 60 a 70 UI/kg (máx. 5.000 UI) + 12 a 15 UI/kg/h. IAM com supra + fibrinolítico: 60 UI/kg (máx. 4.000 UI) + 12 UI/kg/h. Anticoagulação: 60 a 80 UI/kg (máx. 5.000 UI) + 12 a 18 UI/kg/h. Profilaxia: 5.000 UI SC de 8/8 ou 12/12 horas.",
+            doseMaxima: "Infusão: 1.000 UI/h na síndrome coronariana e na anticoagulação; depois, ajustar pelo TTPA.",
+            via: "Intravenosa (bolus e infusão em bomba); subcutânea só a ampola de 5.000 UI/0,25 mL, sem diluir, no abdome alternando os lados.",
+            diluicao: "25.000 UI (5 mL) em 245 mL de SG 5% ou SG 10% = 100 UI/mL.",
+            infusao: "Com 100 UI/mL: mL/h = UI/h ÷ 100 (ex.: 70 kg a 18 UI/kg/h = 12,6 mL/h).",
+            contraindicacoes: "Alergia; plaquetopenia grave ou trombocitopenia induzida por heparina prévia; endocardite bacteriana subaguda; suspeita de hemorragia intracraniana; sangramento ativo incontrolável; hemofilia e coagulopatias graves; insuficiência hepática ou renal grave; úlcera digestiva, hipertensão diastólica > 105 mmHg; retinopatia sem como controlar a coagulação. Gestantes, lactantes e neonatos: usar apresentação sem álcool benzílico.",
+            ajusteRenal: "Sem ajuste.",
+            efeitosAdversos: "Sangramento, plaquetopenia induzida por heparina, aumento de transaminases, hipercalemia, osteoporose (uso longo); hematoma no local da injeção SC.",
             interacoes: "AAS, clopidogrel, AINEs, trombolíticos e anticoagulantes orais; nitroglicerina EV pode reduzir o efeito.",
-            fonteRevisao: AD_UPA_FONTE("Heparina sódica", "45, 55 e 89")
+            fonteRevisao: `${AD_UPA_FONTE("Heparina sódica", "45, 55 e 89")} Doses por indicação, diluição e cuidados: Whitebook, telas enviadas pelo Dr. Jonas em 12/2026.`
         }
     },
     "ad_adenosina": {
