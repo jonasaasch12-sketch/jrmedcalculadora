@@ -26,7 +26,7 @@ const AD_FICHA_DIAZEPAM = {
 function adMidazolamSed(pac) {
     const p = adultoPeso(pac); if (!p) return adultoPedePeso("o midazolam da sedação");
     const red = adSedRed(pac), i = adSedFaixa(p, 0.02, 0.05, 1, "MG", red);
-    return { v: `${i.q.toLowerCase()} EV`, r: `VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML: ASPIRAR 3 ML (15 MG) E COMPLETAR COM 12 ML DE SF 0,9% (1 MG/ML). FAZER ${adSedLinha(i)} EV LENTO${red ? AD_SED_RED_TXT : ""}.${adSedMais(p, 0.05, 1, 15)}\n2) REPIQUE, SE PRECISAR: 1 A 2 ML (1 A 2 MG) A CADA 2 A 3 MINUTOS.` };
+    return { v: adSedV(i, true), r: `VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML: ASPIRAR 3 ML (15 MG) E COMPLETAR COM 12 ML DE SF 0,9% (1 MG/ML). FAZER ${adSedLinha(i)} EV LENTO${red ? AD_SED_RED_TXT : ""}.${adSedMais(p, 0.05, 1, 15)}\n2) REPIQUE, SE PRECISAR: 1 A 2 ML (1 A 2 MG) A CADA 2 A 3 MINUTOS.` };
 }
 
 registrarMedicamentosAdulto({
