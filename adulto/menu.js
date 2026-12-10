@@ -160,6 +160,7 @@ const categoriasAdulto = [
         patologias: [
             { nome: "Intubação em Sequência Rápida (Hospitalar)", remedios: ["ad_fentanil_ev@iot", "ad_etomidato", "ad_cetamina@racemica", "ad_propofol", "ad_succinilcolina@1.5", "ad_rocuronio"] },
             { nome: "Parada Cardiorrespiratória (Hospitalar)", remedios: ["ad_adrenalina_pcr", "ad_amiodarona_ev@pcr", "ad_lidocaina_pcr"] },
+            { nome: "Sedação para Procedimentos (Hospitalar)", remedios: ["ad_fentanil_ev@sed", "ad_propofol@sed", "ad_cetamina@sed", "ad_cetofol", "ad_etomidato@sed", "ad_midazolam_5@sed", "ad_naloxona", "ad_flumazenil"] },
             { nome: "Bradicardia Instável (Hospitalar)", remedios: ["ad_atropina", "ad_dopamina@bradi", "ad_adrenalina_bic@bradi", "ad_fentanil_ev@analg"] },
             { nome: "Choque Séptico (Hospitalar)", remedios: ["ad_noradrenalina", "ad_vasopressina", "ad_dobutamina", "ad_dopamina@choque"] },
             { nome: "Choque Anafilático Refratário (Hospitalar)", remedios: ["ad_adrenalina_im", "ad_adrenalina_bic@choque", "ad_noradrenalina", "ad_hidrocortisona_ev", "ad_difenidramina_inj", "ad_prometazina_im"] }

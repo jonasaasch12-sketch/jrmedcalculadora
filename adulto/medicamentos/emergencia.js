@@ -7,17 +7,41 @@ const AD_EM_EV = "VIA ENDOVENOSA\n\n";
 /* "X ML/H" a partir de mcg/kg/min, com a concentração em mcg/mL */
 const adultoMlh = (dose, peso, mcgMl) => adultoNumBR(dose * peso * 60 / mcgMl);
 
+/* SEDAÇÃO PARA PROCEDIMENTO (12/2026): protocolo de sedoanalgesia para procedimentos na sala vermelha, feito pelo Dr. Jonas
+   (base: ACEP 2014 e ASA 2018). Volume arredondado PARA BAIXO em 0,1 mL (pedido dele: "não tem como aspirar 1,75 mL");
+   a dose escrita é a do volume aspirado. paciente.sedReduzir (idoso, cardiopata, hepatopata, nefropata ou instável):
+   dose INICIAL 30 a 50% menor (início da faixa × 0,5; fim da faixa × 0,7). O repique não muda. */
+const AD_SED_FONTE = "Protocolo de Sedoanalgesia para Procedimentos na Sala Vermelha (material do Dr. Jonas, 12/2026), com base em ACEP 2014 (Godwin e cols., Ann Emerg Med 2014;63:247) e ASA 2018 (Anesthesiology 2018;128:437).";
+const adSedMl = (q, conc) => Math.floor(q / conc * 10 + 1e-6) / 10;
+function adSedFaixa(peso, a, b, conc, un, reduzir) {
+    const f1 = reduzir ? 0.5 : 1, f2 = reduzir ? 0.7 : 1;
+    const m1 = adSedMl(peso * a * f1, conc), m2 = adSedMl(peso * b * f2, conc), q = m => adultoNumBR(m * conc, 1);
+    const kg = n => adultoNumBR(n, 2), ka = a * f1, kb = b * f2;
+    if (m1 === m2) return { ml: `${adultoNumBR(m1)} ML`, q: `${q(m1)} ${un}`, kg: `${kg(ka)}${ka === kb ? "" : " A " + kg(kb)} ${un}/KG` };
+    return { ml: `${adultoNumBR(m1)} A ${adultoNumBR(m2)} ML`, q: `${q(m1)} A ${q(m2)} ${un}`, kg: `${kg(ka)} A ${kg(kb)} ${un}/KG`, m2 };
+}
+/* a dose passa do volume da seringa preparada: avisar */
+const adSedMais = (peso, b, conc, total) => adSedMl(peso * b, conc) > total ? ` PASSA DE ${total} ML: PREPARAR 2 SERINGAS.` : "";
+const adSedRed = pac => !!(pac && pac.sedReduzir);
+const AD_SED_RED_TXT = " (DOSE REDUZIDA: IDOSO, CARDIOPATA, HEPATOPATA, NEFROPATA OU INSTÁVEL)";
+/* linha "FAZER x ML (y = z/KG)" */
+const adSedLinha = f => `${f.ml} (${f.q} = ${f.kg})`;
+
 registrarMedicamentosAdulto({
     "ad_fentanil_ev": {
         cat: "ad-cat-emergencia", nome: "Fentanil Injetável", apres: "50 mcg/mL (ampola 2 mL, frasco 10 mL)",
         kw: "fentanil fentanila fentanest opioide intubacao sequencia rapida iot pre tratamento analgesia sedacao",
-        opcoes: [{ id: "iot", rotulo: "IOT 3 mcg/kg" }, { id: "analg", rotulo: "Analgesia 1,5 mcg/kg" }],
+        opcoes: [{ id: "iot", rotulo: "IOT 3 mcg/kg" }, { id: "analg", rotulo: "Analgesia 1,5 mcg/kg" }, { id: "sed", rotulo: "Sedação para procedimento" }],
         calc: (pac, op) => {
             const p = adultoPeso(pac); if (!p) return adultoPedePeso("o fentanil");
+            if (op === "sed") {
+                const red = adSedRed(pac), i = adSedFaixa(p, 0.5, 1, 10, "MCG", red), rp = adSedFaixa(p, 0.25, 0.5, 10, "MCG", false);
+                return { v: `${i.q.toLowerCase()} EV`, r: `${AD_EM_EV}1) FENTANIL 50 MCG/ML: ASPIRAR 2 ML (100 MCG) E COMPLETAR COM 8 ML DE SF 0,9% (10 MCG/ML). FAZER ${adSedLinha(i)} EV LENTO, 2 A 3 MINUTOS ANTES DO HIPNÓTICO${red ? AD_SED_RED_TXT : ""}.${adSedMais(p, 1, 10, 10)}\n2) REPIQUE, SE PRECISAR: ${adSedLinha(rp)} A CADA 3 A 5 MINUTOS.` };
+            }
             const mcgkg = op === "analg" ? 1.5 : 3, mcg = Math.round(p * mcgkg / 5) * 5;
             return { v: `${mcg} mcg EV`, r: `${AD_EM_EV}1) FENTANIL 50 MCG/ML: ${adultoNumBR(mcg / 50)} ML (${mcg} MCG = ${adultoNumBR(mcgkg)} MCG/KG), EV LENTO, ${op === "analg" ? "AGORA (ANTES DA CARDIOVERSÃO OU DO MARCA-PASSO)." : "3 MINUTOS ANTES DA INDUÇÃO."}` };
         },
-        detalhes: { indicacao: "Pré-tratamento da intubação (3 mcg/kg) e analgesia antes de cardioversão ou marca-passo (1,5 mcg/kg).", dose: "3 mcg/kg na IOT e 1,5 mcg/kg na analgesia (Guia da UPA; bula: 2 a 20 mcg/kg como parte da anestesia).", atencao: "Depressão respiratória e rigidez torácica (injetar devagar). Material de via aérea pronto. Antídoto: naloxona." },
+        detalhes: { indicacao: "Pré-tratamento da intubação (3 mcg/kg), analgesia antes de cardioversão ou marca-passo (1,5 mcg/kg) e sedação para procedimento.", dose: "3 mcg/kg na IOT e 1,5 mcg/kg na analgesia (Guia da UPA; bula: 2 a 20 mcg/kg como parte da anestesia). Sedação para procedimento: diluído a 10 mcg/mL, 0,5 a 1 mcg/kg 2 a 3 minutos antes do hipnótico, repique 0,25 a 0,5 mcg/kg a cada 3 a 5 minutos (protocolo de sedoanalgesia do Dr. Jonas; ACEP 2014). Idoso, cardiopata, hepatopata, nefropata ou instável: 30 a 50% menos.", atencao: "Depressão respiratória e rigidez torácica (injetar devagar). Material de via aérea pronto. Antídoto: naloxona." },
         ficha: {
             apresentacoes: "Solução injetável 50 mcg/mL: ampolas de 2 e 5 mL, frasco de 10 mL.",
             indicacoes: "Analgesia e componente da anestesia geral; pré-medicação.",
@@ -32,13 +56,18 @@ registrarMedicamentosAdulto({
     },
     "ad_etomidato": {
         cat: "ad-cat-emergencia", nome: "Etomidato (Hypnomidate)", apres: "Ampola 20 mg/10 mL (2 mg/mL)",
-        kw: "etomidato hypnomidate indutor intubacao sequencia rapida iot hipotenso",
-        calc: pac => {
+        kw: "etomidato hypnomidate indutor intubacao sequencia rapida iot hipotenso sedacao procedimento cardioversao",
+        opcoes: [{ id: "iot", rotulo: "IOT (indução)" }, { id: "sed", rotulo: "Sedação para procedimento" }],
+        calc: (pac, op) => {
             const p = adultoPeso(pac); if (!p) return adultoPedePeso("o etomidato");
+            if (op === "sed") {
+                const red = adSedRed(pac), i = adSedFaixa(p, 0.1, 0.15, 2, "MG", red), rp = adSedFaixa(p, 0.05, 0.05, 2, "MG", false);
+                return { v: `${i.q.toLowerCase()} EV`, r: `${AD_EM_EV}1) ETOMIDATO 2 MG/ML (PURO): FAZER ${adSedLinha(i)} EV EM 30 A 60 SEGUNDOS${red ? AD_SED_RED_TXT : ""}.\n2) REPIQUE, SE PRECISAR: ${adSedLinha(rp)} A CADA 3 A 5 MINUTOS.` };
+            }
             const idoso = adultoIdade(pac) !== null && adultoIdade(pac) >= 65, mgkg = idoso ? 0.2 : 0.3, mg = Math.round(p * mgkg);
             return { v: `${mg} mg EV`, r: `${AD_EM_EV}1) ETOMIDATO 2 MG/ML: ${adultoNumBR(mg / 2)} ML (${mg} MG = ${adultoNumBR(mgkg)} MG/KG${idoso ? ", IDOSO" : ""}), EV EM 30 A 60 SEGUNDOS, NA INDUÇÃO.` };
         },
-        detalhes: { indicacao: "Indutor da intubação, sobretudo no paciente hipotenso ou instável.", dose: "0,3 mg/kg (Guia da UPA; bula americana: 0,2 a 0,6 mg/kg, usual 0,3). Idoso: 0,15 a 0,2 mg/kg (bula); o card usa 0,2 a partir de 65 anos.", atencao: "Mioclonias, dor na injeção, supressão adrenal transitória (evitar repetir; cuidado no choque séptico)." },
+        detalhes: { indicacao: "Indutor da intubação, sobretudo no paciente hipotenso ou instável.", dose: "0,3 mg/kg (Guia da UPA; bula americana: 0,2 a 0,6 mg/kg, usual 0,3). Idoso: 0,15 a 0,2 mg/kg (bula); o card usa 0,2 a partir de 65 anos. Sedação para procedimento (cardioversão no instável): 0,1 a 0,15 mg/kg, repique 0,05 mg/kg a cada 3 a 5 minutos (protocolo de sedoanalgesia do Dr. Jonas; ACEP 2014). Sozinho não tira a dor.", atencao: "Mioclonias, dor na injeção, supressão adrenal transitória (evitar repetir; cuidado no choque séptico)." },
         ficha: {
             apresentacoes: "Solução injetável 2 mg/mL, ampola de 10 mL.",
             indicacoes: "Indução da anestesia geral.",
@@ -53,14 +82,22 @@ registrarMedicamentosAdulto({
     },
     "ad_cetamina": {
         cat: "ad-cat-emergencia", nome: "Cetamina Injetável", apres: "50 mg/mL (frasco 10 mL)",
-        kw: "cetamina quetamina ketamina escetamina ketamin ketalar indutor intubacao sequencia rapida broncoespasmo asma choque",
-        opcoes: [{ id: "racemica", rotulo: "Cetamina (racêmica)" }, { id: "escet", rotulo: "Escetamina (Ketamin)" }],
+        kw: "cetamina quetamina ketamina escetamina ketamin ketalar indutor intubacao sequencia rapida broncoespasmo asma choque sedacao procedimento analgesia subdissociativa",
+        opcoes: [{ id: "racemica", rotulo: "Cetamina (racêmica)" }, { id: "escet", rotulo: "Escetamina (Ketamin)" },
+            { id: "sed", rotulo: "Sedação 1 a 1,5 mg/kg" }, { id: "cve", rotulo: "Cardioversão 0,5 a 1 mg/kg" }, { id: "analg", rotulo: "Analgesia 0,15 a 0,3 mg/kg" }],
         calc: (pac, op) => {
             const p = adultoPeso(pac); if (!p) return adultoPedePeso("a cetamina");
+            if (op === "sed" || op === "cve" || op === "analg") {
+                /* protocolo de sedoanalgesia: racêmica diluída a 10 mg/mL; escetamina = metade da dose */
+                const red = adSedRed(pac), [a, b, ra, rb, tempo, rep] = op === "sed" ? [1, 1.5, 0.5, 0.5, "EV EM 60 SEGUNDOS", "A CADA 5 A 10 MINUTOS"]
+                    : op === "cve" ? [0.5, 1, 0.5, 0.5, "EV EM 60 SEGUNDOS", "A CADA 5 A 10 MINUTOS"] : [0.15, 0.3, 0.15, 0.15, "EV LENTO, EM 3 A 5 MINUTOS", "DEPOIS DE 15 A 20 MINUTOS"];
+                const i = adSedFaixa(p, a, b, 10, "MG", red), rp = adSedFaixa(p, ra, rb, 10, "MG", false), es = adSedFaixa(p, a / 2, b / 2, 10, "MG", red);
+                return { v: `${i.q.toLowerCase()} EV`, r: `${AD_EM_EV}1) CETAMINA (RACÊMICA) 50 MG/ML: ASPIRAR 2 ML (100 MG) E COMPLETAR COM 8 ML DE SF 0,9% (10 MG/ML). FAZER ${adSedLinha(i)} ${tempo}${red ? AD_SED_RED_TXT : ""}.${adSedMais(p, b, 10, 10)}\n2) REPIQUE, SE PRECISAR: ${adSedLinha(rp)} ${rep}.\n3) SE FOR ESCETAMINA (KETAMIN), MESMA DILUIÇÃO: METADE DA DOSE, ${adSedLinha(es)}.` };
+            }
             const esc = op === "escet", mgkg = esc ? 0.75 : 1.5, mg = Math.round(p * mgkg);
             return { v: `${mg} mg EV`, r: `${AD_EM_EV}1) ${esc ? "ESCETAMINA" : "CETAMINA (RACÊMICA)"} 50 MG/ML: ${adultoNumBR(mg / 50)} ML (${mg} MG = ${adultoNumBR(mgkg, 2)} MG/KG), EV EM 60 SEGUNDOS, NA INDUÇÃO.` };
         },
-        detalhes: { indicacao: "Indutor da intubação, boa opção no broncoespasmo e na hipotensão.", dose: "Cetamina racêmica 1,5 mg/kg (Guia da UPA; bula americana: 1 a 4,5 mg/kg). A escetamina (Ketamin) é 2 vezes mais potente (bula): metade da dose, 0,75 mg/kg. Conferir qual tem no serviço.", atencao: "Hipertensão, taquicardia, secreção e reação ao despertar. Evitar na síndrome coronariana e na hipertensão grave." },
+        detalhes: { indicacao: "Indutor da intubação, boa opção no broncoespasmo e na hipotensão.", dose: "Cetamina racêmica 1,5 mg/kg (Guia da UPA; bula americana: 1 a 4,5 mg/kg). A escetamina (Ketamin) é 2 vezes mais potente (bula): metade da dose, 0,75 mg/kg. Conferir qual tem no serviço. Sedação para procedimento (protocolo de sedoanalgesia do Dr. Jonas; ACEP 2014): diluída a 10 mg/mL, 1 a 1,5 mg/kg, repique 0,5 mg/kg a cada 5 a 10 minutos; cardioversão no instável 0,5 a 1 mg/kg; analgesia (dose subdissociativa) 0,15 a 0,3 mg/kg em 3 a 5 minutos, repique 0,15 mg/kg depois de 15 a 20 minutos.", atencao: "Hipertensão, taquicardia, secreção e reação ao despertar. Evitar na síndrome coronariana e na hipertensão grave." },
         ficha: {
             apresentacoes: "Cetamina racêmica 50 mg/mL; escetamina (Ketamin) 50 mg/mL, frascos de 10 mL.",
             indicacoes: "Anestesia geral como agente único ou indutor.",
@@ -74,13 +111,18 @@ registrarMedicamentosAdulto({
     },
     "ad_propofol": {
         cat: "ad-cat-emergencia", nome: "Propofol (Diprivan)", apres: "10 mg/mL (ampola 20 mL)",
-        kw: "propofol diprivan provive indutor intubacao sequencia rapida sedacao",
-        calc: pac => {
+        kw: "propofol diprivan provive indutor intubacao sequencia rapida sedacao procedimento cardioversao",
+        opcoes: [{ id: "iot", rotulo: "IOT (indução)" }, { id: "sed", rotulo: "Sedação para procedimento" }],
+        calc: (pac, op) => {
             const p = adultoPeso(pac); if (!p) return adultoPedePeso("o propofol");
+            if (op === "sed") {
+                const red = adSedRed(pac), i = adSedFaixa(p, 0.5, 1, 10, "MG", red), rp = adSedFaixa(p, 0.25, 0.5, 10, "MG", false);
+                return { v: `${i.q.toLowerCase()} EV`, r: `${AD_EM_EV}1) PROPOFOL 10 MG/ML (PURO): FAZER ${adSedLinha(i)} EV EM 30 A 60 SEGUNDOS${red ? AD_SED_RED_TXT : ""}.\n2) REPIQUE, SE PRECISAR: ${adSedLinha(rp)} A CADA 1 A 3 MINUTOS.` };
+            }
             const mg = Math.round(p * 1.5);
             return { v: `${mg} mg EV`, r: `${AD_EM_EV}1) PROPOFOL 10 MG/ML: ${adultoNumBR(mg / 10)} ML (${mg} MG = 1,5 MG/KG), EV, NA INDUÇÃO, TITULANDO PELA RESPOSTA.` };
         },
-        detalhes: { indicacao: "Indutor da intubação no paciente estável (sem hipotensão).", dose: "1,5 mg/kg (Guia da UPA; bula americana: 2 a 2,5 mg/kg no adulto saudável, 1 a 1,5 mg/kg no idoso, debilitado ou grave).", atencao: "Hipotensão e apneia. Evitar no choque. Contraindicado com alergia ao propofol." },
+        detalhes: { indicacao: "Indutor da intubação no paciente estável (sem hipotensão).", dose: "1,5 mg/kg (Guia da UPA; bula americana: 2 a 2,5 mg/kg no adulto saudável, 1 a 1,5 mg/kg no idoso, debilitado ou grave). Sedação para procedimento: 0,5 a 1 mg/kg em 30 a 60 segundos, repique 0,25 a 0,5 mg/kg a cada 1 a 3 minutos (protocolo de sedoanalgesia do Dr. Jonas; ACEP 2014). Para a dor da injeção, pode juntar 2 mL de lidocaína 1% na seringa.", atencao: "Hipotensão e apneia. Evitar no choque. Contraindicado com alergia ao propofol." },
         ficha: {
             apresentacoes: "Emulsão injetável 10 mg/mL, ampola de 20 mL; 20 mg/mL em frasco.",
             indicacoes: "Indução e manutenção da anestesia geral; sedação em UTI.",
@@ -298,6 +340,72 @@ registrarMedicamentosAdulto({
             efeitosAdversos: "Taquicardia, arritmias, hipertensão, isquemia miocárdica, ansiedade, tremor.",
             interacoes: "Betabloqueadores; antidepressivos tricíclicos e IMAO; anestésicos halogenados.",
             fonteRevisao: `${AD_UPA_FONTE("Epinefrina", "51 e 113")} Faixa no choque conferida na bula americana (DailyMed, Epinephrine 1 mg/mL).`
+        }
+    },
+    // ---------- Sedação para procedimento (protocolo de sedoanalgesia do Dr. Jonas, 12/2026) ----------
+    "ad_cetofol": {
+        cat: "ad-cat-emergencia", nome: "Cetofol (Cetamina + Propofol)", apres: "Mistura na seringa: 5 mg/mL de cada",
+        kw: "cetofol ketofol cetamina propofol mistura sedacao procedimento luxacao fratura abscesso queimado",
+        calc: pac => {
+            const p = adultoPeso(pac); if (!p) return adultoPedePeso("o cetofol");
+            const red = adSedRed(pac), i = adSedFaixa(p, 0.5, 0.5, 5, "MG", red), rp = adSedFaixa(p, 0.25, 0.25, 5, "MG", false);
+            const mais = adSedMais(p, 0.5, 5, 10);
+            return { v: `${i.q.toLowerCase()} de cada EV`, r: `${AD_EM_EV}1) CETOFOL: NUMA SERINGA DE 10 ML, ASPIRAR 1 ML DE CETAMINA (RACÊMICA) 50 MG/ML + 5 ML DE PROPOFOL 10 MG/ML + 4 ML DE SF 0,9% (5 MG/ML DE CADA). FAZER ${i.ml} (${i.q} = ${i.kg} DE CADA) EV EM 30 A 60 SEGUNDOS${red ? AD_SED_RED_TXT : ""}.${mais}\n2) REPIQUE, SE PRECISAR: ${rp.ml} (${rp.q} = ${rp.kg} DE CADA) A CADA 2 A 5 MINUTOS.` };
+        },
+        detalhes: { indicacao: "Sedação para procedimento doloroso: redução de luxação ou fratura, abscesso, curativo de queimado.", dose: "0,5 mg/kg de cada (cetamina e propofol), repique 0,25 mg/kg de cada a cada 2 a 5 minutos (protocolo de sedoanalgesia do Dr. Jonas; ACEP 2014). Idoso, cardiopata, hepatopata, nefropata ou instável: 30 a 50% menos.", atencao: "A cetamina compensa a queda de pressão do propofol. Mesmo assim: apneia e hipotensão possíveis, material de via aérea pronto. Escetamina no lugar da racêmica: usar 0,5 mL dela na mistura." },
+        ficha: {
+            apresentacoes: "Não é vendido pronto: mistura feita na hora com cetamina 50 mg/mL e propofol 10 mg/mL.",
+            indicacoes: "Sedação e analgesia para procedimentos curtos e dolorosos no pronto-socorro.",
+            dose: "Inicial 0,5 mg/kg de cada; repique 0,25 mg/kg de cada a cada 2 a 5 minutos.",
+            via: "Intravenosa.",
+            diluicao: "1 mL de cetamina 50 mg/mL + 5 mL de propofol 10 mg/mL + 4 mL de SF 0,9% = 10 mL com 5 mg/mL de cada. Usar logo depois de preparar.",
+            contraindicacoes: "As da cetamina e as do propofol (ver os cards de cada um).",
+            idosos: "Reduzir a dose inicial em 30 a 50%.",
+            efeitosAdversos: "Apneia, hipotensão (menos que o propofol sozinho), reação ao despertar, náusea.",
+            interacoes: "Opioides e benzodiazepínicos somam a depressão respiratória.",
+            fonteRevisao: `${AD_SED_FONTE} Sem bula própria (mistura): contraindicações e efeitos de cada componente nos cards da cetamina e do propofol.`
+        }
+    },
+    "ad_naloxona": {
+        cat: "ad-cat-emergencia", nome: "Naloxona (Narcan)", apres: "Ampola 0,4 mg/mL (1 mL)",
+        kw: "naloxona narcan antidoto opioide reversor depressao respiratoria fentanil morfina sedacao",
+        calc: () => ({ v: "0,04 a 0,08 mg EV", r: `${AD_EM_EV}1) NALOXONA 0,4 MG/ML: ASPIRAR 1 ML (0,4 MG) E COMPLETAR COM 9 ML DE SF 0,9% (0,04 MG/ML). FAZER 1 A 2 ML (0,04 A 0,08 MG) EV A CADA 2 A 3 MINUTOS, ATÉ A RESPIRAÇÃO VOLTAR.` }),
+        detalhes: { indicacao: "Depressão respiratória por opioide na sedação (fentanil).", dose: "Protocolo de sedoanalgesia do Dr. Jonas: diluída a 0,04 mg/mL, 0,04 a 0,08 mg a cada 2 a 3 minutos. Bula americana: depois de cirurgia, 0,1 a 0,2 mg EV a cada 2 a 3 minutos; intoxicação por opioide, 0,4 a 2 mg.", atencao: "Dura menos que muitos opioides: observar, pode voltar a deprimir. Reverter rápido demais causa dor, hipertensão, vômito, edema pulmonar e arritmia; no dependente de opioide, abstinência." },
+        ficha: {
+            apresentacoes: "Solução injetável 0,4 mg/mL.",
+            indicacoes: "Reversão total ou parcial da depressão causada por opioides, inclusive a respiratória; suspeita de intoxicação por opioide.",
+            dose: "Depois de cirurgia: 0,1 a 0,2 mg EV a cada 2 a 3 minutos, até a resposta. Intoxicação: 0,4 a 2 mg EV, repetir a cada 2 a 3 minutos; sem resposta com 10 mg, rever o diagnóstico.",
+            via: "Intravenosa (preferida), intramuscular ou subcutânea.",
+            diluicao: "1 mL (0,4 mg) + 9 mL de SF 0,9% = 0,04 mg/mL (protocolo de sedoanalgesia).",
+            contraindicacoes: "Alergia à naloxona.",
+            gestacao: "Usar só se necessário; atravessa a placenta e pode causar abstinência no feto da mãe dependente.",
+            idosos: "Começar pelo início da faixa.",
+            ajusteRenal: "Sem estudo; usar com cuidado.",
+            ajusteHepatico: "Sem estudo; usar com cuidado.",
+            efeitosAdversos: "Hipotensão ou hipertensão, taquicardia ventricular e fibrilação, edema pulmonar, parada cardíaca, náusea, vômito, agitação; abstinência no dependente.",
+            interacoes: "Buprenorfina precisa de doses maiores e a reversão é mais lenta.",
+            fonteRevisao: `${AD_SED_FONTE} Ficha: bula americana (DailyMed, Naloxone Hydrochloride Injection, Baxter), consultada em 12/2026; a bula brasileira não abriu no Consulta Remédios (bloqueio do site).`
+        }
+    },
+    "ad_flumazenil": {
+        cat: "ad-cat-emergencia", nome: "Flumazenil (Lanexat)", apres: "Ampola 0,1 mg/mL (5 mL = 0,5 mg)",
+        kw: "flumazenil lanexat antidoto benzodiazepinico reversor midazolam diazepam sedacao",
+        calc: () => ({ v: "0,2 mg EV", r: `${AD_EM_EV}1) FLUMAZENIL 0,1 MG/ML: FAZER 2 ML (0,2 MG) EV EM 15 SEGUNDOS. SEM RESPOSTA EM 1 MINUTO, REPETIR 2 ML A CADA 1 MINUTO, ATÉ NO MÁXIMO 10 ML (1 MG).` }),
+        detalhes: { indicacao: "Reverter a sedação por benzodiazepínico (midazolam).", dose: "0,2 mg EV em 15 segundos, repetir a cada 1 minuto até 1 mg (protocolo de sedoanalgesia do Dr. Jonas; bula americana igual). A maioria responde com 0,6 a 1 mg.", atencao: "Não usar em quem toma benzodiazepínico há muito tempo nem com história de convulsão (pode convulsionar), nem na intoxicação por tricíclico. Dura menos que o midazolam: pode voltar a sedar." },
+        ficha: {
+            apresentacoes: "Solução injetável 0,1 mg/mL (5 mL = 0,5 mg; 10 mL = 1 mg).",
+            indicacoes: "Reversão total ou parcial da sedação por benzodiazepínicos (anestesia, procedimentos, intoxicação).",
+            dose: "Reversão de sedação: 0,2 mg EV em 15 segundos; sem resposta em 45 segundos, 0,2 mg a cada 60 segundos, até 4 vezes mais (total 1 mg). Voltou a sedar: repetir com 20 minutos de intervalo, no máximo 1 mg por vez e 3 mg por hora.",
+            via: "Só intravenosa, numa veia grande com soro correndo (menos dor).",
+            diluicao: "Compatível com SG 5%, Ringer lactato e SF 0,9%; descartar em 24 horas.",
+            contraindicacoes: "Alergia ao flumazenil ou a benzodiazepínicos; benzodiazepínico dado para controlar condição grave (hipertensão intracraniana, estado de mal epiléptico); sinais de intoxicação grave por antidepressivo tricíclico.",
+            gestacao: "Usar só se o benefício justificar o risco.",
+            idosos: "Dose habitual.",
+            ajusteRenal: "Sem ajuste.",
+            ajusteHepatico: "Eliminação mais lenta na doença do fígado: cuidado com a dose inicial e as repetições.",
+            efeitosAdversos: "Convulsão (sobretudo no uso crônico de benzodiazepínico e na intoxicação mista), nova sedação, agitação, ansiedade, náusea, vômito, arritmia.",
+            interacoes: "Intoxicação mista (tricíclicos): o efeito tóxico do outro remédio aparece com a reversão.",
+            fonteRevisao: `${AD_SED_FONTE} Ficha: bula americana (DailyMed, Flumazenil Injection, Fresenius Kabi, revisão 01/2025), consultada em 12/2026; a bula brasileira não abriu no Consulta Remédios (bloqueio do site).`
         }
     }
 });

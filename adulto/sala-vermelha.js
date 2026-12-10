@@ -325,7 +325,7 @@ function svpHtmlArritmia(tipo, pac) {
         let caixa = `<div class="fx-caixa">FC em geral ≥ 150 · O₂ se saturação baixa · monitor, PA e oxímetro · acesso venoso · ECG de 12 derivações se não atrasar</div>`;
         if (!r.length) corpo = caixa + pergunta("O paciente está instável?", SVP_INSTAVEL, "Cardioversão", "Ver o QRS");
         else if (r[0] === "sim") { trilha = ["Instável"]; corpo = conduta("inst", "Instável: cardioversão sincronizada", [
-            `Sedar sempre que der (ex.: fentanil ${d("ad_fentanil_ev@analg")})`,
+            `Sedar antes do choque, sem opioide (ícone Sedação procedimentos): etomidato ${d("ad_etomidato@sed")} ou cetamina ${d("ad_cetamina@cve")}; se a pressão aguentar, propofol ${d("ad_propofol@sed")}. Confirmar a perda do reflexo ciliar`,
             `FA e flutter: <span class="fx-d fx-j">200 J</span> · QRS estreito regular e TV monomórfica: <span class="fx-d fx-j">100 J</span>`,
             "TV polimórfica: <b>desfibrilar</b> (choque não sincronizado, energia alta)",
             `QRS estreito regular: pode tentar adenosina ${d("ad_adenosina")} enquanto prepara`,
@@ -549,6 +549,55 @@ function svpClique(b) {
     if (a === "rosc" || a === "encerrar") { let p = document.getElementById("svpDesc"); if (p) p.scrollIntoView({ behavior: "smooth", block: "start" }); }
 }
 
+/* ===================== Sedação para procedimentos (12/2026) =====================
+   Protocolo de sedoanalgesia para procedimentos na sala vermelha, feito pelo Dr. Jonas (base: ACEP 2014 e ASA 2018), com palavras nossas.
+   Doses por peso: dos cards (opção "sed", "cve", "analg"); o botão "Reduzir" manda paciente.sedReduzir para o card (30 a 50% menos na dose inicial).
+   As doses fixas pequenas do protocolo (midazolam 1 a 2 mg, fentanil 25 a 50 mcg, cetamina 10 a 20 mg) ficam no texto, como estão nele. */
+let svaSed = { reduzir: false, proc: "", chk: {} };
+const SVA_SED_SOAPME = [
+    ["S", "Sucção", "aspirador ligado e testado"],
+    ["O", "Oxigênio", "O₂ e bolsa-válvula-máscara prontos"],
+    ["A", "Via aérea", "material de intubação e dispositivo supraglótico à mão"],
+    ["P", "Farmacologia", "remédios da sedação aspirados e os reversores separados"],
+    ["M", "Monitorização", "oxímetro, cardioscópio e PA a cada 3 a 5 min; capnografia, se disponível"],
+    ["E", "Equipe", "um profissional só para a via aérea e o monitor"]
+];
+const SVA_SED_PROC = [
+    { id: "cvee", t: "Cardioversão · estável", ids: ["ad_propofol@sed"], txt: d => [`Propofol ${d("ad_propofol@sed")}, sem opioide.`, "Antes do choque: confirmar a perda do reflexo ciliar."] },
+    { id: "cvei", t: "Cardioversão · instável", ids: ["ad_etomidato@sed", "ad_cetamina@cve"], txt: d => [`Etomidato ${d("ad_etomidato@sed")} (pode ficar no início da faixa) ou cetamina ${d("ad_cetamina@cve")}, sem opioide.`, "Antes do choque: confirmar a perda do reflexo ciliar."] },
+    { id: "lux", t: "Luxação ou fratura", ids: ["ad_cetofol", "ad_fentanil_ev@sed", "ad_propofol@sed", "ad_cetamina@sed"], txt: d => [`Primeira escolha: cetofol ${d("ad_cetofol")}.`, `Outra opção: fentanil ${d("ad_fentanil_ev@sed")} e, 2 a 3 min depois, propofol ${d("ad_propofol@sed")}.`, `Paciente instável: cetamina ${d("ad_cetamina@sed")}.`, "Evitar etomidato sozinho: não tira a dor."] },
+    { id: "dreno", t: "Drenagem de tórax", ids: ["ad_midazolam_5@sed", "ad_fentanil_ev@sed", "ad_cetamina@analg"], txt: () => ["Bloqueio anestésico local sempre.", "Junto: midazolam 1 a 2 mg ou fentanil 25 a 50 mcg.", "Outra opção: cetamina em dose analgésica (subdissociativa), 10 a 20 mg."] },
+    { id: "absc", t: "Abscesso ou queimado", ids: ["ad_cetamina@sed", "ad_cetofol"], txt: d => [`Cetamina ${d("ad_cetamina@sed")} ou cetofol ${d("ad_cetofol")}.`] },
+    { id: "leve", t: "Sedação leve (ansiólise)", ids: ["ad_midazolam_5@sed", "ad_fentanil_ev@sed"], txt: () => ["Midazolam 1 a 2,5 mg EV, com ou sem fentanil 25 a 50 mcg.", "Precisou de mais: midazolam 0,5 a 1 mg por vez."] }
+];
+const SVA_SED_TODOS = ["ad_fentanil_ev@sed", "ad_propofol@sed", "ad_cetamina@sed", "ad_cetofol", "ad_etomidato@sed", "ad_midazolam_5@sed", "ad_cetamina@analg"];
+function svaSedacaoHtml(pac, itens) {
+    let e = escaparHtml, d = ch => { let x = svaCalc(ch, pac); return x ? `<span class="fx-d">${e(svaLimpar(x.v))}</span>` : ""; };
+    let passo = (n, t, html) => `<div class="sv-passo"><div class="sv-passo-tit"><span class="sv-passo-n">${n}</span>${e(t)}</div>${html}</div>`;
+    let chk = `<div class="sva-sed-chk">${SVA_SED_SOAPME.map(([l, t, x]) => `<button type="button" class="${svaSed.chk[l] ? "on" : ""}" data-sva-sed="chk-${l}"><b>${l}</b><span><strong>${t}:</strong> ${x}</span></button>`).join("")}</div>`;
+    let red = `<div class="svp-desc-q"><div><button type="button" class="${svaSed.reduzir ? "" : "on"}" data-sva-sed="red-0">Dose cheia</button><button type="button" class="${svaSed.reduzir ? "on" : ""}" data-sva-sed="red-1">Reduzir 30 a 50%</button></div></div>
+        <ul class="sv-passo-txt"><li>Reduzir a dose inicial no idoso, cardiopata, hepatopata, nefropata ou instável. O repique não muda.</li><li>Doses arredondadas para baixo em 0,1 mL.</li></ul>`;
+    let pr = SVA_SED_PROC.find(x => x.id === svaSed.proc);
+    let proc = `<div class="svp-desc-q"><div>${SVA_SED_PROC.map(x => `<button type="button" class="${svaSed.proc === x.id ? "on" : ""}" data-sva-sed="proc-${x.id}">${e(x.t)}</button>`).join("")}</div></div>`
+        + (pr ? `<div class="svp-conduta est"><h3>${e(pr.t)}</h3><ol>${pr.txt(d).map(t => `<li>${t}</li>`).join("")}</ol></div>${itens(pr.ids)}` : "");
+    let rev = itens(["ad_naloxona", "ad_flumazenil"]) + `<ul class="sv-passo-txt">
+        <li>Agitação ou alucinação ao acordar da cetamina: midazolam 1 a 2 mg EV.</li>
+        <li>Laringoespasmo: manobra de Larson (pressão firme com o dedo no ponto entre o ramo da mandíbula, a mastoide e o lóbulo da orelha, dos dois lados) com ventilação com pressão positiva; sem melhora, propofol 0,5 mg/kg.</li>
+        <li>Flumazenil: não usar em quem toma benzodiazepínico há muito tempo nem com história de convulsão.</li></ul>`;
+    return passo(1, "Antes de começar: SOAPME", chk)
+        + passo(2, "Paciente", red)
+        + passo(3, "Procedimento", proc)
+        + passo(4, "Remédios (doses pelo peso)", itens(SVA_SED_TODOS))
+        + passo(5, "Reversores e intercorrências", rev)
+        + `<div class="sv-fonte">Protocolo de Sedoanalgesia para Procedimentos na Sala Vermelha (Dr. Jonas, 12/2026), com base em ACEP 2014 (sedação e analgesia para procedimentos no pronto-socorro) e ASA 2018 (sedação moderada).</div>`;
+}
+function svaSedClique(v) {
+    if (v === "red-0" || v === "red-1") svaSed.reduzir = v === "red-1";
+    else if (v.startsWith("proc-")) { let id = v.slice(5); svaSed.proc = svaSed.proc === id ? "" : id; }
+    else if (v.startsWith("chk-")) { let l = v.slice(4); svaSed.chk[l] = !svaSed.chk[l]; }
+    let y = window.scrollY; svaAtualizar(); window.scrollTo(0, y);
+}
+
 /* Ícones separados para cada parte (pedido do Dr. Jonas, 12/2026): a página abre na grade; tocar abre só aquela parte */
 let svaParte = null;
 const SVA_ICONES = {
@@ -556,6 +605,7 @@ const SVA_ICONES = {
     taqui: '<path d="M2.5 13h3l1.5-5 2 9 2-9 2 9 2-9 2 9 1.5-4h2"/>',
     bradi: '<path d="M2.5 13h6l1.5-6 2 11 1.5-5h8"/>',
     sri: '<path d="M7 3v6a5 5 0 0 0 10 0V3"/><path d="M12 14v7M9 21h6"/>',
+    sedacao: '<path d="m18 2 4 4M17 7l3-3M19 9 8.7 19.3a2.4 2.4 0 0 1-3.4 0l-.6-.6a2.4 2.4 0 0 1 0-3.4L15 5M9 11l4 4M5 19l-3 3M14 4l6 6"/>',
     choque: '<path d="M12 3 21 19H3z"/><path d="M12 9v5M12 17h.01"/>',
     anafilaxia: '<path d="M4 20 17 7M14 4l6 6M15.5 5.5l3 3M7 14l3 3M4 20l2-2"/>',
     convulsao: '<path d="M9.5 4.5a3 3 0 0 0-5 3 3 3 0 0 0 0 5 3 3 0 0 0 3 4.5 2.5 2.5 0 0 0 4.5 1.5V5.5a2.5 2.5 0 0 0-2.5-1z"/><path d="M14.5 4.5a3 3 0 0 1 5 3 3 3 0 0 1 0 5 3 3 0 0 1-3 4.5 2.5 2.5 0 0 1-4.5 1.5"/><path d="m13 9 2 2-2 2"/>',
@@ -568,6 +618,7 @@ const SVA_PARTES = [
     { id: "bradi", t: "Bradicardia", s: "Com pulso", cor: "#ff6b3d" },
     { id: "pos", t: "Pós-PCR", s: "Voltou a circulação", cor: "#30b0c7" },
     { id: "sri", t: "Intubação", s: "Sequência rápida (SRI)", cor: "#0a84ff" },
+    { id: "sedacao", t: "Sedação procedimentos", s: "Sedoanalgesia por peso", cor: "#32ade6" },
     { id: "choque", t: "Choque", s: "Drogas vasoativas", cor: "#ff9f0a" },
     { id: "anafilaxia", t: "Anafilaxia", s: "Adrenalina IM e suporte", cor: "#af52de" },
     { id: "convulsao", t: "Crise convulsiva", s: "Estado de mal", cor: "#5856d6" },
@@ -617,6 +668,7 @@ function svaAtualizar() {
     let pac = {}, p = svaNum("svaPeso"), i = svaNum("svaIdade");
     if (p !== undefined) pac.peso = p;
     if (i !== undefined) pac.idade = i;
+    if (svaParte === "sedacao" && svaSed.reduzir) pac.sedReduzir = true;
     let e = escaparHtml, html = "";
     if (p === undefined) html += `<div class="sv-aviso">Sem o <strong>peso</strong>, as doses por peso (indução, bloqueio, lidocaína, drogas em bomba) ficam travadas. As doses fixas já aparecem.</div>`;
     let itens = chaves => chaves.map(ch => {
@@ -638,6 +690,7 @@ function svaAtualizar() {
     if (parte.id === "pcr") { svpAba = "pcr"; corpo = svpHtmlPcr(pac, itens(SVA_BLOCOS[0].ids)); }
     else if (parte.id === "taqui" || parte.id === "bradi") { svpAba = parte.id; corpo = svpHtmlArritmia(parte.id, pac); }
     else if (parte.id === "pos") corpo = svaPosPcr();
+    else if (parte.id === "sedacao") corpo = svaSedacaoHtml(pac, itens);
     else {
         let b = SVA_BLOCOS.find(x => x.parte === parte.id);
         corpo = b.passos
@@ -667,7 +720,8 @@ function svaDigitou(ev) {
 }
 
 function svaClique(ev) {
-    let b = ev.target.closest("[data-sva-acao],[data-sva-copiar],[data-svp],[data-sva-aba],[data-sva-resp],[data-sva-parte]"); if (!b) return;
+    let b = ev.target.closest("[data-sva-acao],[data-sva-copiar],[data-svp],[data-sva-aba],[data-sva-resp],[data-sva-parte],[data-sva-sed]"); if (!b) return;
+    if (b.dataset.svaSed) { svaSedClique(b.dataset.svaSed); return; }
     if (b.dataset.svaParte !== undefined) { svaParte = b.dataset.svaParte || null; svaAtualizar(); window.scrollTo(0, 0); return; }
     if (b.dataset.svp || b.dataset.svaAba || b.dataset.svaResp) { svpClique(b); return; }
     if (b.dataset.svaAcao === "fechar") { if (typeof voltarDaPagina === "function") voltarDaPagina(); return; }
