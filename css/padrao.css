@@ -440,6 +440,13 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #tela-inicio .svp-desc-q > div { display: flex; flex-wrap: wrap; gap: 6px; }
 #tela-inicio .svp-desc-q button { flex: 1 1 80px; min-height: 44px; text-align: center; border: 1px solid var(--p-campo); border-radius: var(--p-r-campo); background: var(--p-cartao); color: var(--p-texto); font: 600 13.5px var(--p-fonte); cursor: pointer; padding: 4px 6px; }
 #tela-inicio .svp-desc-q button.on { background: var(--p-seguro-claro); border-color: var(--p-seguro); color: var(--p-seguro); }
+/* Sala vermelha adulto · Sedação procedimentos: checklist SOAPME (toque marca) */
+#tela-inicio .sva-sed-chk { display: grid; gap: 6px; margin-top: 4px; }
+#tela-inicio .sva-sed-chk button { display: flex; align-items: center; gap: 10px; min-height: 44px; text-align: left; padding: 8px 10px; border: 1px solid var(--p-campo); border-radius: var(--p-r-campo); background: var(--p-cartao); color: var(--p-texto); font: 400 14px var(--p-fonte); cursor: pointer; }
+#tela-inicio .sva-sed-chk button b { flex: 0 0 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--p-fundo); color: var(--p-texto); font: 700 15px var(--p-fonte); }
+#tela-inicio .sva-sed-chk button.on { background: var(--p-seguro-claro); border-color: var(--p-seguro); }
+#tela-inicio .sva-sed-chk button.on b { background: var(--p-seguro); color: #fff; }
+#tela-inicio .sv-passo .svp-desc-q button { flex: 1 1 150px; }
 #tela-inicio .svp-desc-q input, #tela-inicio .svp-desc textarea { width: 100%; min-height: 44px; border: 1px solid var(--p-campo); border-radius: var(--p-r-campo); background: var(--p-cartao); color: var(--p-texto); font: 16px var(--p-fonte); padding: 8px 10px; }
 #tela-inicio .svp-desc textarea { font-size: 14px; line-height: 1.5; resize: vertical; margin-top: 4px; }
 #tela-inicio .svp-desc-copiar { width: 100%; text-align: center; min-height: 48px; margin-top: 8px; border: 0; border-radius: var(--p-r-campo); background: var(--p-botao); color: #fff; font: 700 16px var(--p-fonte); cursor: pointer; }

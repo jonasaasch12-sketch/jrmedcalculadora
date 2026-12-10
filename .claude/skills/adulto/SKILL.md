@@ -81,3 +81,4 @@ O Dr. Jonas não deve precisar ditar padrão de tela de novo.
   Seções hospitalares mantêm os EV. Exceções: dengue (dipirona/paracetamol) e vertigem (Dramin).
 - Sala vermelha do adulto: `adulto/sala-vermelha.js` (cópia da pediatria, `SVA_BLOCOS` com `"id@opção"` dos cards; nenhuma dose escrita lá). Card novo de emergência
   que deva aparecer nela: acrescentar o id no bloco certo de `SVA_BLOCOS`. PCR e arritmias seguem a diretriz AHA 2025 (PDFs do Dr. Jonas).
+- Sala vermelha do adulto · **Sedação procedimentos** (12/2026): ícone próprio com o protocolo de sedoanalgesia do Dr. Jonas (ACEP 2014, ASA 2018); doses nos cards (opção "sed" em fentanil, propofol, etomidato e midazolam_5; "sed"/"cve"/"analg" na cetamina; ad_cetofol, ad_naloxona, ad_flumazenil); `paciente.sedReduzir` reduz a dose inicial 30 a 50%; volume arredondado para baixo em 0,1 mL (`adSedFaixa`, emergencia.js).
