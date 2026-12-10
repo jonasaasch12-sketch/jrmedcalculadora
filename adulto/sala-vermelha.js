@@ -256,6 +256,8 @@ const SVP_DESC_PERG = [
     { q: "acesso", t: "Acesso", op: [["periferico", "Periférico"], ["io", "Intraósseo"], ["central", "Central"]] },
     { q: "anti", t: "Antiarrítmico usado", op: [["amio", "Amiodarona"], ["lido", "Lidocaína"]], se: (d, n) => n.anti > 0 }
 ];
+/* letras da descrição: MAIÚSCULAS (padrão, como na maioria dos prontuários) ou normal; a escolha fica guardada no aparelho (não é dado de paciente) */
+let svpCaixa = (() => { try { return localStorage.getItem("jrmed_svp_caixa") || "mai"; } catch (e) { return "mai"; } })();
 const SVP_DESC_PADRAO = { via: "iot", conf: "ausculta", acesso: "periferico", anti: "amio", resp: "nao", pos: "sinusal" };
 function svpDescDados() {
     let n = svp.ciclo, ritmos = [], adr = 0, anti = [];
@@ -292,7 +294,7 @@ function svpDescTexto(pac) {
     if (d.fim === "rce") t += `Retorno da circulação espontânea após ${tempo}. Ritmo após o retorno: ${d.pos === "sinusal" ? "sinusal" : "__________"}. ${d.resp === "sim" ? "Paciente com respiração espontânea." : "Paciente sem respiração espontânea, mantido em ventilação mecânica."}`;
     else if (d.fim === "obito") t += `Manobras mantidas por ${tempo}, sem retorno da circulação espontânea. Manobras encerradas e constatado o óbito.`;
     else t += `Parada em andamento: ${tempo} até agora.`;
-    return t;
+    return svpCaixa === "mai" ? t.toUpperCase() : t;
 }
 function svpDescHtml(pac) {
     if (!svp.t0) return "";
@@ -303,6 +305,7 @@ function svpDescHtml(pac) {
     return `<section class="svp-desc" id="svpDesc"><div class="svp-sub" style="margin-top:0">Descrição da parada (para o prontuário)</div>
         ${perg}
         <div class="svp-desc-q"><b>Causa provável (opcional)</b><input type="text" id="svpDescCausa" value="${e(svp.desc.causa || "")}" placeholder="ex.: IAM, hipercalemia, hipóxia"></div>
+        <div class="svp-desc-q"><b>Letras do texto</b><div><button type="button" class="${svpCaixa === "mai" ? "on" : ""}" data-svp="caixa-mai">MAIÚSCULAS</button><button type="button" class="${svpCaixa === "nor" ? "on" : ""}" data-svp="caixa-nor">Normal</button></div></div>
         <textarea id="svpDescTexto" rows="24">${e(txt)}</textarea>
         <button type="button" class="svp-desc-copiar" data-svp="desc-copiar">Copiar descrição</button>
         <small>Montada com o que foi marcado na parada. Dá para corrigir o texto antes de copiar. Nada fica salvo.</small></section>`;
@@ -522,6 +525,10 @@ function svpClique(b) {
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok).catch(() => { if (typeof procCopiarAntigo === "function") procCopiarAntigo(t, ok); });
         else if (typeof procCopiarAntigo === "function") procCopiarAntigo(t, ok);
         return;
+    } else if (a === "caixa-mai" || a === "caixa-nor") {
+        svpCaixa = a.slice(6); try { localStorage.setItem("jrmed_svp_caixa", svpCaixa); } catch (e) { }
+        /* texto corrigido à mão: em maiúsculas é só converter; de volta ao normal, o texto é refeito */
+        svp.descTxt = svpCaixa === "mai" && svp.descTxt ? svp.descTxt.toUpperCase() : "";
     } else if (a && a.startsWith("desc-")) {
         let [, q, v] = a.split("-"); svp.desc[q] = v; svp.descTxt = "";
     } else if (a === "ritmo-choque" || a === "ritmo-nao") {
