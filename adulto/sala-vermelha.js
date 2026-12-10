@@ -517,7 +517,7 @@ function svaGradeHtml() {
     let e = escaparHtml;
     let andamento = svp.rodando ? `<button type="button" class="sva-andamento" data-sva-parte="pcr"><span>PCR em andamento · ${svp.ciclo}º ciclo</span><b id="svaAndTotal">${svpMMSS((Date.now() - svp.t0) / 1000)}</b><small>Voltar à PCR ›</small></button>` : "";
     return andamento + `<div class="sva-grade">${SVA_PARTES.map(p => `<button type="button" class="sva-icone" data-sva-parte="${p.id}" style="--sv-cor:${p.cor}">
-        <span class="in-q grande" style="background:${p.cor}">${svaIcone(p.id)}</span><b>${e(p.t)}</b><small>${e(p.s)}</small></button>`).join("")}</div>`;
+        <span class="in-q grande" style="background:${p.cor}">${svaIcone(p.id)}</span><b>${e(p.t)}</b></button>`).join("")}</div>`;
 }
 
 let svaEscutando = false;
