@@ -211,6 +211,9 @@ o maior risco é um card ou uma receita de adulto aparecer numa tela de criança
 - **Cor do adulto = verde** (pedido do Dr. Jonas, 12/2026, para não confundir as áreas): a pediatria é azul; dentro de `#aplicativo-adulto` todo azul vira
   o verde do bloco Adulto da tela inicial (`--in-adu` #30b0a0), com o mesmo brilho, feito na cópia dos estilos (`adultoVerde`, adulto/adulto.js). Não pintar à mão.
   Vermelhos de alerta, cinzas e a cor de cada categoria ficam iguais. Tela nova do adulto já nasce verde por esse caminho.
+  **Vale para TODA tela do adulto, sem exceção** (regra reforçada pelo Dr. Jonas, 12/2026: "nunca esqueça"), inclusive as páginas abertas dentro da tela inicial
+  (Sala vermelha do adulto: classe `tela-adulto` em `#tela-inicio`, posta por `abrirSalaVermelhaAdulto` e tirada por `montarInicio`; o verde está no css/padrao.css)
+  e os ícones/partes (nada de azul: Intubação e Sedação procedimentos ficaram verdes). Tela nova do adulto: tirar foto e conferir que não sobrou azul antes de publicar.
 - **Dose de casa do adulto** (padrão do Dr. Jonas, 12/2026): a receita leva **uma dose fixa**, não a faixa da bula: 1 comprimido/cápsula/drágea por vez;
   gotas de dipirona e de paracetamol: 40 gotas. A faixa da bula fica só na ficha (no `detalhes.dose`: "padrão JR MED; bula: ..."). Remédio novo: seguir isso;
   se o padrão não couber (dose por peso, ClCr...), perguntar.
@@ -376,6 +379,10 @@ Todas as telas (login, início, prescrição, condutas e as próximas) seguem o 
   **sem a lateral da tela inicial**, só o botão "Início" (ícone de casa) para voltar (no celular, a aba Início da barra de baixo).
   Modelo: `js/procedimentos.js` (`procModoPagina()`, que grava o passo {modo: "pagina"} no histórico para o "voltar" do celular/tablet
   voltar à tela inicial em vez de sair do app; o "🏠 Início" da página chama `voltarDaPagina()` em js/inicio.js).
+- **Botão "voltar" do celular volta à tela ANTERIOR, nunca direto à tela inicial** (regra do Dr. Jonas, 12/2026, para todo o app): cada tela nova dentro
+  de uma página (abrir uma parte, um passo, responder uma pergunta) grava um passo no histórico (`history.pushState({ modo: "pagina", ... })`) e o
+  `popstate` redesenha a tela daquele passo; o "Início" volta todos os passos de uma vez. Modelo: `svaPasso`/`svaFechar` em adulto/sala-vermelha.js
+  (o popstate de js/inicio.js deixa passar o passo `modo: "pagina"` quando a página está aberta). Tela nova: testar o voltar antes de publicar.
 
 - **Tarja azul no topo:** `#005eb8` (faixa do cabeçalho da Prescrição e da tarja do login). Texto da tarja em branco.
 - **Botão principal:** azul sólido `#005eb8` (hover `#0a6fd6`), cantos 10px, sem degradê e sem sombra forte.

@@ -12,7 +12,7 @@ const SVA_BLOCOS = [
     /* PCR e arritmias (escolha do Dr. Jonas, 12/2026, opção C): abas PCR | Taquicardia | Bradicardia. PCR = cronômetro com ciclos de 2 min,
        som de compressão a 120/min e alerta de checar o ritmo; taquicardia e bradicardia = pergunta por pergunta; cada parte num ícone (SVA_PARTES) */
     { parte: "pcr", titulo: "PCR e arritmias", cor: "#ff3b30", decisao: true, ids: ["ad_adrenalina_pcr", "ad_amiodarona_ev@pcr", "ad_lidocaina_pcr"] },
-    { parte: "sri", titulo: "Sequência rápida de intubação", cor: "#0a84ff", fonte: "Doses e passos: Protocolo de SRI e Sedoanalgesia Contínua em Ventilação Mecânica (Dr. Jonas, 12/2026), com base em SCCM 2023 (sequência rápida no adulto grave) e Diretrizes MS/AMIB 2021.", passos: [
+    { parte: "sri", titulo: "Sequência rápida de intubação", cor: "#009785", fonte: "Doses e passos: Protocolo de SRI e Sedoanalgesia Contínua em Ventilação Mecânica (Dr. Jonas, 12/2026), com base em SCCM 2023 (sequência rápida no adulto grave) e Diretrizes MS/AMIB 2021.", passos: [
         { titulo: "Preparar o paciente", texto: [
             "Monitorizar (FC, SpO₂, PA, capnografia), 2 acessos venosos calibrosos.",
             "Cabeceira e tronco elevados, 30 a 45° (semi-Fowler): melhora a pré-oxigenação e diminui a regurgitação. Alinhar o meato acústico externo com o esterno."
@@ -509,7 +509,9 @@ function svpClique(b) {
     if (b.dataset.svaAba) { svpAba = b.dataset.svaAba; svaAtualizar(); return; }
     if (b.dataset.svaResp) {
         let [tipo, r] = b.dataset.svaResp.split(":");
-        if (r === "voltar") svpResp[tipo].pop(); else if (r === "recomecar") svpResp[tipo] = []; else svpResp[tipo].push(r);
+        if (r === "voltar") { let st = history.state; if (st && st.sva === tipo && st.r > 0) { history.back(); return; } svpResp[tipo].pop(); }
+        else if (r === "recomecar") svpResp[tipo] = [];
+        else { svpResp[tipo].push(r); svaPasso(tipo); }
         svaAtualizar(); return;
     }
     let a = b.dataset.svp;
@@ -646,9 +648,9 @@ const SVA_PARTES = [
     { id: "taqui", t: "Taquicardia", s: "Com pulso", cor: "#ff2d55" },
     { id: "bradi", t: "Bradicardia", s: "Com pulso", cor: "#ff6b3d" },
     { id: "pos", t: "Pós-PCR", s: "Voltou a circulação", cor: "#30b0c7" },
-    { id: "sri", t: "Intubação", s: "Sequência rápida (SRI)", cor: "#0a84ff" },
+    { id: "sri", t: "Intubação", s: "Sequência rápida (SRI)", cor: "#009785" },
     { id: "sedcont", t: "Sedação contínua", s: "Bombas na ventilação mecânica", cor: "#5e5ce6" },
-    { id: "sedacao", t: "Sedação procedimentos", s: "Sedoanalgesia por peso", cor: "#32ade6" },
+    { id: "sedacao", t: "Sedação procedimentos", s: "Sedoanalgesia por peso", cor: "#16b6a3" },
     { id: "choque", t: "Choque", s: "Drogas vasoativas", cor: "#ff9f0a" },
     { id: "anafilaxia", t: "Anafilaxia", s: "Adrenalina IM e suporte", cor: "#af52de" },
     { id: "convulsao", t: "Crise convulsiva", s: "Estado de mal", cor: "#5856d6" },
@@ -667,6 +669,7 @@ function abrirSalaVermelhaAdulto() {
     if (typeof mostrarInicio === "function") mostrarInicio();
     let tela = document.getElementById("tela-inicio"); if (!tela) return;
     svaParte = null;
+    tela.classList.add("tela-adulto");   /* adulto = verde (css/padrao.css); montarInicio tira */
     if (!svaEscutando) { svaEscutando = true; tela.addEventListener("click", svaClique); tela.addEventListener("input", svaDigitou); }
     svaDesenhar();
 }
@@ -752,11 +755,18 @@ function svaDigitou(ev) {
 }
 
 function svaClique(ev) {
+    if (ev.target.closest('.in-tab button[data-acao="fechar"]')) { svaFechar(); return; }
     let b = ev.target.closest("[data-sva-acao],[data-sva-copiar],[data-svp],[data-sva-aba],[data-sva-resp],[data-sva-parte],[data-sva-sed]"); if (!b) return;
     if (b.dataset.svaSed) { svaSedClique(b.dataset.svaSed); return; }
-    if (b.dataset.svaParte !== undefined) { svaParte = b.dataset.svaParte || null; svaAtualizar(); window.scrollTo(0, 0); return; }
+    if (b.dataset.svaParte !== undefined) {
+        let id = b.dataset.svaParte || null, st = history.state;
+        /* "‹ Todas as partes": desfaz os passos gravados (o popstate redesenha a grade) */
+        if (!id && st && st.modo === "pagina" && st.n > 0) { history.go(-st.n); return; }
+        svaParte = id; if (id) svaPasso(id);
+        svaAtualizar(); window.scrollTo(0, 0); return;
+    }
     if (b.dataset.svp || b.dataset.svaAba || b.dataset.svaResp) { svpClique(b); return; }
-    if (b.dataset.svaAcao === "fechar") { if (typeof voltarDaPagina === "function") voltarDaPagina(); return; }
+    if (b.dataset.svaAcao === "fechar") { svaFechar(); return; }
     if (b.dataset.svaCopiar) {
         let t = (document.getElementById("sva-r-" + b.dataset.svaCopiar) || {}).textContent || "";
         if (typeof textoNaoPrescreve === "function" && textoNaoPrescreve(t)) { alert(AVISO_NAO_PRESCREVE); return; }
@@ -764,6 +774,27 @@ function svaClique(ev) {
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok).catch(() => { if (typeof procCopiarAntigo === "function") procCopiarAntigo(t, ok); });
         else if (typeof procCopiarAntigo === "function") procCopiarAntigo(t, ok);
     }
+}
+
+/* BOTÃO "VOLTAR" DO CELULAR (regra do Dr. Jonas, 12/2026): volta à tela ANTERIOR, nunca direto à tela inicial.
+   Cada tela nova (abrir uma parte, responder SIM/NÃO na taquicardia/bradicardia) grava um passo {modo: "pagina", sva, n, r} no histórico;
+   o popstate redesenha a tela daquele passo (n = passos desde a grade; r = respostas já dadas). */
+function svaPasso(parte) {
+    let st = history.state || {}, n = (st.modo === "pagina" && st.n ? st.n : 0) + 1;
+    let r = parte === "taqui" || parte === "bradi" ? svpResp[parte].length : 0;
+    try { history.pushState({ modo: "pagina", sva: parte, n, r }, "", location.href); } catch (e) { }
+}
+window.addEventListener("popstate", ev => {
+    let st = ev.state; if (!st || st.modo !== "pagina" || !document.getElementById("svaConteudo")) return;
+    svaParte = st.sva || null;
+    if (st.sva === "taqui" || st.sva === "bradi") svpResp[st.sva] = svpResp[st.sva].slice(0, st.r || 0);
+    svaAtualizar(); window.scrollTo(0, 0);
+});
+/* "Início" (botão da página ou aba de baixo): volta todos os passos de uma vez, até a tela inicial */
+function svaFechar() {
+    let st = history.state;
+    if (st && st.modo === "pagina" && st.n > 0) { try { history.go(-(st.n + 1)); return; } catch (e) { } }
+    if (typeof voltarDaPagina === "function") voltarDaPagina();
 }
 
 /* Área do adulto: o item "Sala vermelha" da tela inicial (INICIO_ADULTO, js/inicio.js) abre esta página */
