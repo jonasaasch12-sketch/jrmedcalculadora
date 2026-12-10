@@ -447,6 +447,7 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #tela-inicio .sva-sed-chk button.on { background: var(--p-seguro-claro); border-color: var(--p-seguro); }
 #tela-inicio .sva-sed-chk button.on b { background: var(--p-seguro); color: #fff; }
 #tela-inicio .sv-passo .svp-desc-q button { flex: 1 1 150px; }
+#tela-inicio .sva-link { display: block; width: 100%; min-height: 44px; margin-top: 10px; border: 0; border-radius: var(--p-r-campo); background: var(--sv-cor, var(--p-botao)); color: #fff; font: 600 15px var(--p-fonte); cursor: pointer; }
 #tela-inicio .svp-desc-q input, #tela-inicio .svp-desc textarea { width: 100%; min-height: 44px; border: 1px solid var(--p-campo); border-radius: var(--p-r-campo); background: var(--p-cartao); color: var(--p-texto); font: 16px var(--p-fonte); padding: 8px 10px; }
 #tela-inicio .svp-desc textarea { font-size: 14px; line-height: 1.5; resize: vertical; margin-top: 4px; }
 #tela-inicio .svp-desc-copiar { width: 100%; text-align: center; min-height: 48px; margin-top: 8px; border: 0; border-radius: var(--p-r-campo); background: var(--p-botao); color: #fff; font: 700 16px var(--p-fonte); cursor: pointer; }

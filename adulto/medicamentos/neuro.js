@@ -23,8 +23,11 @@ const AD_FICHA_DIAZEPAM = {
     interacoes: "Álcool, opioides e outros depressores do SNC; fluconazol, omeprazol, cimetidina (mais efeito); rifampicina, carbamazepina (menos)."
 };
 
-function adMidazolamSed(pac) {
-    const p = adultoPeso(pac); if (!p) return adultoPedePeso("o midazolam da sedação");
+function adMidazolamSed(pac, op) {
+    const p = adultoPeso(pac); if (!p) return adultoPedePeso("o midazolam");
+    /* protocolo de SRI e sedoanalgesia contínua do Dr. Jonas (12/2026) */
+    if (op === "iot") { const i = adSedFaixa(p, 0.1, 0.3, 5, "MG", false); return { v: adSedV(i, false), r: `VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML (PURO): FAZER ${adSedLinha(i)} EV EM BOLUS, NA INDUÇÃO (INÍCIO MAIS LENTO, 60 A 90 SEGUNDOS; RISCO DE HIPOTENSÃO).` }; }
+    if (op === "bic") { const b = adBic(p, 0.02, 0.1, 1, "MG"); return { v: b.v, r: `VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML: 20 ML (100 MG) + 80 ML DE SF 0,9% (1 MG/ML), EM BOMBA DE INFUSÃO. CORRER ${b.ml} (${b.q} = ${b.kg}). RESERVAR PARA SEDAÇÃO PROFUNDA OU REFRATÁRIA.` }; }
     const red = adSedRed(pac), i = adSedFaixa(p, 0.02, 0.05, 1, "MG", red);
     return { v: adSedV(i, true), r: `VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML: ASPIRAR 3 ML (15 MG) E COMPLETAR COM 12 ML DE SF 0,9% (1 MG/ML). FAZER ${adSedLinha(i)} EV LENTO${red ? AD_SED_RED_TXT : ""}.${adSedMais(p, 0.05, 1, 15)}\n2) REPIQUE, SE PRECISAR: 1 A 2 ML (1 A 2 MG) A CADA 2 A 3 MINUTOS.` };
 }
@@ -101,11 +104,11 @@ registrarMedicamentosAdulto({
     "ad_midazolam_5": {
         cat: "ad-cat-neuro", nome: "Midazolam 5 mg IM ou EV (Dormonid)", apres: "Ampola 5 mg/mL",
         kw: "midazolam dormonid benzodiazepinico agitacao psicomotora sedacao intramuscular endovenoso",
-        opcoes: [{ id: "im", rotulo: "IM" }, { id: "ev", rotulo: "EV" }, { id: "sed", rotulo: "Sedação para procedimento" }],
-        calc: (pac, opcao) => opcao === "sed" ? adMidazolamSed(pac) : opcao === "ev"
+        opcoes: [{ id: "im", rotulo: "IM" }, { id: "ev", rotulo: "EV" }, { id: "sed", rotulo: "Sedação para procedimento" }, { id: "iot", rotulo: "IOT (indutor alternativo)" }, { id: "bic", rotulo: "Bomba (sedação contínua)" }],
+        calc: (pac, opcao) => opcao === "sed" || opcao === "iot" || opcao === "bic" ? adMidazolamSed(pac, opcao) : opcao === "ev"
             ? { v: "5 mg EV", r: `VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML: 1 ML (5 MG), EV EM BOLUS LENTO, AGORA. MONITORAR A RESPIRAÇÃO.` }
             : { v: "5 mg IM", r: `VIA INTRAMUSCULAR\n\n1) MIDAZOLAM 5 MG/ML: 1 ML (5 MG), IM, AGORA. MONITORAR A RESPIRAÇÃO.` },
-        detalhes: { indicacao: "Agitação psicomotora grave; sedação para procedimento.", dose: "5 mg IM ou EV lento (manual do PS; bula: dose individualizada até a sedação). Sedação para procedimento: diluído a 1 mg/mL, 0,02 a 0,05 mg/kg, repique 1 a 2 mg a cada 2 a 3 minutos (protocolo de sedoanalgesia do Dr. Jonas; ACEP 2014).", atencao: "O manual escreve ampola 5 mg/5 mL; a ampola do Dormonid é 5 mg/mL: 5 mg = 1 mL. Depressão respiratória e apneia: oxímetro e ventilação à mão. Intoxicação por álcool: não usar." },
+        detalhes: { indicacao: "Agitação psicomotora grave; sedação para procedimento.", dose: "5 mg IM ou EV lento (manual do PS; bula: dose individualizada até a sedação). Sedação para procedimento: diluído a 1 mg/mL, 0,02 a 0,05 mg/kg, repique 1 a 2 mg a cada 2 a 3 minutos (protocolo de sedoanalgesia do Dr. Jonas; ACEP 2014). Intubação (indutor alternativo, protocolo de SRI do Dr. Jonas, 12/2026): 0,1 a 0,3 mg/kg puro. Bomba: 100 mg em 100 mL (1 mg/mL), 0,02 a 0,1 mg/kg/h, só para sedação profunda ou refratária (PADIS 2018: preferir propofol ou dexmedetomidina).", atencao: "O manual escreve ampola 5 mg/5 mL; a ampola do Dormonid é 5 mg/mL: 5 mg = 1 mL. Depressão respiratória e apneia: oxímetro e ventilação à mão. Intoxicação por álcool: não usar." },
         ficha: {
             apresentacoes: "Ampola 5 mg/mL (3 mL = 15 mg; 10 mL = 50 mg).",
             indicacoes: "Sedação, pré-medicação, indução anestésica.",
