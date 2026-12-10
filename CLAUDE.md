@@ -111,7 +111,8 @@ js/calculadoras.js         🧮 Calculadoras e escores (tela inicial → Pediatr
 js/pressao-arterial.js     🩺 PA por percentil (item de Calculadoras e escores, calcPressaoArterial): tabelas AAP 2017 (PA_AAP2017, 1 a 17 anos, transcrição do
                            pacote pedbp) + altura pelo LMS do CDC 2000 (PA_ALTURA_LMS); coluna = percentil de altura mais próximo. Classificação da tabela 3 da AAP:
                            1–12 anos pelo percentil ou valor de adulto (o menor); ≥ 13 anos 120/80, 130/80, 140/90
-js/sala-vermelha.js        🚨 Sala vermelha (tela inicial → Pediatria, abaixo de Condutas): uma tela pelo peso/idade com a SEQUÊNCIA RÁPIDA DE INTUBAÇÃO em passos (posicionar → pré-oxigenar → material →
+js/sala-vermelha.js        🚨 Sala vermelha (tela inicial → Pediatria, abaixo de Condutas): abre numa GRADE de partes (um botão por bloco de SV_BLOCOS, `id` + `t`; 12/2026, mesmo layout
+                           da Sala vermelha do adulto, peças sva-* do css/padrao.css); tocar abre só aquela parte ("‹ Todas as partes" e o voltar do celular voltam à grade). Pelo peso/idade, com a SEQUÊNCIA RÁPIDA DE INTUBAÇÃO em passos (posicionar → pré-oxigenar → material →
                            pré-medicação → analgesia → sedação → bloqueio neuromuscular; bloco com `passos`, indicação/contraindicação de cada droga em SV_INDICACAO,
                            da tabela de SRI do Dr. Jonas), PCR e arritmias, "Arritmias com pulso" (fluxogramas de taquicardia e bradicardia do PALS,
                            instável × estável, bloco com `fluxo: true` → svFluxoArritmias, doses dos cards),
