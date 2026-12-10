@@ -79,14 +79,8 @@ let svpResp = { taqui: [], bradi: [] };
 let svp = { rodando: false, t0: 0, c0: 0, ciclo: 1, ritmo: "choque", ritmos: {}, dados: {}, feitos: {}, chaveRem: "", som: true, aviso10: false, aviso0: false, ultimoAlarme: 0, rosc: false };
 const SVP_CICLO_S = 120;      /* AHA: checar o ritmo a cada 2 minutos */
 const SVP_BPM = 120;          /* pedido do Dr. Jonas: som de compressão a 120/min (AHA: 100 a 120/min) */
-/* alerta de checar o ritmo: 1 = voz curta, 2 = voz completa, 3 = bipe + voz, 0 = só bipe (escolha guardada no aparelho) */
-let svpVoz = (() => { try { let v = localStorage.getItem("jrmed_svp_voz"); return v === null ? 1 : +v; } catch (e) { return 1; } })();
-const SVP_VOZES = [
-    { id: 1, t: "Voz curta", dez: "Dez segundos.", zero: "Checar ritmo." },
-    { id: 2, t: "Voz completa", dez: "Faltam dez segundos. Preparar a troca de quem comprime.", zero: "Pausar as compressões. Checar o ritmo." },
-    { id: 3, t: "Bipe + voz", dez: "Dez segundos.", zero: "Checar ritmo.", bipe: true },
-    { id: 0, t: "Só bipe" }
-];
+/* alerta de checar o ritmo: bipe + voz do próprio celular (escolha do Dr. Jonas, 12/2026; sem voz no aparelho, fica só o bipe) */
+const SVP_VOZ = { dez: "Dez segundos.", zero: "Checar ritmo." };
 let svpPacUlt = {}, svpRelogio = null, svpAudio = null, svpMetro = null, svpProxBatida = 0, svpTrava = null;
 
 /* "(300 MG)" ou "(70 A 105 MG = ...)" da linha n da receita do card → "300 mg" / "70 a 105 mg"; card travado (sem peso) → "" */
@@ -218,8 +212,8 @@ function svpHtmlPcr(pac, itensPcr) {
             <button type="button" class="svp-prox" data-svp="proximo">Próximo ciclo (${svp.ciclo + 1}º)</button>
             <button type="button" class="svp-som${svp.som ? " on" : ""}" data-svp="som">${svp.som ? "Som 120/min: ligado" : "Som 120/min: desligado"}</button>
             <button type="button" data-svp="encerrar">Encerrar</button>
-           </div>${svpVozHtml()}${svpPainelHtml(pac)}`
-        : `<button type="button" class="svp-iniciar" data-svp="iniciar">Iniciar PCR<small>cronômetro, som de compressão 120/min e alerta a cada 2 min</small></button>${svpVozHtml()}`;
+           </div>${svpPainelHtml(pac)}`
+        : `<button type="button" class="svp-iniciar" data-svp="iniciar">Iniciar PCR<small>cronômetro, som de compressão 120/min e alerta a cada 2 min</small></button>`;
     return `<div class="svp" id="svaPcrCaixa">
         ${relogio}
         <div class="svp-ritmo-tit">${checando ? `Qual o ritmo agora? Tocar já começa o ${svp.ciclo + 1}º ciclo` : svp.rodando ? `Ritmo do ${svp.ciclo}º ciclo (mudou na checagem? toque no novo)` : "Ritmo inicial"}</div>
@@ -362,23 +356,15 @@ function svpFalar(txt, naFila, vol) {
     } catch (e) { return false; }
 }
 /* iPhone: a voz só sai depois de um toque; fala "nada" no toque de iniciar para liberar */
-function svpLiberarVoz() { svpAudioCtx(); if (svpVoz) svpFalar("ok", false, 0.01); }
-function svpOpcaoVoz() { return SVP_VOZES.find(o => o.id === svpVoz) || SVP_VOZES[0]; }
+function svpLiberarVoz() { svpAudioCtx(); svpFalar("ok", false, 0.01); }
 function svpAlarme() {
-    let o = svpOpcaoVoz();
-    if (!o.dez || o.bipe || !svpTemVoz()) svpBipesAlarme();
-    if (o.zero) setTimeout(() => svpFalar(o.zero), o.bipe ? 1300 : 0);
+    svpBipesAlarme();
+    setTimeout(() => svpFalar(SVP_VOZ.zero), 1300);
     try { if (navigator.vibrate) navigator.vibrate([300, 120, 300, 120, 300]); } catch (e) { }
 }
 function svpAviso10() {
-    let o = svpOpcaoVoz();
-    if (!o.dez || o.bipe || !svpTemVoz()) svpBipesDez();
-    if (o.dez) setTimeout(() => svpFalar(o.dez), o.bipe ? 500 : 0);
-}
-function svpVozHtml() {
-    return `<div class="svp-voz"><span>Alerta de checar o ritmo (aos 10 s e aos 2 min) · toque para ouvir</span>
-        <div>${SVP_VOZES.map(o => `<button type="button" class="${svpVoz === o.id ? "on" : ""}" data-svp="voz-${o.id}">${o.t}</button>`).join("")}</div>
-        <small>${svpTemVoz() ? (svpAcharVoz(), svpVozBR ? `Voz do aparelho: ${escaparHtml(svpVozBR.name)} (${escaparHtml(svpVozBR.lang)})` : "Voz em português não encontrada neste aparelho") : "Este navegador não tem voz: fica o bipe."}</small></div>`;
+    svpBipesDez();
+    setTimeout(() => svpFalar(SVP_VOZ.dez), 500);
 }
 /* metrônomo: agenda os cliques com folga (preciso mesmo com o celular ocupado); para durante a checagem do ritmo */
 function svpMetronomo(ligar) {
@@ -448,15 +434,6 @@ function svpClique(b) {
         svaAtualizar(); return;
     }
     let a = b.dataset.svp;
-    if (a && a.startsWith("voz-")) {
-        svpVoz = +a.slice(4); try { localStorage.setItem("jrmed_svp_voz", String(svpVoz)); } catch (e) { }
-        /* amostra: o aviso dos 10 s e, logo depois, o de checar o ritmo */
-        let o = svpOpcaoVoz(); svpAudioCtx();
-        if (!o.dez || !svpTemVoz()) { svpBipesDez(); setTimeout(svpBipesAlarme, 1200); }
-        else if (o.bipe) { svpBipesDez(); setTimeout(() => svpFalar(o.dez), 500); setTimeout(svpBipesAlarme, 2600); setTimeout(() => svpFalar(o.zero, true), 3900); }
-        else { svpFalar(o.dez); svpFalar(o.zero, true); }
-        svaAtualizar(); return;
-    }
     if (a === "iniciar") {
         svpLiberarVoz();  /* o som e a voz só podem começar com um toque */
         svp = Object.assign(svp, { rodando: true, t0: Date.now(), c0: Date.now(), ciclo: 1, ritmos: { 1: svpRitmoDe(1) }, dados: {}, feitos: {}, chaveRem: "", aviso10: false, aviso0: false, rosc: false });
