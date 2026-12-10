@@ -15,7 +15,7 @@ function salaVermelhaAtiva() {
 
 const SV_BLOCOS = [
     /* Sequência rápida de intubação em passos, na ordem em que se faz (pedido do Dr. Jonas, 11/2026) */
-    { titulo: "Sequência rápida de intubação", cor: "#0a84ff", passos: [
+    { id: "sri", t: "Intubação", titulo: "Sequência rápida de intubação", cor: "#0a84ff", passos: [
         { titulo: "Posicionar o paciente", texto: [
             "Decúbito dorsal, cabeceira plana, alinhar o meato acústico externo com o esterno (posição olfativa).",
             "Menores de 2 anos: coxim sob os ombros (occipício grande). Maiores de 2 anos: coxim sob o occipício.",
@@ -35,13 +35,13 @@ const SV_BLOCOS = [
             "Não usar em quem depende do próprio tônus para manter a via aérea pérvia, nem com sinais de intubação e ventilação difíceis."
         ] }
     ] },
-    { titulo: "Parada cardiorrespiratória e arritmias", cor: "#ff3b30", energia: true, ids: ["epinefrina_pals", "amiodarona_pals", "lidocaina_pals", "adenosina_pals", "atropina", "magnesio_pals", "bicarbonato_pals", "gluconato_calcio_pals"] },
+    { id: "pcr", t: "PCR", titulo: "Parada cardiorrespiratória e arritmias", cor: "#ff3b30", energia: true, ids: ["epinefrina_pals", "amiodarona_pals", "lidocaina_pals", "adenosina_pals", "atropina", "magnesio_pals", "bicarbonato_pals", "gluconato_calcio_pals"] },
     /* Fluxogramas do PALS (taquicardia e bradicardia com pulso), pedido do Dr. Jonas, 11/2026 */
-    { titulo: "Arritmias com pulso: estável ou instável", cor: "#ff9f0a", fluxo: true },
-    { titulo: "Choque", cor: "#ff9f0a", ids: ["sepse_expansao", "adrenalina_sepse", "nora_sepse"] },
-    { titulo: "Anafilaxia", cor: "#af52de", ids: ["adrenalina_im", "anaf_expansao"] },
-    { titulo: "Crise convulsiva", cor: "#5856d6", ids: ["neuro_midaz_nasal", "neuro_midaz", "neuro_diaz", "neuro_levetiracetam", "neuro_fenitoina", "fenobarbital"] },
-    { titulo: "Hipoglicemia e antídotos", cor: "#34c759", ids: ["glicose_pals", "naloxona_pals", "flumazenil_pals", "nac_ev", "carvao"] }
+    { id: "arritmias", t: "Arritmias com pulso", titulo: "Arritmias com pulso: estável ou instável", cor: "#ff6b3d", fluxo: true },
+    { id: "choque", t: "Choque", titulo: "Choque", cor: "#ff9f0a", ids: ["sepse_expansao", "adrenalina_sepse", "nora_sepse"] },
+    { id: "anafilaxia", t: "Anafilaxia", titulo: "Anafilaxia", cor: "#af52de", ids: ["adrenalina_im", "anaf_expansao"] },
+    { id: "convulsao", t: "Crise convulsiva", titulo: "Crise convulsiva", cor: "#5856d6", ids: ["neuro_midaz_nasal", "neuro_midaz", "neuro_diaz", "neuro_levetiracetam", "neuro_fenitoina", "fenobarbital"] },
+    { id: "hipoglicemia", t: "Hipoglicemia e antídotos", titulo: "Hipoglicemia e antídotos", cor: "#34c759", ids: ["glicose_pals", "naloxona_pals", "flumazenil_pals", "nac_ev", "carvao"] }
 ];
 
 /* "Como fazer", sempre visível (pedido do Dr. Jonas, 11/2026: na emergência, ver a diluição sem clicar).
@@ -174,11 +174,37 @@ function svFluxoArritmias(p, i) {
 </div>`;
 }
 
+/* Uma parte por botão (pedido do Dr. Jonas, 12/2026: "ficou melhor separado", como a Sala vermelha do adulto).
+   A tela abre na grade de partes (SV_BLOCOS: id = parte, t = nome do botão); tocar abre só aquela parte. Peças do css/padrao.css (sva-grade, sva-icone, sva-voltar). */
+const SV_ICONES = {
+    sri: '<path d="M7 3v6a5 5 0 0 0 10 0V3"/><path d="M12 14v7M9 21h6"/>',
+    pcr: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M3 12h4l1.5-2.5 2 5 1.5-2.5h9"/>',
+    arritmias: '<path d="M2.5 13h3l1.5-5 2 9 2-9 2 9 2-9 2 9 1.5-4h2"/>',
+    choque: '<path d="M12 3 21 19H3z"/><path d="M12 9v5M12 17h.01"/>',
+    anafilaxia: '<path d="M4 20 17 7M14 4l6 6M15.5 5.5l3 3M7 14l3 3M4 20l2-2"/>',
+    convulsao: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    hipoglicemia: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>'
+};
+let svParte = null;
+function svGradeHtml() {
+    let e = escaparHtml;
+    return `<div class="sva-grade">${SV_BLOCOS.map(b => `<button type="button" class="sva-icone" data-sv-parte="${b.id}" style="--sv-cor:${b.cor}">
+        <span class="in-q grande" style="background:${b.cor}"><svg class="in-i" viewBox="0 0 24 24" aria-hidden="true">${SV_ICONES[b.id] || ""}</svg></span><b>${e(b.t)}</b></button>`).join("")}</div>`;
+}
+
 let svEscutando = false;
 function abrirSalaVermelha() {
+    svParte = null;
     if (typeof mostrarInicio === "function") mostrarInicio();
     let tela = document.getElementById("tela-inicio"); if (!tela) return;
-    if (!svEscutando) { svEscutando = true; tela.addEventListener("click", svClique); tela.addEventListener("input", svDigitou); }
+    if (!svEscutando) {
+        svEscutando = true; tela.addEventListener("click", svClique); tela.addEventListener("input", svDigitou);
+        /* aba "Início" da barra do celular: volta até a tela inicial; na fase de captura, para nenhum outro "voltar" rodar junto */
+        tela.addEventListener("click", ev => {
+            if (!document.getElementById("svConteudo") || !ev.target.closest('.in-tab button[data-acao="fechar"]')) return;
+            ev.stopPropagation(); svFechar();
+        }, true);
+    }
     svDesenhar();
 }
 
@@ -193,7 +219,7 @@ function svDesenhar() {
     main.innerHTML = `<div class="proc-corpo sv-corpo">
         <div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-sv-acao="fechar" title="Voltar à tela inicial">${typeof inIcone === "function" ? inIcone("casa") : ""}Início</button></div>
         <h1>Sala vermelha</h1>
-        <p class="proc-dica">Tudo da emergência numa tela, pelo peso. Toque num item para ver o preparo e copiar.</p>
+        <p class="proc-dica">Toque numa parte para abrir. Dentro dela, toque num remédio para ver o preparo e copiar.</p>
         <div class="calc-paciente sv-paciente">
             <label>Peso (kg)<input type="number" inputmode="decimal" min="0" step="0.1" id="svPeso" value="${e(peso)}" placeholder="—"></label>
             <label>Idade<input type="number" inputmode="decimal" min="0" step="any" id="svIdade" value="${e(idade)}" placeholder="—"></label>
@@ -207,12 +233,15 @@ function svDesenhar() {
 
 function svAtualizar() {
     let caixa = document.getElementById("svConteudo"); if (!caixa) return;
+    let b = SV_BLOCOS.find(x => x.id === svParte);
+    if (!b) { caixa.innerHTML = svGradeHtml(); return; }
     let p = parseFloat(String(calcLerSv("svPeso")).replace(",", "."));
     let i = svIdadeAnos();
-    if (!(p > 0)) { caixa.innerHTML = `<div class="sv-vazio">Digite o <strong>peso</strong> para ver as doses e os materiais.</div>`; return; }
+    let voltar = `<button type="button" class="sva-voltar" data-sv-parte="">‹ Todas as partes</button>`;
+    if (!(p > 0)) { caixa.innerHTML = voltar + `<div class="sv-vazio">Digite o <strong>peso</strong> para ver as doses e os materiais.</div>`; return; }
     let e = escaparHtml, limpar = t => String(t).replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "");
-    let html = "";
-    if (!i) html += `<div class="sv-aviso">Sem a idade, o tamanho do tubo é estimado pelo peso. Digite a idade para mais precisão.</div>`;
+    let html = voltar;
+    if (!i && b.id === "sri") html += `<div class="sv-aviso">Sem a idade, o tamanho do tubo é estimado pelo peso. Digite a idade para mais precisão.</div>`;
     let svItens = ids => ids.filter(id => typeof farmaciaJR !== "undefined" && farmaciaJR[id]).map(id => {
             let m = farmaciaJR[id], r;
             try { r = m.calc(p, i); } catch (err) { r = { v: "—", r: "" }; }
@@ -223,14 +252,14 @@ function svAtualizar() {
                 <button type="button" class="sv-copiar" data-sv-copiar="${id}">Copiar</button>
             </details>`;
         }).join("");
-    SV_BLOCOS.forEach(b => {
+    {
         let corpo = b.passos
             ? b.passos.map((ps, n) => `<div class="sv-passo"><div class="sv-passo-tit"><span class="sv-passo-n">${n + 1}</span>${e(ps.titulo)}</div>
                 ${ps.texto ? `<ul class="sv-passo-txt">${ps.texto.map(x => `<li>${e(x)}</li>`).join("")}</ul>` : ""}${ps.ids ? svItens(ps.ids) : ""}</div>`).join("")
                 + `<div class="sv-fonte sv-fonte-srl">Indicações e contraindicações: tabela de medicações da sequência rápida de intubação (material do Dr. Jonas).</div>`
             : b.fluxo ? svFluxoArritmias(p, i) : svItens(b.ids);
         html += `<section class="sv-bloco" style="--sv-cor:${b.cor}"><h2>${e(b.titulo)}</h2>${b.energia ? svEnergia(p) : ""}${corpo}</section>`;
-    });
+    }
     caixa.innerHTML = html;
 }
 function svIndicacaoHtml(id) {
@@ -260,8 +289,17 @@ function svDigitou(ev) {
 }
 
 function svClique(ev) {
-    let b = ev.target.closest("[data-sv-acao],[data-sv-copiar]"); if (!b) return;
-    if (b.dataset.svAcao === "fechar") { if (typeof voltarDaPagina === "function") voltarDaPagina(); return; }
+    if (!document.getElementById("svConteudo")) return;
+    let b = ev.target.closest("[data-sv-acao],[data-sv-copiar],[data-sv-parte]"); if (!b) return;
+    if (b.dataset.svParte !== undefined) {
+        let id = b.dataset.svParte || null, st = history.state;
+        /* "‹ Todas as partes": desfaz o passo gravado (o popstate redesenha a grade) */
+        if (!id && st && st.modo === "pagina" && st.n > 0) { history.go(-st.n); return; }
+        svParte = id;
+        if (id) { let n = (st && st.modo === "pagina" && st.n ? st.n : 0) + 1; try { history.pushState({ modo: "pagina", sv: id, n }, "", location.href); } catch (e) { } }
+        svAtualizar(); window.scrollTo(0, 0); return;
+    }
+    if (b.dataset.svAcao === "fechar") { svFechar(); return; }
     if (b.dataset.svCopiar) {
         let t = (document.getElementById("sv-r-" + b.dataset.svCopiar) || {}).textContent || "";
         if (textoNaoPrescreve(t)) { alert(AVISO_NAO_PRESCREVE); return; }
@@ -269,6 +307,19 @@ function svClique(ev) {
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok).catch(() => { if (typeof procCopiarAntigo === "function") procCopiarAntigo(t, ok); });
         else if (typeof procCopiarAntigo === "function") procCopiarAntigo(t, ok);
     }
+}
+
+/* Botão "voltar" do celular: volta à tela anterior (parte → grade → tela inicial) */
+window.addEventListener("popstate", ev => {
+    let st = ev.state; if (!st || st.modo !== "pagina" || !document.getElementById("svConteudo")) return;
+    svParte = st.sv || null;
+    svAtualizar(); window.scrollTo(0, 0);
+});
+/* "Início" (botão da página ou aba de baixo): volta todos os passos de uma vez, até a tela inicial */
+function svFechar() {
+    let st = history.state;
+    if (st && st.modo === "pagina" && st.n > 0) { try { history.go(-(st.n + 1)); return; } catch (e) { } }
+    if (typeof voltarDaPagina === "function") voltarDaPagina();
 }
 
 // Item na tela inicial (Pediatria), logo depois de "Condutas".

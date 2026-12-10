@@ -432,7 +432,7 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #tela-inicio .svp-rem.feito { color: var(--p-seguro); }
 #tela-inicio .svp-agora b::first-letter { text-transform: uppercase; }
 
-/* Sala vermelha do adulto: uma parte por ícone (pedido do Dr. Jonas, 12/2026) */
+/* Sala vermelha (adulto e pediatria): uma parte por ícone (pedido do Dr. Jonas, 12/2026) */
 #tela-inicio .sva-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
 #tela-inicio .sva-icone { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; min-height: 120px; height: 100%; padding: 22px 10px 14px; text-align: center; border: 1px solid var(--p-borda); border-radius: var(--p-r-cartao); background: var(--p-cartao); color: var(--p-texto); box-shadow: var(--p-sombra); cursor: pointer; font-family: var(--p-fonte); }
 #tela-inicio .sva-icone .in-q.grande { width: 46px; height: 46px; }
