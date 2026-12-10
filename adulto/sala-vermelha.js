@@ -12,22 +12,29 @@ const SVA_BLOCOS = [
     /* PCR e arritmias (escolha do Dr. Jonas, 12/2026, opção C): abas PCR | Taquicardia | Bradicardia. PCR = cronômetro com ciclos de 2 min,
        som de compressão a 120/min e alerta de checar o ritmo; taquicardia e bradicardia = pergunta por pergunta; cada parte num ícone (SVA_PARTES) */
     { parte: "pcr", titulo: "PCR e arritmias", cor: "#ff3b30", decisao: true, ids: ["ad_adrenalina_pcr", "ad_amiodarona_ev@pcr", "ad_lidocaina_pcr"] },
-    { parte: "sri", titulo: "Sequência rápida de intubação", cor: "#0a84ff", passos: [
+    { parte: "sri", titulo: "Sequência rápida de intubação", cor: "#0a84ff", fonte: "Doses e passos: Protocolo de SRI e Sedoanalgesia Contínua em Ventilação Mecânica (Dr. Jonas, 12/2026), com base em SCCM 2023 (sequência rápida no adulto grave) e Diretrizes MS/AMIB 2021.", passos: [
         { titulo: "Preparar o paciente", texto: [
             "Monitorizar (FC, SpO₂, PA, capnografia), 2 acessos venosos calibrosos.",
-            "Cabeceira elevada ou coxim sob o occipício, alinhando o meato acústico externo com o esterno."
+            "Cabeceira e tronco elevados, 30 a 45° (semi-Fowler): melhora a pré-oxigenação e diminui a regurgitação. Alinhar o meato acústico externo com o esterno."
         ] },
         { titulo: "Pré-oxigenar", texto: [
-            "O₂ a 100% por 3 minutos (máscara não reinalante ou VNI); bolsa-válvula-máscara se a respiração for insuficiente."
+            "O₂ a 100% por 3 a 5 minutos (máscara não reinalante); bolsa-válvula-máscara se a respiração for insuficiente.",
+            "Hipoxemia grave (PaO₂/FiO₂ < 150): VNI. Laringoscopia difícil prevista: cateter nasal de alto fluxo, se tiver."
         ] },
         { titulo: "Testar o material", texto: [
             "Aspirador ligado, laringoscópio com a lâmina testada, tubo e um número abaixo, fio-guia, cuff testado, bolsa-válvula-máscara, capnógrafo, dispositivo supraglótico de resgate."
         ] },
         { titulo: "Analgesia (pré-tratamento)", ids: ["ad_fentanil_ev@iot"] },
-        { titulo: "Sedação (indução)", ids: ["ad_etomidato", "ad_cetamina@racemica", "ad_propofol"] },
-        { titulo: "Bloqueio neuromuscular", ids: ["ad_succinilcolina@1.5", "ad_rocuronio"], texto: ["Logo depois do indutor."] },
+        { titulo: "Sedação (indução)", ids: ["ad_etomidato", "ad_cetamina@racemica", "ad_propofol", "ad_midazolam_5@iot"], texto: [
+            "Sempre o indutor antes do bloqueador; e, usando indutor, sempre associar o bloqueador.",
+            "Etomidato: sem diferença de mortalidade ou hipotensão frente aos outros; não dar corticoide depois para \"tratar\" a supressão adrenal."
+        ] },
+        { titulo: "Bloqueio neuromuscular", ids: ["ad_succinilcolina", "ad_rocuronio"], texto: ["Logo depois do indutor.", "Rocurônio quando a succinilcolina é contraindicada (hipercalemia, queimadura ou trauma há mais de 48 h, rabdomiólise, miopatia, hipertermia maligna)."] },
         { titulo: "Confirmar o tubo", texto: [
-            "Capnografia com curva (padrão), ausculta e expansão do tórax. Fixar o tubo e iniciar a sedação contínua."
+            "Capnografia com curva (padrão), ausculta e expansão do tórax. Fixar o tubo."
+        ] },
+        { titulo: "Depois do tubo: sedoanalgesia contínua", link: "sedcont", texto: [
+            "Começar logo a analgesia contínua (ex.: fentanil) e o sedativo, sobretudo depois do rocurônio (bloqueio de 45 a 70 min): o paciente não pode ficar paralisado e acordado."
         ] }
     ] },
     { parte: "choque", titulo: "Choque", cor: "#ff9f0a", ids: ["ad_noradrenalina", "ad_vasopressina", "ad_dobutamina", "ad_adrenalina_bic@choque"] },
@@ -51,7 +58,7 @@ function svaCalc(chave, pac) {
     try { return Object.assign({ v: "", r: "" }, c.m.calc(Object.assign({}, pac), c.op)); } catch (e) { return { v: "—", r: "" }; }
 }
 /* receita em MAIÚSCULAS → frase normal, mantendo siglas e unidades ("Como fazer") */
-const SVA_SIGLAS = { ml: "mL", ev: "EV", io: "IO", im: "IM", sf: "SF", sg: "SG", ui: "UI", meq: "mEq", pa: "PA", ecg: "ECG", fv: "FV", tv: "TV", iot: "IOT", sc: "SC" };
+const SVA_SIGLAS = { ml: "mL", ev: "EV", io: "IO", im: "IM", sf: "SF", sg: "SG", ui: "UI", meq: "mEq", pa: "PA", ecg: "ECG", fv: "FV", tv: "TV", iot: "IOT", sc: "SC", bps: "BPS", cpot: "CPOT", rass: "RASS", sdra: "SDRA" };
 function svaFrase(t) {
     let x = String(t).toLowerCase().replace(/\b[a-zà-ú]+\b/g, w => SVA_SIGLAS[w] || w);
     return x.replace(/(^|[.:] )([a-zà-ú])/g, (m, a, b) => a + b.toUpperCase());
@@ -591,6 +598,27 @@ function svaSedacaoHtml(pac, itens) {
         + passo(5, "Reversores e intercorrências", rev)
         + `<div class="sv-fonte">Protocolo de Sedoanalgesia para Procedimentos na Sala Vermelha (Dr. Jonas, 12/2026), com base em ACEP 2014 (sedação e analgesia para procedimentos no pronto-socorro) e ASA 2018 (sedação moderada).</div>`;
 }
+/* Sedoanalgesia contínua em ventilação mecânica (protocolo do Dr. Jonas, 12/2026; PADIS 2018 e MS/AMIB 2021). Doses (mL/h) nos cards, opção "bic". */
+function svaSedContHtml(itens) {
+    let e = escaparHtml, passo = (n, t, html) => `<div class="sv-passo"><div class="sv-passo-tit"><span class="sv-passo-n">${n}</span>${e(t)}</div>${html}</div>`;
+    let lista = xs => `<ul class="sv-passo-txt">${xs.map(x => `<li>${x}</li>`).join("")}</ul>`;
+    return passo(1, "Metas", lista([
+            "Analgesia primeiro (analgossedação): tratar a dor antes de aprofundar a sedação.",
+            "Dor a cada 2 a 4 h: BPS &lt; 5 ou CPOT &lt; 3.",
+            "Sedação leve: RASS -2 a 0. Profunda (RASS -3 a -5) só em assincronia grave, SDRA grave com ventilação protetora ou hipertensão intracraniana.",
+            "Delirium: CAM-ICU."]))
+        + passo(2, "Analgesia (opioide)", itens(["ad_fentanil_ev@bic", "ad_morfina_ev@bic"]) + lista(["Morfina: evitar na insuficiência renal (o metabólito ativo acumula).", "Fentanil por mais de 48 a 72 h: acumula; risco de íleo."]))
+        + passo(3, "Sedação", itens(["ad_propofol@bic", "ad_dexmedetomidina", "ad_midazolam_5@bic"]) + lista([
+            "Preferir propofol ou dexmedetomidina ao midazolam: menos tempo de ventilação e menos delirium.",
+            "Propofol acima de 4 mg/kg/h por mais de 48 h: dosar triglicerídeos e vigiar a síndrome da infusão do propofol.",
+            "Dexmedetomidina: ótima para sedação leve e desmame; causa bradicardia e hipotensão; sem bolus.",
+            "Midazolam: só para sedação profunda ou refratária; acumula na disfunção renal e hepática."]))
+        + passo(4, "Adjuvante", itens(["ad_cetamina@bic"]) + lista(["Dor refratária, broncoespasmo grave ou instabilidade hemodinâmica; poupa opioide e sedativo."]))
+        + passo(5, "Todo dia", lista([
+            "Reavaliar a necessidade da infusão e tentar reduzir.",
+            "Bloqueador neuromuscular contínuo (ex.: cisatracúrio): garantir antes sedação profunda (RASS -3 a -5) e não fazer o despertar diário enquanto estiver curarizado."]))
+        + `<div class="sv-fonte">Protocolo de SRI e Sedoanalgesia Contínua em Ventilação Mecânica (Dr. Jonas, 12/2026), com base em PADIS 2018 (Devlin e cols., Crit Care Med) e Diretrizes MS/CONITEC/AMIB 2021 (dor, sedação e delirium na ventilação mecânica).</div>`;
+}
 function svaSedClique(v) {
     if (v === "red-0" || v === "red-1") svaSed.reduzir = v === "red-1";
     else if (v.startsWith("proc-")) { let id = v.slice(5); svaSed.proc = svaSed.proc === id ? "" : id; }
@@ -605,6 +633,7 @@ const SVA_ICONES = {
     taqui: '<path d="M2.5 13h3l1.5-5 2 9 2-9 2 9 2-9 2 9 1.5-4h2"/>',
     bradi: '<path d="M2.5 13h6l1.5-6 2 11 1.5-5h8"/>',
     sri: '<path d="M7 3v6a5 5 0 0 0 10 0V3"/><path d="M12 14v7M9 21h6"/>',
+    sedcont: '<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8v4H8zM8 15h2M12 15h4M8 18h2M12 18h4"/>',
     sedacao: '<path d="m18 2 4 4M17 7l3-3M19 9 8.7 19.3a2.4 2.4 0 0 1-3.4 0l-.6-.6a2.4 2.4 0 0 1 0-3.4L15 5M9 11l4 4M5 19l-3 3M14 4l6 6"/>',
     choque: '<path d="M12 3 21 19H3z"/><path d="M12 9v5M12 17h.01"/>',
     anafilaxia: '<path d="M4 20 17 7M14 4l6 6M15.5 5.5l3 3M7 14l3 3M4 20l2-2"/>',
@@ -618,6 +647,7 @@ const SVA_PARTES = [
     { id: "bradi", t: "Bradicardia", s: "Com pulso", cor: "#ff6b3d" },
     { id: "pos", t: "Pós-PCR", s: "Voltou a circulação", cor: "#30b0c7" },
     { id: "sri", t: "Intubação", s: "Sequência rápida (SRI)", cor: "#0a84ff" },
+    { id: "sedcont", t: "Sedação contínua", s: "Bombas na ventilação mecânica", cor: "#5e5ce6" },
     { id: "sedacao", t: "Sedação procedimentos", s: "Sedoanalgesia por peso", cor: "#32ade6" },
     { id: "choque", t: "Choque", s: "Drogas vasoativas", cor: "#ff9f0a" },
     { id: "anafilaxia", t: "Anafilaxia", s: "Adrenalina IM e suporte", cor: "#af52de" },
@@ -691,11 +721,13 @@ function svaAtualizar() {
     else if (parte.id === "taqui" || parte.id === "bradi") { svpAba = parte.id; corpo = svpHtmlArritmia(parte.id, pac); }
     else if (parte.id === "pos") corpo = svaPosPcr();
     else if (parte.id === "sedacao") corpo = svaSedacaoHtml(pac, itens);
+    else if (parte.id === "sedcont") corpo = svaSedContHtml(itens);
     else {
         let b = SVA_BLOCOS.find(x => x.parte === parte.id);
         corpo = b.passos
             ? b.passos.map((ps, n) => `<div class="sv-passo"><div class="sv-passo-tit"><span class="sv-passo-n">${n + 1}</span>${e(ps.titulo)}</div>
-                ${ps.texto ? `<ul class="sv-passo-txt">${ps.texto.map(x => `<li>${e(x)}</li>`).join("")}</ul>` : ""}${ps.ids ? itens(ps.ids) : ""}</div>`).join("")
+                ${ps.texto ? `<ul class="sv-passo-txt">${ps.texto.map(x => `<li>${e(x)}</li>`).join("")}</ul>` : ""}${ps.ids ? itens(ps.ids) : ""}${ps.link ? `<button type="button" class="sva-link" data-sva-parte="${ps.link}">Abrir Sedação contínua (bombas) ›</button>` : ""}</div>`).join("")
+            + (b.fonte ? `<div class="sv-fonte">${e(b.fonte)}</div>` : "")
             : itens(b.ids);
     }
     let voltar = `<button type="button" class="sva-voltar" data-sva-parte="">‹ Todas as partes</button>`;

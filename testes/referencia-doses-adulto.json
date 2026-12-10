@@ -365,13 +365,13 @@
  },
  "ad_cetamina": {
   "sem dados": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular a cetamina.",
-  "peso 70, idade 40": "[105 mg EV] VIA ENDOVENOSA\n\n1) CETAMINA (RACÊMICA) 50 MG/ML: 2,1 ML (105 MG = 1,5 MG/KG), EV EM 60 SEGUNDOS, NA INDUÇÃO.",
-  "peso 60, idade 80, clcr 25": "[90 mg EV] VIA ENDOVENOSA\n\n1) CETAMINA (RACÊMICA) 50 MG/ML: 1,8 ML (90 MG = 1,5 MG/KG), EV EM 60 SEGUNDOS, NA INDUÇÃO.",
-  "peso 65, idade 28, gestante true": "[98 mg EV] VIA ENDOVENOSA\n\n1) CETAMINA (RACÊMICA) 50 MG/ML: 2 ML (98 MG = 1,5 MG/KG), EV EM 60 SEGUNDOS, NA INDUÇÃO.",
+  "peso 70, idade 40": "[1,4 a 2,8 mL puro] VIA ENDOVENOSA\n\n1) CETAMINA (RACÊMICA) 50 MG/ML (PURA): FAZER 1,4 A 2,8 ML (70 A 140 MG = 1 A 2 MG/KG) EV EM BOLUS, NA INDUÇÃO.\n2) OU DILUÍDA: 2 ML (100 MG) + 8 ML DE SF 0,9% (10 MG/ML), FAZER 7 A 14 ML. PASSA DE 10 ML: PREPARAR 2 SERINGAS.",
+  "peso 60, idade 80, clcr 25": "[1,2 a 2,4 mL puro] VIA ENDOVENOSA\n\n1) CETAMINA (RACÊMICA) 50 MG/ML (PURA): FAZER 1,2 A 2,4 ML (60 A 120 MG = 1 A 2 MG/KG) EV EM BOLUS, NA INDUÇÃO.\n2) OU DILUÍDA: 2 ML (100 MG) + 8 ML DE SF 0,9% (10 MG/ML), FAZER 6 A 12 ML. PASSA DE 10 ML: PREPARAR 2 SERINGAS.",
+  "peso 65, idade 28, gestante true": "[1,3 a 2,6 mL puro] VIA ENDOVENOSA\n\n1) CETAMINA (RACÊMICA) 50 MG/ML (PURA): FAZER 1,3 A 2,6 ML (65 A 130 MG = 1 A 2 MG/KG) EV EM BOLUS, NA INDUÇÃO.\n2) OU DILUÍDA: 2 ML (100 MG) + 8 ML DE SF 0,9% (10 MG/ML), FAZER 6,5 A 13 ML. PASSA DE 10 ML: PREPARAR 2 SERINGAS.",
   "sem dados [escet]": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular a cetamina.",
-  "peso 70, idade 40 [escet]": "[53 mg EV] VIA ENDOVENOSA\n\n1) ESCETAMINA 50 MG/ML: 1,1 ML (53 MG = 0,75 MG/KG), EV EM 60 SEGUNDOS, NA INDUÇÃO.",
-  "peso 60, idade 80, clcr 25 [escet]": "[45 mg EV] VIA ENDOVENOSA\n\n1) ESCETAMINA 50 MG/ML: 0,9 ML (45 MG = 0,75 MG/KG), EV EM 60 SEGUNDOS, NA INDUÇÃO.",
-  "peso 65, idade 28, gestante true [escet]": "[49 mg EV] VIA ENDOVENOSA\n\n1) ESCETAMINA 50 MG/ML: 1 ML (49 MG = 0,75 MG/KG), EV EM 60 SEGUNDOS, NA INDUÇÃO.",
+  "peso 70, idade 40 [escet]": "[0,7 a 1,4 mL puro] VIA ENDOVENOSA\n\n1) ESCETAMINA (KETAMIN) 50 MG/ML (PURA): FAZER 0,7 A 1,4 ML (35 A 70 MG = 0,5 A 1 MG/KG) EV EM BOLUS, NA INDUÇÃO.\n2) OU DILUÍDA: 2 ML (100 MG) + 8 ML DE SF 0,9% (10 MG/ML), FAZER 3,5 A 7 ML.",
+  "peso 60, idade 80, clcr 25 [escet]": "[0,6 a 1,2 mL puro] VIA ENDOVENOSA\n\n1) ESCETAMINA (KETAMIN) 50 MG/ML (PURA): FAZER 0,6 A 1,2 ML (30 A 60 MG = 0,5 A 1 MG/KG) EV EM BOLUS, NA INDUÇÃO.\n2) OU DILUÍDA: 2 ML (100 MG) + 8 ML DE SF 0,9% (10 MG/ML), FAZER 3 A 6 ML.",
+  "peso 65, idade 28, gestante true [escet]": "[0,6 a 1,3 mL puro] VIA ENDOVENOSA\n\n1) ESCETAMINA (KETAMIN) 50 MG/ML (PURA): FAZER 0,6 A 1,3 ML (30 A 65 MG = 0,5 A 1 MG/KG) EV EM BOLUS, NA INDUÇÃO.\n2) OU DILUÍDA: 2 ML (100 MG) + 8 ML DE SF 0,9% (10 MG/ML), FAZER 3,2 A 6,5 ML.",
   "sem dados [sed]": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular a cetamina.",
   "peso 70, idade 40 [sed]": "[7 a 10,5 mL da diluição] VIA ENDOVENOSA\n\n1) CETAMINA (RACÊMICA) 50 MG/ML: ASPIRAR 2 ML (100 MG) E COMPLETAR COM 8 ML DE SF 0,9% (10 MG/ML). FAZER 7 A 10,5 ML (70 A 105 MG = 1 A 1,5 MG/KG) EV EM 60 SEGUNDOS. PASSA DE 10 ML: PREPARAR 2 SERINGAS.\n2) REPIQUE, SE PRECISAR: 3,5 ML (35 MG = 0,5 MG/KG) A CADA 5 A 10 MINUTOS.\n3) SE FOR ESCETAMINA (KETAMIN), MESMA DILUIÇÃO: METADE DA DOSE, 3,5 A 5,2 ML (35 A 52 MG = 0,5 A 0,75 MG/KG).",
   "peso 60, idade 80, clcr 25 [sed]": "[6 a 9 mL da diluição] VIA ENDOVENOSA\n\n1) CETAMINA (RACÊMICA) 50 MG/ML: ASPIRAR 2 ML (100 MG) E COMPLETAR COM 8 ML DE SF 0,9% (10 MG/ML). FAZER 6 A 9 ML (60 A 90 MG = 1 A 1,5 MG/KG) EV EM 60 SEGUNDOS.\n2) REPIQUE, SE PRECISAR: 3 ML (30 MG = 0,5 MG/KG) A CADA 5 A 10 MINUTOS.\n3) SE FOR ESCETAMINA (KETAMIN), MESMA DILUIÇÃO: METADE DA DOSE, 3 A 4,5 ML (30 A 45 MG = 0,5 A 0,75 MG/KG).",
@@ -383,7 +383,11 @@
   "sem dados [analg]": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular a cetamina.",
   "peso 70, idade 40 [analg]": "[1 a 2,1 mL da diluição] VIA ENDOVENOSA\n\n1) CETAMINA (RACÊMICA) 50 MG/ML: ASPIRAR 2 ML (100 MG) E COMPLETAR COM 8 ML DE SF 0,9% (10 MG/ML). FAZER 1 A 2,1 ML (10 A 21 MG = 0,15 A 0,3 MG/KG) EV LENTO, EM 3 A 5 MINUTOS.\n2) REPIQUE, SE PRECISAR: 1 ML (10 MG = 0,15 MG/KG) DEPOIS DE 15 A 20 MINUTOS.\n3) SE FOR ESCETAMINA (KETAMIN), MESMA DILUIÇÃO: METADE DA DOSE, 0,5 A 1 ML (5 A 10 MG = 0,08 A 0,15 MG/KG).",
   "peso 60, idade 80, clcr 25 [analg]": "[0,9 a 1,8 mL da diluição] VIA ENDOVENOSA\n\n1) CETAMINA (RACÊMICA) 50 MG/ML: ASPIRAR 2 ML (100 MG) E COMPLETAR COM 8 ML DE SF 0,9% (10 MG/ML). FAZER 0,9 A 1,8 ML (9 A 18 MG = 0,15 A 0,3 MG/KG) EV LENTO, EM 3 A 5 MINUTOS.\n2) REPIQUE, SE PRECISAR: 0,9 ML (9 MG = 0,15 MG/KG) DEPOIS DE 15 A 20 MINUTOS.\n3) SE FOR ESCETAMINA (KETAMIN), MESMA DILUIÇÃO: METADE DA DOSE, 0,4 A 0,9 ML (4 A 9 MG = 0,08 A 0,15 MG/KG).",
-  "peso 65, idade 28, gestante true [analg]": "[0,9 a 1,9 mL da diluição] VIA ENDOVENOSA\n\n1) CETAMINA (RACÊMICA) 50 MG/ML: ASPIRAR 2 ML (100 MG) E COMPLETAR COM 8 ML DE SF 0,9% (10 MG/ML). FAZER 0,9 A 1,9 ML (9 A 19 MG = 0,15 A 0,3 MG/KG) EV LENTO, EM 3 A 5 MINUTOS.\n2) REPIQUE, SE PRECISAR: 0,9 ML (9 MG = 0,15 MG/KG) DEPOIS DE 15 A 20 MINUTOS.\n3) SE FOR ESCETAMINA (KETAMIN), MESMA DILUIÇÃO: METADE DA DOSE, 0,4 A 0,9 ML (4 A 9 MG = 0,08 A 0,15 MG/KG)."
+  "peso 65, idade 28, gestante true [analg]": "[0,9 a 1,9 mL da diluição] VIA ENDOVENOSA\n\n1) CETAMINA (RACÊMICA) 50 MG/ML: ASPIRAR 2 ML (100 MG) E COMPLETAR COM 8 ML DE SF 0,9% (10 MG/ML). FAZER 0,9 A 1,9 ML (9 A 19 MG = 0,15 A 0,3 MG/KG) EV LENTO, EM 3 A 5 MINUTOS.\n2) REPIQUE, SE PRECISAR: 0,9 ML (9 MG = 0,15 MG/KG) DEPOIS DE 15 A 20 MINUTOS.\n3) SE FOR ESCETAMINA (KETAMIN), MESMA DILUIÇÃO: METADE DA DOSE, 0,4 A 0,9 ML (4 A 9 MG = 0,08 A 0,15 MG/KG).",
+  "sem dados [bic]": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular a cetamina.",
+  "peso 70, idade 40 [bic]": "[3,5 a 17,5 mL/h] VIA ENDOVENOSA\n\n1) CETAMINA (RACÊMICA) 50 MG/ML: 4 ML (200 MG) + 96 ML DE SF 0,9% (2 MG/ML), EM BOMBA DE INFUSÃO. CORRER 3,5 A 17,5 ML/H (7 A 35 MG/H = 0,1 A 0,5 MG/KG/H), COMO ADJUVANTE (POUPA OPIOIDE E SEDATIVO).",
+  "peso 60, idade 80, clcr 25 [bic]": "[3 a 15 mL/h] VIA ENDOVENOSA\n\n1) CETAMINA (RACÊMICA) 50 MG/ML: 4 ML (200 MG) + 96 ML DE SF 0,9% (2 MG/ML), EM BOMBA DE INFUSÃO. CORRER 3 A 15 ML/H (6 A 30 MG/H = 0,1 A 0,5 MG/KG/H), COMO ADJUVANTE (POUPA OPIOIDE E SEDATIVO).",
+  "peso 65, idade 28, gestante true [bic]": "[3,2 a 16,2 mL/h] VIA ENDOVENOSA\n\n1) CETAMINA (RACÊMICA) 50 MG/ML: 4 ML (200 MG) + 96 ML DE SF 0,9% (2 MG/ML), EM BOMBA DE INFUSÃO. CORRER 3,2 A 16,2 ML/H (6,4 A 32,4 MG/H = 0,1 A 0,5 MG/KG/H), COMO ADJUVANTE (POUPA OPIOIDE E SEDATIVO)."
  },
  "ad_cetirizina_10": {
   "sem dados": "[1 cp/dia] USO ORAL\n\n1) CETIRIZINA 10 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, NO MESMO HORÁRIO, POR 5 DIAS.",
@@ -617,6 +621,12 @@
   "peso 60, idade 80, clcr 25": "[1 cp] USO ORAL\n\n1) DEXCLORFENIRAMINA 2 MG ----------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE COCEIRA OU ALERGIA.",
   "peso 65, idade 28, gestante true": "[1 cp] USO ORAL\n\n1) DEXCLORFENIRAMINA 2 MG ----------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE COCEIRA OU ALERGIA."
  },
+ "ad_dexmedetomidina": {
+  "sem dados": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular a dexmedetomidina.",
+  "peso 70, idade 40": "[3,5 a 24,5 mL/h] VIA ENDOVENOSA\n\n1) DEXMEDETOMIDINA 100 MCG/ML: 2 ML (200 MCG) + 48 ML DE SF 0,9% (4 MCG/ML), EM BOMBA DE INFUSÃO. CORRER 3,5 A 24,5 ML/H (14 A 98 MCG/H = 0,2 A 1,4 MCG/KG/H), SEM BOLUS, TITULANDO PELO RASS (META -2 A 0).",
+  "peso 60, idade 80, clcr 25": "[3 a 21 mL/h] VIA ENDOVENOSA\n\n1) DEXMEDETOMIDINA 100 MCG/ML: 2 ML (200 MCG) + 48 ML DE SF 0,9% (4 MCG/ML), EM BOMBA DE INFUSÃO. CORRER 3 A 21 ML/H (12 A 84 MCG/H = 0,2 A 1,4 MCG/KG/H), SEM BOLUS, TITULANDO PELO RASS (META -2 A 0).",
+  "peso 65, idade 28, gestante true": "[3,2 a 22,7 mL/h] VIA ENDOVENOSA\n\n1) DEXMEDETOMIDINA 100 MCG/ML: 2 ML (200 MCG) + 48 ML DE SF 0,9% (4 MCG/ML), EM BOMBA DE INFUSÃO. CORRER 3,2 A 22,7 ML/H (12,8 A 90,8 MCG/H = 0,2 A 1,4 MCG/KG/H), SEM BOLUS, TITULANDO PELO RASS (META -2 A 0)."
+ },
  "ad_diazepam_ev": {
   "sem dados": "[10 mg EV] VIA ENDOVENOSA\n\n1) DIAZEPAM 5 MG/ML: 2 ML (10 MG), EV LENTO (1 ML POR MINUTO), AGORA. MONITORAR A RESPIRAÇÃO.",
   "peso 70, idade 40": "[10 mg EV] VIA ENDOVENOSA\n\n1) DIAZEPAM 5 MG/ML: 2 ML (10 MG), EV LENTO (1 ML POR MINUTO), AGORA. MONITORAR A RESPIRAÇÃO.",
@@ -791,9 +801,9 @@
  },
  "ad_etomidato": {
   "sem dados": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular o etomidato.",
-  "peso 70, idade 40": "[21 mg EV] VIA ENDOVENOSA\n\n1) ETOMIDATO 2 MG/ML: 10,5 ML (21 MG = 0,3 MG/KG), EV EM 30 A 60 SEGUNDOS, NA INDUÇÃO.",
-  "peso 60, idade 80, clcr 25": "[12 mg EV] VIA ENDOVENOSA\n\n1) ETOMIDATO 2 MG/ML: 6 ML (12 MG = 0,2 MG/KG, IDOSO), EV EM 30 A 60 SEGUNDOS, NA INDUÇÃO.",
-  "peso 65, idade 28, gestante true": "[20 mg EV] VIA ENDOVENOSA\n\n1) ETOMIDATO 2 MG/ML: 10 ML (20 MG = 0,3 MG/KG), EV EM 30 A 60 SEGUNDOS, NA INDUÇÃO.",
+  "peso 70, idade 40": "[7 a 10,5 mL puro] VIA ENDOVENOSA\n\n1) ETOMIDATO 2 MG/ML (PURO): FAZER 7 A 10,5 ML (14 A 21 MG = 0,2 A 0,3 MG/KG) EV EM BOLUS, NA INDUÇÃO.",
+  "peso 60, idade 80, clcr 25": "[6 a 9 mL puro] VIA ENDOVENOSA\n\n1) ETOMIDATO 2 MG/ML (PURO): FAZER 6 A 9 ML (12 A 18 MG = 0,2 A 0,3 MG/KG) EV EM BOLUS, NA INDUÇÃO.",
+  "peso 65, idade 28, gestante true": "[6,5 a 9,7 mL puro] VIA ENDOVENOSA\n\n1) ETOMIDATO 2 MG/ML (PURO): FAZER 6,5 A 9,7 ML (13 A 19,4 MG = 0,2 A 0,3 MG/KG) EV EM BOLUS, NA INDUÇÃO.",
   "sem dados [sed]": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular o etomidato.",
   "peso 70, idade 40 [sed]": "[3,5 a 5,2 mL puro] VIA ENDOVENOSA\n\n1) ETOMIDATO 2 MG/ML (PURO): FAZER 3,5 A 5,2 ML (7 A 10,4 MG = 0,1 A 0,15 MG/KG) EV EM 30 A 60 SEGUNDOS.\n2) REPIQUE, SE PRECISAR: 1,7 ML (3,4 MG = 0,05 MG/KG) A CADA 3 A 5 MINUTOS.",
   "peso 60, idade 80, clcr 25 [sed]": "[3 a 4,5 mL puro] VIA ENDOVENOSA\n\n1) ETOMIDATO 2 MG/ML (PURO): FAZER 3 A 4,5 ML (6 A 9 MG = 0,1 A 0,15 MG/KG) EV EM 30 A 60 SEGUNDOS.\n2) REPIQUE, SE PRECISAR: 1,5 ML (3 MG = 0,05 MG/KG) A CADA 3 A 5 MINUTOS.",
@@ -831,17 +841,21 @@
  },
  "ad_fentanil_ev": {
   "sem dados": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular o fentanil.",
-  "peso 70, idade 40": "[210 mcg EV] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: 4,2 ML (210 MCG = 3 MCG/KG), EV LENTO, 3 MINUTOS ANTES DA INDUÇÃO.",
-  "peso 60, idade 80, clcr 25": "[180 mcg EV] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: 3,6 ML (180 MCG = 3 MCG/KG), EV LENTO, 3 MINUTOS ANTES DA INDUÇÃO.",
-  "peso 65, idade 28, gestante true": "[195 mcg EV] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: 3,9 ML (195 MCG = 3 MCG/KG), EV LENTO, 3 MINUTOS ANTES DA INDUÇÃO.",
+  "peso 70, idade 40": "[4,2 mL puro] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: 4,2 ML (210 MCG = 3 MCG/KG), EV LENTO, 3 MINUTOS ANTES DA INDUÇÃO.",
+  "peso 60, idade 80, clcr 25": "[3,6 mL puro] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: 3,6 ML (180 MCG = 3 MCG/KG), EV LENTO, 3 MINUTOS ANTES DA INDUÇÃO.",
+  "peso 65, idade 28, gestante true": "[3,9 mL puro] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: 3,9 ML (195 MCG = 3 MCG/KG), EV LENTO, 3 MINUTOS ANTES DA INDUÇÃO.",
   "sem dados [analg]": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular o fentanil.",
-  "peso 70, idade 40 [analg]": "[105 mcg EV] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: 2,1 ML (105 MCG = 1,5 MCG/KG), EV LENTO, AGORA (ANTES DA CARDIOVERSÃO OU DO MARCA-PASSO).",
-  "peso 60, idade 80, clcr 25 [analg]": "[90 mcg EV] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: 1,8 ML (90 MCG = 1,5 MCG/KG), EV LENTO, AGORA (ANTES DA CARDIOVERSÃO OU DO MARCA-PASSO).",
-  "peso 65, idade 28, gestante true [analg]": "[100 mcg EV] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: 2 ML (100 MCG = 1,5 MCG/KG), EV LENTO, AGORA (ANTES DA CARDIOVERSÃO OU DO MARCA-PASSO).",
+  "peso 70, idade 40 [analg]": "[2,1 mL puro] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: 2,1 ML (105 MCG = 1,5 MCG/KG), EV LENTO, AGORA (ANTES DA CARDIOVERSÃO OU DO MARCA-PASSO).",
+  "peso 60, idade 80, clcr 25 [analg]": "[1,8 mL puro] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: 1,8 ML (90 MCG = 1,5 MCG/KG), EV LENTO, AGORA (ANTES DA CARDIOVERSÃO OU DO MARCA-PASSO).",
+  "peso 65, idade 28, gestante true [analg]": "[2 mL puro] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: 2 ML (100 MCG = 1,5 MCG/KG), EV LENTO, AGORA (ANTES DA CARDIOVERSÃO OU DO MARCA-PASSO).",
   "sem dados [sed]": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular o fentanil.",
   "peso 70, idade 40 [sed]": "[3,5 a 7 mL da diluição] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: ASPIRAR 2 ML (100 MCG) E COMPLETAR COM 8 ML DE SF 0,9% (10 MCG/ML). FAZER 3,5 A 7 ML (35 A 70 MCG = 0,5 A 1 MCG/KG) EV LENTO, 2 A 3 MINUTOS ANTES DO HIPNÓTICO.\n2) REPIQUE, SE PRECISAR: 1,7 A 3,5 ML (17 A 35 MCG = 0,25 A 0,5 MCG/KG) A CADA 3 A 5 MINUTOS.",
   "peso 60, idade 80, clcr 25 [sed]": "[3 a 6 mL da diluição] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: ASPIRAR 2 ML (100 MCG) E COMPLETAR COM 8 ML DE SF 0,9% (10 MCG/ML). FAZER 3 A 6 ML (30 A 60 MCG = 0,5 A 1 MCG/KG) EV LENTO, 2 A 3 MINUTOS ANTES DO HIPNÓTICO.\n2) REPIQUE, SE PRECISAR: 1,5 A 3 ML (15 A 30 MCG = 0,25 A 0,5 MCG/KG) A CADA 3 A 5 MINUTOS.",
-  "peso 65, idade 28, gestante true [sed]": "[3,2 a 6,5 mL da diluição] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: ASPIRAR 2 ML (100 MCG) E COMPLETAR COM 8 ML DE SF 0,9% (10 MCG/ML). FAZER 3,2 A 6,5 ML (32 A 65 MCG = 0,5 A 1 MCG/KG) EV LENTO, 2 A 3 MINUTOS ANTES DO HIPNÓTICO.\n2) REPIQUE, SE PRECISAR: 1,6 A 3,2 ML (16 A 32 MCG = 0,25 A 0,5 MCG/KG) A CADA 3 A 5 MINUTOS."
+  "peso 65, idade 28, gestante true [sed]": "[3,2 a 6,5 mL da diluição] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: ASPIRAR 2 ML (100 MCG) E COMPLETAR COM 8 ML DE SF 0,9% (10 MCG/ML). FAZER 3,2 A 6,5 ML (32 A 65 MCG = 0,5 A 1 MCG/KG) EV LENTO, 2 A 3 MINUTOS ANTES DO HIPNÓTICO.\n2) REPIQUE, SE PRECISAR: 1,6 A 3,2 ML (16 A 32 MCG = 0,25 A 0,5 MCG/KG) A CADA 3 A 5 MINUTOS.",
+  "sem dados [bic]": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular o fentanil.",
+  "peso 70, idade 40 [bic]": "[4,9 a 14 mL/h] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: 20 ML (1.000 MCG) + 80 ML DE SF 0,9% (10 MCG/ML), EM BOMBA DE INFUSÃO. CORRER 4,9 A 14 ML/H (49 A 140 MCG/H = 0,7 A 2 MCG/KG/H), TITULANDO PELA DOR (BPS < 5 OU CPOT < 3).",
+  "peso 60, idade 80, clcr 25 [bic]": "[4,2 a 12 mL/h] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: 20 ML (1.000 MCG) + 80 ML DE SF 0,9% (10 MCG/ML), EM BOMBA DE INFUSÃO. CORRER 4,2 A 12 ML/H (42 A 120 MCG/H = 0,7 A 2 MCG/KG/H), TITULANDO PELA DOR (BPS < 5 OU CPOT < 3).",
+  "peso 65, idade 28, gestante true [bic]": "[4,5 a 13 mL/h] VIA ENDOVENOSA\n\n1) FENTANIL 50 MCG/ML: 20 ML (1.000 MCG) + 80 ML DE SF 0,9% (10 MCG/ML), EM BOMBA DE INFUSÃO. CORRER 4,5 A 13 ML/H (45 A 130 MCG/H = 0,7 A 2 MCG/KG/H), TITULANDO PELA DOR (BPS < 5 OU CPOT < 3)."
  },
  "ad_fexofenadina": {
   "sem dados": "[1 cp] USO ORAL\n\n1) FEXOFENADINA 180 MG ------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, COM ÁGUA.",
@@ -1300,10 +1314,18 @@
   "peso 70, idade 40 [ev]": "[5 mg EV] VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML: 1 ML (5 MG), EV EM BOLUS LENTO, AGORA. MONITORAR A RESPIRAÇÃO.",
   "peso 60, idade 80, clcr 25 [ev]": "[5 mg EV] VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML: 1 ML (5 MG), EV EM BOLUS LENTO, AGORA. MONITORAR A RESPIRAÇÃO.",
   "peso 65, idade 28, gestante true [ev]": "[5 mg EV] VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML: 1 ML (5 MG), EV EM BOLUS LENTO, AGORA. MONITORAR A RESPIRAÇÃO.",
-  "sem dados [sed]": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular o midazolam da sedação.",
+  "sem dados [sed]": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular o midazolam.",
   "peso 70, idade 40 [sed]": "[1,4 a 3,5 mL da diluição] VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML: ASPIRAR 3 ML (15 MG) E COMPLETAR COM 12 ML DE SF 0,9% (1 MG/ML). FAZER 1,4 A 3,5 ML (1,4 A 3,5 MG = 0,02 A 0,05 MG/KG) EV LENTO.\n2) REPIQUE, SE PRECISAR: 1 A 2 ML (1 A 2 MG) A CADA 2 A 3 MINUTOS.",
   "peso 60, idade 80, clcr 25 [sed]": "[1,2 a 3 mL da diluição] VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML: ASPIRAR 3 ML (15 MG) E COMPLETAR COM 12 ML DE SF 0,9% (1 MG/ML). FAZER 1,2 A 3 ML (1,2 A 3 MG = 0,02 A 0,05 MG/KG) EV LENTO.\n2) REPIQUE, SE PRECISAR: 1 A 2 ML (1 A 2 MG) A CADA 2 A 3 MINUTOS.",
-  "peso 65, idade 28, gestante true [sed]": "[1,3 a 3,2 mL da diluição] VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML: ASPIRAR 3 ML (15 MG) E COMPLETAR COM 12 ML DE SF 0,9% (1 MG/ML). FAZER 1,3 A 3,2 ML (1,3 A 3,2 MG = 0,02 A 0,05 MG/KG) EV LENTO.\n2) REPIQUE, SE PRECISAR: 1 A 2 ML (1 A 2 MG) A CADA 2 A 3 MINUTOS."
+  "peso 65, idade 28, gestante true [sed]": "[1,3 a 3,2 mL da diluição] VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML: ASPIRAR 3 ML (15 MG) E COMPLETAR COM 12 ML DE SF 0,9% (1 MG/ML). FAZER 1,3 A 3,2 ML (1,3 A 3,2 MG = 0,02 A 0,05 MG/KG) EV LENTO.\n2) REPIQUE, SE PRECISAR: 1 A 2 ML (1 A 2 MG) A CADA 2 A 3 MINUTOS.",
+  "sem dados [iot]": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular o midazolam.",
+  "peso 70, idade 40 [iot]": "[1,4 a 4,2 mL puro] VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML (PURO): FAZER 1,4 A 4,2 ML (7 A 21 MG = 0,1 A 0,3 MG/KG) EV EM BOLUS, NA INDUÇÃO (INÍCIO MAIS LENTO, 60 A 90 SEGUNDOS; RISCO DE HIPOTENSÃO).",
+  "peso 60, idade 80, clcr 25 [iot]": "[1,2 a 3,6 mL puro] VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML (PURO): FAZER 1,2 A 3,6 ML (6 A 18 MG = 0,1 A 0,3 MG/KG) EV EM BOLUS, NA INDUÇÃO (INÍCIO MAIS LENTO, 60 A 90 SEGUNDOS; RISCO DE HIPOTENSÃO).",
+  "peso 65, idade 28, gestante true [iot]": "[1,3 a 3,9 mL puro] VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML (PURO): FAZER 1,3 A 3,9 ML (6,5 A 19,5 MG = 0,1 A 0,3 MG/KG) EV EM BOLUS, NA INDUÇÃO (INÍCIO MAIS LENTO, 60 A 90 SEGUNDOS; RISCO DE HIPOTENSÃO).",
+  "sem dados [bic]": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular o midazolam.",
+  "peso 70, idade 40 [bic]": "[1,4 a 7 mL/h] VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML: 20 ML (100 MG) + 80 ML DE SF 0,9% (1 MG/ML), EM BOMBA DE INFUSÃO. CORRER 1,4 A 7 ML/H (1,4 A 7 MG/H = 0,02 A 0,1 MG/KG/H). RESERVAR PARA SEDAÇÃO PROFUNDA OU REFRATÁRIA.",
+  "peso 60, idade 80, clcr 25 [bic]": "[1,2 a 6 mL/h] VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML: 20 ML (100 MG) + 80 ML DE SF 0,9% (1 MG/ML), EM BOMBA DE INFUSÃO. CORRER 1,2 A 6 ML/H (1,2 A 6 MG/H = 0,02 A 0,1 MG/KG/H). RESERVAR PARA SEDAÇÃO PROFUNDA OU REFRATÁRIA.",
+  "peso 65, idade 28, gestante true [bic]": "[1,3 a 6,5 mL/h] VIA ENDOVENOSA\n\n1) MIDAZOLAM 5 MG/ML: 20 ML (100 MG) + 80 ML DE SF 0,9% (1 MG/ML), EM BOMBA DE INFUSÃO. CORRER 1,3 A 6,5 ML/H (1,3 A 6,5 MG/H = 0,02 A 0,1 MG/KG/H). RESERVAR PARA SEDAÇÃO PROFUNDA OU REFRATÁRIA."
  },
  "ad_mometasona_nasal": {
   "sem dados": "[2 jatos] USO NASAL\n\n1) MOMETASONA SPRAY NASAL 50 MCG/JATO ---------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA, 1 VEZ AO DIA. AGITAR ANTES DE USAR.",
@@ -1315,7 +1337,11 @@
   "sem dados": "[2 a 4 mg] VIA ENDOVENOSA\n\n1) MORFINA 10 MG/ML: 1 ML + 9 ML DE SG 5% (FICA 1 MG/ML). FAZER 2 A 4 ML (2 A 4 MG) EV LENTO, ATÉ DE 4/4 HORAS, SE DOR INTENSA.",
   "peso 70, idade 40": "[2 a 4 mg] VIA ENDOVENOSA\n\n1) MORFINA 10 MG/ML: 1 ML + 9 ML DE SG 5% (FICA 1 MG/ML). FAZER 2 A 4 ML (2 A 4 MG) EV LENTO, ATÉ DE 4/4 HORAS, SE DOR INTENSA.",
   "peso 60, idade 80, clcr 25": "[2 a 4 mg] VIA ENDOVENOSA\n\n1) MORFINA 10 MG/ML: 1 ML + 9 ML DE SG 5% (FICA 1 MG/ML). FAZER 2 A 4 ML (2 A 4 MG) EV LENTO, ATÉ DE 4/4 HORAS, SE DOR INTENSA.",
-  "peso 65, idade 28, gestante true": "[2 a 4 mg] VIA ENDOVENOSA\n\n1) MORFINA 10 MG/ML: 1 ML + 9 ML DE SG 5% (FICA 1 MG/ML). FAZER 2 A 4 ML (2 A 4 MG) EV LENTO, ATÉ DE 4/4 HORAS, SE DOR INTENSA."
+  "peso 65, idade 28, gestante true": "[2 a 4 mg] VIA ENDOVENOSA\n\n1) MORFINA 10 MG/ML: 1 ML + 9 ML DE SG 5% (FICA 1 MG/ML). FAZER 2 A 4 ML (2 A 4 MG) EV LENTO, ATÉ DE 4/4 HORAS, SE DOR INTENSA.",
+  "sem dados [bic]": "[2 a 10 mL/h] VIA ENDOVENOSA\n\n1) MORFINA 10 MG/ML: 5 ML (50 MG) + 45 ML DE SF 0,9% (1 MG/ML), EM BOMBA DE INFUSÃO. CORRER 2 A 10 ML/H (2 A 10 MG/H), TITULANDO PELA DOR (BPS < 5 OU CPOT < 3). EVITAR NA INSUFICIÊNCIA RENAL.",
+  "peso 70, idade 40 [bic]": "[2 a 10 mL/h] VIA ENDOVENOSA\n\n1) MORFINA 10 MG/ML: 5 ML (50 MG) + 45 ML DE SF 0,9% (1 MG/ML), EM BOMBA DE INFUSÃO. CORRER 2 A 10 ML/H (2 A 10 MG/H), TITULANDO PELA DOR (BPS < 5 OU CPOT < 3). EVITAR NA INSUFICIÊNCIA RENAL.",
+  "peso 60, idade 80, clcr 25 [bic]": "[2 a 10 mL/h] VIA ENDOVENOSA\n\n1) MORFINA 10 MG/ML: 5 ML (50 MG) + 45 ML DE SF 0,9% (1 MG/ML), EM BOMBA DE INFUSÃO. CORRER 2 A 10 ML/H (2 A 10 MG/H), TITULANDO PELA DOR (BPS < 5 OU CPOT < 3). EVITAR NA INSUFICIÊNCIA RENAL.",
+  "peso 65, idade 28, gestante true [bic]": "[2 a 10 mL/h] VIA ENDOVENOSA\n\n1) MORFINA 10 MG/ML: 5 ML (50 MG) + 45 ML DE SF 0,9% (1 MG/ML), EM BOMBA DE INFUSÃO. CORRER 2 A 10 ML/H (2 A 10 MG/H), TITULANDO PELA DOR (BPS < 5 OU CPOT < 3). EVITAR NA INSUFICIÊNCIA RENAL."
  },
  "ad_moxifloxacino_400": {
   "sem dados": "[1 cp/dia] USO ORAL\n\n1) MOXIFLOXACINO 400 MG --------------------- 7 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, NO MESMO HORÁRIO, POR 7 DIAS.",
@@ -1667,13 +1693,17 @@
  },
  "ad_propofol": {
   "sem dados": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular o propofol.",
-  "peso 70, idade 40": "[105 mg EV] VIA ENDOVENOSA\n\n1) PROPOFOL 10 MG/ML: 10,5 ML (105 MG = 1,5 MG/KG), EV, NA INDUÇÃO, TITULANDO PELA RESPOSTA.",
-  "peso 60, idade 80, clcr 25": "[90 mg EV] VIA ENDOVENOSA\n\n1) PROPOFOL 10 MG/ML: 9 ML (90 MG = 1,5 MG/KG), EV, NA INDUÇÃO, TITULANDO PELA RESPOSTA.",
-  "peso 65, idade 28, gestante true": "[98 mg EV] VIA ENDOVENOSA\n\n1) PROPOFOL 10 MG/ML: 9,8 ML (98 MG = 1,5 MG/KG), EV, NA INDUÇÃO, TITULANDO PELA RESPOSTA.",
+  "peso 70, idade 40": "[7 a 14 mL puro] VIA ENDOVENOSA\n\n1) PROPOFOL 10 MG/ML (PURO): FAZER 7 A 14 ML (70 A 140 MG = 1 A 2 MG/KG) EV, NA INDUÇÃO. INSTÁVEL: USAR MENOS (OU OUTRO INDUTOR).",
+  "peso 60, idade 80, clcr 25": "[6 a 12 mL puro] VIA ENDOVENOSA\n\n1) PROPOFOL 10 MG/ML (PURO): FAZER 6 A 12 ML (60 A 120 MG = 1 A 2 MG/KG) EV, NA INDUÇÃO. INSTÁVEL: USAR MENOS (OU OUTRO INDUTOR).",
+  "peso 65, idade 28, gestante true": "[6,5 a 13 mL puro] VIA ENDOVENOSA\n\n1) PROPOFOL 10 MG/ML (PURO): FAZER 6,5 A 13 ML (65 A 130 MG = 1 A 2 MG/KG) EV, NA INDUÇÃO. INSTÁVEL: USAR MENOS (OU OUTRO INDUTOR).",
   "sem dados [sed]": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular o propofol.",
   "peso 70, idade 40 [sed]": "[3,5 a 7 mL puro] VIA ENDOVENOSA\n\n1) PROPOFOL 10 MG/ML (PURO): FAZER 3,5 A 7 ML (35 A 70 MG = 0,5 A 1 MG/KG) EV EM 30 A 60 SEGUNDOS.\n2) REPIQUE, SE PRECISAR: 1,7 A 3,5 ML (17 A 35 MG = 0,25 A 0,5 MG/KG) A CADA 1 A 3 MINUTOS.",
   "peso 60, idade 80, clcr 25 [sed]": "[3 a 6 mL puro] VIA ENDOVENOSA\n\n1) PROPOFOL 10 MG/ML (PURO): FAZER 3 A 6 ML (30 A 60 MG = 0,5 A 1 MG/KG) EV EM 30 A 60 SEGUNDOS.\n2) REPIQUE, SE PRECISAR: 1,5 A 3 ML (15 A 30 MG = 0,25 A 0,5 MG/KG) A CADA 1 A 3 MINUTOS.",
-  "peso 65, idade 28, gestante true [sed]": "[3,2 a 6,5 mL puro] VIA ENDOVENOSA\n\n1) PROPOFOL 10 MG/ML (PURO): FAZER 3,2 A 6,5 ML (32 A 65 MG = 0,5 A 1 MG/KG) EV EM 30 A 60 SEGUNDOS.\n2) REPIQUE, SE PRECISAR: 1,6 A 3,2 ML (16 A 32 MG = 0,25 A 0,5 MG/KG) A CADA 1 A 3 MINUTOS."
+  "peso 65, idade 28, gestante true [sed]": "[3,2 a 6,5 mL puro] VIA ENDOVENOSA\n\n1) PROPOFOL 10 MG/ML (PURO): FAZER 3,2 A 6,5 ML (32 A 65 MG = 0,5 A 1 MG/KG) EV EM 30 A 60 SEGUNDOS.\n2) REPIQUE, SE PRECISAR: 1,6 A 3,2 ML (16 A 32 MG = 0,25 A 0,5 MG/KG) A CADA 1 A 3 MINUTOS.",
+  "sem dados [bic]": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular o propofol.",
+  "peso 70, idade 40 [bic]": "[2,1 a 21 mL/h] VIA ENDOVENOSA\n\n1) PROPOFOL 10 MG/ML (PURO, FRASCO DE 100 ML), EM BOMBA DE INFUSÃO. CORRER 2,1 A 21 ML/H (21 A 210 MG/H = 0,3 A 3 MG/KG/H), TITULANDO PELO RASS (META -2 A 0). TROCAR FRASCO E EQUIPO A CADA 12 HORAS.",
+  "peso 60, idade 80, clcr 25 [bic]": "[1,8 a 18 mL/h] VIA ENDOVENOSA\n\n1) PROPOFOL 10 MG/ML (PURO, FRASCO DE 100 ML), EM BOMBA DE INFUSÃO. CORRER 1,8 A 18 ML/H (18 A 180 MG/H = 0,3 A 3 MG/KG/H), TITULANDO PELO RASS (META -2 A 0). TROCAR FRASCO E EQUIPO A CADA 12 HORAS.",
+  "peso 65, idade 28, gestante true [bic]": "[1,9 a 19,5 mL/h] VIA ENDOVENOSA\n\n1) PROPOFOL 10 MG/ML (PURO, FRASCO DE 100 ML), EM BOMBA DE INFUSÃO. CORRER 1,9 A 19,5 ML/H (19 A 195 MG/H = 0,3 A 3 MG/KG/H), TITULANDO PELO RASS (META -2 A 0). TROCAR FRASCO E EQUIPO A CADA 12 HORAS."
  },
  "ad_protamina": {
   "sem dados": "[1 mg/100 UI] VIA ENDOVENOSA\n\n1) PROTAMINA 10 MG/ML: 0,1 ML (1 MG) PARA CADA 100 UI DE HEPARINA A NEUTRALIZAR, EV LENTO EM 10 MINUTOS. MÁXIMO 5 ML (50 MG) POR VEZ. SE A QUANTIDADE DE HEPARINA NÃO FOR CONHECIDA: NO MÁXIMO 1 ML.",
@@ -1701,9 +1731,9 @@
  },
  "ad_rocuronio": {
   "sem dados": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular o rocurônio.",
-  "peso 70, idade 40": "[70 mg EV] VIA ENDOVENOSA\n\n1) ROCURÔNIO 10 MG/ML: 7 ML (70 MG = 1 MG/KG), EV EM BOLUS, LOGO APÓS O INDUTOR.",
-  "peso 60, idade 80, clcr 25": "[60 mg EV] VIA ENDOVENOSA\n\n1) ROCURÔNIO 10 MG/ML: 6 ML (60 MG = 1 MG/KG), EV EM BOLUS, LOGO APÓS O INDUTOR.",
-  "peso 65, idade 28, gestante true": "[65 mg EV] VIA ENDOVENOSA\n\n1) ROCURÔNIO 10 MG/ML: 6,5 ML (65 MG = 1 MG/KG), EV EM BOLUS, LOGO APÓS O INDUTOR."
+  "peso 70, idade 40": "[7 a 8,4 mL puro] VIA ENDOVENOSA\n\n1) ROCURÔNIO 10 MG/ML (PURO): FAZER 7 A 8,4 ML (70 A 84 MG = 1 A 1,2 MG/KG) EV EM BOLUS, LOGO APÓS O INDUTOR. ATENÇÃO: BLOQUEIO DE 45 A 70 MINUTOS, INICIAR LOGO A SEDOANALGESIA CONTÍNUA.",
+  "peso 60, idade 80, clcr 25": "[6 a 7,2 mL puro] VIA ENDOVENOSA\n\n1) ROCURÔNIO 10 MG/ML (PURO): FAZER 6 A 7,2 ML (60 A 72 MG = 1 A 1,2 MG/KG) EV EM BOLUS, LOGO APÓS O INDUTOR. ATENÇÃO: BLOQUEIO DE 45 A 70 MINUTOS, INICIAR LOGO A SEDOANALGESIA CONTÍNUA.",
+  "peso 65, idade 28, gestante true": "[6,5 a 7,8 mL puro] VIA ENDOVENOSA\n\n1) ROCURÔNIO 10 MG/ML (PURO): FAZER 6,5 A 7,8 ML (65 A 78 MG = 1 A 1,2 MG/KG) EV EM BOLUS, LOGO APÓS O INDUTOR. ATENÇÃO: BLOQUEIO DE 45 A 70 MINUTOS, INICIAR LOGO A SEDOANALGESIA CONTÍNUA."
  },
  "ad_salbutamol": {
   "sem dados": "[4 a 10 jatos] USO INALATÓRIO\n\n1) SALBUTAMOL SPRAY 100 MCG/JATO: FAZER 4 A 10 JATOS COM ESPAÇADOR, A CADA 20 MINUTOS NA PRIMEIRA HORA.",
@@ -1773,13 +1803,9 @@
  },
  "ad_succinilcolina": {
   "sem dados": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular a succinilcolina.",
-  "peso 70, idade 40": "[105 mg EV] VIA ENDOVENOSA\n\n1) SUCCINILCOLINA 100 MG: RECONSTITUIR CADA FRASCO EM 2 ML DE SF 0,9% (50 MG/ML), USAR 2 FRASCOS. FAZER 2,1 ML (105 MG = 1,5 MG/KG) EV EM BOLUS, LOGO APÓS O INDUTOR.",
-  "peso 60, idade 80, clcr 25": "[90 mg EV] VIA ENDOVENOSA\n\n1) SUCCINILCOLINA 100 MG: RECONSTITUIR CADA FRASCO EM 2 ML DE SF 0,9% (50 MG/ML). FAZER 1,8 ML (90 MG = 1,5 MG/KG) EV EM BOLUS, LOGO APÓS O INDUTOR.",
-  "peso 65, idade 28, gestante true": "[98 mg EV] VIA ENDOVENOSA\n\n1) SUCCINILCOLINA 100 MG: RECONSTITUIR CADA FRASCO EM 2 ML DE SF 0,9% (50 MG/ML). FAZER 2 ML (98 MG = 1,5 MG/KG) EV EM BOLUS, LOGO APÓS O INDUTOR.",
-  "sem dados [1]": "[Peso?] ATENÇÃO: Insira o peso do paciente para calcular a succinilcolina.",
-  "peso 70, idade 40 [1]": "[70 mg EV] VIA ENDOVENOSA\n\n1) SUCCINILCOLINA 100 MG: RECONSTITUIR CADA FRASCO EM 2 ML DE SF 0,9% (50 MG/ML). FAZER 1,4 ML (70 MG = 1 MG/KG) EV EM BOLUS, LOGO APÓS O INDUTOR.",
-  "peso 60, idade 80, clcr 25 [1]": "[60 mg EV] VIA ENDOVENOSA\n\n1) SUCCINILCOLINA 100 MG: RECONSTITUIR CADA FRASCO EM 2 ML DE SF 0,9% (50 MG/ML). FAZER 1,2 ML (60 MG = 1 MG/KG) EV EM BOLUS, LOGO APÓS O INDUTOR.",
-  "peso 65, idade 28, gestante true [1]": "[65 mg EV] VIA ENDOVENOSA\n\n1) SUCCINILCOLINA 100 MG: RECONSTITUIR CADA FRASCO EM 2 ML DE SF 0,9% (50 MG/ML). FAZER 1,3 ML (65 MG = 1 MG/KG) EV EM BOLUS, LOGO APÓS O INDUTOR."
+  "peso 70, idade 40": "[7 a 10,5 mL da diluição] VIA ENDOVENOSA\n\n1) SUCCINILCOLINA 100 MG: RECONSTITUIR CADA FRASCO EM 10 ML DE SF 0,9% (10 MG/ML); PREPARAR 2 FRASCOS (A DOSE PASSA DE 10 ML). FAZER 7 A 10,5 ML (70 A 105 MG = 1 A 1,5 MG/KG) EV EM BOLUS, LOGO APÓS O INDUTOR.",
+  "peso 60, idade 80, clcr 25": "[6 a 9 mL da diluição] VIA ENDOVENOSA\n\n1) SUCCINILCOLINA 100 MG: RECONSTITUIR CADA FRASCO EM 10 ML DE SF 0,9% (10 MG/ML). FAZER 6 A 9 ML (60 A 90 MG = 1 A 1,5 MG/KG) EV EM BOLUS, LOGO APÓS O INDUTOR.",
+  "peso 65, idade 28, gestante true": "[6,5 a 9,7 mL da diluição] VIA ENDOVENOSA\n\n1) SUCCINILCOLINA 100 MG: RECONSTITUIR CADA FRASCO EM 10 ML DE SF 0,9% (10 MG/ML). FAZER 6,5 A 9,7 ML (65 A 97 MG = 1 A 1,5 MG/KG) EV EM BOLUS, LOGO APÓS O INDUTOR."
  },
  "ad_sulfadiazina_prata": {
   "sem dados": "[2x/dia] USO TÓPICO\n\n1) SULFADIAZINA DE PRATA 1% CREME ----------- 1 BISNAGA\nLIMPAR A LESÃO, APLICAR UMA CAMADA DO CREME E COBRIR COM GAZE, 2 VEZES AO DIA, ATÉ MELHORAR.",

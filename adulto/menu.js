@@ -158,8 +158,9 @@ const categoriasAdulto = [
     {
         id: "ad-cat-emergencia", titulo: "Emergência (IOT e Choque)", curto: "Emerg.", cor: "tarja-rsi", icone: "cat-rsi",
         patologias: [
-            { nome: "Intubação em Sequência Rápida (Hospitalar)", remedios: ["ad_fentanil_ev@iot", "ad_etomidato", "ad_cetamina@racemica", "ad_propofol", "ad_succinilcolina@1.5", "ad_rocuronio"] },
+            { nome: "Intubação em Sequência Rápida (Hospitalar)", remedios: ["ad_fentanil_ev@iot", "ad_etomidato", "ad_cetamina@racemica", "ad_propofol", "ad_midazolam_5@iot", "ad_succinilcolina", "ad_rocuronio"] },
             { nome: "Parada Cardiorrespiratória (Hospitalar)", remedios: ["ad_adrenalina_pcr", "ad_amiodarona_ev@pcr", "ad_lidocaina_pcr"] },
+            { nome: "Sedoanalgesia Contínua em Ventilação Mecânica (Hospitalar)", remedios: ["ad_fentanil_ev@bic", "ad_morfina_ev@bic", "ad_propofol@bic", "ad_dexmedetomidina", "ad_midazolam_5@bic", "ad_cetamina@bic"] },
             { nome: "Sedação para Procedimentos (Hospitalar)", remedios: ["ad_fentanil_ev@sed", "ad_propofol@sed", "ad_cetamina@sed", "ad_cetofol", "ad_etomidato@sed", "ad_midazolam_5@sed", "ad_naloxona", "ad_flumazenil"] },
             { nome: "Bradicardia Instável (Hospitalar)", remedios: ["ad_atropina", "ad_dopamina@bradi", "ad_adrenalina_bic@bradi", "ad_fentanil_ev@analg"] },
             { nome: "Choque Séptico (Hospitalar)", remedios: ["ad_noradrenalina", "ad_vasopressina", "ad_dobutamina", "ad_dopamina@choque"] },
