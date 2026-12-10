@@ -106,14 +106,16 @@ function svpAdrDevida(t, k) { return Math.min(t + SVP_ADR_MIN, svp.c0 + (k + 2 -
    - ciclos passados: o que foi REGISTRADO ("✓ Feita", svp.dados[n] = { adr: hora, amio: nº da dose });
    - ciclo atual e próximos: projeção. Adrenalina pelo RELÓGIO: 1ª o quanto antes no não chocável ou depois do 2º choque; depois, no ciclo em que
      começa o 2º ciclo depois da última dose de verdade (ou 4 min, se ninguém trocar de ciclo). Amiodarona/lidocaína só em ciclo chocável: 1ª no 3º choque, 2ª dois choques depois da 1ª.
+     Começou em assistolia/AESP e virou chocável: o algoritmo da AHA 2025 entra no quadro 5 ("Go to 5"): choque → RCP com adrenalina (relógio dela) → choque → amiodarona,
+     ou seja, a 1ª amiodarona vem no 2º choque (pergunta do Dr. Jonas, 12/2026).
    Cada remédio vem com estado: "feito" (registrado), "agora" (devido já: pisca) ou "plano". */
 function svpPlano(pac, quantos) {
     let agoraT = Date.now(), c0 = svp.rodando ? svp.c0 : agoraT;
     let inicio = m => c0 + (m - svp.ciclo) * SVP_CICLO_S * 1000;
-    let choques = 0, adrT = null, adrK = 0, amio = 0, amioChoque = 0, viaAerea = false, lista = [];
+    let choques = 0, adrT = null, adrK = 0, amio = 0, amioChoque = 0, viaAerea = false, lista = [], naoAntes = false, pelo5 = false;
     for (let n = 1; n <= quantos; n++) {
         let R = svpRitmoDe(n), d = svp.dados[n] || {}, rem = [], det = [];
-        if (R === "choque") choques++;
+        if (R === "choque") { if (choques === 0) pelo5 = naoAntes; choques++; } else if (choques === 0) naoAntes = true;
         let passado = svp.rodando && n < svp.ciclo, atual = svp.rodando && n === svp.ciclo;
         /* adrenalina */
         if (d.adr) { rem.push({ tipo: "adr", estado: "feito" }); adrT = d.adr; adrK = n; }
@@ -127,12 +129,14 @@ function svpPlano(pac, quantos) {
         }
         /* antiarrítmico */
         if (d.amio) { rem.push({ tipo: "amio", dose: d.amio, estado: "feito" }); amio = d.amio; amioChoque = choques; }
-        else if (!passado && R === "choque" && ((amio === 0 && choques >= 3) || (amio === 1 && choques >= amioChoque + 2))) {
+        else if (!passado && R === "choque" && ((amio === 0 && choques >= (pelo5 ? 2 : 3)) || (amio === 1 && choques >= amioChoque + 2))) {
             amio++; amioChoque = choques; rem.push({ tipo: "amio", dose: amio, estado: atual ? "agora" : "plano" });
         }
         if (n === 1) det.push("acesso IV/IO");
         else if (!viaAerea) { det.push("via aérea avançada e capnografia"); viaAerea = true; }
         if (n >= 3 && !rem.length) det.push("tratar causas (Hs e Ts)");
+        /* os dois no mesmo ciclo: amiodarona logo depois do choque, adrenalina em seguida (cada um no seu relógio) */
+        rem.sort((x, y) => (x.tipo === "amio" ? 0 : 1) - (y.tipo === "amio" ? 0 : 1));
         lista.push({ n, ritmo: R, choque: R === "choque", rem, det });
     }
     return lista;
@@ -179,13 +183,13 @@ function svpPainelHtml(pac) {
     if (!svp.rodando) return "";
     let e = escaparHtml, st = svpEstadoRem(pac), nomes = svpNomes(pac);
     let amio = st.amio
-        ? `<div class="svp-agora ${st.amio.cat}"><div><b>${e(nomes.amio(st.amio.dose))}</b><small>${st.amio.cat === "feito" ? "feita neste ciclo" : "FAZER AGORA (" + (st.amio.dose === 1 ? "3º choque" : "2ª dose") + ") · " + e(nomes.lido(st.amio.dose))}</small></div>
+        ? `<div class="svp-agora ${st.amio.cat}"><div><b>${e(nomes.amio(st.amio.dose))}</b><small>${st.amio.cat === "feito" ? "feita neste ciclo" : "FAZER AGORA, logo após o choque (" + (st.amio.dose === 1 ? "1ª dose" : "2ª dose") + ") · " + e(nomes.lido(st.amio.dose))}</small></div>
             ${st.amio.cat === "feito" ? `<button type="button" data-svp="desfaz-amio">Desfazer</button>` : `<button type="button" class="svp-feita" data-svp="dar-amio">✓ Feita</button>`}</div>`
         : "";
     return `<div class="svp-painel" id="svpPainel"><div class="svp-sub" style="margin-top:0">Remédios agora</div>
-        <div class="svp-agora ${st.adr.cat}" id="svpAdr"><div><b>${e(nomes.adr)}</b><small id="svpAdrTxt">${e(st.adr.txt)}</small></div>
+        ${st.amio && st.amio.cat !== "feito" ? amio : ""}<div class="svp-agora ${st.adr.cat}" id="svpAdr"><div><b>${e(nomes.adr)}</b><small id="svpAdrTxt">${e(st.adr.txt)}</small></div>
             ${st.adr.cat === "feito" ? `<button type="button" data-svp="desfaz-adr">Desfazer</button>` : `<button type="button" class="svp-feita" data-svp="dar-adr">✓ Feita</button>`}</div>
-        ${amio}</div>`;
+        ${st.amio && st.amio.cat === "feito" ? amio : ""}</div>`;
 }
 /* toque curto de "hora do remédio" (diferente do alarme do ritmo) */
 function svpAvisoRemedio() {
