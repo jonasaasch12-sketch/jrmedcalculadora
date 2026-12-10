@@ -522,5 +522,139 @@ registrarMedicamentosAdulto({
             interacoes: "Outros produtos com difenidramina; IMAO; depressores do SNC e álcool; anticolinérgicos; não associar com codeína.",
             fonteRevisao: AD_RSP_FONTE("Benalet (Janssen)")
         }
+    },
+
+    // ---------- Guia da UPA 2026: respiratório ----------
+    "ad_beclometasona_50": {
+        cat: "ad-cat-respiratorio", nome: "Beclometasona 50 mcg Spray (Clenil HFA)", apres: "Aerossol 50 mcg/jato",
+        kw: "beclometasona clenil 50 corticoide inalatorio asma manutencao",
+        calc: () => ({ v: "2 jatos 12/12h", r: `${AD_RSP_INAL}1) BECLOMETASONA 50 MCG/JATO (CLENIL HFA) ----- 1 FR\nINALAR 2 JATOS DE 12/12 HORAS, TODOS OS DIAS (USO CONTÍNUO). ENXAGUAR A BOCA COM ÁGUA DEPOIS DE CADA USO.` }),
+        detalhes: { indicacao: "Asma persistente leve: manutenção (com salbutamol para a crise).", dose: "2 jatos (100 mcg) de 12/12 horas (Guia da UPA; bula: adulto começa com 4 jatos de 12/12 horas, até 16 jatos por dia nos casos graves).", atencao: "Não serve para a crise. Enxaguar a boca depois (candidíase oral). Contraindicada na tuberculose pulmonar e no herpes simples." },
+        ficha: {
+            apresentacoes: "Aerossol 50, 100, 200 e 250 mcg por jato, frasco com 200 doses e inalador.",
+            indicacoes: "Tratamento preventivo da asma.",
+            dose: "Adulto (50 mcg/jato): 200 mcg (4 jatos) de 12/12 horas; casos graves 600 a 800 mcg por dia.",
+            doseMaxima: "800 mcg por dia (16 jatos de 50 mcg).",
+            via: "Inalatória oral (com espaçador ou inalador em L). Agitar e liberar 1 jato se ficou 3 dias sem uso.",
+            contraindicacoes: "Alergia aos componentes ou a corticoides; herpes simples; tuberculose pulmonar (ativa ou inativa); sensibilidade ao álcool. Não trata a crise aguda.",
+            efeitosAdversos: "Candidíase oral, rouquidão, irritação da garganta; broncoespasmo paradoxal (raro).",
+            fonteRevisao: AD_UPA_FONTE("Clenil HFA (dipropionato de beclometasona)", "12 e 13")
+        }
+    },
+    "ad_formoterol_budesonida_6": {
+        cat: "ad-cat-respiratorio", nome: "Formoterol 6 + Budesonida 100 ou 200 mcg (Alenia)", apres: "Cápsula inalatória 6/100 ou 6/200 mcg",
+        kw: "formoterol budesonida alenia 6 100 200 asma manutencao step 3 4",
+        opcoes: [{ id: "100", rotulo: "6/100 mcg" }, { id: "200", rotulo: "6/200 mcg" }],
+        calc: (pac, op) => { const b = op === "200" ? 200 : 100; return { v: "1 inal 12/12h", r: `${AD_RSP_INAL}1) FORMOTEROL 6 MCG + BUDESONIDA ${b} MCG (CÁPSULA INALATÓRIA) ---- 1 CX\nINALAR 1 CÁPSULA DE 12/12 HORAS, TODOS OS DIAS (USO CONTÍNUO). ENXAGUAR A BOCA COM ÁGUA DEPOIS DE CADA USO.` }; },
+        detalhes: { indicacao: "Asma: manutenção (6/100 no degrau 3; 6/200 no degrau 4).", dose: "1 cápsula de 12/12 horas (Guia da UPA; bula: 1 a 2 cápsulas de 12/12 horas, no máximo 4 por dia na manutenção).", atencao: "Não engolir a cápsula. Na crise, a bula permite doses extras até 8 cápsulas por dia. Contraindicado na tuberculose pulmonar ativa." },
+        ficha: {
+            apresentacoes: "Cápsulas inalatórias 6/100, 6/200 e 12/400 mcg, com inalador.",
+            indicacoes: "Asma (6/100, 6/200 e 12/400) e DPOC (6/200 e 12/400).",
+            dose: "Asma, adulto: 1 a 2 cápsulas de 12/12 horas; na exacerbação, doses extras até 8 cápsulas por dia.",
+            doseMaxima: "Manutenção: 4 cápsulas por dia; com resgate: 8 cápsulas por dia.",
+            via: "Inalatória oral, com o inalador da caixa; tirar a cápsula do frasco só na hora de usar.",
+            contraindicacoes: "Alergia ao formoterol, à budesonida ou à lactose; tuberculose pulmonar ativa; menores de 4 anos.",
+            efeitosAdversos: "Tremor, palpitação, cefaleia, candidíase oral, rouquidão.",
+            interacoes: "Betabloqueadores (reduzem o efeito); cetoconazol e itraconazol (aumentam a budesonida).",
+            fonteRevisao: AD_UPA_FONTE("Alenia (formoterol + budesonida)", "12 a 14")
+        }
+    },
+    "ad_amoxicilina_500": {
+        cat: "ad-cat-respiratorio", nome: "Amoxicilina 500 mg", apres: "Cápsula ou comprimido 500 mg",
+        kw: "amoxicilina 500 amoxil antibiotico faringite otite pneumonia dpoc sinusite",
+        opcoes: [{ id: "10d", rotulo: "8/8h por 10 dias" }, { id: "14d", rotulo: "8/8h por 14 dias" }],
+        calc: (pac, op) => { const d = op === "14d" ? 14 : 10; return { v: "1 cp 8/8h", r: `${AD_RSP_UO}1) AMOXICILINA 500 MG ----------------------- ${d * 3} CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, POR ${d} DIAS.` }; },
+        detalhes: { indicacao: "Faringoamigdalite estreptocócica, otite média, PAC leve e DPOC exacerbada (10 dias); rinossinusite bacteriana (14 dias).", dose: "500 mg de 8/8 horas por 10 ou 14 dias (Guia da UPA e bula: 500 mg de 8/8 horas).", atencao: "ClCr 10 a 30: no máximo 500 mg de 12/12 horas; abaixo de 10: 500 mg por dia. Alergia a penicilina: não usar." },
+        ficha: {
+            apresentacoes: "Cápsula 500 mg; comprimido 875 mg; suspensão oral.",
+            indicacoes: "Infecções por germes sensíveis: vias aéreas, ouvido, urinárias, pele.",
+            dose: "500 mg de 8/8 horas; infecção respiratória grave: até 3 g de 12/12 horas.",
+            doseMaxima: "6 g por dia.",
+            via: "Oral, de preferência nas refeições; cápsula inteira com água.",
+            contraindicacoes: "Alergia a penicilinas ou cefalosporinas.",
+            ajusteRenal: "ClCr 10 a 30: 500 mg de 12/12 horas no máximo; ClCr < 10: 500 mg por dia.",
+            efeitosAdversos: "Diarreia, náusea, exantema; reação alérgica grave (rara).",
+            interacoes: "Alopurinol (exantema); anticoagulantes orais (aumento do INR); metotrexato.",
+            fonteRevisao: AD_UPA_FONTE("Amoxil (amoxicilina)", "14, 16, 19 e 69")
+        }
+    },
+    "ad_levofloxacino_500_7d": {
+        cat: "ad-cat-respiratorio", nome: "Levofloxacino 500 mg (PAC)", apres: "Comprimido 500 mg",
+        kw: "levofloxacino 500 levaquin quinolona pneumonia pac",
+        calc: pac => adultoAvisoIdade(pac, 18, "Levofloxacino") || { v: "1 cp/dia", r: `${AD_RSP_UO}1) LEVOFLOXACINO 500 MG --------------------- 7 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, NO MESMO HORÁRIO, POR 7 DIAS.` },
+        detalhes: { indicacao: "Pneumonia adquirida na comunidade leve (alternativa).", dose: "500 mg 1 vez ao dia por 7 dias (Guia da UPA e bula: 500 mg a cada 24 horas).", atencao: "Não usar em menor de 18 anos. Risco de tendinite e ruptura de tendão (mais em idoso e com corticoide), QT longo. Antiácido, ferro e zinco: 2 horas antes ou depois." },
+        ficha: Object.assign({}, AD_FICHA_LEVO, {
+            apresentacoes: "Comprimido 500 mg e 750 mg; bolsa injetável 5 mg/mL.",
+            dose: "Bula (oral, 500 mg): 500 mg a cada 24 horas, com função renal normal. O Guia da UPA usa 7 dias na PAC leve.",
+            ajusteRenal: "ClCr < 50: aumentar o intervalo conforme a bula (o comprimido de 500 mg não deve ser partido).",
+            fonteRevisao: AD_UPA_FONTE("Levaquin (levofloxacino)", "20")
+        })
+    },
+    "ad_levodropropizina": {
+        cat: "ad-cat-respiratorio", nome: "Levodropropizina Xarope 6 mg/mL (Zyplo)", apres: "Xarope 6 mg/mL",
+        kw: "levodropropizina zyplo antux xarope tosse seca",
+        calc: pac => adultoAvisoIdade(pac, 12, "Levodropropizina na dose de adulto") || { v: "10 mL até 3x/dia", r: `${AD_RSP_UO}1) LEVODROPROPIZINA XAROPE 6 MG/ML ---------- 1 FR\nTOMAR 10 ML, VIA ORAL, SE TOSSE, ATÉ 3 VEZES AO DIA (INTERVALO MÍNIMO DE 6 HORAS), ENTRE AS REFEIÇÕES, POR ATÉ 7 DIAS.` },
+        detalhes: { indicacao: "Tosse seca incômoda.", dose: "10 mL até 3 vezes ao dia, intervalo mínimo de 6 horas (bula). O Guia da UPA usa 15 mL de 6/6 horas: acima da bula, ficou a bula.", atencao: "No máximo 7 dias. Não usar com secreção brônquica abundante, insuficiência hepática grave, gestação e amamentação. Tem açúcar (diabético)." },
+        ficha: {
+            apresentacoes: "Xarope 6 mg/mL, frascos de 60, 120 e 200 mL.",
+            indicacoes: "Tosse seca (não produtiva).",
+            dose: "Adulto e maior de 12 anos: 10 mL até 3 vezes ao dia, intervalo mínimo de 6 horas.",
+            doseMaxima: "30 mL (180 mg) por dia; no máximo 7 dias.",
+            via: "Oral, entre as refeições, com o copo-medida.",
+            contraindicacoes: "Alergia; redução dos movimentos ciliares; hipersecreção brônquica; insuficiência hepática grave; gestação e amamentação (só com orientação); uso prolongado.",
+            efeitosAdversos: "Náusea, azia, diarreia, sonolência, cansaço, palpitação.",
+            interacoes: "Sedativos e álcool (mais sonolência).",
+            fonteRevisao: AD_UPA_FONTE("Zyplo (levodropropizina)", "16 e 17")
+        }
+    },
+    "ad_ambroxol_xarope": {
+        cat: "ad-cat-respiratorio", nome: "Ambroxol Xarope Adulto 30 mg/5 mL (Mucosolvan)", apres: "Xarope 6 mg/mL",
+        kw: "ambroxol mucosolvan xarope expectorante mucolitico tosse secrecao",
+        calc: pac => adultoAvisoIdade(pac, 12, "Ambroxol xarope adulto") || { v: "5 mL 8/8h", r: `${AD_RSP_UO}1) AMBROXOL XAROPE ADULTO 30 MG/5 ML -------- 1 FR\nTOMAR 5 ML, VIA ORAL, DE 8/8 HORAS, POR 5 DIAS.` },
+        detalhes: { indicacao: "Tosse com secreção (expectorante); alivia a irritação da garganta.", dose: "5 mL de 8/8 horas por 5 dias (Guia da UPA e bula: 5 mL 3 vezes ao dia, até 14 dias).", atencao: "Contraindicado na intolerância à frutose. Parar se aparecer lesão de pele ou mucosa." },
+        ficha: {
+            apresentacoes: "Xarope adulto 6 mg/mL (30 mg/5 mL), 120 mL; xarope pediátrico; gotas.",
+            indicacoes: "Doenças respiratórias com secreção espessa.",
+            dose: "Adulto e maior de 12 anos: 5 mL 3 vezes ao dia (até 14 dias nas doenças agudas).",
+            via: "Oral, com ou sem alimento.",
+            contraindicacoes: "Alergia ao ambroxol; intolerância à frutose.",
+            efeitosAdversos: "Náusea, alteração do paladar, dormência na boca e garganta; reação de pele grave (rara).",
+            fonteRevisao: AD_UPA_FONTE("Mucosolvan (cloridrato de ambroxol)", "17")
+        }
+    },
+    "ad_maresis": {
+        cat: "ad-cat-respiratorio", nome: "Soro Fisiológico 0,9% Spray Nasal (Maresis)", apres: "Spray jato contínuo 100 mL",
+        kw: "maresis soro fisiologico spray nasal lavagem jato continuo congestao",
+        calc: () => ({ v: "1 jato", r: `${AD_RSP_NASAL}1) CLORETO DE SÓDIO 0,9% SPRAY NASAL (MARESIS) ---- 1 FR\nAPLICAR 1 JATO EM CADA NARINA, QUANTAS VEZES PRECISAR, PARA LIMPAR O NARIZ.` }),
+        detalhes: { indicacao: "Congestão e secreção nasal (resfriado, sinusite, rinite).", dose: "1 jato em cada narina conforme a necessidade (Guia da UPA e bula: conforme a necessidade).", atencao: "Usar a válvula de adulto. Assoar o nariz depois, se preciso. Uso individual." },
+        ficha: {
+            apresentacoes: "Spray nasal de jato contínuo, cloreto de sódio 0,9%, 100 mL, com válvulas adulto e infantil.",
+            indicacoes: "Higiene e descongestionamento nasal.",
+            dose: "Aplicar nas narinas conforme a necessidade.",
+            via: "Nasal.",
+            contraindicacoes: "Alergia aos componentes.",
+            fonteRevisao: AD_UPA_FONTE("Maresis (cloreto de sódio 0,9%)", "16")
+        }
+    },
+
+    "ad_moxifloxacino_400": {
+        cat: "ad-cat-respiratorio", nome: "Moxifloxacino 400 mg (Avalox)", apres: "Comprimido 400 mg",
+        kw: "moxifloxacino avalox quinolona respiratoria pneumonia pac",
+        calc: pac => adultoAvisoIdade(pac, 18, "Moxifloxacino") || { v: "1 cp/dia", r: `${AD_RSP_UO}1) MOXIFLOXACINO 400 MG --------------------- 7 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, NO MESMO HORÁRIO, POR 7 DIAS.` },
+        detalhes: { indicacao: "Pneumonia adquirida na comunidade leve (alternativa).", dose: "400 mg 1 vez ao dia por 7 dias (Guia da UPA; bula: 400 mg 1 vez ao dia, 10 dias na pneumonia, 7 na sinusite, 5 na bronquite).", atencao: "Não passar de 1 comprimido por dia. Contraindicado em menor de 18 anos, gestação e amamentação. QT longo, tendinite, piora da miastenia." },
+        ficha: {
+            apresentacoes: "Comprimido revestido 400 mg; solução injetável.",
+            indicacoes: "Pneumonia adquirida na comunidade, sinusite aguda, exacerbação da bronquite crônica, infecções de pele, DIP não complicada, infecções intra-abdominais complicadas.",
+            dose: "400 mg 1 vez ao dia. Duração: bronquite 5 dias; pneumonia 10 dias; sinusite 7 dias; pele não complicada 7 dias; DIP 14 dias.",
+            doseMaxima: "400 mg por dia.",
+            via: "Oral, com líquido, com ou sem alimento; não partir nem mastigar.",
+            contraindicacoes: "Alergia a quinolonas; gestação e amamentação; menores de 18 anos.",
+            idosos: "Sem ajuste de dose.",
+            ajusteRenal: "Sem ajuste (inclusive em diálise).",
+            ajusteHepatico: "Sem ajuste.",
+            efeitosAdversos: "Náusea, diarreia, tontura, cefaleia; prolongamento do QT, tendinite e ruptura de tendão, neuropatia, alteração da glicemia, colite por C. difficile.",
+            interacoes: "Antiácidos, ferro, zinco e sucralfato (tomar o moxifloxacino 4 horas antes ou 8 horas depois); outros remédios que prolongam o QT; varfarina.",
+            fonteRevisao: AD_UPA_FONTE("Avalox (moxifloxacino)", "19")
+        }
     }
 });

@@ -265,5 +265,156 @@ registrarMedicamentosAdulto({
             interacoes: "Outros paracetamóis; álcool; varfarina; anticolinérgicos.",
             fonteRevisao: AD_GI_FONTE("BuscoDuo")
         }
+    },
+
+    // ---------- Guia da UPA 2026: gastro e parasitoses ----------
+    "ad_omeprazol_ev": {
+        cat: "ad-cat-gastro", nome: "Omeprazol Injetável 40 mg", apres: "Frasco 40 mg (pó) + ampola diluente 10 mL",
+        kw: "omeprazol injetavel endovenoso ev ibp hemorragia digestiva alta ulcera peptica sangramento profilaxia ulcera de estresse refluxo esofagite",
+        opcoes: [
+            { id: "hda", rotulo: "Úlcera com sangramento" },
+            { id: "ulcera", rotulo: "Úlcera sem sangramento" },
+            { id: "estresse", rotulo: "Profilaxia de úlcera de estresse" },
+            { id: "refluxo", rotulo: "Esofagite de refluxo" }
+        ],
+        calc: (pac, op) => {
+            const freq = op === "hda" ? "DE 12/12 HORAS" : "1 VEZ AO DIA";
+            return { v: op === "hda" ? "40 mg EV 12/12h" : "40 mg EV 1x/dia", r: `VIA ENDOVENOSA\n\n1) OMEPRAZOL 40 MG: RECONSTITUIR COM O DILUENTE (10 ML) E DILUIR EM 100 ML DE SF 0,9%. CORRER EV EM 30 MINUTOS, ${freq}.` };
+        },
+        detalhes: {
+            indicacao: "Escolha no card: úlcera péptica com sangramento ativo (hemorragia digestiva alta); úlcera sem sangramento; profilaxia de úlcera de estresse; esofagite de refluxo sem poder usar via oral.",
+            dose: "Úlcera com sangramento: 40 mg EV de 12/12 horas. Úlcera sem sangramento e profilaxia de úlcera de estresse: 40 mg 1 vez ao dia. Esofagite de refluxo: 20 a 40 mg 1 vez ao dia; o card usa 40 mg, o frasco inteiro (Whitebook).",
+            atencao: "Também pode ser feito direto: 40 mg reconstituídos em 10 mL, EV lento a 2,5 mL/min (máximo 4 mL/min). Usar em até 4 horas depois de reconstituído. Não misturar com outros remédios (solução alcalina)."
+        },
+        ficha: {
+            apresentacoes: "Pó liofilizado 40 mg + ampola de diluente 10 mL.",
+            indicacoes: "Úlcera péptica gástrica ou duodenal; esofagite de refluxo; síndrome de Zollinger-Ellison; profilaxia de aspiração de conteúdo gástrico na anestesia geral em pacientes de risco; profilaxia de úlcera de estresse.",
+            dose: "Úlcera com sangramento ativo: 40 mg de 12/12 horas. Úlcera sem sangramento: 40 mg 1 vez ao dia. Profilaxia de úlcera de estresse: 40 mg 1 vez ao dia. Esofagite de refluxo: 20 a 40 mg 1 vez ao dia.",
+            via: "Intravenosa (direta lenta ou diluída). Hipodermóclise também é possível (diluente de 10 mL em bolus lento, ou em 100 mL em 3 horas).",
+            diluicao: "Direta: 40 mg em 10 mL do diluente, a 2,5 mL/min (máximo 4 mL/min). Diluída: 40 mg em 100 mL de SF 0,9% ou SG 5%, em 30 minutos.",
+            conservacao: "Temperatura ambiente (15 a 30 °C), protegido da luz. Depois de reconstituído, usar em até 4 horas.",
+            contraindicacoes: "Alergia ao omeprazol ou aos componentes.",
+            ajusteRenal: "Sem ajuste.",
+            efeitosAdversos: "Cefaleia, diarreia, constipação, dor abdominal, náusea, vômito, flatulência.",
+            interacoes: "Clopidogrel (menos efeito; preferir pantoprazol); não misturar na mesma seringa ou equipo com outros remédios.",
+            fonteRevisao: "Dose, preparo e cuidados: Whitebook, telas enviadas pelo Dr. Jonas em 12/2026 (a bula do omeprazol injetável não trazia a posologia na Consulta Remédios)."
+        }
+    },
+    "ad_omeprazol_20": {
+        cat: "ad-cat-gastro", nome: "Omeprazol 20 mg", apres: "Cápsula 20 mg",
+        kw: "omeprazol ibp protetor gastrico gastrite refluxo drge dispepsia",
+        opcoes: [{ id: "20x10", rotulo: "20 mg · 10 dias" }, { id: "40x8s", rotulo: "40 mg · 8 semanas (DRGE)" }],
+        calc: (pac, op) => op === "40x8s"
+            ? { v: "2 cáps em jejum", r: `${AD_GI_UO}1) OMEPRAZOL 20 MG -------------------------- 112 CÁPS\nTOMAR 2 CÁPSULAS, VIA ORAL, PELA MANHÃ, EM JEJUM, 30 MINUTOS ANTES DO CAFÉ, POR 8 SEMANAS.` }
+            : { v: "1 cáps em jejum", r: `${AD_GI_UO}1) OMEPRAZOL 20 MG -------------------------- 10 CÁPS\nTOMAR 1 CÁPSULA, VIA ORAL, PELA MANHÃ, EM JEJUM, POR 10 DIAS.` },
+        detalhes: { indicacao: "Proteção gástrica (junto com anti-inflamatório ou corticoide) e gastrite/DRGE.", dose: "20 mg 1 vez ao dia por 10 dias, ou 40 mg em jejum por 8 semanas na gastrite/DRGE (Guia da UPA; bula: 20 mg por dia, 40 mg nos casos que respondem pouco, por 4 a 8 semanas).", atencao: "Uso longo: risco de falta de B12 e magnésio, fratura e infecção intestinal. Diminui o efeito do clopidogrel." },
+        ficha: {
+            apresentacoes: "Cápsula ou comprimido 10, 20 e 40 mg; injetável.",
+            indicacoes: "Úlcera gástrica e duodenal, esofagite de refluxo, sintomas de refluxo, dispepsia, prevenção de lesão por AINE, H. pylori (com antibióticos).",
+            dose: "Úlcera e esofagite: 20 mg 1 vez ao dia por 4 a 8 semanas; casos que respondem pouco: 40 mg por dia.",
+            via: "Oral, pela manhã, inteiro, com meio copo de água; não mastigar.",
+            contraindicacoes: "Alergia ao omeprazol ou a benzimidazóis.",
+            efeitosAdversos: "Cefaleia, dor abdominal, diarreia, náusea, flatulência; uso prolongado: hipomagnesemia, déficit de B12, fraturas.",
+            interacoes: "Clopidogrel (menos efeito); atazanavir e nelfinavir (evitar); cetoconazol, itraconazol (menos absorção); diazepam, fenitoína, varfarina (mais nível); metotrexato.",
+            fonteRevisao: AD_UPA_FONTE("Losec Mups (omeprazol)", "14, 16, 19 e 29")
+        }
+    },
+    "ad_loperamida_2": {
+        cat: "ad-cat-gastro", nome: "Loperamida 2 mg (Imosec)", apres: "Comprimido 2 mg",
+        kw: "loperamida imosec antidiarreico diarreia aguda",
+        calc: pac => adultoAvisoIdade(pac, 18, "Loperamida") || { v: "2 cp e 1 por evacuação", r: `${AD_GI_UO}1) LOPERAMIDA 2 MG ------------------------- 1 CX\nTOMAR 2 COMPRIMIDOS, VIA ORAL, E DEPOIS 1 COMPRIMIDO A CADA EVACUAÇÃO LÍQUIDA. NO MÁXIMO 8 COMPRIMIDOS POR DIA. PARAR SE AS FEZES FICAREM FIRMES OU SE PASSAR 24 HORAS SEM EVACUAR.` },
+        detalhes: { indicacao: "Diarreia aguda com mais de 5 evacuações por dia, sem sangue, sem febre e sem suspeita de E. coli.", dose: "4 mg e depois 2 mg a cada evacuação líquida, até 16 mg por dia (bula e Guia da UPA, opção 2; a opção 1 do guia, 2 mg até de 6/6 horas, também cabe na bula).", atencao: "Não usar com sangue nas fezes, febre, colite ou suspeita de E. coli (megacólon tóxico, SHU). Só adulto." },
+        ficha: {
+            apresentacoes: "Comprimido 2 mg.",
+            indicacoes: "Diarreia aguda e crônica no adulto.",
+            dose: "Aguda: 4 mg (2 comprimidos) e depois 2 mg após cada evacuação líquida. Crônica: 4 mg por dia, ajustando para 2 a 12 mg por dia.",
+            doseMaxima: "16 mg (8 comprimidos) por dia.",
+            via: "Oral, com líquido.",
+            contraindicacoes: "Crianças; diarreia com sangue ou com febre; colite ulcerativa aguda; colite pseudomembranosa; enterocolite bacteriana (Salmonella, Shigella, Campylobacter); quando a constipação deve ser evitada; alergia.",
+            idosos: "Sem ajuste.",
+            ajusteRenal: "Sem ajuste.",
+            ajusteHepatico: "Usar com cuidado.",
+            efeitosAdversos: "Constipação, náusea, flatulência, tontura; dose alta: arritmia (QT longo).",
+            interacoes: "Itraconazol, cetoconazol, ritonavir, quinidina, genfibrozila (aumentam o nível).",
+            fonteRevisao: AD_UPA_FONTE("Imosec (loperamida)", "31")
+        }
+    },
+    "ad_albendazol_400": {
+        cat: "ad-cat-gastro", nome: "Albendazol 400 mg (Zentel)", apres: "Comprimido mastigável 400 mg",
+        kw: "albendazol zentel verme verminose parasitose ascaris ancilostomo oxiuro estrongiloides tenia",
+        opcoes: [{ id: "1", rotulo: "Dose única" }, { id: "3", rotulo: "3 dias" }],
+        calc: (pac, op) => adultoAvisoIdade(pac, 2, "Albendazol") || (pac && pac.gestante ? { v: "—", r: "ATENÇÃO: Albendazol é contraindicado na gestação." } : (op === "3"
+            ? { v: "1 cp/dia por 3 dias", r: `${AD_GI_UO}1) ALBENDAZOL 400 MG ----------------------- 3 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, NO MESMO HORÁRIO, POR 3 DIAS.` }
+            : { v: "1 cp dose única", r: `${AD_GI_UO}1) ALBENDAZOL 400 MG ----------------------- 1 CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, EM DOSE ÚNICA.` })),
+        detalhes: { indicacao: "Dose única: áscaris, ancilostomíase, tricuríase, oxiúros. 3 dias: estrongiloidíase, teníase, H. nana.", dose: "400 mg em dose única ou 1 vez ao dia por 3 dias (bula). O Guia da UPA repete após 10 dias e também usa 5 dias no adulto: fora da bula, não entrou.", atencao: "Contraindicado na gestação (afastar gravidez). Sem melhora em 3 semanas: novo ciclo." },
+        ficha: {
+            apresentacoes: "Comprimido mastigável 400 mg; suspensão oral 40 mg/mL.",
+            indicacoes: "Verminoses intestinais e larva migrans cutânea.",
+            dose: "Áscaris, ancilóstomo, tricúris, oxiúros: 400 mg dose única. Estrongiloides, tênia, H. nana: 400 mg por dia por 3 dias. Larva migrans: 400 mg por dia por 1 a 3 dias. Giardíase (2 a 12 anos): 400 mg por dia por 5 dias.",
+            via: "Oral; pode engolir ou mastigar.",
+            contraindicacoes: "Alergia ao albendazol ou a benzimidazóis (mebendazol, tiabendazol); gestação ou suspeita de gravidez.",
+            gestacao: "Contraindicado.",
+            efeitosAdversos: "Dor abdominal, náusea, diarreia, cefaleia, tontura; aumento de transaminases.",
+            interacoes: "Cimetidina, praziquantel e dexametasona (aumentam o nível); carbamazepina, fenitoína e fenobarbital (diminuem).",
+            fonteRevisao: AD_UPA_FONTE("Zentel (albendazol)", "35 e 36")
+        }
+    },
+    "ad_secnidazol_1g": {
+        cat: "ad-cat-gastro", nome: "Secnidazol 1 g (Secnidal)", apres: "Comprimido 1.000 mg",
+        kw: "secnidazol secnidal amebiase giardiase tricomoniase protozoario diarreia",
+        opcoes: [{ id: "unica", rotulo: "2 g dose única" }, { id: "5d", rotulo: "2 g/dia · 5 dias (amebíase hepática)" }],
+        calc: (pac, op) => (pac && pac.gestante ? { v: "—", r: "ATENÇÃO: Secnidazol é contraindicado na gestação e na amamentação." } : (op === "5d"
+            ? { v: "2 cp/dia por 5 dias", r: `${AD_GI_UO}1) SECNIDAZOL 1.000 MG ---------------------- 10 CP\nTOMAR 2 COMPRIMIDOS, VIA ORAL, 1 VEZ AO DIA, APÓS O JANTAR, POR 5 DIAS. NÃO TOMAR BEBIDA ALCOÓLICA DURANTE O TRATAMENTO E ATÉ 4 DIAS DEPOIS.` }
+            : { v: "2 cp dose única", r: `${AD_GI_UO}1) SECNIDAZOL 1.000 MG ---------------------- 2 CP\nTOMAR 2 COMPRIMIDOS JUNTOS, VIA ORAL, EM DOSE ÚNICA, APÓS O JANTAR. NÃO TOMAR BEBIDA ALCOÓLICA ATÉ 4 DIAS DEPOIS.` })),
+        detalhes: { indicacao: "Diarreia por protozoário (amebíase intestinal, giardíase) e tricomoníase: dose única. Amebíase hepática: 5 dias.", dose: "2 g em dose única; amebíase hepática 2 g por dia por 5 dias (Guia da UPA e bula: 1,5 a 2 g por dia por 5 a 7 dias).", atencao: "Sem álcool até 4 dias depois (efeito antabuse). Contraindicado na gestação e na amamentação. Na tricomoníase, tratar o parceiro." },
+        ficha: {
+            apresentacoes: "Comprimido revestido 1.000 mg (caixas com 2 ou 4).",
+            indicacoes: "Tricomoníase, amebíase intestinal e hepática, giardíase.",
+            dose: "Tricomoníase, amebíase intestinal e giardíase: 2 g em dose única (tratar o parceiro na tricomoníase). Amebíase hepática: 1,5 a 2 g por dia por 5 a 7 dias.",
+            via: "Oral, com líquido, numa refeição (de preferência após o jantar); não partir nem mastigar.",
+            contraindicacoes: "Alergia a derivados imidazólicos; gestação ou suspeita; amamentação.",
+            efeitosAdversos: "Náusea, gosto metálico, dor abdominal, glossite; leucopenia, tontura (raros).",
+            interacoes: "Álcool (efeito antabuse); dissulfiram; varfarina (aumenta o INR).",
+            fonteRevisao: AD_UPA_FONTE("Secnidal (secnidazol)", "34 a 36")
+        }
+    },
+
+    "ad_espironolactona_50": {
+        cat: "ad-cat-gastro", nome: "Espironolactona 50 mg", apres: "Comprimido 50 mg",
+        kw: "espironolactona aldactone diuretico cirrose ascite",
+        calc: () => ({ v: "1 cp 12/12h", r: `${AD_GI_UO}1) ESPIRONOLACTONA 50 MG: 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS. DOSAR POTÁSSIO E CREATININA EM 1 SEMANA.` }),
+        detalhes: { indicacao: "Ascite da cirrose (junto com furosemida).", dose: "100 mg por dia (Guia da UPA: 50 mg de 12/12 horas, até 400 mg/dia; bula na cirrose: 100 a 400 mg/dia conforme sódio e potássio urinários).", atencao: "Hipercalemia: cuidado com IECA, BRA e potássio. Contraindicada na insuficiência renal aguda ou importante, anúria, hipercalemia e doença de Addison. Ginecomastia." },
+        ficha: {
+            apresentacoes: "Comprimidos 25, 50 e 100 mg.",
+            indicacoes: "Hipertensão, insuficiência cardíaca, cirrose com ascite, síndrome nefrótica, hiperaldosteronismo, hipocalemia por diurético.",
+            dose: "Cirrose: 100 mg/dia (Na/K urinário > 1) ou 200 a 400 mg/dia (Na/K < 1). Insuficiência cardíaca: 25 a 200 mg/dia.",
+            doseMaxima: "400 mg por dia.",
+            via: "Oral, dose única ou fracionada.",
+            contraindicacoes: "Insuficiência renal aguda ou importante; anúria; hipercalemia; doença de Addison; uso de eplerenona.",
+            efeitosAdversos: "Hipercalemia, ginecomastia, distúrbio menstrual, piora da função renal.",
+            interacoes: "IECA, BRA, suplemento de potássio, AINEs, trimetoprima (hipercalemia); digoxina; lítio.",
+            fonteRevisao: AD_UPA_FONTE("Aldactone (espironolactona)", "39")
+        }
+    },
+    "ad_albumina_20": {
+        cat: "ad-cat-gastro", nome: "Albumina Humana 20% (Paracentese)", apres: "Frasco 50 mL (10 g)",
+        kw: "albumina humana 20 paracentese de alivio cirrose ascite",
+        opcoes: [{ id: "5", rotulo: "5 L retirados" }, { id: "6", rotulo: "6 L" }, { id: "8", rotulo: "8 L" }, { id: "10", rotulo: "10 L" }],
+        calc: (pac, op) => {
+            const l = Number(op) || 5, fr = Math.ceil(l * 0.8);
+            return { v: `${fr} frascos`, r: `VIA ENDOVENOSA\n\n1) ALBUMINA HUMANA 20% (10 G/50 ML): ${fr} FRASCOS (${fr * 10} G, CERCA DE 8 G POR LITRO RETIRADO NOS ${l} LITROS), EV, CADA FRASCO EM 40 MINUTOS, DURANTE OU LOGO APÓS A PARACENTESE.` };
+        },
+        detalhes: { indicacao: "Paracentese de alívio com mais de 5 litros retirados.", dose: "8 a 10 g de albumina por litro retirado; frascos = litros × 0,8; cada frasco em 40 minutos (Guia da UPA). Bula: dose conforme o quadro, albumina 20% a 35 a 70 gotas/min.", atencao: "Sobrecarga de volume: cuidado na insuficiência cardíaca, hipertensão, varizes de esôfago, edema pulmonar, diátese hemorrágica, anemia grave e anúria (Whitebook: usar com cautela; a bula do Albumax põe varizes de esôfago entre as contraindicações). Albumina 20% devagar: no máximo 1 a 2 mL/min (cada frasco em 40 minutos dá cerca de 1,25 mL/min). Parar se surgir dispneia, cefaleia, turgência jugular ou subida da PA." },
+        ficha: {
+            apresentacoes: "Solução injetável 20% (0,2 g/mL), frasco de 50 mL (10 g).",
+            indicacoes: "Hipovolemia, hipoalbuminemia, cirrose com ascite, queimaduras, edema cerebral.",
+            dose: "Individual, conforme o quadro, o peso e a perda de líquido. Paracentese: 8 a 10 g por litro retirado (Guia da UPA). Velocidade da albumina 20%: no máximo 1 a 2 mL/min (Whitebook).",
+            via: "Intravenosa. Não precisa diluir; se diluir, SF 0,9% ou SG 5%. Usar até 4 horas depois de aberto o frasco.",
+            contraindicacoes: "Alergia à albumina ou a hemoderivados; desidratação sem reposição de líquido junto. Usar com cautela (risco de hipervolemia): insuficiência cardíaca, hipertensão, varizes de esôfago (contraindicação na bula do Albumax), edema pulmonar, diátese hemorrágica, anemia grave, anúria.",
+            gestacao: "Categoria C. Amamentação: liberado (risco muito baixo).",
+            idosos: "Usar com cautela (risco de sobrecarga de volume).",
+            efeitosAdversos: "Sobrecarga de volume, edema pulmonar; raros: náusea, rubor, exantema, febre, reação alérgica ou anafilática.",
+            fonteRevisao: `${AD_UPA_FONTE("Albumax (albumina humana 20%)", "39")} Velocidade, diluição e cuidados: Whitebook, telas enviadas pelo Dr. Jonas em 12/2026.`
+        }
     }
 });

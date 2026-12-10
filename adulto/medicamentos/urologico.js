@@ -103,8 +103,11 @@ registrarMedicamentosAdulto({
     "ad_morfina_ev": {
         cat: "ad-cat-urologico", nome: "Morfina 10 mg/mL EV (diluída 1 mg/mL)", apres: "Ampola 10 mg/mL (Dimorf)",
         kw: "morfina dimorf opioide endovenoso colica renal dor intensa refrataria",
-        calc: pac => adultoAvisoIdade(pac, 18, "Morfina") || { v: "2 a 4 mg", r: `VIA ENDOVENOSA\n\n1) MORFINA 10 MG/ML: 1 ML + 9 ML DE SG 5% (FICA 1 MG/ML). FAZER 2 A 4 ML (2 A 4 MG) EV LENTO, ATÉ DE 4/4 HORAS, SE DOR INTENSA.` },
-        detalhes: { indicacao: "Cólica renal com dor refratária ou muito intensa (junto com o AINE).", dose: "2 a 4 mg EV até de 4/4 horas, diluída a 1 mg/mL (manual do PS; bula: 2 a 10 mg EV lento, máximo de 60 a 90 mg por dia).", atencao: "Depressão respiratória e hipotensão: monitorar. Ter naloxona disponível. Cuidado com benzodiazepínico junto." },
+        opcoes: [{ id: "bolus", rotulo: "EV lento" }, { id: "bic", rotulo: "Bomba (sedação contínua)" }],
+        calc: (pac, op) => adultoAvisoIdade(pac, 18, "Morfina") || (op === "bic"
+            /* protocolo de sedoanalgesia contínua do Dr. Jonas (12/2026): 50 mg em 50 mL = 1 mg/mL, 2 a 10 mg/h */
+            ? { v: "2 a 10 mL/h", r: `VIA ENDOVENOSA\n\n1) MORFINA 10 MG/ML: 5 ML (50 MG) + 45 ML DE SF 0,9% (1 MG/ML), EM BOMBA DE INFUSÃO. CORRER 2 A 10 ML/H (2 A 10 MG/H), TITULANDO PELA DOR (BPS < 5 OU CPOT < 3). EVITAR NA INSUFICIÊNCIA RENAL.` } : null) || { v: "2 a 4 mg", r: `VIA ENDOVENOSA\n\n1) MORFINA 10 MG/ML: 1 ML + 9 ML DE SG 5% (FICA 1 MG/ML). FAZER 2 A 4 ML (2 A 4 MG) EV LENTO, ATÉ DE 4/4 HORAS, SE DOR INTENSA.` },
+        detalhes: { indicacao: "Cólica renal com dor refratária ou muito intensa (junto com o AINE).", dose: "2 a 4 mg EV até de 4/4 horas, diluída a 1 mg/mL (manual do PS; bula: 2 a 10 mg EV lento, máximo de 60 a 90 mg por dia). Bomba na ventilação mecânica (protocolo do Dr. Jonas, 12/2026): 50 mg em 50 mL (1 mg/mL), 2 a 10 mg/h; evitar na insuficiência renal (metabólito ativo acumula).", atencao: "Depressão respiratória e hipotensão: monitorar. Ter naloxona disponível. Cuidado com benzodiazepínico junto." },
         ficha: {
             apresentacoes: "Ampola 10 mg/mL (1 mL); também 1 mg/mL e 0,1 a 0,2 mg/mL (raqui/peridural).",
             indicacoes: "Dor aguda e crônica intensa.",
@@ -165,5 +168,21 @@ registrarMedicamentosAdulto({
         calc: () => ({ v: "2 cp", r: `${AD_URO_UO}1) AZITROMICINA 500 MG ---------------------- 1 CX\nTOMAR 2 COMPRIMIDOS (1 G), VIA ORAL, DE UMA VEZ, DOSE ÚNICA.` }),
         detalhes: { indicacao: "Uretrite no homem (com ceftriaxona 500 mg IM).", dose: "1 g dose única (manual do PS).", atencao: "Tratar as parcerias sexuais. QT longo." },
         ficha: Object.assign({}, AD_FICHA_AZITRO, { dose: "IST (uretrite, cervicite por clamídia): 1 g dose única. Vias aéreas: 500 mg 1 vez ao dia por 3 dias.", fonteRevisao: AD_URO_FONTE("Azitromicina 500 mg") })
+    },
+
+    "ad_norfloxacino_400": {
+        cat: "ad-cat-urologico", nome: "Norfloxacino 400 mg", apres: "Comprimido 400 mg",
+        kw: "norfloxacino floxacin quinolona cistite itu infeccao urinaria",
+        opcoes: [{ id: "3", rotulo: "3 dias" }, { id: "5", rotulo: "5 dias" }],
+        calc: (pac, op) => { const d = op === "5" ? 5 : 3; return adultoAvisoIdade(pac, 18, "Norfloxacino") || { v: "1 cp 12/12h", r: `${AD_URO_UO}1) NORFLOXACINO 400 MG ---------------------- ${d * 2} CP\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, POR ${d} DIAS.` }; },
+        detalhes: { indicacao: "Cistite não complicada (segunda linha).", dose: "400 mg de 12/12 horas por 3 ou 5 dias (Guia da UPA e bula: 400 mg de 12/12 horas por 3 a 7 dias).", atencao: "Quinolona: evitar em menor de 18 anos, gestação e amamentação; risco de tendinite e QT longo. Antiácido e ferro: separar 2 horas." },
+        ficha: {
+            apresentacoes: "Comprimido 400 mg.",
+            indicacoes: "Infecção urinária (cistite aguda não complicada; infecção urinária crônica recidivante).",
+            dose: "Cistite aguda não complicada: 400 mg de 12/12 horas por 3 a 7 dias. Infecção recidivante: 400 mg de 12/12 horas, até 12 semanas.",
+            via: "Oral.",
+            contraindicacoes: "Alergia ao norfloxacino ou a outras quinolonas.",
+            fonteRevisao: AD_UPA_FONTE("Floxacin (norfloxacino)", "70")
+        }
     }
 });

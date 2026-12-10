@@ -44,7 +44,7 @@ const INICIO_PEDIATRIA = [
 const INICIO_ADULTO = [
     { d: "prescricao", ic: "pilula", t: "Prescrição", s: "Doses padrão do adulto" },
     { ic: "livro", t: "Condutas", s: "Emergência e enfermaria" },
-    { ic: "pulso", t: "Emergência", s: "ACLS, sequência rápida" },
+    { d: "sala_vermelha", ic: "pulso", t: "Sala vermelha", s: "PCR, sequência rápida, arritmias" },
     { ic: "prancheta", t: "Exame físico e orientações", s: "Modelos do adulto" }
 ];
 
@@ -200,6 +200,7 @@ function inicioRecentesHtml() {
 let inicioMontada = false;
 function montarInicio() {
     let tela = document.getElementById("tela-inicio"); if (!tela) return;
+    tela.classList.remove("tela-adulto");   /* página do adulto (verde) fechou */
     tela.innerHTML = htmlInicio();
     inicioKitsHtml(); inicioRecentesHtml();
     if (typeof carregarAtalhosMeus === "function") carregarAtalhosMeus().then(inicioKitsHtml).catch(() => { });
@@ -275,6 +276,7 @@ function voltarDaPagina() {
 window.addEventListener("popstate", (ev) => {
     if (!inicioAtivo()) return;
     if (ev.state && ev.state.modo === "inicio") mostrarInicio(true);
+    else if (ev.state && ev.state.modo === "pagina" && document.getElementById("tela-inicio").style.display === "flex") return;  /* passo dentro da página (ex.: parte da Sala vermelha do adulto): a página redesenha */
     else if (document.getElementById("tela-inicio").style.display === "flex") mostrarAppDoInicio();
 });
 

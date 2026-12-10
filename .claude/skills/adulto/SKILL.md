@@ -79,3 +79,13 @@ O Dr. Jonas não deve precisar ditar padrão de tela de novo.
 - Menu: `"ad_x@opção"` abre o card já no botão certo daquela seção. O teste acusa botão inexistente, card repetido na mesma seção e seção vazia.
 - Sintomáticos de casa só nas categorias deles; na seção da doença, linha de atalho `ver: [[rótulo, categoria, nº da seção]]` (padrão visual: `.atalhos-secao`, css/padrao.css).
   Seções hospitalares mantêm os EV. Exceções: dengue (dipirona/paracetamol) e vertigem (Dramin).
+- Sala vermelha do adulto: `adulto/sala-vermelha.js` (cópia da pediatria, `SVA_BLOCOS` com `"id@opção"` dos cards; nenhuma dose escrita lá). Card novo de emergência
+  que deva aparecer nela: acrescentar o id no bloco certo de `SVA_BLOCOS`. PCR e arritmias seguem a diretriz AHA 2025 (PDFs do Dr. Jonas).
+- Sala vermelha do adulto · **Sedação procedimentos** (12/2026): ícone próprio com o protocolo de sedoanalgesia do Dr. Jonas (ACEP 2014, ASA 2018); doses nos cards (opção "sed" em fentanil, propofol, etomidato e midazolam_5; "sed"/"cve"/"analg" na cetamina; ad_cetofol, ad_naloxona, ad_flumazenil); `paciente.sedReduzir` reduz a dose inicial 30 a 50%; volume arredondado para baixo em 0,1 mL (`adSedFaixa`, emergencia.js). **Intubação = protocolo de SRI do Dr. Jonas** (12/2026; SCCM 2023): etomidato 0,2–0,3, cetamina 1–2 (pura ou 10 mg/mL), propofol 1–2, midazolam 0,1–0,3 (indutor alternativo), succinilcolina 1–1,5 (frasco em 10 mL = 10 mg/mL), rocurônio 1–1,2 mg/kg; quadro grande em mL; último passo com botão para o ícone **Sedação contínua** (`svaSedContHtml`: bombas em mL/h pelo peso, opção "bic" em fentanil, morfina, propofol, midazolam e cetamina, card novo ad_dexmedetomidina; metas RASS/BPS/CPOT, PADIS 2018).
+
+## Duas regras que o Dr. Jonas pediu para nunca esquecer (12/2026)
+- **Tudo do adulto é verde**, sem exceção: Prescrição, condutas e também as páginas abertas dentro da tela inicial (Sala vermelha: `#tela-inicio.tela-adulto`
+  no css/padrao.css) e os ícones de cada parte (nada de azul). Tela nova: tirar foto e conferir que não sobrou azul.
+- **Voltar do celular = tela anterior**: cada tela dentro de uma página grava um passo no histórico e o popstate redesenha (modelo `svaPasso` em
+  adulto/sala-vermelha.js). Testar: abrir parte → voltar → grade → voltar → tela inicial.
+

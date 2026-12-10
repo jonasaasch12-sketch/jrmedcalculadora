@@ -94,9 +94,10 @@ adultoUnirCards("ad_azitromicina", { nome: "Azitromicina", apres: "Comprimido 50
     { de: "ad_azitromicina_500_7d", chave: "7d", rotulo: "500 mg por 7 dias (PAC)" },
     { de: "ad_azitromicina_1g", chave: "1g", rotulo: "1 g dose única (IST)" }
 ]);
-adultoUnirCards("ad_levofloxacino_750", { nome: "Levofloxacino 750 mg", apres: "Comprimido 750 mg" }, [
-    { de: "ad_levofloxacino_750_7d", chave: "7d", rotulo: "7 dias (DPOC/PAC)" },
-    { de: "ad_levofloxacino_750_10d", chave: "10d", rotulo: "10 dias (sinusite)" }
+adultoUnirCards("ad_levofloxacino_750", { nome: "Levofloxacino", apres: "Comprimido 750 mg ou 500 mg" }, [
+    { de: "ad_levofloxacino_750_7d", chave: "7d", rotulo: "750 mg · 7 dias (DPOC/PAC)" },
+    { de: "ad_levofloxacino_750_10d", chave: "10d", rotulo: "750 mg · 10 dias (sinusite)" },
+    { de: "ad_levofloxacino_500_7d", chave: "500", rotulo: "500 mg · 7 dias (PAC)" }
 ]);
 adultoUnirCards("ad_cefuroxima", { nome: "Cefuroxima 500 mg", apres: "Comprimido 500 mg (Zinnat)" }, [
     { de: "ad_cefuroxima_500", chave: "c500", rotulo: "", sub: { 7: "7 dias (PAC)", 10: "10 dias (otite)" } },
@@ -131,9 +132,31 @@ adultoUnirCards("ad_ipratropio", { nome: "Ipratrópio", apres: "Spray 20 mcg/jat
     { de: "ad_ipratropio_spray_crise", chave: "spray", rotulo: "Spray na crise" },
     { de: "ad_ipratropio_neb", chave: "neb", rotulo: "Nebulização" }
 ]);
-adultoUnirCards("ad_budesonida_nasal", { nome: "Budesonida Spray Nasal", apres: "Spray nasal 50 mcg ou 64 mcg/jato" }, [
+adultoUnirCards("ad_budesonida_nasal", { nome: "Budesonida Spray Nasal", apres: "Spray nasal 50, 64 ou 100 mcg/jato" }, [
     { de: "ad_budesonida_nasal_64", chave: "64", rotulo: "64 mcg (rinite)" },
+    { de: "ad_budesonida_nasal_100", chave: "100", rotulo: "100 mcg (rinite)" },
     { de: "ad_budesonida_nasal_50", chave: "50", rotulo: "50 mcg (sinusite)" }
+]);
+/* Guia da UPA 2026 (12/2026): apresentações novas entram como botão no card do mesmo remédio */
+adultoUnirCards("ad_fexofenadina", { nome: "Fexofenadina (Allegra)", apres: "Comprimido 180 mg ou 60 mg" }, [
+    { de: "ad_fexofenadina_180_cp", chave: "180", rotulo: "180 mg 1x/dia" },
+    { de: "ad_fexofenadina_60_cp", chave: "60", rotulo: "60 mg 12/12h" }
+]);
+adultoUnirCards("ad_beclometasona", { nome: "Beclometasona Spray (Clenil HFA)", apres: "Aerossol 250 mcg ou 50 mcg/jato" }, [
+    { de: "ad_beclometasona_250", chave: "250", rotulo: "250 mcg/jato" },
+    { de: "ad_beclometasona_50", chave: "50", rotulo: "50 mcg/jato" }
+]);
+adultoUnirCards("ad_formoterol_budesonida", { nome: "Formoterol + Budesonida (Alenia)", apres: "Cápsula inalatória 12/400, 6/200 ou 6/100 mcg" }, [
+    { de: "ad_formoterol_budesonida_12_400", chave: "400", rotulo: "12/400 mcg" },
+    { de: "ad_formoterol_budesonida_6", chave: "6", rotulo: "", sub: { "200": "6/200 mcg", "100": "6/100 mcg" } }
+]);
+adultoUnirCards("ad_aciclovir", { nome: "Aciclovir", apres: "Comprimido 400 mg ou 200 mg" }, [
+    { de: "ad_aciclovir_400", chave: "400", rotulo: "400 mg 8/8h · 7 dias" },
+    { de: "ad_aciclovir_200", chave: "200", rotulo: "", sub: { "10d": "200 mg 5x/dia · 10 dias", "supr": "200 mg 12/12h (supressão)" } }
+]);
+adultoUnirCards("ad_amoxicilina", { nome: "Amoxicilina", apres: "Comprimido 875 mg ou 500 mg" }, [
+    { de: "ad_amoxicilina_875", chave: "875", rotulo: "875 mg 12/12h · 10 dias (sinusite)" },
+    { de: "ad_amoxicilina_500", chave: "500", rotulo: "", sub: { "10d": "500 mg 8/8h · 10 dias", "14d": "500 mg 8/8h · 14 dias" } }
 ]);
 adultoUnirCards("ad_permetrina", { nome: "Permetrina Loção", apres: "Loção 5% ou 1%" }, [
     { de: "ad_permetrina_5", chave: "5", rotulo: "5% (sarna)" },

@@ -416,5 +416,95 @@ registrarMedicamentosAdulto({
             conservacao: "15 a 30 °C, protegido da luz.",
             fonteRevisao: `Bula Fenergan Injetável (prometazina), ${AD_ALG_CR}. Dose única de 50 mg IM conferida no ${AD_ALG_PS}.`
         }
+    },
+
+    // ---------- Guia da UPA 2026: antialérgicos ----------
+    "ad_fexofenadina_60_cp": {
+        cat: "ad-cat-antialergicos", nome: "Fexofenadina 60 mg (Allegra)", apres: "Comprimido 60 mg",
+        kw: "fexofenadina allegra 60 antialergico rinite urticaria",
+        calc: pac => adultoAvisoIdade(pac, 12, "Fexofenadina comprimido") || { v: "1 cp 12/12h", r: `${AD_ALG_UO}1) FEXOFENADINA 60 MG ------------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, COM ÁGUA.` },
+        detalhes: { indicacao: "Rinite alérgica e urticária (também coriza na síndrome gripal).", dose: "60 mg de 12/12 horas (Guia da UPA e bula).", atencao: "Não tomar com suco de fruta nem com antiácido de alumínio ou magnésio (menos absorção)." },
+        ficha: {
+            apresentacoes: "Comprimido revestido 60, 120 e 180 mg; suspensão oral pediátrica.",
+            indicacoes: "Rinite alérgica e urticária crônica.",
+            dose: "Rinite: 60 mg de 12/12 horas, ou 120 ou 180 mg 1 vez ao dia. Urticária: 60 mg de 12/12 horas ou 180 mg 1 vez ao dia.",
+            via: "Oral, com água; não partir nem mastigar.",
+            contraindicacoes: "Alergia aos componentes; comprimido: menores de 12 anos.",
+            efeitosAdversos: "Cefaleia, sonolência, tontura, náusea.",
+            interacoes: "Antiácidos com alumínio ou magnésio e sucos de fruta (reduzem a absorção).",
+            fonteRevisao: AD_UPA_FONTE("Allegra (fexofenadina)", "21")
+        }
+    },
+    "ad_allegra_d": {
+        cat: "ad-cat-antialergicos", nome: "Fexofenadina 60 mg + Pseudoefedrina 120 mg (Allegra D)", apres: "Comprimido 60 + 120 mg",
+        kw: "allegra d fexofenadina pseudoefedrina descongestionante espirros coriza rinite",
+        calc: pac => adultoAvisoIdade(pac, 12, "Allegra D") || { v: "1 cp 12/12h", r: `${AD_ALG_UO}1) FEXOFENADINA 60 MG + PSEUDOEFEDRINA 120 MG (ALLEGRA D) --- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, SE ESPIRROS OU CORIZA, PODENDO REPETIR DE 12/12 HORAS. NÃO TOMAR COM ALIMENTO.` },
+        detalhes: { indicacao: "Rinite alérgica com nariz entupido (espirros, coriza, congestão).", dose: "1 comprimido de 12/12 horas (Guia da UPA e bula). Rim ruim: começar com 1 por dia (bula).", atencao: "Pseudoefedrina sobe a pressão e acelera o coração: cuidado na hipertensão, doença coronariana, glaucoma, hipertireoidismo e próstata aumentada. Não usar com IMAO." },
+        ficha: {
+            apresentacoes: "Comprimido fexofenadina 60 mg + pseudoefedrina 120 mg.",
+            indicacoes: "Sintomas da rinite alérgica, inclusive congestão nasal.",
+            dose: "1 comprimido 2 vezes ao dia.",
+            via: "Oral, com líquido, longe dos alimentos; não partir nem mastigar.",
+            contraindicacoes: "Alergia à fexofenadina, à pseudoefedrina ou aos componentes.",
+            ajusteRenal: "Função renal reduzida: começar com 1 comprimido por dia.",
+            ajusteHepatico: "Sem ajuste.",
+            idosos: "Sem ajuste.",
+            efeitosAdversos: "Insônia, cefaleia, boca seca, nervosismo, palpitação; parar se cefaleia súbita intensa, confusão, convulsão ou alteração visual.",
+            interacoes: "IMAO e outros simpaticomiméticos; anti-hipertensivos (menos efeito); antiácidos com alumínio ou magnésio.",
+            fonteRevisao: AD_UPA_FONTE("Allegra D (fexofenadina + pseudoefedrina)", "81")
+        }
+    },
+    "ad_celestrat": {
+        cat: "ad-cat-antialergicos", nome: "Betametasona + Dexclorfeniramina (Celestrat)", apres: "Comprimido 0,25 mg + 2 mg",
+        kw: "celestrat betametasona dexclorfeniramina corticoide antialergico rinite alergia",
+        calc: pac => adultoAvisoIdade(pac, 12, "Celestrat comprimido") || { v: "1 cp 8/8h", r: `${AD_ALG_UO}1) BETAMETASONA 0,25 MG + DEXCLORFENIRAMINA 2 MG (CELESTRAT) --- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE ALERGIA, APÓS AS REFEIÇÕES.` },
+        detalhes: { indicacao: "Crise de rinite alérgica e outras alergias.", dose: "1 comprimido de 8/8 horas (Guia da UPA; bula: 1 a 2 comprimidos 3 a 4 vezes ao dia).", atencao: "Tem corticoide: uso curto. Máximo 8 comprimidos por dia. Dá sono. Contraindicado com IMAO e na micose sistêmica." },
+        ficha: {
+            apresentacoes: "Comprimido betametasona 0,25 mg + maleato de dexclorfeniramina 2 mg; xarope.",
+            indicacoes: "Alergias respiratórias e de pele que precisam de corticoide junto com anti-histamínico.",
+            dose: "Adulto e maior de 12 anos: 1 a 2 comprimidos 3 a 4 vezes ao dia, após as refeições e ao deitar.",
+            doseMaxima: "8 comprimidos por dia.",
+            via: "Oral; não partir nem mastigar.",
+            contraindicacoes: "Alergia aos componentes; infecção fúngica sistêmica; uso de IMAO; recém-nascidos e prematuros; comprimido: menores de 12 anos.",
+            efeitosAdversos: "Sonolência, boca seca; com uso prolongado, os efeitos do corticoide (glicemia, pressão, retenção de líquido).",
+            interacoes: "IMAO (contraindicado); álcool e sedativos; AINEs; diuréticos espoliadores de potássio.",
+            fonteRevisao: AD_UPA_FONTE("Celestrat (betametasona + dexclorfeniramina)", "18")
+        }
+    },
+    "ad_budesonida_nasal_100": {
+        cat: "ad-cat-antialergicos", nome: "Budesonida Spray Nasal 100 mcg (Busonid)", apres: "100 mcg/jato",
+        kw: "budesonida busonid 100 spray nasal corticoide rinite",
+        calc: pac => adultoAvisoIdade(pac, 6, "Budesonida nasal 100 mcg") || { v: "2 jatos 12/12h", r: `${AD_ALG_UN}1) BUDESONIDA SPRAY NASAL 100 MCG/JATO --------- 1 FR\nAPLICAR 2 JATOS EM CADA NARINA DE 12/12 HORAS. AGITAR ANTES DE USAR.` },
+        detalhes: { indicacao: "Rinite alérgica.", dose: "2 jatos em cada narina de 12/12 horas (Guia da UPA, confirmado pelo Dr. Jonas em 12/2026). A bula traz 400 mcg por dia (1 jato 2 vezes ao dia ou 2 jatos 1 vez ao dia): este esquema (800 mcg por dia) fica acima da bula.", atencao: "Efeito pleno em alguns dias: uso diário. Lavar o nariz antes." },
+        ficha: {
+            apresentacoes: "Suspensão nasal 32, 50, 64 e 100 mcg por jato, 60 ou 120 doses.",
+            indicacoes: "Rinite alérgica e não alérgica; pólipos nasais.",
+            dose: "100 mcg/jato: 1 jato em cada narina 2 vezes ao dia ou 2 jatos em cada narina 1 vez ao dia (400 mcg por dia). Pólipos: 200 a 400 mcg 2 vezes ao dia.",
+            doseMaxima: "Rinite: 400 mcg por dia.",
+            via: "Nasal; agitar 3 vezes, cabeça levemente para baixo.",
+            contraindicacoes: "Alergia à budesonida; 50 e 100 mcg: menores de 6 anos.",
+            efeitosAdversos: "Irritação e sangramento nasal leve, espirros.",
+            interacoes: "Cetoconazol e itraconazol (aumentam a budesonida).",
+            fonteRevisao: AD_UPA_FONTE("Busonid (budesonida)", "18")
+        }
+    },
+
+    "ad_cetirizina_10": {
+        cat: "ad-cat-antialergicos", nome: "Cetirizina 10 mg (Zyrtec)", apres: "Comprimido 10 mg",
+        kw: "cetirizina zyrtec antialergico rinite urticaria coceira",
+        calc: pac => adultoAvisoIdade(pac, 12, "Cetirizina comprimido") || { v: "1 cp/dia", r: `${AD_ALG_UO}1) CETIRIZINA 10 MG ------------------------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, NO MESMO HORÁRIO, POR 5 DIAS.` },
+        detalhes: { indicacao: "Alergia, rinite e coceira.", dose: "10 mg 1 vez ao dia por 5 dias (Guia da UPA e bula: 10 mg 1 vez ao dia).", atencao: "Contraindicada na insuficiência renal grave e na alergia à hidroxizina. Pode dar sono." },
+        ficha: {
+            apresentacoes: "Comprimido revestido 10 mg; solução oral 1 mg/mL.",
+            indicacoes: "Rinite alérgica e urticária.",
+            dose: "Adulto e maior de 12 anos: 10 mg 1 vez ao dia.",
+            via: "Oral, com líquido; não partir nem mastigar.",
+            contraindicacoes: "Alergia à cetirizina, à hidroxizina ou a derivados piperazínicos; insuficiência renal grave.",
+            idosos: "Sem ajuste com função renal normal.",
+            ajusteHepatico: "Sem ajuste na insuficiência hepática isolada.",
+            efeitosAdversos: "Sonolência, cansaço, boca seca, cefaleia.",
+            interacoes: "Álcool e sedativos.",
+            fonteRevisao: AD_UPA_FONTE("Zyrtec (cetirizina)", "79 e 85")
+        }
     }
 });
