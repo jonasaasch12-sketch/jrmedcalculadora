@@ -76,7 +76,7 @@ function svaPosPcr() {
 let svpAba = "pcr";
 let svpResp = { taqui: [], bradi: [] };
 /* estado da PCR: guarda horários (Date.now()), sobrevive ao redesenho da tela (peso digitado) e à saída da página */
-let svp = { rodando: false, t0: 0, c0: 0, ciclo: 1, ritmo: "choque", ritmos: {}, dados: {}, feitos: {}, chaveRem: "", som: true, aviso10: false, aviso0: false, ultimoAlarme: 0, rosc: false };
+let svp = { desc: {}, descTxt: "", tFim: 0, rodando: false, t0: 0, c0: 0, ciclo: 1, ritmo: "choque", ritmos: {}, dados: {}, feitos: {}, chaveRem: "", som: true, aviso10: false, aviso0: false, ultimoAlarme: 0, rosc: false };
 const SVP_CICLO_S = 120;      /* AHA: checar o ritmo a cada 2 minutos */
 const SVP_BPM = 120;          /* pedido do Dr. Jonas: som de compressão a 120/min (AHA: 100 a 120/min) */
 /* alerta de checar o ritmo: bipe + voz do próprio celular (escolha do Dr. Jonas, 12/2026; sem voz no aparelho, fica só o bipe) */
@@ -235,12 +235,77 @@ function svpHtmlPcr(pac, itensPcr) {
         <details class="svp-mais"><summary>RCP de alta qualidade · causas reversíveis</summary>
             <p>Comprimir pelo menos 5 cm, 100 a 120/min, deixando o tórax voltar; trocar quem comprime a cada 2 min. Sem via aérea avançada: 30:2. Com via aérea avançada: 1 ventilação a cada 6 s, sem parar. ETCO₂ baixo ou caindo: melhorar a RCP.</p>
             <p><b>5 Hs:</b> hipovolemia, hipóxia, H⁺ (acidose), hipo/hipercalemia, hipotermia. <b>5 Ts:</b> pneumotórax hipertensivo, tamponamento, tóxicos, trombose pulmonar, trombose coronária.</p></details>
-        <button type="button" class="svp-rosc" data-svp="rosc">Voltou a circulação → cuidados pós-PCR</button>
+        <button type="button" class="svp-rosc" data-svp="rosc">Voltou a circulação → descrição e cuidados pós-PCR</button>
         <details class="svp-mais" id="svpPos"${svp.rosc ? " open" : ""}><summary>Cuidados após o retorno da circulação</summary>${svaPosPcr()}</details>
         <div class="svp-sub">Remédios da PCR (toque para ver e copiar)</div>
         ${itensPcr}
+        ${svpDescHtml(pac)}
         <div class="sv-fonte svp-fonte">Sequência, energia e intervalos: ${SVA_FONTE_AHA}</div>
     </div>`;
+}
+
+/* ===== Descrição da parada para o prontuário (pedido do Dr. Jonas, 12/2026) =====
+   Montada sozinha com o que foi marcado (ritmos, choques, "✓ Feita" dos remédios, tempo e ciclos), SEM horários (escolha dele),
+   mais perguntas rápidas no fim. Nada fica salvo: some ao sair da tela ou ao iniciar outra PCR. */
+const SVP_DESC_PERG = [
+    { q: "fim", t: "Como terminou?", op: [["rce", "Voltou a circulação"], ["obito", "Óbito"]] },
+    { q: "resp", t: "Respiração espontânea?", op: [["sim", "Sim"], ["nao", "Não (ventilação mecânica)"]], se: d => d.fim === "rce" },
+    { q: "pos", t: "Ritmo depois do retorno", op: [["sinusal", "Sinusal"], ["outro", "Outro"]], se: d => d.fim === "rce" },
+    { q: "via", t: "Via aérea", op: [["iot", "Intubação"], ["sga", "Supraglótico"], ["bvm", "Bolsa-máscara"]] },
+    { q: "conf", t: "Confirmação do tubo", op: [["ausculta", "Ausculta"], ["capno", "Capnografia"], ["ambos", "Os dois"]], se: d => d.via === "iot" },
+    { q: "acesso", t: "Acesso", op: [["periferico", "Periférico"], ["io", "Intraósseo"], ["central", "Central"]] },
+    { q: "anti", t: "Antiarrítmico usado", op: [["amio", "Amiodarona"], ["lido", "Lidocaína"]], se: (d, n) => n.anti > 0 }
+];
+const SVP_DESC_PADRAO = { via: "iot", conf: "ausculta", acesso: "periferico", anti: "amio", resp: "nao", pos: "sinusal" };
+function svpDescDados() {
+    let n = svp.ciclo, ritmos = [], adr = 0, anti = [];
+    for (let k = 1; k <= n; k++) ritmos.push(svpRitmoDe(k));
+    Object.values(svp.dados).forEach(d => { if (d.adr) adr++; if (d.amio) anti.push(d.amio); });
+    anti.sort();
+    let fim = svp.tFim || Date.now(), min = Math.max(1, Math.round((fim - svp.t0) / 60000));
+    return { n, ritmos, choques: ritmos.filter(r => r === "choque").length, adr, anti: anti.length, antiDoses: anti, min };
+}
+function svpDescTexto(pac) {
+    let d = Object.assign({}, SVP_DESC_PADRAO, svp.desc), x = svpDescDados();
+    let nomeR = r => r === "choque" ? "chocável (FV/TV sem pulso)" : "não chocável (assistolia/AESP)";
+    let ciclos = (a, b) => a === b ? `no ciclo ${a}` : `nos ciclos ${a} ${b === a + 1 ? "e" : "a"} ${b}`;
+    let acesso = { periferico: "acesso venoso periférico", io: "acesso intraósseo", central: "acesso venoso central" }[d.acesso];
+    let t = "DESCRIÇÃO DE PARADA CARDIORRESPIRATÓRIA\n\n";
+    t += `Paciente sem pulso central e sem respiração: constatada PCR. Iniciadas imediatamente compressões torácicas de alta qualidade (100 a 120/min), ventilação com O₂ a 100% e monitorização. Obtido ${acesso}.\n\n`;
+    t += `Ritmo inicial: ${nomeR(x.ritmos[0])}.\n`;
+    /* trechos seguidos do mesmo ritmo */
+    let trechos = []; x.ritmos.forEach((r, i) => { let u = trechos[trechos.length - 1]; if (u && u.r === r) u.b = i + 1; else trechos.push({ r, a: i + 1, b: i + 1 }); });
+    if (trechos.length > 1) t += `Evolução do ritmo: ${trechos.map(p => `${p.r === "choque" ? "chocável" : "não chocável"} ${ciclos(p.a, p.b)}`).join(", ")}.\n`;
+    t += x.choques ? `Desfibrilação: ${x.choques} ${x.choques === 1 ? "choque" : "choques"}.\n` : "Sem indicação de choque (ritmo não chocável).\n";
+    let meds = [];
+    if (x.adr) meds.push(`adrenalina ${svpDose("ad_adrenalina_pcr", pac, 1) || "1 mg"} EV (${x.adr} ${x.adr === 1 ? "dose" : "doses"})`);
+    if (x.anti) {
+        if (d.anti === "lido") meds.push(`lidocaína EV (${x.anti} ${x.anti === 1 ? "dose" : "doses"})`);
+        else { let ds = x.antiDoses.map(k => svpDose("ad_amiodarona_ev@pcr", pac, k)).filter(Boolean); meds.push(`amiodarona EV (${ds.length === x.anti ? ds.join(" e depois ") : x.anti + (x.anti === 1 ? " dose" : " doses")})`); }
+    }
+    t += meds.length ? `Medicações: ${meds.join(" e ")}.\n` : "Medicações: nenhuma registrada.\n";
+    let conf = { ausculta: "confirmada por ausculta de murmúrio vesicular presente e simétrico nos 4 pontos do tórax", capno: "confirmada por capnografia", ambos: "confirmada por ausculta de murmúrio vesicular presente e simétrico nos 4 pontos do tórax e por capnografia" }[d.conf];
+    t += `Via aérea: ${d.via === "iot" ? "intubação orotraqueal, " + conf : d.via === "sga" ? "dispositivo supraglótico" : "ventilação com bolsa-válvula-máscara e O₂ a 100%"}.\n`;
+    if (svp.desc.causa) t += `Causa provável: ${svp.desc.causa}.\n`;
+    let tempo = `${x.min} ${x.min === 1 ? "minuto" : "minutos"} de RCP (${x.n} ${x.n === 1 ? "ciclo" : "ciclos"})`;
+    t += "\n";
+    if (d.fim === "rce") t += `Retorno da circulação espontânea após ${tempo}. Ritmo após o retorno: ${d.pos === "sinusal" ? "sinusal" : "__________"}. ${d.resp === "sim" ? "Paciente com respiração espontânea." : "Paciente sem respiração espontânea, mantido em ventilação mecânica."}`;
+    else if (d.fim === "obito") t += `Manobras mantidas por ${tempo}, sem retorno da circulação espontânea. Manobras encerradas e constatado o óbito.`;
+    else t += `Parada em andamento: ${tempo} até agora.`;
+    return t;
+}
+function svpDescHtml(pac) {
+    if (!svp.t0) return "";
+    let e = escaparHtml, d = Object.assign({}, SVP_DESC_PADRAO, svp.desc), x = svpDescDados();
+    let perg = SVP_DESC_PERG.filter(p => !p.se || p.se(d, x)).map(p => `<div class="svp-desc-q"><b>${p.t}</b><div>${p.op.map(([v, t]) =>
+        `<button type="button" class="${d[p.q] === v ? "on" : ""}" data-svp="desc-${p.q}-${v}">${t}</button>`).join("")}</div></div>`).join("");
+    let txt = svp.descTxt || svpDescTexto(pac);
+    return `<section class="svp-desc" id="svpDesc"><div class="svp-sub" style="margin-top:0">Descrição da parada (para o prontuário)</div>
+        ${perg}
+        <div class="svp-desc-q"><b>Causa provável (opcional)</b><input type="text" id="svpDescCausa" value="${e(svp.desc.causa || "")}" placeholder="ex.: IAM, hipercalemia, hipóxia"></div>
+        <textarea id="svpDescTexto" rows="24">${e(txt)}</textarea>
+        <button type="button" class="svp-desc-copiar" data-svp="desc-copiar">Copiar descrição</button>
+        <small>Montada com o que foi marcado na parada. Dá para corrigir o texto antes de copiar. Nada fica salvo.</small></section>`;
 }
 
 /* Taquicardia e bradicardia: pergunta por pergunta (opção A dentro da C) */
@@ -440,7 +505,7 @@ function svpClique(b) {
     let a = b.dataset.svp;
     if (a === "iniciar") {
         svpLiberarVoz();  /* o som e a voz só podem começar com um toque */
-        svp = Object.assign(svp, { rodando: true, t0: Date.now(), c0: Date.now(), ciclo: 1, ritmos: { 1: svpRitmoDe(1) }, dados: {}, feitos: {}, chaveRem: "", aviso10: false, aviso0: false, rosc: false });
+        svp = Object.assign(svp, { rodando: true, t0: Date.now(), c0: Date.now(), ciclo: 1, ritmos: { 1: svpRitmoDe(1) }, dados: {}, feitos: {}, chaveRem: "", aviso10: false, aviso0: false, rosc: false, desc: {}, descTxt: "", tFim: 0 });
         svpManterTelaLigada(true);
     } else if (a === "proximo") {
         svpNovoCiclo(svpRitmoDe(svp.ciclo));
@@ -448,9 +513,17 @@ function svpClique(b) {
         svp.som = !svp.som; svpMetronomo(svp.som && svp.rodando);
     } else if (a === "encerrar") {
         if (!confirm("Encerrar o cronômetro da PCR?")) return;
-        svp.rodando = false; svpMetronomo(false); svpManterTelaLigada(false);
+        svp.rodando = false; svp.tFim = Date.now(); svp.descTxt = ""; if (!svp.desc.fim) svp.desc.fim = "obito"; svpMetronomo(false); svpManterTelaLigada(false);
     } else if (a === "rosc") {
-        svp.rodando = false; svp.rosc = true; svpMetronomo(false); svpManterTelaLigada(false);
+        svp.rodando = false; svp.rosc = true; svp.tFim = Date.now(); svp.descTxt = ""; svp.desc.fim = "rce"; svpMetronomo(false); svpManterTelaLigada(false);
+    } else if (a === "desc-copiar") {
+        let t = (document.getElementById("svpDescTexto") || {}).value || "";
+        let ok = () => { b.textContent = "✓ Copiado"; setTimeout(() => { b.textContent = "Copiar descrição"; }, 1500); };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok).catch(() => { if (typeof procCopiarAntigo === "function") procCopiarAntigo(t, ok); });
+        else if (typeof procCopiarAntigo === "function") procCopiarAntigo(t, ok);
+        return;
+    } else if (a && a.startsWith("desc-")) {
+        let [, q, v] = a.split("-"); svp.desc[q] = v; svp.descTxt = "";
     } else if (a === "ritmo-choque" || a === "ritmo-nao") {
         let r = a === "ritmo-choque" ? "choque" : "nao";
         /* na checagem (alarme tocando): o ritmo visto abre o próximo ciclo; fora dela: corrige o ritmo do ciclo atual */
@@ -466,7 +539,7 @@ function svpClique(b) {
         let k = a.slice(7); svp.feitos[k] = !svp.feitos[k];
     }
     svaAtualizar();
-    if (a === "rosc") { let p = document.getElementById("svpPos"); if (p) p.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    if (a === "rosc" || a === "encerrar") { let p = document.getElementById("svpDesc"); if (p) p.scrollIntoView({ behavior: "smooth", block: "start" }); }
 }
 
 /* Ícones separados para cada parte (pedido do Dr. Jonas, 12/2026): a página abre na grade; tocar abre só aquela parte */
@@ -573,6 +646,9 @@ function svaAtualizar() {
 
 function svaDigitou(ev) {
     let t = ev.target;
+    /* descrição da parada: texto corrigido à mão fica até mudar uma resposta; causa refaz o texto */
+    if (t.id === "svpDescTexto") { svp.descTxt = t.value; return; }
+    if (t.id === "svpDescCausa") { svp.desc.causa = t.value.trim(); svp.descTxt = ""; let x = document.getElementById("svpDescTexto"); if (x) x.value = svpDescTexto(svpPacUlt); return; }
     if (t.id !== "svaPeso" && t.id !== "svaIdade") return;
     /* mesmo paciente da Prescrição do adulto */
     if (typeof adultoPaciente !== "undefined") {
