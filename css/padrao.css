@@ -40,6 +40,16 @@ html:root[data-theme="dark"] {
     --text-main: var(--p-texto); --text-soft: #c5d0db; --text-muted: var(--p-legenda);
     --border: var(--p-borda); --border-strong: var(--p-campo);
 }
+/* ADULTO = VERDE (regra do Dr. Jonas, 12/2026, "nunca esquecer"): página do adulto aberta dentro da tela inicial (#tela-inicio.tela-adulto, ex.: Sala vermelha
+   do adulto) ganha o mesmo verde de #aplicativo-adulto: cada azul vira o verde de mesmo brilho (adultoParaVerde, adulto/adulto.js). Cores de categoria e alertas ficam. */
+#tela-inicio.tela-adulto {
+    --p-azul: #006b5f; --p-azul-hover: #067f70; --p-azul-claro: #d8f6f3; --p-azul-texto: #006b5f; --p-botao: #006b5f; --p-tarja: #006b5f;
+    --primary: var(--p-azul); --primary-dark: #00554b; --primary-soft: var(--p-azul-claro); --p-linha-secao: #c4ece6;
+}
+html:root[data-theme="dark"] #tela-inicio.tela-adulto {
+    --p-azul: #00b9a4; --p-azul-hover: #00d7bd; --p-azul-claro: #0c3430; --p-azul-texto: #00d7bd; --p-botao: #108173; --p-tarja: #006b5f;
+    --primary: var(--p-botao); --primary-dark: #00d7bd; --p-linha-secao: #1d4a44;
+}
 html body { background: var(--p-fundo) !important; color: var(--p-texto); font-family: var(--p-fonte); }
 
 /* Ícones de traço (mesmo desenho em qualquer celular) */

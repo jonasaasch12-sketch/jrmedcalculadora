@@ -200,6 +200,7 @@ function inicioRecentesHtml() {
 let inicioMontada = false;
 function montarInicio() {
     let tela = document.getElementById("tela-inicio"); if (!tela) return;
+    tela.classList.remove("tela-adulto");   /* página do adulto (verde) fechou */
     tela.innerHTML = htmlInicio();
     inicioKitsHtml(); inicioRecentesHtml();
     if (typeof carregarAtalhosMeus === "function") carregarAtalhosMeus().then(inicioKitsHtml).catch(() => { });
@@ -275,6 +276,7 @@ function voltarDaPagina() {
 window.addEventListener("popstate", (ev) => {
     if (!inicioAtivo()) return;
     if (ev.state && ev.state.modo === "inicio") mostrarInicio(true);
+    else if (ev.state && ev.state.modo === "pagina" && document.getElementById("tela-inicio").style.display === "flex") return;  /* passo dentro da página (ex.: parte da Sala vermelha do adulto): a página redesenha */
     else if (document.getElementById("tela-inicio").style.display === "flex") mostrarAppDoInicio();
 });
 
