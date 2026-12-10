@@ -755,7 +755,6 @@ function svaDigitou(ev) {
 }
 
 function svaClique(ev) {
-    if (ev.target.closest('.in-tab button[data-acao="fechar"]')) { svaFechar(); return; }
     let b = ev.target.closest("[data-sva-acao],[data-sva-copiar],[data-svp],[data-sva-aba],[data-sva-resp],[data-sva-parte],[data-sva-sed]"); if (!b) return;
     if (b.dataset.svaSed) { svaSedClique(b.dataset.svaSed); return; }
     if (b.dataset.svaParte !== undefined) {
@@ -790,6 +789,12 @@ window.addEventListener("popstate", ev => {
     if (st.sva === "taqui" || st.sva === "bradi") svpResp[st.sva] = svpResp[st.sva].slice(0, st.r || 0);
     svaAtualizar(); window.scrollTo(0, 0);
 });
+/* Aba "Início" da barra de baixo: responde UMA vez só e só na página do adulto (#svaConteudo). Ouvido na fase de captura, antes do ouvinte geral
+   das páginas (js/procedimentos.js), que é barrado aqui para não voltar duas vezes; na página da pediatria nada disto age. */
+document.addEventListener("click", ev => {
+    if (!document.getElementById("svaConteudo") || !ev.target.closest || !ev.target.closest('#tela-inicio .in-tab button[data-acao="fechar"]')) return;
+    ev.stopPropagation(); svaFechar();
+}, true);
 /* "Início" (botão da página ou aba de baixo): volta todos os passos de uma vez, até a tela inicial */
 function svaFechar() {
     let st = history.state;
