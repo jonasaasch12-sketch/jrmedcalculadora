@@ -10,9 +10,9 @@
 
 const SVA_BLOCOS = [
     /* PCR e arritmias (escolha do Dr. Jonas, 12/2026, opção C): abas PCR | Taquicardia | Bradicardia. PCR = cronômetro com ciclos de 2 min,
-       som de compressão a 120/min e alerta de checar o ritmo; taquicardia e bradicardia = pergunta por pergunta (svaDecisao) */
-    { titulo: "PCR e arritmias", cor: "#ff3b30", decisao: true, ids: ["ad_adrenalina_pcr", "ad_amiodarona_ev@pcr", "ad_lidocaina_pcr"] },
-    { titulo: "Sequência rápida de intubação", cor: "#0a84ff", passos: [
+       som de compressão a 120/min e alerta de checar o ritmo; taquicardia e bradicardia = pergunta por pergunta; cada parte num ícone (SVA_PARTES) */
+    { parte: "pcr", titulo: "PCR e arritmias", cor: "#ff3b30", decisao: true, ids: ["ad_adrenalina_pcr", "ad_amiodarona_ev@pcr", "ad_lidocaina_pcr"] },
+    { parte: "sri", titulo: "Sequência rápida de intubação", cor: "#0a84ff", passos: [
         { titulo: "Preparar o paciente", texto: [
             "Monitorizar (FC, SpO₂, PA, capnografia), 2 acessos venosos calibrosos.",
             "Cabeceira elevada ou coxim sob o occipício, alinhando o meato acústico externo com o esterno."
@@ -30,10 +30,10 @@ const SVA_BLOCOS = [
             "Capnografia com curva (padrão), ausculta e expansão do tórax. Fixar o tubo e iniciar a sedação contínua."
         ] }
     ] },
-    { titulo: "Choque", cor: "#ff9f0a", ids: ["ad_noradrenalina", "ad_vasopressina", "ad_dobutamina", "ad_adrenalina_bic@choque"] },
-    { titulo: "Anafilaxia", cor: "#af52de", ids: ["ad_adrenalina_im", "ad_sf_anafilaxia", "ad_hidrocortisona_ev", "ad_difenidramina_inj@ev"] },
-    { titulo: "Crise convulsiva", cor: "#5856d6", ids: ["ad_diazepam_ev", "ad_midazolam_5@im", "ad_fenitoina_ev@ataque", "ad_fenobarbital_ev@mal"] },
-    { titulo: "Hipoglicemia e hipercalemia", cor: "#34c759", ids: ["ad_glicose_50", "ad_glucagon", "ad_gluconato_calcio@hiperk", "ad_insulina_regular@hiperk"] }
+    { parte: "choque", titulo: "Choque", cor: "#ff9f0a", ids: ["ad_noradrenalina", "ad_vasopressina", "ad_dobutamina", "ad_adrenalina_bic@choque"] },
+    { parte: "anafilaxia", titulo: "Anafilaxia", cor: "#af52de", ids: ["ad_adrenalina_im", "ad_sf_anafilaxia", "ad_hidrocortisona_ev", "ad_difenidramina_inj@ev"] },
+    { parte: "convulsao", titulo: "Crise convulsiva", cor: "#5856d6", ids: ["ad_diazepam_ev", "ad_midazolam_5@im", "ad_fenitoina_ev@ataque", "ad_fenobarbital_ev@mal"] },
+    { parte: "metab", titulo: "Hipoglicemia e hipercalemia", cor: "#34c759", ids: ["ad_glicose_50", "ad_glucagon", "ad_gluconato_calcio@hiperk", "ad_insulina_regular@hiperk"] }
 ];
 
 const SVA_FONTE_AHA = "Diretriz AHA 2025 de RCP e Cuidados Cardiovasculares de Emergência (Partes 7, 9 e 11 e algoritmos), material enviado pelo Dr. Jonas em 12/2026.";
@@ -61,7 +61,7 @@ const svaLimpar = t => String(t || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[
 function svaPosPcr() {
     return `<div class="sv-energia">
         <div class="sv-energia-item"><span>Assim que a circulação voltar</span>
-            <em>Via aérea avançada e capnografia · O₂ a 100% até a saturação ser confiável, depois SpO₂ 90 a 98% · PaCO₂ 35 a 45 mmHg · PAM ≥ 65 mmHg (volume, noradrenalina; ver o bloco Choque).</em></div>
+            <em>Via aérea avançada e capnografia · O₂ a 100% até a saturação ser confiável, depois SpO₂ 90 a 98% · PaCO₂ 35 a 45 mmHg · PAM ≥ 65 mmHg (volume, noradrenalina; ver o ícone Choque).</em></div>
         <div class="sv-energia-item"><span>Procurar a causa</span>
             <em>ECG de 12 derivações · exames e imagem (tomografia, ultrassom) · cateterismo de urgência se supra de ST, choque cardiogênico, FV que volta ou isquemia grave.</em></div>
         <div class="sv-energia-item"><span>Proteger o cérebro</span>
@@ -283,17 +283,11 @@ function svpHtmlArritmia(tipo, pac) {
             `<b>Dopamina</b> ${d("ad_dopamina@bradi")} ou <b>adrenalina</b> em bomba ${d("ad_adrenalina_bic@bradi")}`,
             "Considerar marca-passo transvenoso e chamar especialista",
             "Bloqueio AV avançado sem acesso venoso: marca-passo transcutâneo logo",
-            "Perdeu o pulso: aba PCR"]); }
+            "Perdeu o pulso: ícone PCR"]); }
         else { trilha = ["Estável"]; corpo = conduta("est", "Bradicardia estável", ["Manter ABC e O₂ se precisar e observar", "ECG de 12 derivações", "Tratar a causa"]); }
     }
     let topo = r.length ? `<div class="svp-trilha">${trilha.map(t => `<span>${t}</span>`).join("")}<button type="button" data-sva-resp="${tipo}:voltar">‹ Voltar</button><button type="button" data-sva-resp="${tipo}:recomecar">Recomeçar</button></div>` : "";
     return topo + corpo + `<div class="sv-fonte svp-fonte">Algoritmos de ${tipo === "taqui" ? "taquicardia e cardioversão" : "bradicardia"} com pulso: ${SVA_FONTE_AHA} Doses dos cards da Prescrição do adulto.</div>`;
-}
-
-function svaDecisao(pac, itensPcr) {
-    let abas = [["pcr", "PCR"], ["taqui", "Taquicardia"], ["bradi", "Bradicardia"]];
-    return `<div class="svp-abas">${abas.map(([id, t]) => `<button type="button" class="${svpAba === id ? "on" : ""}" data-sva-aba="${id}">${t}</button>`).join("")}</div>
-        <div class="svp-corpo">${svpAba === "pcr" ? svpHtmlPcr(pac, itensPcr) : svpHtmlArritmia(svpAba, pac)}</div>`;
 }
 
 /* ---------- som (Web Audio: funciona sem arquivo e sem internet) ---------- */
@@ -420,6 +414,7 @@ function svpTique() {
         caixa.classList.toggle("quase", resta <= 10 && resta > 0);
         caixa.classList.toggle("checar", resta <= 0);
     }
+    let and = document.getElementById("svaAndTotal"); if (and) and.textContent = svpMMSS(total);
     let st = svpEstadoRem(svpPacUlt);
     let txt = document.getElementById("svpAdrTxt"); if (txt) txt.textContent = st.adr.txt;
     if (st.chave !== svp.chaveRem) {
@@ -493,10 +488,43 @@ function svpClique(b) {
     if (a === "rosc") { let p = document.getElementById("svpPos"); if (p) p.scrollIntoView({ behavior: "smooth", block: "start" }); }
 }
 
+/* Ícones separados para cada parte (pedido do Dr. Jonas, 12/2026): a página abre na grade; tocar abre só aquela parte */
+let svaParte = null;
+const SVA_ICONES = {
+    pcr: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="M3 12h4l1.5-2.5 2 5 1.5-2.5h9"/>',
+    taqui: '<path d="M2.5 13h3l1.5-5 2 9 2-9 2 9 2-9 2 9 1.5-4h2"/>',
+    bradi: '<path d="M2.5 13h6l1.5-6 2 11 1.5-5h8"/>',
+    sri: '<path d="M7 3v6a5 5 0 0 0 10 0V3"/><path d="M12 14v7M9 21h6"/>',
+    choque: '<path d="M12 3 21 19H3z"/><path d="M12 9v5M12 17h.01"/>',
+    anafilaxia: '<path d="M4 20 17 7M14 4l6 6M15.5 5.5l3 3M7 14l3 3M4 20l2-2"/>',
+    convulsao: '<path d="M9.5 4.5a3 3 0 0 0-5 3 3 3 0 0 0 0 5 3 3 0 0 0 3 4.5 2.5 2.5 0 0 0 4.5 1.5V5.5a2.5 2.5 0 0 0-2.5-1z"/><path d="M14.5 4.5a3 3 0 0 1 5 3 3 3 0 0 1 0 5 3 3 0 0 1-3 4.5 2.5 2.5 0 0 1-4.5 1.5"/><path d="m13 9 2 2-2 2"/>',
+    metab: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+    pos: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'
+};
+const SVA_PARTES = [
+    { id: "pcr", t: "PCR", s: "Cronômetro, choques e remédios", cor: "#ff3b30" },
+    { id: "taqui", t: "Taquicardia", s: "Com pulso", cor: "#ff2d55" },
+    { id: "bradi", t: "Bradicardia", s: "Com pulso", cor: "#ff6b3d" },
+    { id: "pos", t: "Pós-PCR", s: "Voltou a circulação", cor: "#30b0c7" },
+    { id: "sri", t: "Intubação", s: "Sequência rápida (SRI)", cor: "#0a84ff" },
+    { id: "choque", t: "Choque", s: "Drogas vasoativas", cor: "#ff9f0a" },
+    { id: "anafilaxia", t: "Anafilaxia", s: "Adrenalina IM e suporte", cor: "#af52de" },
+    { id: "convulsao", t: "Crise convulsiva", s: "Estado de mal", cor: "#5856d6" },
+    { id: "metab", t: "Hipoglicemia e hipercalemia", s: "Glicose, cálcio, insulina", cor: "#34c759" }
+];
+function svaIcone(id) { return `<svg class="in-i" viewBox="0 0 24 24" aria-hidden="true">${SVA_ICONES[id] || ""}</svg>`; }
+function svaGradeHtml() {
+    let e = escaparHtml;
+    let andamento = svp.rodando ? `<button type="button" class="sva-andamento" data-sva-parte="pcr"><span>PCR em andamento · ${svp.ciclo}º ciclo</span><b id="svaAndTotal">${svpMMSS((Date.now() - svp.t0) / 1000)}</b><small>Voltar à PCR ›</small></button>` : "";
+    return andamento + `<div class="sva-grade">${SVA_PARTES.map(p => `<button type="button" class="sva-icone" data-sva-parte="${p.id}" style="--sv-cor:${p.cor}">
+        <span class="in-q grande" style="background:${p.cor}">${svaIcone(p.id)}</span><b>${e(p.t)}</b><small>${e(p.s)}</small></button>`).join("")}</div>`;
+}
+
 let svaEscutando = false;
 function abrirSalaVermelhaAdulto() {
     if (typeof mostrarInicio === "function") mostrarInicio();
     let tela = document.getElementById("tela-inicio"); if (!tela) return;
+    svaParte = null;
     if (!svaEscutando) { svaEscutando = true; tela.addEventListener("click", svaClique); tela.addEventListener("input", svaDigitou); }
     svaDesenhar();
 }
@@ -510,7 +538,7 @@ function svaDesenhar() {
     main.innerHTML = `<div class="proc-corpo sv-corpo">
         <div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-sva-acao="fechar" title="Voltar à tela inicial">${typeof inIcone === "function" ? inIcone("casa") : ""}Início</button></div>
         <h1>Sala vermelha · Adulto</h1>
-        <p class="proc-dica">Tudo da emergência do adulto numa tela. Toque num item para ver a receita e copiar.</p>
+        <p class="proc-dica">Toque numa parte para abrir. Dentro dela, toque num remédio para ver a receita e copiar.</p>
         <div class="calc-paciente sv-paciente">
             <label>Peso (kg)<input type="number" inputmode="decimal" min="0" step="0.1" id="svaPeso" value="${e(String(peso))}" placeholder="—"></label>
             <label>Idade (anos)<input type="number" inputmode="decimal" min="0" step="any" id="svaIdade" value="${e(String(idade))}" placeholder="—"></label>
@@ -543,14 +571,22 @@ function svaAtualizar() {
             ${trava ? "" : `<button type="button" class="sv-copiar" data-sva-copiar="${chaveDom}">Copiar</button>`}
         </details>`;
     }).join("");
-    SVA_BLOCOS.forEach(b => {
-        let corpo = b.passos
+    let parte = SVA_PARTES.find(p => p.id === svaParte);
+    if (!parte) { caixa.innerHTML = svaGradeHtml(); svpGarantirRelogio(); return; }
+    let corpo;
+    if (parte.id === "pcr") { svpAba = "pcr"; corpo = svpHtmlPcr(pac, itens(SVA_BLOCOS[0].ids)); }
+    else if (parte.id === "taqui" || parte.id === "bradi") { svpAba = parte.id; corpo = svpHtmlArritmia(parte.id, pac); }
+    else if (parte.id === "pos") corpo = svaPosPcr();
+    else {
+        let b = SVA_BLOCOS.find(x => x.parte === parte.id);
+        corpo = b.passos
             ? b.passos.map((ps, n) => `<div class="sv-passo"><div class="sv-passo-tit"><span class="sv-passo-n">${n + 1}</span>${e(ps.titulo)}</div>
                 ${ps.texto ? `<ul class="sv-passo-txt">${ps.texto.map(x => `<li>${e(x)}</li>`).join("")}</ul>` : ""}${ps.ids ? itens(ps.ids) : ""}</div>`).join("")
-            : b.decisao ? svaDecisao(pac, itens(b.ids)) : itens(b.ids);
-        html += `<section class="sv-bloco" style="--sv-cor:${b.cor}"><h2>${e(b.titulo)}</h2>${corpo}</section>`;
-    });
-    caixa.innerHTML = html;
+            : itens(b.ids);
+    }
+    let voltar = `<button type="button" class="sva-voltar" data-sva-parte="">‹ Todas as partes</button>`;
+    let aviso = svp.rodando && parte.id !== "pcr" ? `<button type="button" class="sva-andamento" data-sva-parte="pcr"><span>PCR em andamento · ${svp.ciclo}º ciclo</span><b id="svaAndTotal">${svpMMSS((Date.now() - svp.t0) / 1000)}</b><small>Voltar à PCR ›</small></button>` : "";
+    caixa.innerHTML = voltar + aviso + html + `<section class="sv-bloco" style="--sv-cor:${parte.cor}"><h2>${e(parte.id === "sri" ? "Sequência rápida de intubação" : parte.t)}</h2>${corpo}</section>`;
     svpGarantirRelogio();
 }
 
@@ -567,7 +603,8 @@ function svaDigitou(ev) {
 }
 
 function svaClique(ev) {
-    let b = ev.target.closest("[data-sva-acao],[data-sva-copiar],[data-svp],[data-sva-aba],[data-sva-resp]"); if (!b) return;
+    let b = ev.target.closest("[data-sva-acao],[data-sva-copiar],[data-svp],[data-sva-aba],[data-sva-resp],[data-sva-parte]"); if (!b) return;
+    if (b.dataset.svaParte !== undefined) { svaParte = b.dataset.svaParte || null; svaAtualizar(); window.scrollTo(0, 0); return; }
     if (b.dataset.svp || b.dataset.svaAba || b.dataset.svaResp) { svpClique(b); return; }
     if (b.dataset.svaAcao === "fechar") { if (typeof voltarDaPagina === "function") voltarDaPagina(); return; }
     if (b.dataset.svaCopiar) {
