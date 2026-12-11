@@ -371,13 +371,27 @@ function svpAudioCtx() {
     try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { }
     return svpAudio;
 }
+/* BIPE MAIS ALTO (pedido do Dr. Jonas, 12/2026: "sala vermelha é barulhenta"): o alto-falante do celular quase não toca grave, e o ouvido
+   escuta melhor entre 2.500 e 3.500 Hz (faixa dos alarmes de monitor). Por isso: tons agudos, dois juntos e um pouco desafinados (soa mais cheio),
+   empurrados numa saturação forte (o som fica no máximo o tempo todo, sem estourar). O volume final é o volume de mídia do celular. */
+let svpSaidaBip = null;
+function svpSaidaBipe(ctx) {
+    if (svpSaidaBip) return svpSaidaBip;
+    let ganho = ctx.createGain(), sat = ctx.createWaveShaper(), curva = new Float32Array(1024);
+    for (let i = 0; i < 1024; i++) { let x = i / 511.5 - 1; curva[i] = Math.tanh(4 * x); }
+    ganho.gain.value = 1.6; sat.curve = curva; ganho.connect(sat); sat.connect(ctx.destination);
+    svpSaidaBip = ganho; return ganho;
+}
 function svpBipe(quando, freq, dur, vol) {
     let ctx = svpAudioCtx(); if (!ctx) return;
-    let o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = "square"; o.frequency.value = freq;  /* onda quadrada no volume máximo: o som mais alto que o navegador consegue */
+    let saida = svpSaidaBipe(ctx), g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, quando); g.gain.exponentialRampToValueAtTime(vol, quando + 0.005);
-    g.gain.exponentialRampToValueAtTime(0.0001, quando + dur);
-    o.connect(g); g.connect(ctx.destination); o.start(quando); o.stop(quando + dur + 0.02);
+    g.gain.setValueAtTime(vol, quando + dur - 0.02); g.gain.exponentialRampToValueAtTime(0.0001, quando + dur);
+    g.connect(saida);
+    [freq, freq * 1.06].forEach(f => {
+        let o = ctx.createOscillator(); o.type = "square"; o.frequency.value = f;
+        o.connect(g); o.start(quando); o.stop(quando + dur + 0.02);
+    });
 }
 /* "tac" de madeira das compressões (escolha do Dr. Jonas, 12/2026): batida de madeira (3 tons que somem rápido) + estalo curto de ruído,
    passados por uma saturação suave (tanh) para soar alto sem estourar */
@@ -405,12 +419,13 @@ function svpTac(quando) {
     gn.gain.setValueAtTime(0.9, quando); gn.gain.setTargetAtTime(0.0001, quando, 0.003);
     n.connect(bp); bp.connect(gn); gn.connect(saida); n.start(quando);
 }
-/* alarme de checar o ritmo: 3 bipes longos e graves, diferentes do clique da compressão */
+/* alarme de checar o ritmo: 4 bipes longos, alternando 2 tons agudos (como alarme de monitor), diferentes do "tac" da compressão */
 function svpBipesAlarme() {
-    let ctx = svpAudioCtx(); if (ctx) [0, 0.4, 0.8].forEach((t, k) => svpBipe(ctx.currentTime + t, k % 2 ? 750 : 1000, 0.32, 1));
+    let ctx = svpAudioCtx(); if (ctx) [0, 0.3, 0.6, 0.9].forEach((t, k) => svpBipe(ctx.currentTime + t, k % 2 ? 2600 : 3150, 0.25, 1));
 }
+/* aviso de 10 segundos: 2 bipes curtos agudos */
 function svpBipesDez() {
-    let ctx = svpAudioCtx(); if (ctx) [0, 0.2].forEach(t => svpBipe(ctx.currentTime + t, 1500, 0.12, 1));
+    let ctx = svpAudioCtx(); if (ctx) [0, 0.22].forEach(t => svpBipe(ctx.currentTime + t, 3000, 0.14, 1));
 }
 /* voz do próprio celular (português do Brasil; funciona sem internet). Sem voz no aparelho: volta para o bipe */
 let svpVozBR = null;
@@ -469,6 +484,7 @@ function svpTique() {
         /* saiu da Sala vermelha: para o som; o tempo continua guardado e volta ao reabrir */
         clearInterval(svpRelogio); svpRelogio = null; svpMetronomo(false); return;
     }
+    if (!svpTrava || (svpVideo && svpVideo.paused)) svpManterTelaLigada(true);  /* o celular soltou a trava: pede de novo */
     let total = (Date.now() - svp.t0) / 1000, resta = SVP_CICLO_S - (Date.now() - svp.c0) / 1000;
     /* nas abas Taquicardia/Bradicardia o relógio não aparece, mas o som e os alertas continuam */
     let caixa = document.getElementById("svpRelogio");
@@ -493,12 +509,39 @@ function svpTique() {
     /* ninguém tocou em "Próximo ciclo": repete o alarme a cada 10 s */
     if (resta <= 0 && Date.now() - svp.ultimoAlarme >= 10000) { svp.ultimoAlarme = Date.now(); svpAlarme(); }
 }
-async function svpManterTelaLigada(ligar) {
-    try {
-        if (ligar && "wakeLock" in navigator && !svpTrava) svpTrava = await navigator.wakeLock.request("screen");
-        if (!ligar && svpTrava) { await svpTrava.release(); svpTrava = null; }
-    } catch (e) { svpTrava = null; }
+/* TELA SEMPRE ACESA com a PCR rodando (pedido do Dr. Jonas, 12/2026, depois da 1ª parada real: "a tela não pode desligar").
+   1) Trava de tela do navegador (Wake Lock): o celular solta a trava sozinho quando a tela some ou o app sai da frente; o app pede de novo
+      ao voltar e a cada toque do relógio (svpTique), enquanto a PCR roda.
+   2) Reserva para aparelhos em que a trava falha (iPhone com o app na tela inicial antes do iOS 18.4, alguns Android): um vídeo preto, mudo,
+      de 16 px, tocando em repetição e escondido. Vídeo tocando impede o celular de apagar a tela. Feito aqui (ffmpeg), 1,5 KB. */
+const SVP_VIDEO_ACORDADO = "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMzbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAD6AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAl10cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAD6AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAA+gAAAAAAABAAAAAAHVbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAABAABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABgG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAUBzdGJsAAAAuHN0c2QAAAAAAAAAAQAAAKhhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALmF2Y0MBQsAe/+EAFmdCwB7ZHsBEAAADAAQAAAMACDxYuSABAAVoy4PEyAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAAVSAAAFUgAAABhzdHRzAAAAAAAAAAEAAAAEAABAAAAAABRzdHNzAAAAAAAAAAEAAAABAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAAEAAAAAQAAACRzdHN6AAAAAAAAAAAAAAAEAAACiQAAAAsAAAALAAAACgAAABRzdGNvAAAAAAAAAAEAAANjAAAAYnVkdGEAAABabWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAtaWxzdAAAACWpdG9vAAAAHWRhdGEAAAABAAAAAExhdmY2MC4xNi4xMDAAAAAIZnJlZQAAArFtZGF0AAACcgYF//9u3EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE2NCByMzEwOCAzMWUxOWY5IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlsZWZ0IDIwMDMtMjAyMyAtIGh0dHA6Ly93d3cudmlkZW9sYW4ub3JnL3gyNjQuaHRtbCAtIG9wdGlvbnM6IGNhYmFjPTAgcmVmPTMgZGVibG9jaz0xOi0zOi0zIGFuYWx5c2U9MHgxOjB4MTExIG1lPWhleCBzdWJtZT03IHBzeT0xIHBzeV9yZD0yLjAwOjAuNzAgbWl4ZWRfcmVmPTEgbWVfcmFuZ2U9MTYgY2hyb21hX21lPTEgdHJlbGxpcz0xIDh4OGRjdD0wIGNxbT0wIGRlYWR6b25lPTIxLDExIGZhc3RfcHNraXA9MSBjaHJvbWFfcXBfb2Zmc2V0PS00IHRocmVhZHM9MSBsb29rYWhlYWRfdGhyZWFkcz0xIHNsaWNlZF90aHJlYWRzPTAgbnI9MCBkZWNpbWF0ZT0xIGludGVybGFjZWQ9MCBibHVyYXlfY29tcGF0PTAgY29uc3RyYWluZWRfaW50cmE9MCBiZnJhbWVzPTAgd2VpZ2h0cD0wIGtleWludD0yNTAga2V5aW50X21pbj0xIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NDAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4yMACAAAAAD2WIhAXzn///D0UAAVefgAAAAAdBmjgL5zqAAAAAB0GaVAL5zqAAAAAGQZpgF851";
+let svpVideo = null, svpTravaPedindo = false;
+function svpVideoAcordado(ligar) {
+    if (ligar) {
+        if (!svpVideo) {
+            let v = document.createElement("video");
+            v.muted = true; v.loop = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+            v.className = "svp-acordado"; v.src = SVP_VIDEO_ACORDADO;
+            document.body.appendChild(v); svpVideo = v;
+        }
+        if (svpVideo.paused) { let p = svpVideo.play(); if (p && p.catch) p.catch(() => { }); }
+    } else if (svpVideo) svpVideo.pause();
 }
+async function svpManterTelaLigada(ligar) {
+    svpVideoAcordado(ligar);
+    try {
+        if (ligar && "wakeLock" in navigator && !svpTrava && !svpTravaPedindo && document.visibilityState === "visible") {
+            svpTravaPedindo = true;
+            let t = await navigator.wakeLock.request("screen");
+            svpTravaPedindo = false;
+            if (!svp.rodando) { t.release(); return; }
+            svpTrava = t; t.addEventListener("release", () => { if (svpTrava === t) svpTrava = null; });
+        }
+        if (!ligar && svpTrava) { let t = svpTrava; svpTrava = null; await t.release(); }
+    } catch (e) { svpTrava = null; svpTravaPedindo = false; }
+}
+/* voltou para o app (desbloqueou, trocou de aba e voltou): pede a tela acesa de novo */
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && svp.rodando) svpManterTelaLigada(true); });
 
 function svpNovoCiclo(r) {
     svp.feitos[svp.ciclo] = true;
