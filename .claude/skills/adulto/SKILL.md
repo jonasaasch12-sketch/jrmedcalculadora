@@ -89,3 +89,29 @@ O Dr. Jonas não deve precisar ditar padrão de tela de novo.
 - **Voltar do celular = tela anterior**: cada tela dentro de uma página grava um passo no histórico e o popstate redesenha (modelo `svaPasso` em
   adulto/sala-vermelha.js). Testar: abrir parte → voltar → grade → voltar → tela inicial.
 
+## Regras fixas da busca (pedidas pelo Dr. Jonas, 12/2026; valem SEMPRE, sem ele precisar repetir)
+
+Toda busca de remédio do app (Prescrição do adulto, Prescrição da pediatria e qualquer busca nova) segue estas regras. Mudou ou criou uma busca: conferir uma a uma.
+1. **Resultado começa no topo:** a cada busca nova a tela rola até o 1º resultado (nunca fica parada mostrando o fim da lista).
+2. **Mais certeiro primeiro:** a seção da doença e o nome do remédio valem mais que a indicação; a seção cujo nome casa mais inteiro sobe; o que foi digitado vale mais que o sinônimo.
+3. **Cada remédio aparece uma vez só:** nada de repetir o mesmo remédio por estar em várias seções, vias, concentrações ou apresentações. Um card, com botões.
+4. **Nada vem marcado na busca:** o card mostra o nome e os botões (via/apresentação e depois dose/duração); Copiar e + Receita só funcionam depois da escolha.
+5. **Busca pela doença:** digitar a doença traz os remédios indicados para ela (seção do menu + indicação do card; nunca pela contraindicação ou pelo "atenção").
+6. **Sinônimos:** leigo, sigla e termo técnico levam à mesma seção (vômito/enjoo → antieméticos; GECA/caganeira → diarreia; ITU/ardência → cistite). Seção nova = linha nova de sinônimos.
+7. **Palavra certa:** palavra inteira ou começo de palavra ("asma" não acha "plasma"); erro de digitação só quando nada casa certo.
+8. **Na pressão alta, captopril antes do nitroprussiato** (casa antes do hospitalar quando a doença tem os dois e o Dr. Jonas pedir; marcar no 3º campo do sinônimo).
+9. **Aviso no topo:** "N remédios, do mais parecido para o menos parecido".
+
+**Regra geral por trás destas:** antes de fazer no adulto algo que já existe na pediatria (ou o contrário), ler a função equivalente INTEIRA e copiar também as
+correções antigas dela (a volta ao topo já existia na pediatria e faltou no adulto). Pedido de ajuste do Dr. Jonas = regra escrita aqui e na skill da área no mesmo pedido de mudança.
+Teste antes de publicar uma mudança na busca (celular, página rolada até o fim antes de digitar): "geca", "vomito", "asma", "pressao alta", "salbutamol", "dipirona",
+"amoxilina" (erro de digitação), "itu", "plasma" → 1º resultado no topo da tela, certo, sem repetição e sem nada marcado.
+
+## Busca da Prescrição do adulto
+
+A busca (`adultoFiltrar`, adulto/adulto.js; refeita a pedido do Dr. Jonas, 12/2026: "não está buscando com assertividade" e
+"se eu coloco asma, tem que trazer as medicações indicadas para asma"): procura no nome, nas palavras-chave, na seção do menu (a doença), na categoria e na
+**indicação** do card (`detalhes.indicacao` e `ficha.indicacoes`, de cada botão do card unido; contraindicação e atenção ficam de fora); palavra inteira ou começo
+de palavra (nada de "asma" achar "plasma"); aceita erro de digitação (só quando nada casa certo) e a mesma raiz (hipertensão ↔ hipertensiva); sinônimos e siglas
+do PS em `ADULTO_SINONIMOS` ("pressao alta" = hipertensão, "itu" = cistite/pielonefrite...); ordena por relevância (seção da doença e nome primeiro). Buscando, o menu some e aparece **uma lista com cada remédio uma vez só** (`#ad-buscaLista`; pedido do Dr. Jonas, 12/2026: o salbutamol aparecia 3 vezes, uma por seção), com as seções onde ele está numa linha pequena em cima (`data-onde`), e o card com botões **começa sem nada marcado** (chave `"id@?"`: quadro "—", texto "ATENÇÃO: Escolha uma das opções acima.", Copiar e + Receita travados até o toque); apagar a busca volta ao menu e a próxima busca começa em branco de novo. **O mesmo remédio em cards diferentes** (via ou apresentação: dipirona VO × injetável, cetoprofeno comprimido/LP/EV, adrenalina IM/PCR/bomba...) vira **um card só na busca** (`ADULTO_BUSCA_MESMO`, pedido do Dr. Jonas, 12/2026): 1ª fila = via/apresentação, 2ª fila = os botões do próprio card, tudo sem nada marcado (`adultoBuscaEsc`, à parte das escolhas do menu; opção escolhida na busca = chave `"id@!opção"`); só viram botão os cards que casaram com a busca. Associação (dipirona + orfenadrina) é outro remédio. No menu nada muda. **Remédio novo numa via que já existe em outro card: acrescentar em `ADULTO_BUSCA_MESMO`.** Volta à
+ordem do menu quando a busca é apagada. **Sinônimos por seção** (`ADULTO_SINONIMOS_GRUPOS`, cerca de 700 jeitos de falar; pedido do Dr. Jonas, 12/2026: "um médico recém-formado pesquisa a doença, não lembra o remédio"): cada linha = jeitos de falar (leigo, sigla, termo técnico: "vômito/enjoo/náusea", "GECA/caganeira/piriri/diarreia", "ITU/ardência para urinar") → palavras do NOME DA SEÇÃO do menu, que pesam mais; o que foi digitado vale um pouco mais que o sinônimo; a seção cujo nome casa mais inteiro sobe ("Diarreia Aguda" antes de "Diarreia Infecciosa"); `ADULTO_FRASES_FIXAS` impede "depressão respiratória" de casar com depressão. **Seção nova no menu: acrescentar a linha dela em `ADULTO_SINONIMOS_GRUPOS`.** 3º campo opcional da linha = seção que vem primeiro quando empata (ex.: pressão alta → "urgencia hipertensiva": captopril antes do nitroprussiato, pedido do Dr. Jonas).

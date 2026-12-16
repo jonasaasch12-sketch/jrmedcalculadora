@@ -239,11 +239,16 @@ function adultoOpcao(chave) {
     let m = farmaciaAdulto[adultoIdDaChave(chave)];
     if (!m || !m.opcoes || !m.opcoes.length) return undefined;
     let padrao = String(chave).split("@")[1], ids = m.opcoes.map(o => o.id);
+    /* "@?" = card da lista da busca: começa sem nada marcado (pedido do Dr. Jonas, 12/2026); null = nenhum botão escolhido */
+    if (padrao === "?") return null;
+    if (padrao && padrao[0] === "!") return ids.includes(padrao.slice(1)) ? padrao.slice(1) : null;  /* "@!opção" = escolhido na busca (não mistura com o menu) */
     return adultoEscolhas[chave] || (ids.includes(padrao) ? padrao : ids[0]);
 }
 function adultoCalc(chave) {
     let m = farmaciaAdulto[adultoIdDaChave(chave)];
+    if (String(chave).startsWith("busca:")) return { v: "—", r: "ATENÇÃO: Escolha uma das opções acima." };
     let opcao = adultoOpcao(chave);
+    if (opcao === null) return { v: "—", r: "ATENÇÃO: Escolha uma das opções acima." };
     try { let o = m.calc(Object.assign({}, adultoPaciente), opcao) || {}; return { v: String(o.v || ""), r: String(o.r || "") }; }
     catch (err) { return { v: "Erro", r: "Erro de cálculo." }; }
 }
@@ -252,16 +257,17 @@ function adultoCor(c) { return c.corHex || (typeof CORES_CATEGORIA !== "undefine
 function adultoIcone(c) { return typeof iconeCategoria === "function" ? iconeCategoria(c.icone || c.id.replace(/^ad-/, "")) : ""; }
 function adultoEhHosp(nome) { return /hospitalar/i.test(nome || ""); }
 
-function adultoHtmlCard(chave) {
+function adultoHtmlCard(chave, busca) {
     let id = adultoIdDaChave(chave), m = farmaciaAdulto[id], e = escaparHtml; if (!m) return "";
     let o = adultoCalc(chave);
     let inj = /^VIA (ENDOVENOSA|INTRAMUSCULAR|SUBCUT)/i.test(o.r.trim()) && typeof ICONE_SERINGA !== "undefined" ? ICONE_SERINGA : "";
-    let escolhida = adultoOpcao(chave) || null;
-    /* card unido: indicação, ficha e apresentação mudam com o botão escolhido */
-    let vis = m.vista ? (m.vista(escolhida) || m) : m;
-    let d = vis.detalhes || {}, ficha = vis.ficha || {};
+    let escolhida = adultoOpcao(chave) || null, temOpcoes = !!(m.opcoes && m.opcoes.length);
+    /* card unido: indicação, ficha e apresentação mudam com o botão escolhido (em branco: só o nome e os botões) */
+    let vis = (m.vista && escolhida) ? (m.vista(escolhida) || m) : m;
+    let emBranco = temOpcoes && !escolhida;  /* card da busca sem botão escolhido: indicação, dose e ficha aparecem depois do toque */
+    let d = emBranco ? {} : (vis.detalhes || {}), ficha = emBranco ? {} : (vis.ficha || {});
     /* Botões de via (EV | IM): os mesmos do card agrupado da pediatria (.med-card-grupo .grupo-vias), logo abaixo do nome. */
-    let chips = escolhida ? `<div class="grupo-vias" role="group" aria-label="Via">${m.opcoes.map(op =>
+    let chips = temOpcoes ? `<div class="grupo-vias" role="group" aria-label="Via">${m.opcoes.map(op =>
         `<button type="button" class="grupo-via${op.id === escolhida ? " on" : ""}" data-ad-acao="opcao" data-ad-opcao="${e(op.id)}">${e(op.rotulo)}</button>`).join("")}</div>` : "";
     let quadro = d.dose ? `<div class="dose-fonte">📚 <b>Dose preconizada:</b> ${e(d.dose)}${ficha.fonteRevisao ? `<div class="dose-fonte-ref"><b>Fonte:</b> ${e(ficha.fonteRevisao)}</div>` : ""}</div>` : "";
     let info = (d.indicacao || d.atencao) ? `<dl class="med-detalhes">${d.indicacao ? `<dt>Indicação</dt><dd>${e(d.indicacao)}</dd>` : ""}${d.atencao ? `<dt class="det-atencao">⚠️ Atenção</dt><dd class="det-atencao">${e(d.atencao)}</dd>` : ""}</dl>` : "";
@@ -269,10 +275,10 @@ function adultoHtmlCard(chave) {
     let aberta = adultoFichasAbertas.has(chave);
     let blocoFicha = linhas ? `<div class="ficha-completa-area"><button type="button" class="btn-toggle-ficha" data-ad-acao="ficha">Ficha completa <span>${aberta ? "▴" : "▾"}</span></button>
         <div class="ficha-conteudo" style="display:${aberta ? "block" : "none"};">${linhas}</div></div>` : "";
-    return `<div id="ad-card-${e(String(chave).replace("@", "--"))}" class="med-card${escolhida ? " med-card-grupo" : ""}" data-ad-id="${e(id)}" data-ad-chave="${e(chave)}" data-keywords="${e(m.kw || "")}" data-nome="${e(m.nome)}">
+    return `<div id="ad-card-${e(String(chave).replace("@", "--"))}" class="med-card${temOpcoes || busca ? " med-card-grupo" : ""}"${busca ? ` data-ad-busca="${e(busca.chave)}"` : ""} data-ad-id="${e(id)}" data-ad-chave="${e(chave)}" data-keywords="${e(m.kw || "")}" data-nome="${e(m.nome)}">
         <div class="med-header"><div><span class="med-name">${inj}${e(m.nome)}</span><span class="med-presentation">${e(vis.apres || m.apres || "")}</span></div>
             <div class="result-box">${e(o.v || "—")}</div></div>
-        ${chips}${info}${quadro}
+        ${busca ? busca.fila : ""}${chips}${info}${quadro}
         <div style="display:none;" class="tarja-alergia">⚠️ Paciente referiu alergia compatível — confira antes de prescrever</div>
         <div class="prescription-header-row"><div class="prescription-label">Texto para selecionar e copiar:</div>
             <div class="card-actions-row"><button type="button" class="btn-add-carrinho" data-ad-acao="receita">+ Receita</button>
@@ -339,7 +345,7 @@ function adultoHtmlPrescricao() {
             <nav class="sidebar-nav" id="ad-sidebar-menu">${lateral}</nav>
             <main class="main-content">
                 <div class="clinical-disclaimer">${AD_SVG('<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/>')}<span><strong>Ferramenta de apoio à decisão.</strong> As doses devem ser sempre conferidas pelo profissional prescritor antes do uso, considerando o quadro clínico completo, alergias, contraindicações e protocolos vigentes na instituição.</span></div>
-                <div id="ad-app-container"><div id="ad-buscaResumo" class="busca-resumo" aria-live="polite"></div>${cards || `<p class="busca-resumo">Nenhum remédio do adulto cadastrado ainda.</p>`}</div>
+                <div id="ad-app-container"><div id="ad-buscaResumo" class="busca-resumo" aria-live="polite"></div><div id="ad-buscaLista" class="subtype-group" style="display:none;"></div>${cards || `<p class="busca-resumo">Nenhum remédio do adulto cadastrado ainda.</p>`}</div>
                 <div class="copyright-card"><strong>© 2026 JR MED</strong> Todos os direitos reservados. Aplicativo de uso exclusivo para consulta rápida por profissionais de saúde.</div>
             </main>
         </div>
@@ -392,27 +398,425 @@ function adultoAlergias() {
     let b = adultoTela.querySelector("#ad-btnAlergiaToggle"); if (b) b.classList.toggle("tem-alergia", termos.length > 0);
 }
 
+/* =====================================================
+   BUSCA DA PRESCRIÇÃO DO ADULTO (refeita a pedido do Dr. Jonas, 12/2026: "não está buscando com assertividade" e
+   "se eu coloco asma, tem que trazer as medicações indicadas para asma").
+   - Procura no nome, nas palavras-chave, no nome da categoria e da seção do menu (a doença) e na INDICAÇÃO do card
+     (detalhes.indicacao e ficha.indicacoes, de cada botão do card unido). Contraindicação e "atenção" ficam de fora
+     (senão "asma" traria o que é proibido na asma).
+   - Palavra inteira ou começo de palavra (antes "asma" achava "plasma" e "gota" achava "gotas"); palavra curta (até 4 letras)
+     só inteira, menos no nome do remédio (digitar "amox" já mostra a amoxicilina).
+   - Aceita erro de digitação (1 letra em palavra de 5 a 7 letras, 2 letras de 8 em diante) e variação do fim da palavra
+     (hipertensão ↔ hipertensiva, convulsão ↔ convulsiva).
+   - Sinônimos e siglas do dia a dia do PS (ADULTO_SINONIMOS): pressão alta = hipertensão, dor de cabeça = cefaleia...
+   - Ordena por relevância: a seção da doença e o nome do remédio valem mais que a indicação; o que casa melhor sobe.
+   ===================================================== */
+/* SINÔNIMOS (pedido do Dr. Jonas, 12/2026: "imagina um médico recém-formado que não lembra o remédio: ele pesquisa a doença,
+   então tem que ter vários sinônimos"). Cada linha: [jeitos de falar separados por "|", o que procurar ("a|b" = um OU outro)].
+   O "o que procurar" usa as palavras dos NOMES DAS SEÇÕES do menu (adulto/menu.js), que pesam mais na busca: assim "vômito",
+   "enjoo" ou "GECA" levam direto à seção certa. Seção nova no menu: acrescentar aqui os jeitos comuns de falar dela.
+   Sem acento e em minúsculas (a busca tira os acentos do que foi digitado). */
+const ADULTO_SINONIMOS_GRUPOS = [
+    /* sintomáticos */
+    ["febre|febril|antitermico|hipertermia", "febre|antitermico"],
+    ["analgesico|analgesia|dor leve", "dor|analgesia"],
+    ["dor forte|dor intensa|dor moderada|opioide|opiaceo", "dor moderada intensa|tramadol|morfina"],
+    ["anti inflamatorio|antiinflamatorio|aine|aines", "anti inflamatorios"],
+    ["gases|gas|flatulencia|barriga inchada|estufamento|distensao abdominal|meteorismo", "gases"],
+    ["colica|colicas|dor de barriga|dor abdominal|abdome agudo", "colicas|colica abdominal"],
+    ["colica menstrual|dismenorreia", "colicas|anti inflamatorios"],
+    /* náusea e vômito */
+    ["vomito|vomitos|vomitando|vomitar|emese|enjoo|enjoado|enjoada|nausea|nauseas|nauseado|ansia de vomito|antiemetico|hiperemese|regurgitacao", "nauseas vomitos|antiemeticos"],
+    ["cinetose|enjoo de viagem|enjoo de movimento", "nauseas vomitos|vertigem"],
+    /* alergia */
+    ["alergia|alergico|alergica|reacao alergica|antialergico|anti histaminico|antihistaminico|histamina", "reacao alergica|urticaria|prurido|antialergicos"],
+    ["coceira|comichao|prurido|pruriginoso|cocando", "prurido"],
+    ["urticaria|vergao|vergoes|placas vermelhas|empolado|empolou", "urticaria"],
+    ["rinite|coriza|nariz escorrendo|espirro|espirros|alergia respiratoria|corticoide nasal", "rinite"],
+    ["anafilaxia|anafilatico|choque anafilatico|edema de glote|angioedema|edema de face|inchaco na boca|fechou a garganta", "anafilaxia|anafilatico"],
+    /* respiratório */
+    ["falta de ar|dispneia|cansaco para respirar|chiado|chiadeira|sibilancia|sibilos|broncoespasmo|bronquite|bombinha|crise de asma|asmatico|asma", "asma|dpoc"],
+    ["dpoc|enfisema|bronquite cronica|doenca pulmonar obstrutiva", "dpoc"],
+    ["dor de garganta|garganta|amigdalite|faringite|amigdala|placa na garganta|pus na garganta|faringoamigdalite|angina estreptococica", "faringoamigdalite"],
+    ["gripe|influenza|h1n1|h3n2|sindrome gripal|virose respiratoria", "influenza|resfriado"],
+    ["resfriado|resfriamento|nariz entupido|congestao nasal|sinusite|rinossinusite|seios da face|ivas", "resfriado|rinossinusite"],
+    ["tosse|tossindo|tosse seca|tosse com catarro|catarro|secrecao|expectorante|mucolitico|xarope|antitussigeno", "tosse"],
+    ["pneumonia|pac|infeccao pulmonar|infeccao no pulmao|broncopneumonia|pneumopatia", "pneumonia"],
+    /* pele */
+    ["erisipela|celulite|infeccao de pele|perna vermelha|pele vermelha e quente|linfangite", "celulite erisipela|pele partes moles"],
+    ["furunculo|furunculose|tumor de pele|abscesso|abscesso de pele|carbunculo|foliculite|espinha inflamada", "furunculo|impetigo"],
+    ["impetigo|ferida com crosta|crosta melicerica|piodermite", "impetigo"],
+    ["unha encravada|unheiro|paroniquia|onicocriptose", "unha encravada"],
+    ["herpes|cobreiro|zoster|herpes zoster|herpes labial|bolhas", "herpes"],
+    ["sarna|escabiose|piolho|pediculose|lendea|bicho geografico|larva migrans|bicho de pe|tunga|tungiase", "sarna|piolho|bicho"],
+    ["dermatite|eczema|atopia|dermatite atopica|pele seca|xerose", "dermatite|eczema"],
+    ["alergia de contato|dermatite de contato|eczema de contato", "eczema contato"],
+    ["afta|aftas|estomatite|ferida na boca|ulcera oral|lesao na boca", "afta"],
+    ["queimadura|queimou|queimado|insolacao|queimadura de sol|queimadura solar", "queimadura|insolacao"],
+    ["assadura|intertrigo|candidiase de pele|virilha", "intertrigo"],
+    ["frieira|pe de atleta|micose|micose de pele|tinea|tinha|impinge|pano branco|pitiriase|fungo|fungica|antifungico|onicomicose|micose de unha", "micose|tinha|tinea|intertrigo"],
+    ["ulcera varicosa|ulcera venosa|ferida na perna|ferida cronica|escara|lesao por pressao|desbridamento", "ulcera perna"],
+    ["cicatriz|queloide|cicatrizacao", "cicatriz"],
+    /* urológico */
+    ["itu|infeccao urinaria|infeccao de urina|infeccao do trato urinario|ardencia para urinar|ardor ao urinar|disuria|cistite|polaciuria|urina com sangue", "cistite|pielonefrite"],
+    ["pielonefrite|pielo|infeccao no rim|infeccao renal", "pielonefrite"],
+    ["pedra no rim|calculo|calculo renal|litiase|nefrolitiase|ureterolitiase|colica renal|colica nefretica", "colica renal|calculo ureteral"],
+    ["uretrite|gonorreia|gonococo|clamidia|corrimento no homem|secrecao uretral|corrimento uretral|pingadeira", "uretrite"],
+    /* músculo e ossos */
+    ["dor nas costas|lombalgia|lumbago|dor lombar|ciatica|ciatalgia|dor ciatica|hernia de disco|lombociatalgia", "lombalgia"],
+    ["dor muscular|mialgia|contratura|torcicolo|cervicalgia|dor no pescoco|espasmo muscular|entorse|torcao|contusao|pancada|trauma|distensao", "dor muscular|relaxantes musculares"],
+    ["relaxante muscular|relaxante", "relaxantes musculares"],
+    ["gota|acido urico|crise de gota|podagra|artrite gotosa|hiperuricemia", "gota"],
+    ["costocondrite|dor no peito ao apertar|tietze|dor costal", "costocondrite"],
+    ["artrite|artralgia|dor nas juntas|dor articular|tendinite|bursite", "anti inflamatorios|dor muscular"],
+    /* gastro */
+    ["constipacao|prisao de ventre|intestino preso|obstipacao|laxante|nao evacua", "constipacao"],
+    ["hemorroida|hemorroidas|doenca hemorroidaria|fissura anal|dor anal", "hemorroida"],
+    ["diarreia|geca|gastroenterite|gastroenterocolite|gastroenterocolite aguda|caganeira|piriri|soltura|desarranjo|intestino solto|evacuacoes liquidas|fezes liquidas", "diarreia"],
+    ["disenteria|diarreia com sangue|fezes com sangue|diarreia infecciosa|diarreia bacteriana|diarreia do viajante", "disenteria|diarreia infecciosa"],
+    ["cirrose|ascite|barriga d agua|hepatopata|encefalopatia hepatica|paracentese|hepatopatia", "cirrose|ascite"],
+    ["verme|vermes|verminose|lombriga|ascaris|giardia|giardiase|ameba|amebiase|oxiurus|parasita|parasitose|protozoario|teniase|vermifugo", "verminoses|protozoarios"],
+    ["diverticulite|diverticulo|diverticular", "diverticulite"],
+    ["azia|queimacao|refluxo|drge|dispepsia|gastrite|ulcera peptica|ulcera gastrica|ma digestao|epigastralgia|dor no estomago|dor epigastrica|estomago", "refluxo dispepsia"],
+    ["hda|hemorragia digestiva|sangramento digestivo|hematemese|vomito com sangue|melena|fezes pretas|varizes de esofago|varizes esofagicas", "hemorragia digestiva"],
+    /* neuro e psiquiatria */
+    ["agitacao|agitado|agitada|agressivo|agressividade|surto|surto psicotico|psicose|esquizofrenia|mania|delirium|delirio|confusao mental|contencao quimica|heteroagressivo", "agitacao psicomotora"],
+    ["convulsao|convulsionando|crise convulsiva|epilepsia|epileptico|estado de mal|status epilepticus|ataque epileptico|anticonvulsivante", "crise convulsiva|estado mal"],
+    ["hsa|hemorragia subaracnoidea|aneurisma|pior dor de cabeca da vida", "hemorragia subaracnoidea"],
+    ["dor de cabeca|cefaleia|enxaqueca|migranea|dor na cabeca|cefaleia tensional", "cefaleia|enxaqueca"],
+    ["ansiedade|ansioso|ansiosa|crise de ansiedade|panico|crise de panico|nervoso|nervosismo|crise nervosa|ataque de panico|calmante", "ansiedade"],
+    ["paralisia facial|paralisia de bell|bell|boca torta|face torta", "paralisia bell"],
+    ["tontura|labirintite|vertigem|vppb|tonteira|labirinto", "vertigem"],
+    ["depressao|depressivo|deprimido|tristeza|antidepressivo", "depressao"],
+    ["insonia|nao dorme|dificuldade para dormir|sono", "ansiedade|depressao"],
+    ["abstinencia|alcool|alcoolismo|etilismo|etilista|abstinencia alcoolica|delirium tremens|tremor alcoolico", "abstinencia alcoolica"],
+    /* gineco e IST */
+    ["candidiase|candidiase vaginal|candida|monilia|monilíase|corrimento branco|coceira vaginal", "candidiase vaginal"],
+    ["vaginose|vaginose bacteriana|gardnerella|corrimento com cheiro|odor vaginal", "vaginose"],
+    ["tricomoniase|tricomonas|trichomonas", "tricomoniase"],
+    ["corrimento|corrimento vaginal|leucorreia|vulvovaginite", "candidiase vaginal|vaginose|tricomoniase"],
+    ["dip|doenca inflamatoria pelvica|dor pelvica|anexite|salpingite", "inflamatoria pelvica"],
+    ["herpes genital|ferida genital|lesao genital", "herpes genital"],
+    ["sifilis|cancro duro|vdrl|treponema", "sifilis"],
+    ["ist|dst|doenca sexualmente transmissivel|infeccao sexualmente transmissivel", "uretrite|vaginose|tricomoniase|sifilis|herpes genital|inflamatoria pelvica"],
+    ["pilula do dia seguinte|anticoncepcao de emergencia|contracepcao de emergencia|anticoncepcional de emergencia|relacao desprotegida", "contracepcao emergencia"],
+    ["sangramento vaginal|sangramento uterino|menorragia|hemorragia uterina|sua|metrorragia|hipermenorreia", "sangramento uterino"],
+    /* olho, ouvido e boca */
+    ["conjuntivite|olho vermelho|olho com secrecao|olho grudado|olho irritado|colirio", "conjuntivite"],
+    ["tercol|hordeolo|calazio|bolinha no olho", "tercol|calazio"],
+    ["olho seco|lubrificante ocular|ressecamento ocular", "conjuntivite"],
+    ["cera|cerume|rolha de cera|ouvido entupido|ouvido tampado", "cerume"],
+    ["otite|dor de ouvido|ouvido|otalgia|otite media", "otite"],
+    ["otite externa|ouvido de nadador|ouvido de piscina", "otite externa"],
+    ["dente|dor de dente|odontalgia|abscesso dentario|infeccao dentaria|dente inflamado", "abscesso dentario"],
+    /* cardiovascular */
+    /* 3º campo = seção que vem PRIMEIRO quando empata (pedido do Dr. Jonas: na pressão alta, captopril antes do nitroprussiato) */
+    ["pressao alta|has|hipertensao|hipertenso|crise hipertensiva|pico hipertensivo|pico pressorico|urgencia hipertensiva|anti hipertensivo", "hipertensiva", "urgencia hipertensiva"],
+    ["emergencia hipertensiva|encefalopatia hipertensiva|disseccao de aorta", "emergencia hipertensiva"],
+    ["infarto|iam|sca|angina|dor no peito|dor toracica|coronariana|coronaria|iamcsst|iamssst|infarto agudo", "coronariana"],
+    ["eap|edema agudo|edema agudo de pulmao|congestao pulmonar|icc|ic|insuficiencia cardiaca|ic descompensada|agua no pulmao", "edema agudo pulmao"],
+    ["arritmia|taquicardia|taquiarritmia|fa|fibrilacao atrial|flutter|tsv|taquicardia supraventricular|palpitacao|coracao acelerado|tv|taquicardia ventricular", "taquiarritmias"],
+    ["anticoagulacao|anticoagular|anticoagulante|tvp|trombose|trombose venosa|heparinizar", "anticoagulacao|tromboembolismo"],
+    ["trombolise|trombolitico|fibrinolise|fibrinolitico", "trombolise"],
+    ["avc|derrame|acidente vascular|avci|avc isquemico|isquemia cerebral", "avc isquemico"],
+    ["tep|embolia pulmonar|tromboembolismo pulmonar|embolia", "tromboembolismo pulmonar"],
+    /* emergência */
+    ["iot|intubacao|intubar|sri|sequencia rapida|isr|via aerea", "intubacao sequencia rapida"],
+    ["pcr|parada|parada cardiaca|parada cardiorrespiratoria|rcp|reanimacao|ressuscitacao|fv|assistolia|aesp", "parada cardiorrespiratoria"],
+    ["sedacao continua|sedoanalgesia|ventilacao mecanica|paciente intubado|bomba de sedacao|sedacao em bomba", "sedoanalgesia continua"],
+    ["sedacao|sedar|procedimento|cardioversao|reducao de luxacao|sedacao para procedimento", "sedacao procedimentos"],
+    ["bradicardia|bradiarritmia|bloqueio av|bav|bavt|frequencia baixa|coracao lento", "bradicardia"],
+    ["choque|choque septico|hipotensao|pressao baixa|droga vasoativa|dva|vasopressor|amina|aminas", "choque"],
+    /* metabólico */
+    ["diabetes|dm|diabetico|glicemia alta|hiperglicemia|acucar alto|cetoacidose|cad|estado hiperosmolar|insulina", "hiperglicemia"],
+    ["hipoglicemia|glicemia baixa|acucar baixo|hipoglicemico", "hipoglicemia"],
+    ["potassio baixo|hipocalemia|hipopotassemia|k baixo", "hipocalemia"],
+    ["potassio alto|hipercalemia|hiperpotassemia|k alto", "hipercalemia"],
+    ["calcio baixo|hipocalcemia|magnesio baixo|hipomagnesemia|tetania", "hipocalcemia|hipomagnesemia"],
+    ["eletrolito|eletrolitos|disturbio hidroeletrolitico|reposicao", "hipocalemia|hipercalemia|hipocalcemia|hipomagnesemia"],
+    /* infecções graves */
+    ["antibiotico|antibioticos|atb|antimicrobiano", "antibioticos|antibiotico"],
+    ["sepse|septico|infeccao grave|septicemia|bacteremia|foco infeccioso", "sepse|choque septico"],
+    ["pneumonia hospitalar|pseudomonas|pneumonia grave|pneumonia nosocomial", "pneumonia hospitalar|pneumonia comunitaria grave"],
+    ["fasceite|partes moles|infeccao grave de pele|pe diabetico", "pele partes moles"],
+    /* miscelânea */
+    ["dengue|chikungunya|zika|arbovirose", "dengue"],
+    ["mordida|mordedura|mordida de cachorro|mordida de gato|mordida de animal|raiva|antirrabica|tetano", "mordedura"],
+    ["monkeypox|mpox|variola dos macacos|variola", "monkeypox"],
+    ["transfusao|hemotransfusao|sangue|transfundir|anemia|hemoderivado", "hemotransfusao"]
+];
+const ADULTO_SINONIMOS = [];
+ADULTO_SINONIMOS_GRUPOS.forEach(([jeitos, para, primeiro]) => jeitos.split("|").forEach(de => ADULTO_SINONIMOS.push([adultoBuscaNorm(de), para, primeiro])));
+const ADULTO_PALAVRAS_VAZIAS = new Set(["de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "em", "no", "na", "para", "com", "por", "um", "uma"]);
+/* palavras do nome da seção que não dizem a doença (não contam para ver qual seção casa melhor) */
+const ADULTO_PALAVRAS_GERAIS = new Set([...ADULTO_PALAVRAS_VAZIAS, "hospitalar", "alta", "ambulatorial", "via", "vias", "oral", "orais", "casa", "crise", "aguda", "agudo", "emergencia", "urgencia", "internacao"]);
+let adultoBuscaCache = new WeakMap();
+
+function adultoBuscaNorm(t) {
+    return String(t || "").replace(/<[^>]+>/g, " ").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+/* expressões que não podem virar palavras soltas ("depressão respiratória" não é depressão) */
+const ADULTO_FRASES_FIXAS = [["depressao respiratoria", "zdeprespiratoria"], ["depressao do snc", "zdepsnc"], ["depressao do sistema nervoso", "zdepsnc"], ["depressao causada", "zdepcausada"], ["depressao por opioide", "zdepcausada"]];
+function adultoPalavras(t) {
+    let n = " " + adultoBuscaNorm(t) + " ";
+    ADULTO_FRASES_FIXAS.forEach(([a, b]) => { n = n.split(" " + a + " ").join(" " + b + " "); });
+    return n.split(" ").filter(Boolean);
+}
+
+/* distância de edição com troca de letras vizinhas (Damerau), com corte: passou do limite, para */
+function adultoDistancia(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let d = [];
+    for (let i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (let j = 0; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) {
+        let menor = Infinity;
+        for (let j = 1; j <= b.length; j++) {
+            let c = a[i - 1] === b[j - 1] ? 0 : 1;
+            d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+            if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+            menor = Math.min(menor, d[i][j]);
+        }
+        if (menor > max) return max + 1;
+    }
+    return d[a.length][b.length];
+}
+
+/* raiz da palavra: tira o fim (hipertensão/hipertensiva → "hipertens"; convulsão/convulsiva → "convuls") */
+const ADULTO_FINS = ["ivos", "ivas", "icos", "icas", "oes", "ivo", "iva", "ico", "ica", "ao", "os", "as", "es", "a", "o", "e", "s"];
+function adultoRaiz(p) {
+    for (let f of ADULTO_FINS) if (p.length - f.length >= 6 && p.endsWith(f)) return p.slice(0, -f.length);
+    return p;
+}
+/* quanto um termo da busca casa com uma palavra do card: 1 = inteira, 0,9 = começo, 0,7 = mesma raiz; 0 = não casa.
+   Erro de digitação fica à parte (adultoCasaComErro), para só valer quando nada casa certo. */
+function adultoCasaPalavra(t, p, ehNome, ehSecao) {
+    if (p === t) return 1;
+    /* começo de palavra: no nome do remédio desde 2 letras ("amox"), no nome da seção desde 4 ("diar" → diarreia), no resto desde 5 */
+    if ((t.length >= 5 || (ehNome && t.length >= 2) || (ehSecao && t.length >= 4)) && p.startsWith(t)) return 0.9;
+    if (t.length >= 7 && p.length >= 7) { let r = adultoRaiz(t); if (r.length >= 6 && r === adultoRaiz(p)) return 0.7; }
+    return 0;
+}
+function adultoCasaComErro(t, p) {
+    if (t.length < 5) return 0;
+    let max = t.length >= 8 ? 2 : 1;
+    if (adultoDistancia(t, p, max) <= max) return 0.6;
+    /* digitando: erro no começo de uma palavra mais comprida ("amoxil" ↔ "amoxic...") */
+    if (t.length >= 6 && p.length > t.length && adultoDistancia(t, p.slice(0, t.length), max) <= max) return 0.5;
+    return 0;
+}
+
+/* palavras de cada parte do card (montadas uma vez por card) */
+function adultoBuscaCampos(card, nomeCat, nomeSub) {
+    let ja = adultoBuscaCache.get(card); if (ja) return ja;
+    let m = farmaciaAdulto[card.dataset.adId] || {}, ind = [];
+    let juntar = x => { if (!x) return; let d = x.detalhes || {}, f = x.ficha || {}; ind.push(d.indicacao || "", f.indicacoes || ""); };
+    juntar(m);
+    if (m.opcoes && m.vista) m.opcoes.forEach(op => { try { juntar(m.vista(op.id)); } catch (e) { } });
+    let campos = [
+        { peso: 5, p: adultoPalavras(nomeSub), secao: true },
+        { peso: 4, p: adultoPalavras(`${m.nome || ""} ${card.dataset.nome || ""}`), nome: true },
+        { peso: 3, p: adultoPalavras(m.kw) },
+        { peso: 2, p: adultoPalavras(nomeCat) },
+        { peso: 2, p: adultoPalavras(ind.join(" ")) },
+        { peso: 1, p: adultoPalavras(m.apres) }
+    ];
+    campos.forEach(c => { c.p = [...new Set(c.p)]; });
+    adultoBuscaCache.set(card, campos);
+    return campos;
+}
+
+/* busca → lista de grupos; cada grupo = alternativas (cada alternativa = palavras que precisam casar todas) */
+function adultoBuscaGrupos(q) {
+    let txt = " " + adultoBuscaNorm(q) + " ", grupos = [];
+    /* sinônimos de mais de uma palavra primeiro ("dor de cabeca" antes de "dor") */
+    [...ADULTO_SINONIMOS].sort((a, b) => b[0].length - a[0].length).forEach(([de, para, primeiro]) => {
+        if (txt.includes(" " + de + " ")) {
+            txt = txt.replace(" " + de + " ", " ");
+            /* o que foi digitado vale como está, e cada sinônimo ("a|b|c") é outra alternativa */
+            let g = [de.split(" ").filter(w => !ADULTO_PALAVRAS_VAZIAS.has(w)), ...para.split("|").map(x => x.split(" ").filter(w => !ADULTO_PALAVRAS_VAZIAS.has(w)))];
+            if (primeiro) g.primeiro = primeiro.split(" ");
+            grupos.push(g);
+        }
+    });
+    txt.trim().split(/\s+/).filter(w => w && !ADULTO_PALAVRAS_VAZIAS.has(w)).forEach(w => grupos.push([[w]]));
+    return grupos;
+}
+
+/* nota do card para a busca: { n: 0 = não aparece, erro: true = só apareceu por erro de digitação } */
+function adultoNotaBusca(campos, grupos) {
+    let total = 0, erro = false;
+    for (let g of grupos) {
+        let melhor = 0, melhorErro = 0;
+        for (let [k, alt] of g.entries()) {
+            let soma = 0, somaE = 0, ok = true, okE = true, fator = k === 0 ? 1 : 0.9;  /* o que foi digitado vale um pouco mais que o sinônimo */
+            for (let t of alt) {
+                let m = 0, me = 0, extra = 0;
+                for (let c of campos) {
+                    let mc = 0;
+                    for (let p of c.p) {
+                        let v = adultoCasaPalavra(t, p, c.nome, c.secao) * c.peso; if (v > mc) mc = v;
+                        if (!m && !mc) { let ve = adultoCasaComErro(t, p) * c.peso; if (ve > me) me = ve; }
+                    }
+                    extra += mc; if (mc > m) m = mc;
+                }
+                /* desempate: casou também em outras partes do card (ex.: seção E indicação "diarreia") sobe um pouco */
+                if (m) m += 0.05 * (extra - m);
+                if (!m) ok = false;
+                if (!m && !me) { okE = false; break; }
+                soma += m; somaE += m || me;
+            }
+            /* seção mais "certa" sobe: "Diarreia Aguda" (1 de 2 palavras) vem antes de "Diarreia Infecciosa (Disenteria)" (1 de 3) */
+            if (ok) {
+                let sec = campos.find(c => c.secao), pal = sec ? sec.p.filter(p => !ADULTO_PALAVRAS_GERAIS.has(p)) : [];
+                let cobre = pal.length ? pal.filter(p => alt.some(t => adultoCasaPalavra(t, p, false, true))).length / pal.length : 0;
+                melhor = Math.max(melhor, (soma / alt.length + cobre) * fator);
+            }
+            else if (okE) melhorErro = Math.max(melhorErro, somaE / alt.length * fator);
+        }
+        /* seção preferida do sinônimo (3º campo): sobe na frente das outras que empataram */
+        if (melhor && g.primeiro) { let sec = campos.find(c => c.secao); if (sec && g.primeiro.every(w => sec.p.includes(w))) melhor += 1; }
+        if (melhor) total += melhor;
+        else if (melhorErro) { total += melhorErro; erro = true; }
+        else return { n: 0, erro: false };
+    }
+    return { n: total, erro };
+}
+
+/* MESMO REMÉDIO EM CARDS DIFERENTES (via ou apresentação: oral × injetável, creme × comprimido...): na BUSCA viram um card só
+   (pedido do Dr. Jonas, 12/2026: "não aparecer a mesma medicação várias vezes só porque tem várias vias ou concentrações").
+   1ª fila de botões = qual card (via/apresentação); 2ª fila = os botões do próprio card (dose, duração...). Tudo começa sem nada marcado.
+   No MENU nada muda (cada seção continua com o seu card). Remédio novo em outra via: acrescentar aqui. Associação (ex.: dipirona + orfenadrina)
+   é outro remédio e não entra. */
+const ADULTO_BUSCA_MESMO = [
+    ["Ácido Tranexâmico (Transamin)", [["ad_tranexamico_vo", "Via oral"], ["ad_tranexamico_ev", "Injetável"]]],
+    ["Adrenalina", [["ad_adrenalina_im", "IM (anafilaxia)"], ["ad_adrenalina_pcr", "EV 1 mg (PCR)"], ["ad_adrenalina_bic", "Bomba (infusão contínua)"]]],
+    ["Bromoprida", [["ad_bromoprida_10_cap", "Via oral"], ["ad_bromoprida_ev", "Injetável"]]],
+    ["Cetoprofeno", [["ad_cetoprofeno_100_cp", "Comprimido 100 mg"], ["ad_cetoprofeno_150_lp", "LP 150 mg"], ["ad_cetoprofeno_ev", "EV 100 mg"]]],
+    ["Ciprofloxacino", [["ad_ciprofloxacino_500", "Via oral"], ["ad_ciprofloxacino_ev", "EV"]]],
+    ["Claritromicina", [["ad_claritromicina_500", "Via oral"], ["ad_claritromicina_ev", "EV"]]],
+    ["Clindamicina", [["ad_clindamicina_300", "Via oral"], ["ad_clindamicina_ev", "EV"]]],
+    ["Cloreto de Potássio", [["ad_slow_k", "Via oral (Slow-K)"], ["ad_kcl_ev", "EV 19,1%"]]],
+    ["Diazepam", [["ad_diazepam_vo", "Via oral"], ["ad_diazepam_ev", "EV"]]],
+    ["Diclofenaco", [["ad_diclofenaco_50_vo", "Via oral"], ["ad_diclofenaco_im", "IM 75 mg"]]],
+    ["Dimenidrinato (Dramin)", [["ad_dramin_vo", "Via oral"], ["ad_dramin_b6_dl_ev", "Injetável"]]],
+    ["Dipirona", [["ad_dipirona_vo", "Via oral"], ["ad_dipirona_ev", "Injetável"]]],
+    ["Escopolamina (Buscopan)", [["ad_escopolamina_vo", "Via oral"], ["ad_escopolamina_inj", "Injetável"]]],
+    ["Fluticasona Spray Nasal", [["ad_fluticasona_furoato_nasal", "Furoato (Avamys)"], ["ad_fluticasona_propionato_nasal", "Propionato (Flixonase)"]]],
+    ["Furosemida", [["ad_furosemida_40_vo", "Via oral"], ["ad_furosemida_ev", "Injetável"]]],
+    ["Hidrocortisona", [["ad_hidrocortisona_creme", "Creme 1%"], ["ad_hidrocortisona_ev", "Injetável"]]],
+    ["Metoclopramida", [["ad_metoclopramida_10_cp", "Via oral"], ["ad_metoclopramida_ev", "Injetável"]]],
+    ["Metoprolol", [["ad_metoprolol_vo", "Via oral"], ["ad_metoprolol_ev", "Injetável"]]],
+    ["Metronidazol", [["ad_metronidazol", "Via oral ou gel vaginal"], ["ad_metronidazol_ev", "EV"]]],
+    ["Moxifloxacino", [["ad_moxifloxacino_400", "Via oral"], ["ad_moxifloxacino_colirio", "Colírio 0,5%"]]],
+    ["Nimesulida", [["ad_nimesulida_100_cp", "Comprimido 100 mg"], ["ad_nimesulida_bcd_400", "Betaciclodextrina 400 mg"]]],
+    ["Ondansetrona", [["ad_ondansetrona_vo", "Via oral"], ["ad_ondansetrona_ev", "Injetável"]]],
+    ["Sulfato de Magnésio", [["ad_sulfato_magnesio_asma", "Asma grave"], ["ad_magnesio_reposicao", "Reposição"]]],
+    ["Terbinafina", [["ad_terbinafina_250", "Via oral"], ["ad_terbinafina_creme", "Creme 1%"]]],
+    ["Tramadol", [["ad_tramadol_50_cp", "Via oral"], ["ad_tramadol_ev", "Injetável"]]]
+];
+let adultoBuscaEsc = {};   /* chave do card da busca → { id: card escolhido na 1ª fila, op: botão escolhido na 2ª fila } */
+function adultoGrupoDoCard(id) {
+    for (let [nome, membros] of ADULTO_BUSCA_MESMO) if (membros.some(([x]) => x === id)) return { chave: "g:" + nome, nome, membros };
+    return { chave: id, nome: (farmaciaAdulto[id] || {}).nome || id, membros: [[id, ""]] };
+}
+/* card da lista da busca. membros = [[id, rótulo]] que casaram com a busca (só eles viram botão) */
+function adultoHtmlCardBusca(g, membros) {
+    let e = escaparHtml, st = adultoBuscaEsc[g.chave] || {};
+    if (membros.length === 1) st = { id: membros[0][0], op: st.id === membros[0][0] ? st.op : null };
+    let fila = membros.length > 1 ? `<div class="grupo-vias" role="group" aria-label="Via ou apresentação">${membros.map(([id, rot]) =>
+        `<button type="button" class="grupo-via${id === st.id ? " on" : ""}" data-ad-acao="membro" data-ad-membro="${e(id)}">${e(rot)}</button>`).join("")}</div>` : "";
+    let busca = { chave: g.chave, fila };
+    if (!st.id) {
+        /* nada escolhido ainda: só o nome, os botões e o aviso */
+        return `<div class="med-card med-card-grupo" data-ad-busca="${e(g.chave)}" data-ad-id="${e(membros[0][0])}" data-ad-chave="busca:${e(g.chave)}" data-nome="${e(g.nome)}">
+        <div class="med-header"><div><span class="med-name">${e(g.nome)}</span><span class="med-presentation"></span></div><div class="result-box">—</div></div>
+        ${fila}
+        <div style="display:none;" class="tarja-alergia">⚠️ Paciente referiu alergia compatível — confira antes de prescrever</div>
+        <div class="prescription-header-row"><div class="prescription-label">Texto para selecionar e copiar:</div>
+            <div class="card-actions-row"><button type="button" class="btn-add-carrinho" data-ad-acao="receita">+ Receita</button>
+                <button type="button" class="btn-copiar" data-ad-acao="copiar">Copiar</button></div></div>
+        <div class="prescription-text-box">ATENÇÃO: Escolha uma das opções acima.</div></div>`;
+    }
+    let m = farmaciaAdulto[st.id], temOp = m && m.opcoes && m.opcoes.length;
+    return adultoHtmlCard(temOp ? `${st.id}@${st.op ? "!" + st.op : "?"}` : st.id, busca);
+}
+/* redesenha um card da lista da busca depois de um toque (mantém a linha "em que seções está") */
+function adultoRedesenharCardBusca(card) {
+    let lista = adultoTela.querySelector("#ad-buscaLista"), g = (lista && lista._grupos || {})[card.dataset.adBusca]; if (!g) return;
+    let novo = document.createElement("div"); novo.innerHTML = adultoHtmlCardBusca(g.g, g.membros);
+    let n = novo.firstElementChild; if (card.dataset.onde) n.dataset.onde = card.dataset.onde;
+    card.replaceWith(n); adultoRecalcular();
+}
+
+/* Buscando: o menu some e aparece UMA lista, cada remédio uma vez só (o card que está em 3 seções aparecia 3 vezes),
+   do mais certeiro para o menos, e o card com botões começa SEM nada marcado ("@?"): o médico toca no que quer
+   (pedido do Dr. Jonas, 12/2026). A nota de cada remédio é a melhor entre as seções em que ele está no menu. */
 function adultoFiltrar() {
     if (!adultoTela) return;
-    let sem = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-    let q = sem(adultoTela.querySelector("#ad-searchInput").value).trim(), termos = q.split(/\s+/).filter(Boolean), achados = 0;
-    adultoTela.querySelectorAll("#ad-app-container .category-group").forEach(cat => {
-        let nomeCat = sem(cat.querySelector(".section-header").textContent), catVis = false;
-        cat.querySelectorAll(".subtype-group").forEach(sub => {
-            let nomeSub = sem(sub.querySelector(".sub-type-title").textContent), subVis = false;
-            sub.querySelectorAll(".med-card").forEach(card => {
-                let m = farmaciaAdulto[card.dataset.adId], tudo = sem(`${m.nome} ${m.apres} ${m.kw} ${nomeCat} ${nomeSub}`);
-                let ok = termos.every(t => tudo.includes(t));
-                card.style.display = ok ? "" : "none"; if (ok) { subVis = true; achados++; }
-            });
-            if (!q && sub.querySelector(".atalhos-secao")) subVis = true;  /* seção só com atalho continua à vista */
-            sub.style.display = subVis ? "" : "none"; if (subVis) catVis = true;
-        });
-        cat.style.display = catVis ? "" : "none";
-    });
-    let c = adultoTela.querySelector("#ad-app-container"); if (c) c.classList.toggle("buscando", !!q);
+    let campo = adultoTela.querySelector("#ad-searchInput"), cont = adultoTela.querySelector("#ad-app-container"); if (!campo || !cont) return;
+    let lista = cont.querySelector("#ad-buscaLista"), q = adultoBuscaNorm(campo.value), grupos = q ? adultoBuscaGrupos(campo.value) : [];
+    if (q && !grupos.length) q = "";
+    let cats = [...cont.querySelectorAll(":scope > .category-group")];
+    cats.forEach(cat => { cat.style.display = q ? "none" : ""; });
+    cont.classList.toggle("buscando", !!q);
     let aviso = adultoTela.querySelector("#ad-buscaResumo");
-    if (aviso) aviso.textContent = !q ? "" : achados ? `${achados} ${achados === 1 ? "resultado" : "resultados"}` : "Nenhum remédio encontrado. Confira a grafia ou busque pela doença ou pelo sintoma.";
+    if (!q) {
+        adultoFiltrar._ultima = "";
+        if (lista) { lista.style.display = "none"; lista.innerHTML = ""; lista.dataset.chaves = ""; }
+        adultoBuscaEsc = {};  /* busca nova começa em branco */
+        if (aviso) aviso.textContent = ""; return;
+    }
+    /* nota de cada remédio (melhor seção); se algum casou certo, os que só casaram por erro de digitação saem ("itu" não traz urticária) */
+    let melhor = new Map(), algumCerto = false, onde = new Map();
+    cats.forEach(cat => {
+        let nomeCat = cat.querySelector(".section-header").textContent;
+        cat.querySelectorAll(".subtype-group").forEach(sub => {
+            let nomeSub = sub.querySelector(".sub-type-title").textContent;
+            sub.querySelectorAll(".med-card[data-ad-id]").forEach(card => {
+                let r = adultoNotaBusca(adultoBuscaCampos(card, nomeCat, nomeSub), grupos); if (!r.n) return;
+                if (!r.erro) algumCerto = true;
+                let id = card.dataset.adId, ja = melhor.get(id);
+                let lugar = nomeSub.replace(/🏥/g, "").trim(); if (!onde.has(id)) onde.set(id, []); if (!onde.get(id).includes(lugar)) onde.get(id).push(lugar);
+                if (!ja || r.n > ja.n || (ja.erro && !r.erro)) melhor.set(id, { n: r.n, erro: r.erro && (!ja || ja.erro), ord: ja ? ja.ord : melhor.size });
+            });
+        });
+    });
+    let ids = [...melhor.entries()].filter(([, r]) => !(algumCerto && r.erro)).sort((a, b) => (b[1].n - a[1].n) || (a[1].ord - b[1].ord)).map(([id]) => id);
+    /* junta o mesmo remédio de cards diferentes (ADULTO_BUSCA_MESMO): fica no lugar do que casou melhor; só os que casaram viram botão */
+    let grupos2 = new Map();
+    ids.forEach(id => {
+        let g = adultoGrupoDoCard(id);
+        if (!grupos2.has(g.chave)) grupos2.set(g.chave, { g, membros: [], onde: [] });
+        let x = grupos2.get(g.chave);
+        x.onde.push(...(onde.get(id) || []).filter(o => !x.onde.includes(o)));
+    });
+    grupos2.forEach(x => { x.membros = x.g.membros.filter(([id]) => melhor.has(id) && ids.includes(id)); });
+    if (lista) {
+        /* só redesenha se a lista mudou (não perde o botão já tocado nem a ficha aberta) */
+        let assinatura = [...grupos2.values()].map(x => x.g.chave + ":" + x.membros.map(m => m[0]).join("+")).join(",");
+        if (lista.dataset.chaves !== assinatura) {
+            lista._grupos = {}; grupos2.forEach((x, k) => { lista._grupos[k] = x; });
+            lista.innerHTML = [...grupos2.values()].map(x => adultoHtmlCardBusca(x.g, x.membros)).join("");
+            /* linha pequena em cima do card: em que seções do menu ele está (mesma linha da busca da pediatria, data-onde) */
+            lista.querySelectorAll(".med-card[data-ad-busca]").forEach(c => { let x = grupos2.get(c.dataset.adBusca); if (x) c.dataset.onde = x.onde.join(" · "); });
+            lista.dataset.chaves = assinatura;
+            adultoRecalcular();
+        }
+        lista.style.display = ids.length ? "" : "none";
+    }
+    ids = [...grupos2.keys()];
+    if (aviso) aviso.textContent = ids.length ? `${ids.length} ${ids.length === 1 ? "remédio" : "remédios"}, do mais parecido para o menos parecido` : "Nenhum remédio encontrado. Confira a grafia ou busque pela doença ou pelo sintoma.";
+    /* volta para o TOPO dos resultados a cada busca nova (pedido do Dr. Jonas, 12/2026: a tela ficava rolada onde estava e mostrava
+       o fim da lista; a pediatria já fazia isso em filtrarMedicas, js/app.js) */
+    if (adultoFiltrar._ultima !== q) {
+        let topo = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--altura-topo")) || 0;
+        let chips = adultoTela.querySelector("#ad-bottom-menu");  /* celular: a fileira de categorias fica presa no topo */
+        if (chips && chips.offsetHeight && getComputedStyle(chips).position === "sticky") topo += chips.offsetHeight;
+        let y = cont.getBoundingClientRect().top + window.scrollY - topo - 12;
+        if (Math.abs(window.scrollY - y) > 4) window.scrollTo(0, Math.max(0, y));
+    }
+    adultoFiltrar._ultima = q;
 }
 
 /* Receita em construção: mesma peça da pediatria (painel à direita no computador; janela pela aba Receita no celular) */
@@ -489,6 +893,18 @@ function adultoClique(ev) {
         let c = card.querySelector(".ficha-conteudo"), aberta = c.style.display !== "none";
         c.style.display = aberta ? "none" : "block"; b.querySelector("span").textContent = aberta ? "▾" : "▴";
         if (aberta) adultoFichasAbertas.delete(chave); else adultoFichasAbertas.add(chave);
+    }
+    else if (a === "membro" && card && card.dataset.adBusca) {
+        /* busca: 1ª fila (via/apresentação); tocar de novo desmarca */
+        let st = adultoBuscaEsc[card.dataset.adBusca] || {}, novoId = b.dataset.adMembro;
+        adultoBuscaEsc[card.dataset.adBusca] = st.id === novoId ? {} : { id: novoId, op: null };
+        adultoRedesenharCardBusca(card);
+    }
+    else if (a === "opcao" && id && card.dataset.adBusca) {
+        /* busca: 2ª fila (botões do próprio card), guardada à parte do menu */
+        let st = adultoBuscaEsc[card.dataset.adBusca] || {};
+        adultoBuscaEsc[card.dataset.adBusca] = { id, op: st.op === b.dataset.adOpcao && st.id === id ? null : b.dataset.adOpcao };
+        adultoRedesenharCardBusca(card);
     }
     else if (a === "opcao" && id) {
         adultoEscolhas[chave] = b.dataset.adOpcao;
