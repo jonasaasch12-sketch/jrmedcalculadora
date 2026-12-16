@@ -239,11 +239,14 @@ function adultoOpcao(chave) {
     let m = farmaciaAdulto[adultoIdDaChave(chave)];
     if (!m || !m.opcoes || !m.opcoes.length) return undefined;
     let padrao = String(chave).split("@")[1], ids = m.opcoes.map(o => o.id);
+    /* "@?" = card da lista da busca: começa sem nada marcado (pedido do Dr. Jonas, 12/2026); null = nenhum botão escolhido */
+    if (padrao === "?") return adultoEscolhas[chave] || null;
     return adultoEscolhas[chave] || (ids.includes(padrao) ? padrao : ids[0]);
 }
 function adultoCalc(chave) {
     let m = farmaciaAdulto[adultoIdDaChave(chave)];
     let opcao = adultoOpcao(chave);
+    if (opcao === null) return { v: "—", r: "ATENÇÃO: Escolha uma das opções acima." };
     try { let o = m.calc(Object.assign({}, adultoPaciente), opcao) || {}; return { v: String(o.v || ""), r: String(o.r || "") }; }
     catch (err) { return { v: "Erro", r: "Erro de cálculo." }; }
 }
@@ -256,12 +259,13 @@ function adultoHtmlCard(chave) {
     let id = adultoIdDaChave(chave), m = farmaciaAdulto[id], e = escaparHtml; if (!m) return "";
     let o = adultoCalc(chave);
     let inj = /^VIA (ENDOVENOSA|INTRAMUSCULAR|SUBCUT)/i.test(o.r.trim()) && typeof ICONE_SERINGA !== "undefined" ? ICONE_SERINGA : "";
-    let escolhida = adultoOpcao(chave) || null;
-    /* card unido: indicação, ficha e apresentação mudam com o botão escolhido */
-    let vis = m.vista ? (m.vista(escolhida) || m) : m;
-    let d = vis.detalhes || {}, ficha = vis.ficha || {};
+    let escolhida = adultoOpcao(chave) || null, temOpcoes = !!(m.opcoes && m.opcoes.length);
+    /* card unido: indicação, ficha e apresentação mudam com o botão escolhido (em branco: só o nome e os botões) */
+    let vis = (m.vista && escolhida) ? (m.vista(escolhida) || m) : m;
+    let emBranco = temOpcoes && !escolhida;  /* card da busca sem botão escolhido: indicação, dose e ficha aparecem depois do toque */
+    let d = emBranco ? {} : (vis.detalhes || {}), ficha = emBranco ? {} : (vis.ficha || {});
     /* Botões de via (EV | IM): os mesmos do card agrupado da pediatria (.med-card-grupo .grupo-vias), logo abaixo do nome. */
-    let chips = escolhida ? `<div class="grupo-vias" role="group" aria-label="Via">${m.opcoes.map(op =>
+    let chips = temOpcoes ? `<div class="grupo-vias" role="group" aria-label="Via">${m.opcoes.map(op =>
         `<button type="button" class="grupo-via${op.id === escolhida ? " on" : ""}" data-ad-acao="opcao" data-ad-opcao="${e(op.id)}">${e(op.rotulo)}</button>`).join("")}</div>` : "";
     let quadro = d.dose ? `<div class="dose-fonte">📚 <b>Dose preconizada:</b> ${e(d.dose)}${ficha.fonteRevisao ? `<div class="dose-fonte-ref"><b>Fonte:</b> ${e(ficha.fonteRevisao)}</div>` : ""}</div>` : "";
     let info = (d.indicacao || d.atencao) ? `<dl class="med-detalhes">${d.indicacao ? `<dt>Indicação</dt><dd>${e(d.indicacao)}</dd>` : ""}${d.atencao ? `<dt class="det-atencao">⚠️ Atenção</dt><dd class="det-atencao">${e(d.atencao)}</dd>` : ""}</dl>` : "";
@@ -269,7 +273,7 @@ function adultoHtmlCard(chave) {
     let aberta = adultoFichasAbertas.has(chave);
     let blocoFicha = linhas ? `<div class="ficha-completa-area"><button type="button" class="btn-toggle-ficha" data-ad-acao="ficha">Ficha completa <span>${aberta ? "▴" : "▾"}</span></button>
         <div class="ficha-conteudo" style="display:${aberta ? "block" : "none"};">${linhas}</div></div>` : "";
-    return `<div id="ad-card-${e(String(chave).replace("@", "--"))}" class="med-card${escolhida ? " med-card-grupo" : ""}" data-ad-id="${e(id)}" data-ad-chave="${e(chave)}" data-keywords="${e(m.kw || "")}" data-nome="${e(m.nome)}">
+    return `<div id="ad-card-${e(String(chave).replace("@", "--"))}" class="med-card${temOpcoes ? " med-card-grupo" : ""}" data-ad-id="${e(id)}" data-ad-chave="${e(chave)}" data-keywords="${e(m.kw || "")}" data-nome="${e(m.nome)}">
         <div class="med-header"><div><span class="med-name">${inj}${e(m.nome)}</span><span class="med-presentation">${e(vis.apres || m.apres || "")}</span></div>
             <div class="result-box">${e(o.v || "—")}</div></div>
         ${chips}${info}${quadro}
@@ -339,7 +343,7 @@ function adultoHtmlPrescricao() {
             <nav class="sidebar-nav" id="ad-sidebar-menu">${lateral}</nav>
             <main class="main-content">
                 <div class="clinical-disclaimer">${AD_SVG('<path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/>')}<span><strong>Ferramenta de apoio à decisão.</strong> As doses devem ser sempre conferidas pelo profissional prescritor antes do uso, considerando o quadro clínico completo, alergias, contraindicações e protocolos vigentes na instituição.</span></div>
-                <div id="ad-app-container"><div id="ad-buscaResumo" class="busca-resumo" aria-live="polite"></div>${cards || `<p class="busca-resumo">Nenhum remédio do adulto cadastrado ainda.</p>`}</div>
+                <div id="ad-app-container"><div id="ad-buscaResumo" class="busca-resumo" aria-live="polite"></div><div id="ad-buscaLista" class="subtype-group" style="display:none;"></div>${cards || `<p class="busca-resumo">Nenhum remédio do adulto cadastrado ainda.</p>`}</div>
                 <div class="copyright-card"><strong>© 2026 JR MED</strong> Todos os direitos reservados. Aplicativo de uso exclusivo para consulta rápida por profissionais de saúde.</div>
             </main>
         </div>
@@ -429,7 +433,7 @@ const ADULTO_SINONIMOS = [
     ["febre", "febre"], ["dor", "dor"], ["alergia", "alergica"], ["choque anafilatico", "anafilaxia"], ["urticaria", "urticaria"]
 ];
 const ADULTO_PALAVRAS_VAZIAS = new Set(["de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "em", "no", "na", "para", "com", "por", "um", "uma"]);
-let adultoBuscaCache = new WeakMap(), adultoOrdemOriginal = null;
+let adultoBuscaCache = new WeakMap();
 
 function adultoBuscaNorm(t) {
     return String(t || "").replace(/<[^>]+>/g, " ").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -540,59 +544,52 @@ function adultoNotaBusca(campos, grupos) {
     return { n: total, erro };
 }
 
+/* Buscando: o menu some e aparece UMA lista, cada remédio uma vez só (o card que está em 3 seções aparecia 3 vezes),
+   do mais certeiro para o menos, e o card com botões começa SEM nada marcado ("@?"): o médico toca no que quer
+   (pedido do Dr. Jonas, 12/2026). A nota de cada remédio é a melhor entre as seções em que ele está no menu. */
 function adultoFiltrar() {
     if (!adultoTela) return;
     let campo = adultoTela.querySelector("#ad-searchInput"), cont = adultoTela.querySelector("#ad-app-container"); if (!campo || !cont) return;
-    let q = adultoBuscaNorm(campo.value), grupos = q ? adultoBuscaGrupos(campo.value) : [], achados = 0;
+    let lista = cont.querySelector("#ad-buscaLista"), q = adultoBuscaNorm(campo.value), grupos = q ? adultoBuscaGrupos(campo.value) : [];
     if (q && !grupos.length) q = "";
-    /* guarda a ordem do menu uma vez, para voltar a ela quando a busca for apagada */
-    /* (data-ad-ord = posição no menu; o card trocado pelo botão de opção herda a dele) */
-    if (!adultoOrdemOriginal || adultoOrdemOriginal.cont !== cont) {
-        adultoOrdemOriginal = { cont, cats: [...cont.querySelectorAll(":scope > .category-group")], subs: new Map() };
-        adultoOrdemOriginal.cats.forEach(cat => {
-            adultoOrdemOriginal.subs.set(cat, [...cat.querySelectorAll(":scope > .subtype-group")]);
-            cat.querySelectorAll(".subtype-group").forEach(sub => [...sub.children].forEach((el, k) => { el.dataset.adOrd = k; }));
-        });
-    }
-    let O = adultoOrdemOriginal, notaCat = new Map(), ord = el => +(el.dataset.adOrd || 0);
-    /* 1ª passada: nota de cada card; se algum casou certo, os que só casaram por erro de digitação saem ("itu" não traz urticária) */
-    let notas = new Map(), algumCerto = false;
-    if (q) O.cats.forEach(cat => {
-        let nomeCat = cat.querySelector(".section-header").textContent;
-        O.subs.get(cat).forEach(sub => {
-            let nomeSub = sub.querySelector(".sub-type-title").textContent;
-            sub.querySelectorAll(".med-card").forEach(card => {
-                let r = adultoNotaBusca(adultoBuscaCampos(card, nomeCat, nomeSub), grupos);
-                notas.set(card, r); if (r.n && !r.erro) algumCerto = true;
-            });
-        });
-    });
-    O.cats.forEach(cat => {
-        let melhorCat = 0, notaSub = new Map();
-        O.subs.get(cat).forEach(sub => {
-            let melhorSub = 0, notaCard = new Map();
-            sub.querySelectorAll(".med-card").forEach(card => {
-                let r = notas.get(card), n = !q ? 1 : (!r || (algumCerto && r.erro)) ? 0 : r.n;
-                card.style.display = n ? "" : "none"; notaCard.set(card, n);
-                if (n) { achados++; melhorSub = Math.max(melhorSub, n); }
-            });
-            let subVis = melhorSub > 0 || (!q && !!sub.querySelector(".atalhos-secao"));  /* seção só com atalho continua à vista */
-            sub.style.display = subVis ? "" : "none"; notaSub.set(sub, melhorSub);
-            /* buscando: o card que casa melhor sobe dentro da seção (título fica em cima); sem busca, a ordem do menu */
-            let peso = el => el.classList.contains("med-card") ? (notaCard.get(el) || 0) : (el.classList.contains("sub-type-title") ? 1e9 : -1);
-            [...sub.children].sort((a, b) => q ? (peso(b) - peso(a)) || (ord(a) - ord(b)) : ord(a) - ord(b)).forEach(el => sub.appendChild(el));
-            melhorCat = Math.max(melhorCat, melhorSub);
-        });
-        let subs = O.subs.get(cat);
-        (q ? [...subs].sort((a, b) => notaSub.get(b) - notaSub.get(a)) : subs).forEach(el => cat.appendChild(el));
-        cat.style.display = (q ? melhorCat > 0 : subs.some(s => s.style.display !== "none")) ? "" : "none";
-        notaCat.set(cat, melhorCat);
-    });
-    /* a categoria com o resultado mais forte vem primeiro (o aviso de resultados fica sempre no topo) */
-    (q ? [...O.cats].sort((a, b) => notaCat.get(b) - notaCat.get(a)) : O.cats).forEach(el => cont.appendChild(el));
+    let cats = [...cont.querySelectorAll(":scope > .category-group")];
+    cats.forEach(cat => { cat.style.display = q ? "none" : ""; });
     cont.classList.toggle("buscando", !!q);
     let aviso = adultoTela.querySelector("#ad-buscaResumo");
-    if (aviso) aviso.textContent = !q ? "" : achados ? `${achados} ${achados === 1 ? "resultado" : "resultados"}` : "Nenhum remédio encontrado. Confira a grafia ou busque pela doença ou pelo sintoma.";
+    if (!q) {
+        if (lista) { lista.style.display = "none"; lista.innerHTML = ""; lista.dataset.chaves = ""; }
+        Object.keys(adultoEscolhas).forEach(k => { if (k.endsWith("@?")) delete adultoEscolhas[k]; });  /* busca nova começa em branco */
+        if (aviso) aviso.textContent = ""; return;
+    }
+    /* nota de cada remédio (melhor seção); se algum casou certo, os que só casaram por erro de digitação saem ("itu" não traz urticária) */
+    let melhor = new Map(), algumCerto = false, onde = new Map();
+    cats.forEach(cat => {
+        let nomeCat = cat.querySelector(".section-header").textContent;
+        cat.querySelectorAll(".subtype-group").forEach(sub => {
+            let nomeSub = sub.querySelector(".sub-type-title").textContent;
+            sub.querySelectorAll(".med-card[data-ad-id]").forEach(card => {
+                let r = adultoNotaBusca(adultoBuscaCampos(card, nomeCat, nomeSub), grupos); if (!r.n) return;
+                if (!r.erro) algumCerto = true;
+                let id = card.dataset.adId, ja = melhor.get(id);
+                let lugar = nomeSub.replace(/🏥/g, "").trim(); if (!onde.has(id)) onde.set(id, []); if (!onde.get(id).includes(lugar)) onde.get(id).push(lugar);
+                if (!ja || r.n > ja.n || (ja.erro && !r.erro)) melhor.set(id, { n: r.n, erro: r.erro && (!ja || ja.erro), ord: ja ? ja.ord : melhor.size });
+            });
+        });
+    });
+    let ids = [...melhor.entries()].filter(([, r]) => !(algumCerto && r.erro)).sort((a, b) => (b[1].n - a[1].n) || (a[1].ord - b[1].ord)).map(([id]) => id);
+    if (lista) {
+        /* só redesenha se a lista mudou (não perde o botão já tocado nem a ficha aberta) */
+        let chaves = ids.map(id => id + (farmaciaAdulto[id] && farmaciaAdulto[id].opcoes && farmaciaAdulto[id].opcoes.length ? "@?" : ""));
+        if (lista.dataset.chaves !== chaves.join(",")) {
+            lista.innerHTML = chaves.map(adultoHtmlCard).join("");
+            /* linha pequena em cima do card: em que seções do menu ele está (mesma linha da busca da pediatria, data-onde) */
+            lista.querySelectorAll(".med-card[data-ad-id]").forEach(c => { let o = onde.get(c.dataset.adId); if (o) c.dataset.onde = o.join(" · "); });
+            lista.dataset.chaves = chaves.join(",");
+            adultoRecalcular();
+        }
+        lista.style.display = ids.length ? "" : "none";
+    }
+    if (aviso) aviso.textContent = ids.length ? `${ids.length} ${ids.length === 1 ? "remédio" : "remédios"}` : "Nenhum remédio encontrado. Confira a grafia ou busque pela doença ou pelo sintoma.";
 }
 
 /* Receita em construção: mesma peça da pediatria (painel à direita no computador; janela pela aba Receita no celular) */
@@ -673,7 +670,6 @@ function adultoClique(ev) {
     else if (a === "opcao" && id) {
         adultoEscolhas[chave] = b.dataset.adOpcao;
         let novo = document.createElement("div"); novo.innerHTML = adultoHtmlCard(chave);
-        if (card.dataset.adOrd) novo.firstElementChild.dataset.adOrd = card.dataset.adOrd;  /* mantém o lugar no menu (busca) */
         card.replaceWith(novo.firstElementChild);
         adultoRecalcular();
     }
