@@ -411,36 +411,156 @@ function adultoAlergias() {
    - Sinônimos e siglas do dia a dia do PS (ADULTO_SINONIMOS): pressão alta = hipertensão, dor de cabeça = cefaleia...
    - Ordena por relevância: a seção da doença e o nome do remédio valem mais que a indicação; o que casa melhor sobe.
    ===================================================== */
-const ADULTO_SINONIMOS = [
-    ["pressao alta", "hipertensao"], ["has", "hipertensao"], ["crise hipertensiva", "hipertensao"], ["pressao baixa", "hipotensao"],
-    ["dor de cabeca", "cefaleia"], ["dor na cabeca", "cefaleia"], ["enxaqueca", "enxaqueca"], ["migranea", "enxaqueca"],
-    ["falta de ar", "dispneia|asma|broncoespasmo|dpoc|edema agudo pulmao"], ["cansaco para respirar", "dispneia|asma|broncoespasmo|dpoc|edema agudo pulmao"], ["chiado", "broncoespasmo"], ["bronquite", "asma"],
-    ["dm", "diabetes|hiperglicemia"], ["diabetes", "diabetes|hiperglicemia"], ["acucar alto", "hiperglicemia"], ["glicemia alta", "hiperglicemia"], ["acucar baixo", "hipoglicemia"], ["glicemia baixa", "hipoglicemia"],
-    ["itu", "urinaria|cistite|pielonefrite"], ["infeccao urinaria", "urinaria|cistite|pielonefrite"], ["infeccao de urina", "urinaria|cistite|pielonefrite"],
-    ["pedra no rim", "renal"], ["calculo renal", "renal"], ["litiase", "renal"],
-    ["iam", "infarto"], ["sca", "coronariana"], ["dor no peito", "toracica|coronariana|infarto|angina"], ["angina", "angina"],
-    ["avc", "avc|acidente vascular"], ["derrame", "avc|acidente vascular"], ["icc", "insuficiencia cardiaca|edema agudo pulmao"], ["ic", "insuficiencia cardiaca|edema agudo pulmao"],
-    ["fa", "fibrilacao"], ["taquicardia", "taquicardia"], ["tep", "embolia"], ["tvp", "trombose"],
-    ["pcr", "parada"], ["iot", "intubacao"], ["sri", "intubacao"], ["sedacao", "sedacao"],
-    ["dpoc", "dpoc"], ["gripe", "gripe"], ["resfriado", "resfriado"], ["dor de garganta", "faringite"], ["amigdalite", "amigdalite"], ["garganta", "faringite"],
-    ["dor de ouvido", "otite"], ["ouvido", "otite"], ["olho vermelho", "conjuntivite"],
-    ["coceira", "prurido"], ["sarna", "escabiose"], ["piolho", "pediculose"], ["frieira", "micose"], ["impinge", "micose"], ["pano branco", "pitiriase"],
-    ["corrimento", "vaginal"], ["candidiase", "candidiase"], ["ist", "ist"], ["dst", "ist"],
-    ["enjoo", "nausea"], ["vomito", "vomitos"], ["vomitando", "vomitos"], ["diarreia", "diarreia"], ["intestino preso", "constipacao"], ["prisao de ventre", "constipacao"],
-    ["azia", "refluxo"], ["queimacao", "refluxo"], ["gastrite", "gastrite"], ["dor de barriga", "abdominal"], ["colica", "colica"],
-    ["dor nas costas", "lombalgia"], ["dor lombar", "lombalgia"], ["ciatico", "ciatalgia"], ["torcicolo", "cervicalgia"], ["dor muscular", "muscular"],
-    ["crise convulsiva", "convulsao"], ["epilepsia", "convulsao"], ["ataque", "convulsao"],
-    ["nervoso", "ansiedade"], ["panico", "ansiedade"], ["agitado", "agitacao"], ["agitacao", "agitacao"], ["surto", "psicose"], ["delirio", "delirium"],
-    ["insonia", "insonia"], ["nao dorme", "insonia"], ["depressao", "depressao"],
-    ["febre", "febre"], ["dor", "dor"], ["alergia", "alergica"], ["choque anafilatico", "anafilaxia"], ["urticaria", "urticaria"]
+/* SINÔNIMOS (pedido do Dr. Jonas, 12/2026: "imagina um médico recém-formado que não lembra o remédio: ele pesquisa a doença,
+   então tem que ter vários sinônimos"). Cada linha: [jeitos de falar separados por "|", o que procurar ("a|b" = um OU outro)].
+   O "o que procurar" usa as palavras dos NOMES DAS SEÇÕES do menu (adulto/menu.js), que pesam mais na busca: assim "vômito",
+   "enjoo" ou "GECA" levam direto à seção certa. Seção nova no menu: acrescentar aqui os jeitos comuns de falar dela.
+   Sem acento e em minúsculas (a busca tira os acentos do que foi digitado). */
+const ADULTO_SINONIMOS_GRUPOS = [
+    /* sintomáticos */
+    ["febre|febril|antitermico|hipertermia", "febre|antitermico"],
+    ["analgesico|analgesia|dor leve", "dor|analgesia"],
+    ["dor forte|dor intensa|dor moderada|opioide|opiaceo", "dor moderada intensa|tramadol|morfina"],
+    ["anti inflamatorio|antiinflamatorio|aine|aines", "anti inflamatorios"],
+    ["gases|gas|flatulencia|barriga inchada|estufamento|distensao abdominal|meteorismo", "gases"],
+    ["colica|colicas|dor de barriga|dor abdominal|abdome agudo", "colicas|colica abdominal"],
+    ["colica menstrual|dismenorreia", "colicas|anti inflamatorios"],
+    /* náusea e vômito */
+    ["vomito|vomitos|vomitando|vomitar|emese|enjoo|enjoado|enjoada|nausea|nauseas|nauseado|ansia de vomito|antiemetico|hiperemese|regurgitacao", "nauseas vomitos|antiemeticos"],
+    ["cinetose|enjoo de viagem|enjoo de movimento", "nauseas vomitos|vertigem"],
+    /* alergia */
+    ["alergia|alergico|alergica|reacao alergica|antialergico|anti histaminico|antihistaminico|histamina", "reacao alergica|urticaria|prurido|antialergicos"],
+    ["coceira|comichao|prurido|pruriginoso|cocando", "prurido"],
+    ["urticaria|vergao|vergoes|placas vermelhas|empolado|empolou", "urticaria"],
+    ["rinite|coriza|nariz escorrendo|espirro|espirros|alergia respiratoria|corticoide nasal", "rinite"],
+    ["anafilaxia|anafilatico|choque anafilatico|edema de glote|angioedema|edema de face|inchaco na boca|fechou a garganta", "anafilaxia|anafilatico"],
+    /* respiratório */
+    ["falta de ar|dispneia|cansaco para respirar|chiado|chiadeira|sibilancia|sibilos|broncoespasmo|bronquite|bombinha|crise de asma|asmatico|asma", "asma|dpoc"],
+    ["dpoc|enfisema|bronquite cronica|doenca pulmonar obstrutiva", "dpoc"],
+    ["dor de garganta|garganta|amigdalite|faringite|amigdala|placa na garganta|pus na garganta|faringoamigdalite|angina estreptococica", "faringoamigdalite"],
+    ["gripe|influenza|h1n1|h3n2|sindrome gripal|virose respiratoria", "influenza|resfriado"],
+    ["resfriado|resfriamento|nariz entupido|congestao nasal|sinusite|rinossinusite|seios da face|ivas", "resfriado|rinossinusite"],
+    ["tosse|tossindo|tosse seca|tosse com catarro|catarro|secrecao|expectorante|mucolitico|xarope|antitussigeno", "tosse"],
+    ["pneumonia|pac|infeccao pulmonar|infeccao no pulmao|broncopneumonia|pneumopatia", "pneumonia"],
+    /* pele */
+    ["erisipela|celulite|infeccao de pele|perna vermelha|pele vermelha e quente|linfangite", "celulite erisipela|pele partes moles"],
+    ["furunculo|furunculose|tumor de pele|abscesso|abscesso de pele|carbunculo|foliculite|espinha inflamada", "furunculo|impetigo"],
+    ["impetigo|ferida com crosta|crosta melicerica|piodermite", "impetigo"],
+    ["unha encravada|unheiro|paroniquia|onicocriptose", "unha encravada"],
+    ["herpes|cobreiro|zoster|herpes zoster|herpes labial|bolhas", "herpes"],
+    ["sarna|escabiose|piolho|pediculose|lendea|bicho geografico|larva migrans|bicho de pe|tunga|tungiase", "sarna|piolho|bicho"],
+    ["dermatite|eczema|atopia|dermatite atopica|pele seca|xerose", "dermatite|eczema"],
+    ["alergia de contato|dermatite de contato|eczema de contato", "eczema contato"],
+    ["afta|aftas|estomatite|ferida na boca|ulcera oral|lesao na boca", "afta"],
+    ["queimadura|queimou|queimado|insolacao|queimadura de sol|queimadura solar", "queimadura|insolacao"],
+    ["assadura|intertrigo|candidiase de pele|virilha", "intertrigo"],
+    ["frieira|pe de atleta|micose|micose de pele|tinea|tinha|impinge|pano branco|pitiriase|fungo|fungica|antifungico|onicomicose|micose de unha", "micose|tinha|tinea|intertrigo"],
+    ["ulcera varicosa|ulcera venosa|ferida na perna|ferida cronica|escara|lesao por pressao|desbridamento", "ulcera perna"],
+    ["cicatriz|queloide|cicatrizacao", "cicatriz"],
+    /* urológico */
+    ["itu|infeccao urinaria|infeccao de urina|infeccao do trato urinario|ardencia para urinar|ardor ao urinar|disuria|cistite|polaciuria|urina com sangue", "cistite|pielonefrite"],
+    ["pielonefrite|pielo|infeccao no rim|infeccao renal", "pielonefrite"],
+    ["pedra no rim|calculo|calculo renal|litiase|nefrolitiase|ureterolitiase|colica renal|colica nefretica", "colica renal|calculo ureteral"],
+    ["uretrite|gonorreia|gonococo|clamidia|corrimento no homem|secrecao uretral|corrimento uretral|pingadeira", "uretrite"],
+    /* músculo e ossos */
+    ["dor nas costas|lombalgia|lumbago|dor lombar|ciatica|ciatalgia|dor ciatica|hernia de disco|lombociatalgia", "lombalgia"],
+    ["dor muscular|mialgia|contratura|torcicolo|cervicalgia|dor no pescoco|espasmo muscular|entorse|torcao|contusao|pancada|trauma|distensao", "dor muscular|relaxantes musculares"],
+    ["relaxante muscular|relaxante", "relaxantes musculares"],
+    ["gota|acido urico|crise de gota|podagra|artrite gotosa|hiperuricemia", "gota"],
+    ["costocondrite|dor no peito ao apertar|tietze|dor costal", "costocondrite"],
+    ["artrite|artralgia|dor nas juntas|dor articular|tendinite|bursite", "anti inflamatorios|dor muscular"],
+    /* gastro */
+    ["constipacao|prisao de ventre|intestino preso|obstipacao|laxante|nao evacua", "constipacao"],
+    ["hemorroida|hemorroidas|doenca hemorroidaria|fissura anal|dor anal", "hemorroida"],
+    ["diarreia|geca|gastroenterite|gastroenterocolite|gastroenterocolite aguda|caganeira|piriri|soltura|desarranjo|intestino solto|evacuacoes liquidas|fezes liquidas", "diarreia"],
+    ["disenteria|diarreia com sangue|fezes com sangue|diarreia infecciosa|diarreia bacteriana|diarreia do viajante", "disenteria|diarreia infecciosa"],
+    ["cirrose|ascite|barriga d agua|hepatopata|encefalopatia hepatica|paracentese|hepatopatia", "cirrose|ascite"],
+    ["verme|vermes|verminose|lombriga|ascaris|giardia|giardiase|ameba|amebiase|oxiurus|parasita|parasitose|protozoario|teniase|vermifugo", "verminoses|protozoarios"],
+    ["diverticulite|diverticulo|diverticular", "diverticulite"],
+    ["azia|queimacao|refluxo|drge|dispepsia|gastrite|ulcera peptica|ulcera gastrica|ma digestao|epigastralgia|dor no estomago|dor epigastrica|estomago", "refluxo dispepsia"],
+    ["hda|hemorragia digestiva|sangramento digestivo|hematemese|vomito com sangue|melena|fezes pretas|varizes de esofago|varizes esofagicas", "hemorragia digestiva"],
+    /* neuro e psiquiatria */
+    ["agitacao|agitado|agitada|agressivo|agressividade|surto|surto psicotico|psicose|esquizofrenia|mania|delirium|delirio|confusao mental|contencao quimica|heteroagressivo", "agitacao psicomotora"],
+    ["convulsao|convulsionando|crise convulsiva|epilepsia|epileptico|estado de mal|status epilepticus|ataque epileptico|anticonvulsivante", "crise convulsiva|estado mal"],
+    ["hsa|hemorragia subaracnoidea|aneurisma|pior dor de cabeca da vida", "hemorragia subaracnoidea"],
+    ["dor de cabeca|cefaleia|enxaqueca|migranea|dor na cabeca|cefaleia tensional", "cefaleia|enxaqueca"],
+    ["ansiedade|ansioso|ansiosa|crise de ansiedade|panico|crise de panico|nervoso|nervosismo|crise nervosa|ataque de panico|calmante", "ansiedade"],
+    ["paralisia facial|paralisia de bell|bell|boca torta|face torta", "paralisia bell"],
+    ["tontura|labirintite|vertigem|vppb|tonteira|labirinto", "vertigem"],
+    ["depressao|depressivo|deprimido|tristeza|antidepressivo", "depressao"],
+    ["insonia|nao dorme|dificuldade para dormir|sono", "ansiedade|depressao"],
+    ["abstinencia|alcool|alcoolismo|etilismo|etilista|abstinencia alcoolica|delirium tremens|tremor alcoolico", "abstinencia alcoolica"],
+    /* gineco e IST */
+    ["candidiase|candidiase vaginal|candida|monilia|monilíase|corrimento branco|coceira vaginal", "candidiase vaginal"],
+    ["vaginose|vaginose bacteriana|gardnerella|corrimento com cheiro|odor vaginal", "vaginose"],
+    ["tricomoniase|tricomonas|trichomonas", "tricomoniase"],
+    ["corrimento|corrimento vaginal|leucorreia|vulvovaginite", "candidiase vaginal|vaginose|tricomoniase"],
+    ["dip|doenca inflamatoria pelvica|dor pelvica|anexite|salpingite", "inflamatoria pelvica"],
+    ["herpes genital|ferida genital|lesao genital", "herpes genital"],
+    ["sifilis|cancro duro|vdrl|treponema", "sifilis"],
+    ["ist|dst|doenca sexualmente transmissivel|infeccao sexualmente transmissivel", "uretrite|vaginose|tricomoniase|sifilis|herpes genital|inflamatoria pelvica"],
+    ["pilula do dia seguinte|anticoncepcao de emergencia|contracepcao de emergencia|anticoncepcional de emergencia|relacao desprotegida", "contracepcao emergencia"],
+    ["sangramento vaginal|sangramento uterino|menorragia|hemorragia uterina|sua|metrorragia|hipermenorreia", "sangramento uterino"],
+    /* olho, ouvido e boca */
+    ["conjuntivite|olho vermelho|olho com secrecao|olho grudado|olho irritado|colirio", "conjuntivite"],
+    ["tercol|hordeolo|calazio|bolinha no olho", "tercol|calazio"],
+    ["olho seco|lubrificante ocular|ressecamento ocular", "conjuntivite"],
+    ["cera|cerume|rolha de cera|ouvido entupido|ouvido tampado", "cerume"],
+    ["otite|dor de ouvido|ouvido|otalgia|otite media", "otite"],
+    ["otite externa|ouvido de nadador|ouvido de piscina", "otite externa"],
+    ["dente|dor de dente|odontalgia|abscesso dentario|infeccao dentaria|dente inflamado", "abscesso dentario"],
+    /* cardiovascular */
+    ["pressao alta|has|hipertensao|hipertenso|crise hipertensiva|pico hipertensivo|pico pressorico|urgencia hipertensiva|anti hipertensivo", "hipertensiva"],
+    ["emergencia hipertensiva|encefalopatia hipertensiva|disseccao de aorta", "emergencia hipertensiva"],
+    ["infarto|iam|sca|angina|dor no peito|dor toracica|coronariana|coronaria|iamcsst|iamssst|infarto agudo", "coronariana"],
+    ["eap|edema agudo|edema agudo de pulmao|congestao pulmonar|icc|ic|insuficiencia cardiaca|ic descompensada|agua no pulmao", "edema agudo pulmao"],
+    ["arritmia|taquicardia|taquiarritmia|fa|fibrilacao atrial|flutter|tsv|taquicardia supraventricular|palpitacao|coracao acelerado|tv|taquicardia ventricular", "taquiarritmias"],
+    ["anticoagulacao|anticoagular|anticoagulante|tvp|trombose|trombose venosa|heparinizar", "anticoagulacao|tromboembolismo"],
+    ["trombolise|trombolitico|fibrinolise|fibrinolitico", "trombolise"],
+    ["avc|derrame|acidente vascular|avci|avc isquemico|isquemia cerebral", "avc isquemico"],
+    ["tep|embolia pulmonar|tromboembolismo pulmonar|embolia", "tromboembolismo pulmonar"],
+    /* emergência */
+    ["iot|intubacao|intubar|sri|sequencia rapida|isr|via aerea", "intubacao sequencia rapida"],
+    ["pcr|parada|parada cardiaca|parada cardiorrespiratoria|rcp|reanimacao|ressuscitacao|fv|assistolia|aesp", "parada cardiorrespiratoria"],
+    ["sedacao continua|sedoanalgesia|ventilacao mecanica|paciente intubado|bomba de sedacao|sedacao em bomba", "sedoanalgesia continua"],
+    ["sedacao|sedar|procedimento|cardioversao|reducao de luxacao|sedacao para procedimento", "sedacao procedimentos"],
+    ["bradicardia|bradiarritmia|bloqueio av|bav|bavt|frequencia baixa|coracao lento", "bradicardia"],
+    ["choque|choque septico|hipotensao|pressao baixa|droga vasoativa|dva|vasopressor|amina|aminas", "choque"],
+    /* metabólico */
+    ["diabetes|dm|diabetico|glicemia alta|hiperglicemia|acucar alto|cetoacidose|cad|estado hiperosmolar|insulina", "hiperglicemia"],
+    ["hipoglicemia|glicemia baixa|acucar baixo|hipoglicemico", "hipoglicemia"],
+    ["potassio baixo|hipocalemia|hipopotassemia|k baixo", "hipocalemia"],
+    ["potassio alto|hipercalemia|hiperpotassemia|k alto", "hipercalemia"],
+    ["calcio baixo|hipocalcemia|magnesio baixo|hipomagnesemia|tetania", "hipocalcemia|hipomagnesemia"],
+    ["eletrolito|eletrolitos|disturbio hidroeletrolitico|reposicao", "hipocalemia|hipercalemia|hipocalcemia|hipomagnesemia"],
+    /* infecções graves */
+    ["antibiotico|antibioticos|atb|antimicrobiano", "antibioticos|antibiotico"],
+    ["sepse|septico|infeccao grave|septicemia|bacteremia|foco infeccioso", "sepse|choque septico"],
+    ["pneumonia hospitalar|pseudomonas|pneumonia grave|pneumonia nosocomial", "pneumonia hospitalar|pneumonia comunitaria grave"],
+    ["fasceite|partes moles|infeccao grave de pele|pe diabetico", "pele partes moles"],
+    /* miscelânea */
+    ["dengue|chikungunya|zika|arbovirose", "dengue"],
+    ["mordida|mordedura|mordida de cachorro|mordida de gato|mordida de animal|raiva|antirrabica|tetano", "mordedura"],
+    ["monkeypox|mpox|variola dos macacos|variola", "monkeypox"],
+    ["transfusao|hemotransfusao|sangue|transfundir|anemia|hemoderivado", "hemotransfusao"]
 ];
+const ADULTO_SINONIMOS = [];
+ADULTO_SINONIMOS_GRUPOS.forEach(([jeitos, para]) => jeitos.split("|").forEach(de => ADULTO_SINONIMOS.push([adultoBuscaNorm(de), para])));
 const ADULTO_PALAVRAS_VAZIAS = new Set(["de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "em", "no", "na", "para", "com", "por", "um", "uma"]);
+/* palavras do nome da seção que não dizem a doença (não contam para ver qual seção casa melhor) */
+const ADULTO_PALAVRAS_GERAIS = new Set([...ADULTO_PALAVRAS_VAZIAS, "hospitalar", "alta", "ambulatorial", "via", "vias", "oral", "orais", "casa", "crise", "aguda", "agudo", "emergencia", "urgencia", "internacao"]);
 let adultoBuscaCache = new WeakMap();
 
 function adultoBuscaNorm(t) {
     return String(t || "").replace(/<[^>]+>/g, " ").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 }
-function adultoPalavras(t) { return adultoBuscaNorm(t).split(" ").filter(Boolean); }
+/* expressões que não podem virar palavras soltas ("depressão respiratória" não é depressão) */
+const ADULTO_FRASES_FIXAS = [["depressao respiratoria", "zdeprespiratoria"], ["depressao do snc", "zdepsnc"], ["depressao do sistema nervoso", "zdepsnc"], ["depressao causada", "zdepcausada"], ["depressao por opioide", "zdepcausada"]];
+function adultoPalavras(t) {
+    let n = " " + adultoBuscaNorm(t) + " ";
+    ADULTO_FRASES_FIXAS.forEach(([a, b]) => { n = n.split(" " + a + " ").join(" " + b + " "); });
+    return n.split(" ").filter(Boolean);
+}
 
 /* distância de edição com troca de letras vizinhas (Damerau), com corte: passou do limite, para */
 function adultoDistancia(a, b, max) {
@@ -469,9 +589,10 @@ function adultoRaiz(p) {
 }
 /* quanto um termo da busca casa com uma palavra do card: 1 = inteira, 0,9 = começo, 0,7 = mesma raiz; 0 = não casa.
    Erro de digitação fica à parte (adultoCasaComErro), para só valer quando nada casa certo. */
-function adultoCasaPalavra(t, p, ehNome) {
+function adultoCasaPalavra(t, p, ehNome, ehSecao) {
     if (p === t) return 1;
-    if ((t.length >= 5 || (ehNome && t.length >= 2)) && p.startsWith(t)) return 0.9;
+    /* começo de palavra: no nome do remédio desde 2 letras ("amox"), no nome da seção desde 4 ("diar" → diarreia), no resto desde 5 */
+    if ((t.length >= 5 || (ehNome && t.length >= 2) || (ehSecao && t.length >= 4)) && p.startsWith(t)) return 0.9;
     if (t.length >= 7 && p.length >= 7) { let r = adultoRaiz(t); if (r.length >= 6 && r === adultoRaiz(p)) return 0.7; }
     return 0;
 }
@@ -492,7 +613,7 @@ function adultoBuscaCampos(card, nomeCat, nomeSub) {
     juntar(m);
     if (m.opcoes && m.vista) m.opcoes.forEach(op => { try { juntar(m.vista(op.id)); } catch (e) { } });
     let campos = [
-        { peso: 5, p: adultoPalavras(nomeSub) },
+        { peso: 5, p: adultoPalavras(nomeSub), secao: true },
         { peso: 4, p: adultoPalavras(`${m.nome || ""} ${card.dataset.nome || ""}`), nome: true },
         { peso: 3, p: adultoPalavras(m.kw) },
         { peso: 2, p: adultoPalavras(nomeCat) },
@@ -524,20 +645,31 @@ function adultoNotaBusca(campos, grupos) {
     let total = 0, erro = false;
     for (let g of grupos) {
         let melhor = 0, melhorErro = 0;
-        for (let alt of g) {
-            let soma = 0, somaE = 0, ok = true, okE = true;
+        for (let [k, alt] of g.entries()) {
+            let soma = 0, somaE = 0, ok = true, okE = true, fator = k === 0 ? 1 : 0.9;  /* o que foi digitado vale um pouco mais que o sinônimo */
             for (let t of alt) {
-                let m = 0, me = 0;
-                for (let c of campos) for (let p of c.p) {
-                    let v = adultoCasaPalavra(t, p, c.nome) * c.peso; if (v > m) m = v;
-                    if (!m) { let ve = adultoCasaComErro(t, p) * c.peso; if (ve > me) me = ve; }
+                let m = 0, me = 0, extra = 0;
+                for (let c of campos) {
+                    let mc = 0;
+                    for (let p of c.p) {
+                        let v = adultoCasaPalavra(t, p, c.nome, c.secao) * c.peso; if (v > mc) mc = v;
+                        if (!m && !mc) { let ve = adultoCasaComErro(t, p) * c.peso; if (ve > me) me = ve; }
+                    }
+                    extra += mc; if (mc > m) m = mc;
                 }
+                /* desempate: casou também em outras partes do card (ex.: seção E indicação "diarreia") sobe um pouco */
+                if (m) m += 0.05 * (extra - m);
                 if (!m) ok = false;
                 if (!m && !me) { okE = false; break; }
                 soma += m; somaE += m || me;
             }
-            if (ok) melhor = Math.max(melhor, soma / alt.length);
-            else if (okE) melhorErro = Math.max(melhorErro, somaE / alt.length);
+            /* seção mais "certa" sobe: "Diarreia Aguda" (1 de 2 palavras) vem antes de "Diarreia Infecciosa (Disenteria)" (1 de 3) */
+            if (ok) {
+                let sec = campos.find(c => c.secao), pal = sec ? sec.p.filter(p => !ADULTO_PALAVRAS_GERAIS.has(p)) : [];
+                let cobre = pal.length ? pal.filter(p => alt.some(t => adultoCasaPalavra(t, p, false, true))).length / pal.length : 0;
+                melhor = Math.max(melhor, (soma / alt.length + cobre) * fator);
+            }
+            else if (okE) melhorErro = Math.max(melhorErro, somaE / alt.length * fator);
         }
         if (melhor) total += melhor;
         else if (melhorErro) { total += melhorErro; erro = true; }
