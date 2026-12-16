@@ -525,6 +525,19 @@ function inicializarApp() {
                 let instanceId = ocorrencia === 1 ? idRemedio : `${idRemedio}--${ocorrencia}`;
                 instanciasRenderizadas.push({ instanceId, medKey: idRemedio });
 
+                /* Quadro de referência (medicamentos/exames.js, referencia: true): só para conferir, sem Copiar, + Receita nem ficha */
+                if (med.referencia) {
+                    htmlFinal += `
+                        <div id="card-${instanceId}" class="med-card ref-card" data-keywords="${escaparHtml(med.kw)}" data-nome="${escaparHtml(normalizar(med.nome))}">
+                            <div class="med-header">
+                                <div><span class="med-name">${escaparHtml(med.nome)}</span><span class="med-presentation">${escaparHtml(med.apres)}</span></div>
+                                <div id="res-${instanceId}" class="result-box">—</div>
+                            </div>
+                            <div id="rec-${instanceId}" class="ref-corpo"></div>
+                        </div>`;
+                    return;
+                }
+
                 let badgeHtml = "";
                 if (med.badge) {
                     let bClass = med.badgeSt ? `result-box ${med.badgeSt}` : "badge-teto";
@@ -782,6 +795,7 @@ function irParaSecao(catId, i) {
 // Ícones de traço das categorias (padrão visual 12/2026: sem emoji na interface; mesmo desenho em qualquer celular)
 const ICONES_CATEGORIA = {
     'cat-exame-fisico': '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+    'cat-exames': '<path d="M9 3h6M10 3v7l-5 8.5A2 2 0 0 0 6.7 21h10.6a2 2 0 0 0 1.7-2.5L14 10V3"/><path d="M7.5 15h9"/>',
     'cat-sintomaticos': '<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/>',
     'cat-vomitos': '<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/>',
     'cat-antialergicos': '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
@@ -862,6 +876,14 @@ function calcularTudoSemTrava() {
             let conflita = medPodeConflitarComAlergia(med, termosAlergia);
             alertaBox.style.display = conflita ? "inline-block" : "none";
             cardBox.classList.toggle('alerta-alergia', conflita);
+        }
+
+        /* Quadro de referência: a tabela é montada pelo próprio arquivo (só números dele), por isso innerHTML */
+        if (med.referencia) {
+            let c = med.calc(p, iRaw);
+            resBox.innerText = c.v;
+            recBox.innerHTML = c.html;
+            return;
         }
 
         if (invalido && !med.ignoraPeso) {

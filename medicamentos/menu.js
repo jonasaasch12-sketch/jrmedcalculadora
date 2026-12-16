@@ -21,6 +21,12 @@ const categorias = [
             { nome: "Orientações de Alta", remedios: ["orientacoes_gerais", "orientacoes_geca", "orientacoes_bva", "orientacoes_dengue", "orientacoes_tce"] }
         ]
     },
+    {
+        id: "cat-exames", titulo: "Exames: Valores Normais", dotClass: "dot-exame", cor: "tarja-exame", nome: "Exames", icone: "🧪 Exames",
+        patologias: [
+            { nome: "Laboratório (pela idade)", remedios: ["ref_hemograma"] }
+        ]
+    },
     { 
         id: "cat-sintomaticos", titulo: "Sintomáticos", dotClass: "dot-sintomaticos", cor: "tarja-sintomaticos", nome: "Sintomáticos", icone: "💊 Sintom.",
         patologias: [

@@ -111,7 +111,7 @@ for (const id of ids) {
     if (med.cat !== esperado) achar('card-categoria', id, `cat "${med.cat}" no arquivo ${arquivoDoCard[id]}`);
     if (!/^[a-z][a-z0-9_]*$/.test(id)) achar('card-id', id);
 
-    const exame = med.cat === 'cat-exame-fisico';
+    const exame = med.cat === 'cat-exame-fisico' || !!med.referencia; /* quadro de referência (exames.js): não tem receita */
     const receitas = PESOS.flatMap(p => IDADES.map(i => calc(id, p, i).r));
     if (!exame && !receitas.some(r => ehVia(r.split('\n')[0]))) achar('card-via', id, `1ª linha: "${receitas[0].split('\n')[0].slice(0, 60)}"`);
 

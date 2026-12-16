@@ -263,7 +263,7 @@ function atalhosResultados(doc) {
     let ids = Object.keys(farmaciaJR).concat(Object.keys(typeof medsCustomizados !== "undefined" ? medsCustomizados : {}));
     let achados = ids.filter((id) => {
         let m = buscarMed(id);
-        if (!m || /^exame_/.test(id)) return false; /* orientações de alta também aparecem (+ Receita) */
+        if (!m || m.referencia || /^exame_/.test(id)) return false; /* orientações de alta também aparecem (+ Receita) */
         return cardCorrespondeABusca(normalizar([m.nome, m.kw, m.apres, m.sub].join(" ")), q);
     }).slice(0, 12);
     if (!achados.length) { caixa.innerHTML = `<div class="vazio">Nada encontrado para "${escaparHtml(q)}".</div>`; return; }
@@ -321,7 +321,7 @@ function atalhosSistemaHtml(doc) {
     let ids = Object.keys(farmaciaJR).concat(Object.keys(typeof medsCustomizados !== "undefined" ? medsCustomizados : {}));
     let achados = ids.filter((id) => {
         let m = buscarMed(id);
-        return m && cardCorrespondeABusca(normalizar([m.nome, m.kw, m.apres, m.sub].join(" ")), q);
+        return m && !m.referencia && cardCorrespondeABusca(normalizar([m.nome, m.kw, m.apres, m.sub].join(" ")), q);
     }).slice(0, 10);
     if (!achados.length) { caixa.innerHTML = `<div class="vazio">Nada encontrado.</div>`; return; }
     caixa.innerHTML = achados.map((id) => {
@@ -343,7 +343,7 @@ function atalhosKitHtml(doc) {
     let ids = Object.keys(farmaciaJR).concat(Object.keys(typeof medsCustomizados !== "undefined" ? medsCustomizados : {}));
     let achados = ids.filter((id) => {
         let m = buscarMed(id);
-        return m && m.cat !== "cat-exame-fisico" && cardCorrespondeABusca(normalizar([m.nome, m.kw, m.apres, m.sub].join(" ")), q) || (m && m.cat === "cat-exame-fisico" && id.startsWith("orientacoes") && cardCorrespondeABusca(normalizar([m.nome, m.kw].join(" ")), q));
+        return m && m.cat !== "cat-exame-fisico" && !m.referencia && cardCorrespondeABusca(normalizar([m.nome, m.kw, m.apres, m.sub].join(" ")), q) || (m && m.cat === "cat-exame-fisico" && id.startsWith("orientacoes") && cardCorrespondeABusca(normalizar([m.nome, m.kw].join(" ")), q));
     }).slice(0, 8);
     caixa.innerHTML = achados.length ? achados.map((id) => {
         let m = buscarMed(id), ja = atalhosKitNovo.includes(id);

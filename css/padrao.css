@@ -464,3 +464,19 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #tela-inicio .svp-desc small { display: block; margin-top: 6px; font-size: 12.5px; color: var(--p-legenda); }
 /* PCR do adulto: vídeo mudo que mantém a tela acesa (svpVideoAcordado): invisível e fora do caminho dos toques */
 .svp-acordado { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: .01; pointer-events: none; z-index: -1; }
+
+/* ---------- 16. Quadro de referência na Prescrição (Exames: valores normais; medicamentos/exames.js, referencia: true) ---------- */
+.med-card.ref-card .ref-corpo { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+.med-card.ref-card .ref-bloco { border: 1px solid var(--p-borda); border-radius: var(--p-r-campo); background: var(--p-cartao); overflow: hidden; }
+.med-card.ref-card .ref-bloco h4 { margin: 0; padding: 10px 12px; background: var(--p-cartao-2); border-bottom: 1px solid var(--p-borda); font: 700 15px var(--p-fonte); color: var(--p-texto); }
+.med-card.ref-card .ref-bloco h4 span { display: block; font-weight: 500; font-size: 12.5px; color: var(--p-legenda); }
+.med-card.ref-card .ref-tabela { width: 100%; border-collapse: collapse; font: 14px var(--p-fonte); color: var(--p-texto); }
+.med-card.ref-card .ref-tabela th, .med-card.ref-card .ref-tabela td { padding: 8px 12px; border-top: 1px solid var(--p-borda); text-align: left; vertical-align: top; }
+.med-card.ref-card .ref-tabela tr:first-child th, .med-card.ref-card .ref-tabela tr:first-child td { border-top: 0; }
+.med-card.ref-card .ref-tabela th { font-weight: 600; }
+.med-card.ref-card .ref-tabela th small { font-weight: 400; color: var(--p-legenda); }
+.med-card.ref-card .ref-tabela td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.med-card.ref-card .ref-tabela td.ref-longo { white-space: normal; }
+.med-card.ref-card .ref-tabela .ref-cab td { font-size: 12.5px; font-weight: 600; color: var(--p-legenda); }
+.med-card.ref-card .ref-nota, .med-card.ref-card .ref-fonte, .med-card.ref-card .ref-vazio { grid-column: 1 / -1; margin: 0; font: 13px var(--p-fonte); color: var(--p-legenda); }
+.med-card.ref-card .ref-vazio { font-size: 15px; color: var(--p-texto); }
