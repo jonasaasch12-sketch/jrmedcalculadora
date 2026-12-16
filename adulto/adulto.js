@@ -762,6 +762,7 @@ function adultoFiltrar() {
     cont.classList.toggle("buscando", !!q);
     let aviso = adultoTela.querySelector("#ad-buscaResumo");
     if (!q) {
+        adultoFiltrar._ultima = "";
         if (lista) { lista.style.display = "none"; lista.innerHTML = ""; lista.dataset.chaves = ""; }
         adultoBuscaEsc = {};  /* busca nova começa em branco */
         if (aviso) aviso.textContent = ""; return;
@@ -805,7 +806,17 @@ function adultoFiltrar() {
         lista.style.display = ids.length ? "" : "none";
     }
     ids = [...grupos2.keys()];
-    if (aviso) aviso.textContent = ids.length ? `${ids.length} ${ids.length === 1 ? "remédio" : "remédios"}` : "Nenhum remédio encontrado. Confira a grafia ou busque pela doença ou pelo sintoma.";
+    if (aviso) aviso.textContent = ids.length ? `${ids.length} ${ids.length === 1 ? "remédio" : "remédios"}, do mais parecido para o menos parecido` : "Nenhum remédio encontrado. Confira a grafia ou busque pela doença ou pelo sintoma.";
+    /* volta para o TOPO dos resultados a cada busca nova (pedido do Dr. Jonas, 12/2026: a tela ficava rolada onde estava e mostrava
+       o fim da lista; a pediatria já fazia isso em filtrarMedicas, js/app.js) */
+    if (adultoFiltrar._ultima !== q) {
+        let topo = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--altura-topo")) || 0;
+        let chips = adultoTela.querySelector("#ad-bottom-menu");  /* celular: a fileira de categorias fica presa no topo */
+        if (chips && chips.offsetHeight && getComputedStyle(chips).position === "sticky") topo += chips.offsetHeight;
+        let y = cont.getBoundingClientRect().top + window.scrollY - topo - 12;
+        if (Math.abs(window.scrollY - y) > 4) window.scrollTo(0, Math.max(0, y));
+    }
+    adultoFiltrar._ultima = q;
 }
 
 /* Receita em construção: mesma peça da pediatria (painel à direita no computador; janela pela aba Receita no celular) */
