@@ -89,3 +89,11 @@ O Dr. Jonas não deve precisar ditar padrão de tela de novo.
 - **Voltar do celular = tela anterior**: cada tela dentro de uma página grava um passo no histórico e o popstate redesenha (modelo `svaPasso` em
   adulto/sala-vermelha.js). Testar: abrir parte → voltar → grade → voltar → tela inicial.
 
+## Busca da Prescrição do adulto
+
+A busca (`adultoFiltrar`, adulto/adulto.js; refeita a pedido do Dr. Jonas, 12/2026: "não está buscando com assertividade" e
+"se eu coloco asma, tem que trazer as medicações indicadas para asma"): procura no nome, nas palavras-chave, na seção do menu (a doença), na categoria e na
+**indicação** do card (`detalhes.indicacao` e `ficha.indicacoes`, de cada botão do card unido; contraindicação e atenção ficam de fora); palavra inteira ou começo
+de palavra (nada de "asma" achar "plasma"); aceita erro de digitação (só quando nada casa certo) e a mesma raiz (hipertensão ↔ hipertensiva); sinônimos e siglas
+do PS em `ADULTO_SINONIMOS` ("pressao alta" = hipertensão, "itu" = cistite/pielonefrite...); ordena por relevância (seção da doença e nome primeiro) e volta à
+ordem do menu quando a busca é apagada. Doença nova no menu: conferir se o jeito comum de falar dela está nos sinônimos.

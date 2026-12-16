@@ -392,25 +392,205 @@ function adultoAlergias() {
     let b = adultoTela.querySelector("#ad-btnAlergiaToggle"); if (b) b.classList.toggle("tem-alergia", termos.length > 0);
 }
 
+/* =====================================================
+   BUSCA DA PRESCRIÇÃO DO ADULTO (refeita a pedido do Dr. Jonas, 12/2026: "não está buscando com assertividade" e
+   "se eu coloco asma, tem que trazer as medicações indicadas para asma").
+   - Procura no nome, nas palavras-chave, no nome da categoria e da seção do menu (a doença) e na INDICAÇÃO do card
+     (detalhes.indicacao e ficha.indicacoes, de cada botão do card unido). Contraindicação e "atenção" ficam de fora
+     (senão "asma" traria o que é proibido na asma).
+   - Palavra inteira ou começo de palavra (antes "asma" achava "plasma" e "gota" achava "gotas"); palavra curta (até 4 letras)
+     só inteira, menos no nome do remédio (digitar "amox" já mostra a amoxicilina).
+   - Aceita erro de digitação (1 letra em palavra de 5 a 7 letras, 2 letras de 8 em diante) e variação do fim da palavra
+     (hipertensão ↔ hipertensiva, convulsão ↔ convulsiva).
+   - Sinônimos e siglas do dia a dia do PS (ADULTO_SINONIMOS): pressão alta = hipertensão, dor de cabeça = cefaleia...
+   - Ordena por relevância: a seção da doença e o nome do remédio valem mais que a indicação; o que casa melhor sobe.
+   ===================================================== */
+const ADULTO_SINONIMOS = [
+    ["pressao alta", "hipertensao"], ["has", "hipertensao"], ["crise hipertensiva", "hipertensao"], ["pressao baixa", "hipotensao"],
+    ["dor de cabeca", "cefaleia"], ["dor na cabeca", "cefaleia"], ["enxaqueca", "enxaqueca"], ["migranea", "enxaqueca"],
+    ["falta de ar", "dispneia|asma|broncoespasmo|dpoc|edema agudo pulmao"], ["cansaco para respirar", "dispneia|asma|broncoespasmo|dpoc|edema agudo pulmao"], ["chiado", "broncoespasmo"], ["bronquite", "asma"],
+    ["dm", "diabetes|hiperglicemia"], ["diabetes", "diabetes|hiperglicemia"], ["acucar alto", "hiperglicemia"], ["glicemia alta", "hiperglicemia"], ["acucar baixo", "hipoglicemia"], ["glicemia baixa", "hipoglicemia"],
+    ["itu", "urinaria|cistite|pielonefrite"], ["infeccao urinaria", "urinaria|cistite|pielonefrite"], ["infeccao de urina", "urinaria|cistite|pielonefrite"],
+    ["pedra no rim", "renal"], ["calculo renal", "renal"], ["litiase", "renal"],
+    ["iam", "infarto"], ["sca", "coronariana"], ["dor no peito", "toracica|coronariana|infarto|angina"], ["angina", "angina"],
+    ["avc", "avc|acidente vascular"], ["derrame", "avc|acidente vascular"], ["icc", "insuficiencia cardiaca|edema agudo pulmao"], ["ic", "insuficiencia cardiaca|edema agudo pulmao"],
+    ["fa", "fibrilacao"], ["taquicardia", "taquicardia"], ["tep", "embolia"], ["tvp", "trombose"],
+    ["pcr", "parada"], ["iot", "intubacao"], ["sri", "intubacao"], ["sedacao", "sedacao"],
+    ["dpoc", "dpoc"], ["gripe", "gripe"], ["resfriado", "resfriado"], ["dor de garganta", "faringite"], ["amigdalite", "amigdalite"], ["garganta", "faringite"],
+    ["dor de ouvido", "otite"], ["ouvido", "otite"], ["olho vermelho", "conjuntivite"],
+    ["coceira", "prurido"], ["sarna", "escabiose"], ["piolho", "pediculose"], ["frieira", "micose"], ["impinge", "micose"], ["pano branco", "pitiriase"],
+    ["corrimento", "vaginal"], ["candidiase", "candidiase"], ["ist", "ist"], ["dst", "ist"],
+    ["enjoo", "nausea"], ["vomito", "vomitos"], ["vomitando", "vomitos"], ["diarreia", "diarreia"], ["intestino preso", "constipacao"], ["prisao de ventre", "constipacao"],
+    ["azia", "refluxo"], ["queimacao", "refluxo"], ["gastrite", "gastrite"], ["dor de barriga", "abdominal"], ["colica", "colica"],
+    ["dor nas costas", "lombalgia"], ["dor lombar", "lombalgia"], ["ciatico", "ciatalgia"], ["torcicolo", "cervicalgia"], ["dor muscular", "muscular"],
+    ["crise convulsiva", "convulsao"], ["epilepsia", "convulsao"], ["ataque", "convulsao"],
+    ["nervoso", "ansiedade"], ["panico", "ansiedade"], ["agitado", "agitacao"], ["agitacao", "agitacao"], ["surto", "psicose"], ["delirio", "delirium"],
+    ["insonia", "insonia"], ["nao dorme", "insonia"], ["depressao", "depressao"],
+    ["febre", "febre"], ["dor", "dor"], ["alergia", "alergica"], ["choque anafilatico", "anafilaxia"], ["urticaria", "urticaria"]
+];
+const ADULTO_PALAVRAS_VAZIAS = new Set(["de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "em", "no", "na", "para", "com", "por", "um", "uma"]);
+let adultoBuscaCache = new WeakMap(), adultoOrdemOriginal = null;
+
+function adultoBuscaNorm(t) {
+    return String(t || "").replace(/<[^>]+>/g, " ").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+function adultoPalavras(t) { return adultoBuscaNorm(t).split(" ").filter(Boolean); }
+
+/* distância de edição com troca de letras vizinhas (Damerau), com corte: passou do limite, para */
+function adultoDistancia(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    let d = [];
+    for (let i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (let j = 0; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) {
+        let menor = Infinity;
+        for (let j = 1; j <= b.length; j++) {
+            let c = a[i - 1] === b[j - 1] ? 0 : 1;
+            d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+            if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+            menor = Math.min(menor, d[i][j]);
+        }
+        if (menor > max) return max + 1;
+    }
+    return d[a.length][b.length];
+}
+
+/* raiz da palavra: tira o fim (hipertensão/hipertensiva → "hipertens"; convulsão/convulsiva → "convuls") */
+const ADULTO_FINS = ["ivos", "ivas", "icos", "icas", "oes", "ivo", "iva", "ico", "ica", "ao", "os", "as", "es", "a", "o", "e", "s"];
+function adultoRaiz(p) {
+    for (let f of ADULTO_FINS) if (p.length - f.length >= 6 && p.endsWith(f)) return p.slice(0, -f.length);
+    return p;
+}
+/* quanto um termo da busca casa com uma palavra do card: 1 = inteira, 0,9 = começo, 0,7 = mesma raiz; 0 = não casa.
+   Erro de digitação fica à parte (adultoCasaComErro), para só valer quando nada casa certo. */
+function adultoCasaPalavra(t, p, ehNome) {
+    if (p === t) return 1;
+    if ((t.length >= 5 || (ehNome && t.length >= 2)) && p.startsWith(t)) return 0.9;
+    if (t.length >= 7 && p.length >= 7) { let r = adultoRaiz(t); if (r.length >= 6 && r === adultoRaiz(p)) return 0.7; }
+    return 0;
+}
+function adultoCasaComErro(t, p) {
+    if (t.length < 5) return 0;
+    let max = t.length >= 8 ? 2 : 1;
+    if (adultoDistancia(t, p, max) <= max) return 0.6;
+    /* digitando: erro no começo de uma palavra mais comprida ("amoxil" ↔ "amoxic...") */
+    if (t.length >= 6 && p.length > t.length && adultoDistancia(t, p.slice(0, t.length), max) <= max) return 0.5;
+    return 0;
+}
+
+/* palavras de cada parte do card (montadas uma vez por card) */
+function adultoBuscaCampos(card, nomeCat, nomeSub) {
+    let ja = adultoBuscaCache.get(card); if (ja) return ja;
+    let m = farmaciaAdulto[card.dataset.adId] || {}, ind = [];
+    let juntar = x => { if (!x) return; let d = x.detalhes || {}, f = x.ficha || {}; ind.push(d.indicacao || "", f.indicacoes || ""); };
+    juntar(m);
+    if (m.opcoes && m.vista) m.opcoes.forEach(op => { try { juntar(m.vista(op.id)); } catch (e) { } });
+    let campos = [
+        { peso: 5, p: adultoPalavras(nomeSub) },
+        { peso: 4, p: adultoPalavras(`${m.nome || ""} ${card.dataset.nome || ""}`), nome: true },
+        { peso: 3, p: adultoPalavras(m.kw) },
+        { peso: 2, p: adultoPalavras(nomeCat) },
+        { peso: 2, p: adultoPalavras(ind.join(" ")) },
+        { peso: 1, p: adultoPalavras(m.apres) }
+    ];
+    campos.forEach(c => { c.p = [...new Set(c.p)]; });
+    adultoBuscaCache.set(card, campos);
+    return campos;
+}
+
+/* busca → lista de grupos; cada grupo = alternativas (cada alternativa = palavras que precisam casar todas) */
+function adultoBuscaGrupos(q) {
+    let txt = " " + adultoBuscaNorm(q) + " ", grupos = [];
+    /* sinônimos de mais de uma palavra primeiro ("dor de cabeca" antes de "dor") */
+    [...ADULTO_SINONIMOS].sort((a, b) => b[0].length - a[0].length).forEach(([de, para]) => {
+        if (txt.includes(" " + de + " ")) {
+            txt = txt.replace(" " + de + " ", " ");
+            /* o que foi digitado vale como está, e cada sinônimo ("a|b|c") é outra alternativa */
+            grupos.push([de.split(" ").filter(w => !ADULTO_PALAVRAS_VAZIAS.has(w)), ...para.split("|").map(x => x.split(" ").filter(w => !ADULTO_PALAVRAS_VAZIAS.has(w)))]);
+        }
+    });
+    txt.trim().split(/\s+/).filter(w => w && !ADULTO_PALAVRAS_VAZIAS.has(w)).forEach(w => grupos.push([[w]]));
+    return grupos;
+}
+
+/* nota do card para a busca: { n: 0 = não aparece, erro: true = só apareceu por erro de digitação } */
+function adultoNotaBusca(campos, grupos) {
+    let total = 0, erro = false;
+    for (let g of grupos) {
+        let melhor = 0, melhorErro = 0;
+        for (let alt of g) {
+            let soma = 0, somaE = 0, ok = true, okE = true;
+            for (let t of alt) {
+                let m = 0, me = 0;
+                for (let c of campos) for (let p of c.p) {
+                    let v = adultoCasaPalavra(t, p, c.nome) * c.peso; if (v > m) m = v;
+                    if (!m) { let ve = adultoCasaComErro(t, p) * c.peso; if (ve > me) me = ve; }
+                }
+                if (!m) ok = false;
+                if (!m && !me) { okE = false; break; }
+                soma += m; somaE += m || me;
+            }
+            if (ok) melhor = Math.max(melhor, soma / alt.length);
+            else if (okE) melhorErro = Math.max(melhorErro, somaE / alt.length);
+        }
+        if (melhor) total += melhor;
+        else if (melhorErro) { total += melhorErro; erro = true; }
+        else return { n: 0, erro: false };
+    }
+    return { n: total, erro };
+}
+
 function adultoFiltrar() {
     if (!adultoTela) return;
-    let sem = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-    let q = sem(adultoTela.querySelector("#ad-searchInput").value).trim(), termos = q.split(/\s+/).filter(Boolean), achados = 0;
-    adultoTela.querySelectorAll("#ad-app-container .category-group").forEach(cat => {
-        let nomeCat = sem(cat.querySelector(".section-header").textContent), catVis = false;
-        cat.querySelectorAll(".subtype-group").forEach(sub => {
-            let nomeSub = sem(sub.querySelector(".sub-type-title").textContent), subVis = false;
-            sub.querySelectorAll(".med-card").forEach(card => {
-                let m = farmaciaAdulto[card.dataset.adId], tudo = sem(`${m.nome} ${m.apres} ${m.kw} ${nomeCat} ${nomeSub}`);
-                let ok = termos.every(t => tudo.includes(t));
-                card.style.display = ok ? "" : "none"; if (ok) { subVis = true; achados++; }
-            });
-            if (!q && sub.querySelector(".atalhos-secao")) subVis = true;  /* seção só com atalho continua à vista */
-            sub.style.display = subVis ? "" : "none"; if (subVis) catVis = true;
+    let campo = adultoTela.querySelector("#ad-searchInput"), cont = adultoTela.querySelector("#ad-app-container"); if (!campo || !cont) return;
+    let q = adultoBuscaNorm(campo.value), grupos = q ? adultoBuscaGrupos(campo.value) : [], achados = 0;
+    if (q && !grupos.length) q = "";
+    /* guarda a ordem do menu uma vez, para voltar a ela quando a busca for apagada */
+    /* (data-ad-ord = posição no menu; o card trocado pelo botão de opção herda a dele) */
+    if (!adultoOrdemOriginal || adultoOrdemOriginal.cont !== cont) {
+        adultoOrdemOriginal = { cont, cats: [...cont.querySelectorAll(":scope > .category-group")], subs: new Map() };
+        adultoOrdemOriginal.cats.forEach(cat => {
+            adultoOrdemOriginal.subs.set(cat, [...cat.querySelectorAll(":scope > .subtype-group")]);
+            cat.querySelectorAll(".subtype-group").forEach(sub => [...sub.children].forEach((el, k) => { el.dataset.adOrd = k; }));
         });
-        cat.style.display = catVis ? "" : "none";
+    }
+    let O = adultoOrdemOriginal, notaCat = new Map(), ord = el => +(el.dataset.adOrd || 0);
+    /* 1ª passada: nota de cada card; se algum casou certo, os que só casaram por erro de digitação saem ("itu" não traz urticária) */
+    let notas = new Map(), algumCerto = false;
+    if (q) O.cats.forEach(cat => {
+        let nomeCat = cat.querySelector(".section-header").textContent;
+        O.subs.get(cat).forEach(sub => {
+            let nomeSub = sub.querySelector(".sub-type-title").textContent;
+            sub.querySelectorAll(".med-card").forEach(card => {
+                let r = adultoNotaBusca(adultoBuscaCampos(card, nomeCat, nomeSub), grupos);
+                notas.set(card, r); if (r.n && !r.erro) algumCerto = true;
+            });
+        });
     });
-    let c = adultoTela.querySelector("#ad-app-container"); if (c) c.classList.toggle("buscando", !!q);
+    O.cats.forEach(cat => {
+        let melhorCat = 0, notaSub = new Map();
+        O.subs.get(cat).forEach(sub => {
+            let melhorSub = 0, notaCard = new Map();
+            sub.querySelectorAll(".med-card").forEach(card => {
+                let r = notas.get(card), n = !q ? 1 : (!r || (algumCerto && r.erro)) ? 0 : r.n;
+                card.style.display = n ? "" : "none"; notaCard.set(card, n);
+                if (n) { achados++; melhorSub = Math.max(melhorSub, n); }
+            });
+            let subVis = melhorSub > 0 || (!q && !!sub.querySelector(".atalhos-secao"));  /* seção só com atalho continua à vista */
+            sub.style.display = subVis ? "" : "none"; notaSub.set(sub, melhorSub);
+            /* buscando: o card que casa melhor sobe dentro da seção (título fica em cima); sem busca, a ordem do menu */
+            let peso = el => el.classList.contains("med-card") ? (notaCard.get(el) || 0) : (el.classList.contains("sub-type-title") ? 1e9 : -1);
+            [...sub.children].sort((a, b) => q ? (peso(b) - peso(a)) || (ord(a) - ord(b)) : ord(a) - ord(b)).forEach(el => sub.appendChild(el));
+            melhorCat = Math.max(melhorCat, melhorSub);
+        });
+        let subs = O.subs.get(cat);
+        (q ? [...subs].sort((a, b) => notaSub.get(b) - notaSub.get(a)) : subs).forEach(el => cat.appendChild(el));
+        cat.style.display = (q ? melhorCat > 0 : subs.some(s => s.style.display !== "none")) ? "" : "none";
+        notaCat.set(cat, melhorCat);
+    });
+    /* a categoria com o resultado mais forte vem primeiro (o aviso de resultados fica sempre no topo) */
+    (q ? [...O.cats].sort((a, b) => notaCat.get(b) - notaCat.get(a)) : O.cats).forEach(el => cont.appendChild(el));
+    cont.classList.toggle("buscando", !!q);
     let aviso = adultoTela.querySelector("#ad-buscaResumo");
     if (aviso) aviso.textContent = !q ? "" : achados ? `${achados} ${achados === 1 ? "resultado" : "resultados"}` : "Nenhum remédio encontrado. Confira a grafia ou busque pela doença ou pelo sintoma.";
 }
@@ -493,6 +673,7 @@ function adultoClique(ev) {
     else if (a === "opcao" && id) {
         adultoEscolhas[chave] = b.dataset.adOpcao;
         let novo = document.createElement("div"); novo.innerHTML = adultoHtmlCard(chave);
+        if (card.dataset.adOrd) novo.firstElementChild.dataset.adOrd = card.dataset.adOrd;  /* mantém o lugar no menu (busca) */
         card.replaceWith(novo.firstElementChild);
         adultoRecalcular();
     }
