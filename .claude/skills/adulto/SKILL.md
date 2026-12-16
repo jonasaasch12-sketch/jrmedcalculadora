@@ -89,6 +89,24 @@ O Dr. Jonas não deve precisar ditar padrão de tela de novo.
 - **Voltar do celular = tela anterior**: cada tela dentro de uma página grava um passo no histórico e o popstate redesenha (modelo `svaPasso` em
   adulto/sala-vermelha.js). Testar: abrir parte → voltar → grade → voltar → tela inicial.
 
+## Regras fixas da busca (pedidas pelo Dr. Jonas, 12/2026; valem SEMPRE, sem ele precisar repetir)
+
+Toda busca de remédio do app (Prescrição do adulto, Prescrição da pediatria e qualquer busca nova) segue estas regras. Mudou ou criou uma busca: conferir uma a uma.
+1. **Resultado começa no topo:** a cada busca nova a tela rola até o 1º resultado (nunca fica parada mostrando o fim da lista).
+2. **Mais certeiro primeiro:** a seção da doença e o nome do remédio valem mais que a indicação; a seção cujo nome casa mais inteiro sobe; o que foi digitado vale mais que o sinônimo.
+3. **Cada remédio aparece uma vez só:** nada de repetir o mesmo remédio por estar em várias seções, vias, concentrações ou apresentações. Um card, com botões.
+4. **Nada vem marcado na busca:** o card mostra o nome e os botões (via/apresentação e depois dose/duração); Copiar e + Receita só funcionam depois da escolha.
+5. **Busca pela doença:** digitar a doença traz os remédios indicados para ela (seção do menu + indicação do card; nunca pela contraindicação ou pelo "atenção").
+6. **Sinônimos:** leigo, sigla e termo técnico levam à mesma seção (vômito/enjoo → antieméticos; GECA/caganeira → diarreia; ITU/ardência → cistite). Seção nova = linha nova de sinônimos.
+7. **Palavra certa:** palavra inteira ou começo de palavra ("asma" não acha "plasma"); erro de digitação só quando nada casa certo.
+8. **Na pressão alta, captopril antes do nitroprussiato** (casa antes do hospitalar quando a doença tem os dois e o Dr. Jonas pedir; marcar no 3º campo do sinônimo).
+9. **Aviso no topo:** "N remédios, do mais parecido para o menos parecido".
+
+**Regra geral por trás destas:** antes de fazer no adulto algo que já existe na pediatria (ou o contrário), ler a função equivalente INTEIRA e copiar também as
+correções antigas dela (a volta ao topo já existia na pediatria e faltou no adulto). Pedido de ajuste do Dr. Jonas = regra escrita aqui e na skill da área no mesmo pedido de mudança.
+Teste antes de publicar uma mudança na busca (celular, página rolada até o fim antes de digitar): "geca", "vomito", "asma", "pressao alta", "salbutamol", "dipirona",
+"amoxilina" (erro de digitação), "itu", "plasma" → 1º resultado no topo da tela, certo, sem repetição e sem nada marcado.
+
 ## Busca da Prescrição do adulto
 
 A busca (`adultoFiltrar`, adulto/adulto.js; refeita a pedido do Dr. Jonas, 12/2026: "não está buscando com assertividade" e
