@@ -240,11 +240,13 @@ function adultoOpcao(chave) {
     if (!m || !m.opcoes || !m.opcoes.length) return undefined;
     let padrao = String(chave).split("@")[1], ids = m.opcoes.map(o => o.id);
     /* "@?" = card da lista da busca: começa sem nada marcado (pedido do Dr. Jonas, 12/2026); null = nenhum botão escolhido */
-    if (padrao === "?") return adultoEscolhas[chave] || null;
+    if (padrao === "?") return null;
+    if (padrao && padrao[0] === "!") return ids.includes(padrao.slice(1)) ? padrao.slice(1) : null;  /* "@!opção" = escolhido na busca (não mistura com o menu) */
     return adultoEscolhas[chave] || (ids.includes(padrao) ? padrao : ids[0]);
 }
 function adultoCalc(chave) {
     let m = farmaciaAdulto[adultoIdDaChave(chave)];
+    if (String(chave).startsWith("busca:")) return { v: "—", r: "ATENÇÃO: Escolha uma das opções acima." };
     let opcao = adultoOpcao(chave);
     if (opcao === null) return { v: "—", r: "ATENÇÃO: Escolha uma das opções acima." };
     try { let o = m.calc(Object.assign({}, adultoPaciente), opcao) || {}; return { v: String(o.v || ""), r: String(o.r || "") }; }
@@ -255,7 +257,7 @@ function adultoCor(c) { return c.corHex || (typeof CORES_CATEGORIA !== "undefine
 function adultoIcone(c) { return typeof iconeCategoria === "function" ? iconeCategoria(c.icone || c.id.replace(/^ad-/, "")) : ""; }
 function adultoEhHosp(nome) { return /hospitalar/i.test(nome || ""); }
 
-function adultoHtmlCard(chave) {
+function adultoHtmlCard(chave, busca) {
     let id = adultoIdDaChave(chave), m = farmaciaAdulto[id], e = escaparHtml; if (!m) return "";
     let o = adultoCalc(chave);
     let inj = /^VIA (ENDOVENOSA|INTRAMUSCULAR|SUBCUT)/i.test(o.r.trim()) && typeof ICONE_SERINGA !== "undefined" ? ICONE_SERINGA : "";
@@ -273,10 +275,10 @@ function adultoHtmlCard(chave) {
     let aberta = adultoFichasAbertas.has(chave);
     let blocoFicha = linhas ? `<div class="ficha-completa-area"><button type="button" class="btn-toggle-ficha" data-ad-acao="ficha">Ficha completa <span>${aberta ? "▴" : "▾"}</span></button>
         <div class="ficha-conteudo" style="display:${aberta ? "block" : "none"};">${linhas}</div></div>` : "";
-    return `<div id="ad-card-${e(String(chave).replace("@", "--"))}" class="med-card${temOpcoes ? " med-card-grupo" : ""}" data-ad-id="${e(id)}" data-ad-chave="${e(chave)}" data-keywords="${e(m.kw || "")}" data-nome="${e(m.nome)}">
+    return `<div id="ad-card-${e(String(chave).replace("@", "--"))}" class="med-card${temOpcoes || busca ? " med-card-grupo" : ""}"${busca ? ` data-ad-busca="${e(busca.chave)}"` : ""} data-ad-id="${e(id)}" data-ad-chave="${e(chave)}" data-keywords="${e(m.kw || "")}" data-nome="${e(m.nome)}">
         <div class="med-header"><div><span class="med-name">${inj}${e(m.nome)}</span><span class="med-presentation">${e(vis.apres || m.apres || "")}</span></div>
             <div class="result-box">${e(o.v || "—")}</div></div>
-        ${chips}${info}${quadro}
+        ${busca ? busca.fila : ""}${chips}${info}${quadro}
         <div style="display:none;" class="tarja-alergia">⚠️ Paciente referiu alergia compatível — confira antes de prescrever</div>
         <div class="prescription-header-row"><div class="prescription-label">Texto para selecionar e copiar:</div>
             <div class="card-actions-row"><button type="button" class="btn-add-carrinho" data-ad-acao="receita">+ Receita</button>
@@ -544,6 +546,72 @@ function adultoNotaBusca(campos, grupos) {
     return { n: total, erro };
 }
 
+/* MESMO REMÉDIO EM CARDS DIFERENTES (via ou apresentação: oral × injetável, creme × comprimido...): na BUSCA viram um card só
+   (pedido do Dr. Jonas, 12/2026: "não aparecer a mesma medicação várias vezes só porque tem várias vias ou concentrações").
+   1ª fila de botões = qual card (via/apresentação); 2ª fila = os botões do próprio card (dose, duração...). Tudo começa sem nada marcado.
+   No MENU nada muda (cada seção continua com o seu card). Remédio novo em outra via: acrescentar aqui. Associação (ex.: dipirona + orfenadrina)
+   é outro remédio e não entra. */
+const ADULTO_BUSCA_MESMO = [
+    ["Ácido Tranexâmico (Transamin)", [["ad_tranexamico_vo", "Via oral"], ["ad_tranexamico_ev", "Injetável"]]],
+    ["Adrenalina", [["ad_adrenalina_im", "IM (anafilaxia)"], ["ad_adrenalina_pcr", "EV 1 mg (PCR)"], ["ad_adrenalina_bic", "Bomba (infusão contínua)"]]],
+    ["Bromoprida", [["ad_bromoprida_10_cap", "Via oral"], ["ad_bromoprida_ev", "Injetável"]]],
+    ["Cetoprofeno", [["ad_cetoprofeno_100_cp", "Comprimido 100 mg"], ["ad_cetoprofeno_150_lp", "LP 150 mg"], ["ad_cetoprofeno_ev", "EV 100 mg"]]],
+    ["Ciprofloxacino", [["ad_ciprofloxacino_500", "Via oral"], ["ad_ciprofloxacino_ev", "EV"]]],
+    ["Claritromicina", [["ad_claritromicina_500", "Via oral"], ["ad_claritromicina_ev", "EV"]]],
+    ["Clindamicina", [["ad_clindamicina_300", "Via oral"], ["ad_clindamicina_ev", "EV"]]],
+    ["Cloreto de Potássio", [["ad_slow_k", "Via oral (Slow-K)"], ["ad_kcl_ev", "EV 19,1%"]]],
+    ["Diazepam", [["ad_diazepam_vo", "Via oral"], ["ad_diazepam_ev", "EV"]]],
+    ["Diclofenaco", [["ad_diclofenaco_50_vo", "Via oral"], ["ad_diclofenaco_im", "IM 75 mg"]]],
+    ["Dimenidrinato (Dramin)", [["ad_dramin_vo", "Via oral"], ["ad_dramin_b6_dl_ev", "Injetável"]]],
+    ["Dipirona", [["ad_dipirona_vo", "Via oral"], ["ad_dipirona_ev", "Injetável"]]],
+    ["Escopolamina (Buscopan)", [["ad_escopolamina_vo", "Via oral"], ["ad_escopolamina_inj", "Injetável"]]],
+    ["Fluticasona Spray Nasal", [["ad_fluticasona_furoato_nasal", "Furoato (Avamys)"], ["ad_fluticasona_propionato_nasal", "Propionato (Flixonase)"]]],
+    ["Furosemida", [["ad_furosemida_40_vo", "Via oral"], ["ad_furosemida_ev", "Injetável"]]],
+    ["Hidrocortisona", [["ad_hidrocortisona_creme", "Creme 1%"], ["ad_hidrocortisona_ev", "Injetável"]]],
+    ["Metoclopramida", [["ad_metoclopramida_10_cp", "Via oral"], ["ad_metoclopramida_ev", "Injetável"]]],
+    ["Metoprolol", [["ad_metoprolol_vo", "Via oral"], ["ad_metoprolol_ev", "Injetável"]]],
+    ["Metronidazol", [["ad_metronidazol", "Via oral ou gel vaginal"], ["ad_metronidazol_ev", "EV"]]],
+    ["Moxifloxacino", [["ad_moxifloxacino_400", "Via oral"], ["ad_moxifloxacino_colirio", "Colírio 0,5%"]]],
+    ["Nimesulida", [["ad_nimesulida_100_cp", "Comprimido 100 mg"], ["ad_nimesulida_bcd_400", "Betaciclodextrina 400 mg"]]],
+    ["Ondansetrona", [["ad_ondansetrona_vo", "Via oral"], ["ad_ondansetrona_ev", "Injetável"]]],
+    ["Sulfato de Magnésio", [["ad_sulfato_magnesio_asma", "Asma grave"], ["ad_magnesio_reposicao", "Reposição"]]],
+    ["Terbinafina", [["ad_terbinafina_250", "Via oral"], ["ad_terbinafina_creme", "Creme 1%"]]],
+    ["Tramadol", [["ad_tramadol_50_cp", "Via oral"], ["ad_tramadol_ev", "Injetável"]]]
+];
+let adultoBuscaEsc = {};   /* chave do card da busca → { id: card escolhido na 1ª fila, op: botão escolhido na 2ª fila } */
+function adultoGrupoDoCard(id) {
+    for (let [nome, membros] of ADULTO_BUSCA_MESMO) if (membros.some(([x]) => x === id)) return { chave: "g:" + nome, nome, membros };
+    return { chave: id, nome: (farmaciaAdulto[id] || {}).nome || id, membros: [[id, ""]] };
+}
+/* card da lista da busca. membros = [[id, rótulo]] que casaram com a busca (só eles viram botão) */
+function adultoHtmlCardBusca(g, membros) {
+    let e = escaparHtml, st = adultoBuscaEsc[g.chave] || {};
+    if (membros.length === 1) st = { id: membros[0][0], op: st.id === membros[0][0] ? st.op : null };
+    let fila = membros.length > 1 ? `<div class="grupo-vias" role="group" aria-label="Via ou apresentação">${membros.map(([id, rot]) =>
+        `<button type="button" class="grupo-via${id === st.id ? " on" : ""}" data-ad-acao="membro" data-ad-membro="${e(id)}">${e(rot)}</button>`).join("")}</div>` : "";
+    let busca = { chave: g.chave, fila };
+    if (!st.id) {
+        /* nada escolhido ainda: só o nome, os botões e o aviso */
+        return `<div class="med-card med-card-grupo" data-ad-busca="${e(g.chave)}" data-ad-id="${e(membros[0][0])}" data-ad-chave="busca:${e(g.chave)}" data-nome="${e(g.nome)}">
+        <div class="med-header"><div><span class="med-name">${e(g.nome)}</span><span class="med-presentation"></span></div><div class="result-box">—</div></div>
+        ${fila}
+        <div style="display:none;" class="tarja-alergia">⚠️ Paciente referiu alergia compatível — confira antes de prescrever</div>
+        <div class="prescription-header-row"><div class="prescription-label">Texto para selecionar e copiar:</div>
+            <div class="card-actions-row"><button type="button" class="btn-add-carrinho" data-ad-acao="receita">+ Receita</button>
+                <button type="button" class="btn-copiar" data-ad-acao="copiar">Copiar</button></div></div>
+        <div class="prescription-text-box">ATENÇÃO: Escolha uma das opções acima.</div></div>`;
+    }
+    let m = farmaciaAdulto[st.id], temOp = m && m.opcoes && m.opcoes.length;
+    return adultoHtmlCard(temOp ? `${st.id}@${st.op ? "!" + st.op : "?"}` : st.id, busca);
+}
+/* redesenha um card da lista da busca depois de um toque (mantém a linha "em que seções está") */
+function adultoRedesenharCardBusca(card) {
+    let lista = adultoTela.querySelector("#ad-buscaLista"), g = (lista && lista._grupos || {})[card.dataset.adBusca]; if (!g) return;
+    let novo = document.createElement("div"); novo.innerHTML = adultoHtmlCardBusca(g.g, g.membros);
+    let n = novo.firstElementChild; if (card.dataset.onde) n.dataset.onde = card.dataset.onde;
+    card.replaceWith(n); adultoRecalcular();
+}
+
 /* Buscando: o menu some e aparece UMA lista, cada remédio uma vez só (o card que está em 3 seções aparecia 3 vezes),
    do mais certeiro para o menos, e o card com botões começa SEM nada marcado ("@?"): o médico toca no que quer
    (pedido do Dr. Jonas, 12/2026). A nota de cada remédio é a melhor entre as seções em que ele está no menu. */
@@ -558,7 +626,7 @@ function adultoFiltrar() {
     let aviso = adultoTela.querySelector("#ad-buscaResumo");
     if (!q) {
         if (lista) { lista.style.display = "none"; lista.innerHTML = ""; lista.dataset.chaves = ""; }
-        Object.keys(adultoEscolhas).forEach(k => { if (k.endsWith("@?")) delete adultoEscolhas[k]; });  /* busca nova começa em branco */
+        adultoBuscaEsc = {};  /* busca nova começa em branco */
         if (aviso) aviso.textContent = ""; return;
     }
     /* nota de cada remédio (melhor seção); se algum casou certo, os que só casaram por erro de digitação saem ("itu" não traz urticária) */
@@ -577,18 +645,29 @@ function adultoFiltrar() {
         });
     });
     let ids = [...melhor.entries()].filter(([, r]) => !(algumCerto && r.erro)).sort((a, b) => (b[1].n - a[1].n) || (a[1].ord - b[1].ord)).map(([id]) => id);
+    /* junta o mesmo remédio de cards diferentes (ADULTO_BUSCA_MESMO): fica no lugar do que casou melhor; só os que casaram viram botão */
+    let grupos2 = new Map();
+    ids.forEach(id => {
+        let g = adultoGrupoDoCard(id);
+        if (!grupos2.has(g.chave)) grupos2.set(g.chave, { g, membros: [], onde: [] });
+        let x = grupos2.get(g.chave);
+        x.onde.push(...(onde.get(id) || []).filter(o => !x.onde.includes(o)));
+    });
+    grupos2.forEach(x => { x.membros = x.g.membros.filter(([id]) => melhor.has(id) && ids.includes(id)); });
     if (lista) {
         /* só redesenha se a lista mudou (não perde o botão já tocado nem a ficha aberta) */
-        let chaves = ids.map(id => id + (farmaciaAdulto[id] && farmaciaAdulto[id].opcoes && farmaciaAdulto[id].opcoes.length ? "@?" : ""));
-        if (lista.dataset.chaves !== chaves.join(",")) {
-            lista.innerHTML = chaves.map(adultoHtmlCard).join("");
+        let assinatura = [...grupos2.values()].map(x => x.g.chave + ":" + x.membros.map(m => m[0]).join("+")).join(",");
+        if (lista.dataset.chaves !== assinatura) {
+            lista._grupos = {}; grupos2.forEach((x, k) => { lista._grupos[k] = x; });
+            lista.innerHTML = [...grupos2.values()].map(x => adultoHtmlCardBusca(x.g, x.membros)).join("");
             /* linha pequena em cima do card: em que seções do menu ele está (mesma linha da busca da pediatria, data-onde) */
-            lista.querySelectorAll(".med-card[data-ad-id]").forEach(c => { let o = onde.get(c.dataset.adId); if (o) c.dataset.onde = o.join(" · "); });
-            lista.dataset.chaves = chaves.join(",");
+            lista.querySelectorAll(".med-card[data-ad-busca]").forEach(c => { let x = grupos2.get(c.dataset.adBusca); if (x) c.dataset.onde = x.onde.join(" · "); });
+            lista.dataset.chaves = assinatura;
             adultoRecalcular();
         }
         lista.style.display = ids.length ? "" : "none";
     }
+    ids = [...grupos2.keys()];
     if (aviso) aviso.textContent = ids.length ? `${ids.length} ${ids.length === 1 ? "remédio" : "remédios"}` : "Nenhum remédio encontrado. Confira a grafia ou busque pela doença ou pelo sintoma.";
 }
 
@@ -666,6 +745,18 @@ function adultoClique(ev) {
         let c = card.querySelector(".ficha-conteudo"), aberta = c.style.display !== "none";
         c.style.display = aberta ? "none" : "block"; b.querySelector("span").textContent = aberta ? "▾" : "▴";
         if (aberta) adultoFichasAbertas.delete(chave); else adultoFichasAbertas.add(chave);
+    }
+    else if (a === "membro" && card && card.dataset.adBusca) {
+        /* busca: 1ª fila (via/apresentação); tocar de novo desmarca */
+        let st = adultoBuscaEsc[card.dataset.adBusca] || {}, novoId = b.dataset.adMembro;
+        adultoBuscaEsc[card.dataset.adBusca] = st.id === novoId ? {} : { id: novoId, op: null };
+        adultoRedesenharCardBusca(card);
+    }
+    else if (a === "opcao" && id && card.dataset.adBusca) {
+        /* busca: 2ª fila (botões do próprio card), guardada à parte do menu */
+        let st = adultoBuscaEsc[card.dataset.adBusca] || {};
+        adultoBuscaEsc[card.dataset.adBusca] = { id, op: st.op === b.dataset.adOpcao && st.id === id ? null : b.dataset.adOpcao };
+        adultoRedesenharCardBusca(card);
     }
     else if (a === "opcao" && id) {
         adultoEscolhas[chave] = b.dataset.adOpcao;
