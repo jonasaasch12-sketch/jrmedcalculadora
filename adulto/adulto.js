@@ -510,7 +510,8 @@ const ADULTO_SINONIMOS_GRUPOS = [
     ["otite externa|ouvido de nadador|ouvido de piscina", "otite externa"],
     ["dente|dor de dente|odontalgia|abscesso dentario|infeccao dentaria|dente inflamado", "abscesso dentario"],
     /* cardiovascular */
-    ["pressao alta|has|hipertensao|hipertenso|crise hipertensiva|pico hipertensivo|pico pressorico|urgencia hipertensiva|anti hipertensivo", "hipertensiva"],
+    /* 3º campo = seção que vem PRIMEIRO quando empata (pedido do Dr. Jonas: na pressão alta, captopril antes do nitroprussiato) */
+    ["pressao alta|has|hipertensao|hipertenso|crise hipertensiva|pico hipertensivo|pico pressorico|urgencia hipertensiva|anti hipertensivo", "hipertensiva", "urgencia hipertensiva"],
     ["emergencia hipertensiva|encefalopatia hipertensiva|disseccao de aorta", "emergencia hipertensiva"],
     ["infarto|iam|sca|angina|dor no peito|dor toracica|coronariana|coronaria|iamcsst|iamssst|infarto agudo", "coronariana"],
     ["eap|edema agudo|edema agudo de pulmao|congestao pulmonar|icc|ic|insuficiencia cardiaca|ic descompensada|agua no pulmao", "edema agudo pulmao"],
@@ -545,7 +546,7 @@ const ADULTO_SINONIMOS_GRUPOS = [
     ["transfusao|hemotransfusao|sangue|transfundir|anemia|hemoderivado", "hemotransfusao"]
 ];
 const ADULTO_SINONIMOS = [];
-ADULTO_SINONIMOS_GRUPOS.forEach(([jeitos, para]) => jeitos.split("|").forEach(de => ADULTO_SINONIMOS.push([adultoBuscaNorm(de), para])));
+ADULTO_SINONIMOS_GRUPOS.forEach(([jeitos, para, primeiro]) => jeitos.split("|").forEach(de => ADULTO_SINONIMOS.push([adultoBuscaNorm(de), para, primeiro])));
 const ADULTO_PALAVRAS_VAZIAS = new Set(["de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "em", "no", "na", "para", "com", "por", "um", "uma"]);
 /* palavras do nome da seção que não dizem a doença (não contam para ver qual seção casa melhor) */
 const ADULTO_PALAVRAS_GERAIS = new Set([...ADULTO_PALAVRAS_VAZIAS, "hospitalar", "alta", "ambulatorial", "via", "vias", "oral", "orais", "casa", "crise", "aguda", "agudo", "emergencia", "urgencia", "internacao"]);
@@ -629,11 +630,13 @@ function adultoBuscaCampos(card, nomeCat, nomeSub) {
 function adultoBuscaGrupos(q) {
     let txt = " " + adultoBuscaNorm(q) + " ", grupos = [];
     /* sinônimos de mais de uma palavra primeiro ("dor de cabeca" antes de "dor") */
-    [...ADULTO_SINONIMOS].sort((a, b) => b[0].length - a[0].length).forEach(([de, para]) => {
+    [...ADULTO_SINONIMOS].sort((a, b) => b[0].length - a[0].length).forEach(([de, para, primeiro]) => {
         if (txt.includes(" " + de + " ")) {
             txt = txt.replace(" " + de + " ", " ");
             /* o que foi digitado vale como está, e cada sinônimo ("a|b|c") é outra alternativa */
-            grupos.push([de.split(" ").filter(w => !ADULTO_PALAVRAS_VAZIAS.has(w)), ...para.split("|").map(x => x.split(" ").filter(w => !ADULTO_PALAVRAS_VAZIAS.has(w)))]);
+            let g = [de.split(" ").filter(w => !ADULTO_PALAVRAS_VAZIAS.has(w)), ...para.split("|").map(x => x.split(" ").filter(w => !ADULTO_PALAVRAS_VAZIAS.has(w)))];
+            if (primeiro) g.primeiro = primeiro.split(" ");
+            grupos.push(g);
         }
     });
     txt.trim().split(/\s+/).filter(w => w && !ADULTO_PALAVRAS_VAZIAS.has(w)).forEach(w => grupos.push([[w]]));
@@ -671,6 +674,8 @@ function adultoNotaBusca(campos, grupos) {
             }
             else if (okE) melhorErro = Math.max(melhorErro, somaE / alt.length * fator);
         }
+        /* seção preferida do sinônimo (3º campo): sobe na frente das outras que empataram */
+        if (melhor && g.primeiro) { let sec = campos.find(c => c.secao); if (sec && g.primeiro.every(w => sec.p.includes(w))) melhor += 1; }
         if (melhor) total += melhor;
         else if (melhorErro) { total += melhorErro; erro = true; }
         else return { n: 0, erro: false };
