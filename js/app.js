@@ -927,7 +927,7 @@ function novoPaciente() {
 // ===================================================== 
 let carrinhoPrescricao = []; // { nome, apres, texto }
 
-// No computador (≥ 1280 px) a receita fica fixa à direita e só aparece com 1 item ou mais: quando ela
+// No computador (≥ 1024 px) a receita fica fixa à direita e só aparece com 1 item ou mais: quando ela
 // aparece ou some, a coluna dos cards muda de largura, os cards mudam de altura e a página "pulava"
 // para outra categoria (bug relatado pelo Dr. Jonas em TGI → tela ia para Urinário).
 // manterNaTela() guarda onde o card estava na tela, faz a mudança e devolve a rolagem para o mesmo ponto.
