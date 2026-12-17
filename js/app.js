@@ -1115,16 +1115,23 @@ function alternarTema() {
     aplicarTemaSalvo();
 }
 
+/* Tamanho do texto em degraus fixos de 10% (90% a 130%), sempre passando pelo 100%. Antes o mínimo era 85% e, depois de bater
+   nele, a conta seguia de 5 em 5 (95%, 105%...) sem nunca voltar a 100% (relato do Dr. Jonas, 12/2026): o valor salvo é
+   arredondado para o degrau mais próximo. */
+function nivelFonteSalvo() {
+    let n = parseFloat((function () { try { return localStorage.getItem('jrmed_fonte'); } catch (e) { return null; } })() || "1");
+    if (!(n > 0)) n = 1;
+    return Math.min(1.3, Math.max(0.9, Math.round(n * 10) / 10));
+}
 function aplicarFonteSalva() {
-    let nivel = parseFloat(localStorage.getItem('jrmed_fonte') || "1");
+    let nivel = nivelFonteSalvo();
     document.body.style.zoom = nivel; // suportado por Chrome/Edge/Safari mobile, base do público-alvo deste app
     let valor = document.getElementById('fonteValor');
     if (valor) valor.innerText = Math.round(nivel * 100) + '%';
 }
 function ajustarFonte(delta) {
-    let nivel = parseFloat(localStorage.getItem('jrmed_fonte') || "1");
-    nivel = Math.min(1.3, Math.max(0.85, nivel + delta));
-    localStorage.setItem('jrmed_fonte', nivel);
+    let nivel = Math.min(1.3, Math.max(0.9, Math.round((nivelFonteSalvo() + delta) * 10) / 10));
+    try { localStorage.setItem('jrmed_fonte', nivel); } catch (e) { }
     aplicarFonteSalva();
 }
 
