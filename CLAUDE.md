@@ -74,6 +74,10 @@ js/modo-teste.js           versão de teste: faixa, selo e bloqueio de quem não
 medicamentos/registro.js   registrarMedicamentos(): cria farmaciaJR, detalhesMedicacoes, fichasPadrao
 medicamentos/<categoria>.js um arquivo por categoria (cat: "cat-<categoria>")
 medicamentos/menu.js       árvore do menu: categoria → seções → ids dos remédios (ordem de exibição)
+medicamentos/sinais-vitais.js  categoria "Sinais Vitais" (logo depois de Exame Físico; separada de Exames a pedido do Dr. Jonas, 12/2026): quadro só para conferir
+                           (referencia: true) com FC e FR normais pela idade. FR: SBP DC Terapia Intensiva 2017; FC: tabela enviada pelo Dr. Jonas
+medicamentos/exames.js     categoria "Exames: Valores Normais": quadro do hemograma pela idade (referencia: true; js/app.js desenha sem Copiar/+ Receita/ficha). Fonte: PNCQ
+                           (Wintrobe e Fleury); plaquetas de 2 a 13 anos pela 2ª tabela do PNCQ. Idade exata de virada já entra na faixa seguinte
 medicamentos/grupos.js     cards agrupados (GRUPOS_CARDS): na Prescrição, um card só por remédio (ceftriaxona, cefalexina, amoxicilina, amoxi+clav) com
                            botões de via e doenças (começa em branco; via com uma opção só já marca o card, ex.: ondansetrona EV/IM; até 5 doenças = botões, mais = lista, em ordem alfabética; `variantes` = 2ª fila "Frasco / via"); a receita é a do
                            card da doença escolhida + linha "DOSE: X MG/KG/DOSE". Os cards por doença seguem em farmaciaJR (condutas usam)
