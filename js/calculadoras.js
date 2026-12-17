@@ -95,7 +95,7 @@ function calcDesenhar() {
     if (typeof procModoPagina === "function") procModoPagina();
     let x = CALCULADORAS.find(c => c.id === calcAtual);
     let inicio = `<div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-calc-acao="fechar" title="Voltar à tela inicial">${typeof inIcone === "function" ? inIcone("casa") : ""}Início</button></div>`;
-    let topo = inicio + (x ? `<button type="button" class="proc-voltar" data-calc-acao="lista">‹ Calculadoras e escores</button>` : "") + `<h1>${x ? e(x.nome) : "Calculadoras e escores"}</h1>`;
+    let topo = inicio + (x ? `<button type="button" class="proc-voltar" data-calc-acao="lista">‹ Calculadoras e escores</button>` : "") + `<h1>${x ? calcNomeHtml(x.nome) : "Calculadoras e escores"}</h1>`;
     if (!x) {
         main.innerHTML = `<div class="proc-corpo calc-corpo">${topo}
             <input type="search" class="calc-busca" id="calcBusca" placeholder="Buscar (Glasgow, PRAM, PECARN...)" autocomplete="off">
@@ -120,13 +120,23 @@ function calcDesenhar() {
     window.scrollTo(0, 0);
 }
 
+/* Nome da calculadora: o nome do escore (antes dos dois-pontos) em MAIÚSCULAS e negrito; a finalidade, depois, em letra normal (pedido do Dr. Jonas, 12/2026) */
+/* Na lista, a finalidade vai na linha de baixo (sem os dois-pontos); no título da calculadora aberta, na mesma linha. */
+function calcNomeHtml(nome, lista) {
+    let k = String(nome).indexOf(": ");
+    let cab = k < 0 ? nome : nome.slice(0, k), resto = k < 0 ? "" : nome.slice(k + 2);
+    let forte = `<strong class="calc-nome-escore">${escaparHtml(cab.toLocaleUpperCase("pt-BR"))}</strong>`;
+    if (!resto) return forte;
+    return lista ? forte + `<span class="calc-nome-fim">${escaparHtml(resto)}</span>` : `${forte}: ${escaparHtml(resto)}`;
+}
+
 function calcListar(termo) {
     let lista = document.getElementById("calcLista"); if (!lista) return;
     let n = s => (typeof normalizar === "function" ? normalizar(s) : String(s).toLowerCase());
     let t = n(termo || "");
     let itens = CALCULADORAS.filter(calcDisponivel).filter(x => !t || n(x.nome + " " + (x.conduta || "")).includes(t))
         .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
-    lista.innerHTML = itens.length ? itens.map(x => `<button type="button" class="in-row" data-calc="${x.id}">${calcIcone(x)}<div class="in-tx">${escaparHtml(x.nome)}</div><span class="in-d">${typeof inIcone === "function" ? inIcone("seta") : "›"}</span></button>`).join("")
+    lista.innerHTML = itens.length ? itens.map(x => `<button type="button" class="in-row" data-calc="${x.id}">${calcIcone(x)}<div class="in-tx">${calcNomeHtml(x.nome, true)}</div><span class="in-d">${typeof inIcone === "function" ? inIcone("seta") : "›"}</span></button>`).join("")
         : `<div class="calc-vazio">Nada encontrado.</div>`;
 }
 
