@@ -32,18 +32,18 @@ registrarMedicamentos({
     "ondan_vo": {
         cat: "cat-vomitos", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "ondansetrona solucao xarope vomito nausea antiemetico oral ambulatorial", nome: "Ondansetrona Solução Oral", apres: "4 mg / 5 mL",
-        info: "<strong>Posologia (SBP/MS):</strong> 6 meses a 2 anos: 2 mg (2,5 mL) | > 2 a 10 anos (até 30 kg): 4 mg (5 mL) | > 10 anos ou > 30 kg: 8 mg (10 mL). De 8/8h.", badge: "Solução 4mg/5mL", recLabel: "Texto para selecionar e copiar:",
+        info: "<strong>Posologia (SBP/MS):</strong> 6 meses a 1 ano e 11 meses: 2 mg (2,5 mL) | 2 a 10 anos (até 30 kg): 4 mg (5 mL) | > 10 anos ou > 30 kg: 8 mg (10 mL). De 8/8h.", badge: "Solução 4mg/5mL", recLabel: "Texto para selecionar e copiar:",
         calc: (p, i) => {
-            /* SBP (Diarreia Aguda Infecciosa 2023, Quadro 5) / MS 2023: 6 m-2 anos 2 mg; > 2-10 anos (até 30 kg) 4 mg; > 10 anos (> 30 kg) 8 mg. 4 mg/5 mL. */
+            /* SBP (Diarreia Aguda Infecciosa 2023, Quadro 5) / MS 2023: 6 m-2 anos 2 mg; > 2-10 anos (até 30 kg) 4 mg; > 10 anos (> 30 kg) 8 mg. 4 mg/5 mL. 2 anos completos = 4 mg (Dr. Jonas, 12/2026). */
             let id = i !== "" ? parseFloat(i) : null;
             if (id !== null && id < 0.5) return { v: "Contraind.", r: "ATENÇÃO: Uso não recomendado para menores de 6 meses." };
-            if (id === null && !(p > 30)) return { v: "—", r: "Insira a idade acima para calcular a dose (6 meses a 2 anos: 2 mg; > 2 a 10 anos: 4 mg)." };
-            let mlVal = (id !== null && id > 10) || p > 30 ? "10 mL" : (id <= 2 ? "2,5 mL" : "5 mL");
+            if (id === null && !(p > 30)) return { v: "—", r: "Insira a idade acima para calcular a dose (6 meses a 1 ano e 11 meses: 2 mg; 2 a 10 anos: 4 mg)." };
+            let mlVal = (id !== null && id > 10) || p > 30 ? "10 mL" : (id < 2 ? "2,5 mL" : "5 mL");
             return { v: mlVal, r: `${recHead}1) ONDANSETRONA SOLUÇÃO ORAL 4 MG/5ML ------ 1 FR\nOFERECER ${mlVal.toUpperCase()}, VIA ORAL, DE 8/8 HORAS SE NÁUSEAS E VÔMITOS.` };
         },
         detalhes: {
             indicacao: "Náuseas e vômitos (ex.: gastroenterite).",
-            dose: "6 meses a 2 anos: 2 mg (2,5 mL) | > 2 a 10 anos (até 30 kg): 4 mg (5 mL) | > 10 anos ou > 30 kg: 8 mg (10 mL). De 8/8h (SBP/MS 2023).",
+            dose: "6 meses a 1 ano e 11 meses: 2 mg (2,5 mL) | 2 anos completos a 10 anos (até 30 kg): 4 mg (5 mL) | > 10 anos ou > 30 kg: 8 mg (10 mL). De 8/8h (SBP/MS 2023).",
             atencao: "Não recomendada em menores de 6 meses. Cautela em QT longo."
         }
     },
