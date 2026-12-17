@@ -412,6 +412,19 @@ registrarMedicamentos({
             indicacao: "Rinite alérgica sazonal e perene.",
             dose: "4 a 11 anos: 1 jato (50 mcg) em cada narina 1x/dia (100 mcg/dia). ≥ 12 anos: 2 jatos em cada narina 1x/dia (200 mcg/dia); controlado, 1 jato em cada narina.",
             atencao: "A partir de 4 anos (idade em branco: o card pede a idade). Usar a menor dose que controle os sintomas; uso prolongado: acompanhar o crescimento."
+        },
+        ficha: {
+            apresentacoes: "Spray nasal aquoso 50 mcg/dose, frasco com 60 ou 120 doses.",
+            indicacoes: "Tratamento e prevenção da rinite alérgica sazonal e perene, a partir de 4 anos.",
+            dose: "4 a 11 anos: 1 jato em cada narina 1x/dia (pela manhã); se preciso, 1 jato em cada narina 2x/dia.\n12 anos ou mais: 2 jatos em cada narina 1x/dia (pela manhã); se preciso, 2 jatos em cada narina 2x/dia.",
+            doseMaxima: "4 a 11 anos: 2 jatos em cada narina por dia. 12 anos ou mais: 4 jatos em cada narina por dia.",
+            via: "Nasal. Agitar; na 1ª vez, acionar 6 vezes no ar (1 vez se ficou 1 semana sem uso).",
+            alertasPediatricos: "Contraindicado em menores de 4 anos. Corticoide nasal pode reduzir a velocidade de crescimento: usar a menor dose que controle os sintomas. Efeito começa em 12 h; alívio pleno em 3 a 4 dias de uso regular.",
+            contraindicacoes: "Hipersensibilidade ao propionato de fluticasona; menores de 4 anos.",
+            efeitosAdversos: "Muito comum: sangramento nasal. Comuns: cefaleia, gosto e cheiro desagradáveis, ressecamento e irritação do nariz e da garganta. Muito raros: reação alérgica grave, glaucoma, catarata, perfuração do septo, feridas no nariz.",
+            interacoes: "Ritonavir, cetoconazol, eritromicina e outros inibidores do CYP3A4: evitar (aumentam o corticoide no sangue). Cuidado com corticoide oral ou injetável prolongado.",
+            conservacao: "Temperatura ambiente (15 °C a 30 °C), na embalagem original. Limpar o aplicador 1 vez por semana.",
+            fonteRevisao: "Bula Flixonase® spray nasal aquoso (propionato de fluticasona), GSK, via Consulta Remédios, consultada em 12/2026."
         }
     },
     "difenidramina_ev": {
