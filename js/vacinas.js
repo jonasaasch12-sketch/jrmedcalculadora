@@ -131,8 +131,11 @@ function abrirVacinas() {
     if (!vacEscutando) { vacEscutando = true; tela.addEventListener("click", vacClique); tela.addEventListener("input", vacDigitou); tela.addEventListener("change", vacMudou); }
     vacDesmarcadas = new Set();
     vacRolarParaIdade = true;
+    vacModo = "tabela";
+    paginaAtual = "vac";
     vacDesenhar();
 }
+PAGINAS.vac = d => { vacModo = d || "tabela"; vacDesenhar(); };
 
 function vacDesenhar() {
     let main = document.querySelector("#tela-inicio main"), e = escaparHtml;
@@ -250,7 +253,12 @@ function vacClique(ev) {
     }
     let b = ev.target.closest("[data-vac-acao]"); if (!b) return;
     if (b.dataset.vacAcao === "modo-tabela" || b.dataset.vacAcao === "modo-lista") {
-        vacModo = b.dataset.vacAcao === "modo-lista" ? "lista" : "tabela";
+        let novo = b.dataset.vacAcao === "modo-lista" ? "lista" : "tabela";
+        if (novo === vacModo) return;
+        /* tabela ↔ lista é uma tela: o voltar do celular desfaz */
+        let st = history.state;
+        if (st && st.modo === "pagina" && st.pag === "vac" && st.n > 0 && novo === "tabela") { history.back(); return; }
+        vacModo = novo; paginaPasso("vac", vacModo);
         document.querySelectorAll(".vac-modos button").forEach(x => x.classList.toggle("ativo", x === b));
         vacAtualizar();
         return;

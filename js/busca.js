@@ -65,10 +65,10 @@ function buscaMontarIndice() {
     /* Calculadoras e Procedimentos (só onde a página existe) */
     let ped = typeof INICIO_PEDIATRIA !== "undefined" ? INICIO_PEDIATRIA : [];
     if (typeof CALCULADORAS !== "undefined" && ped.some(x => x.d === "calculadoras")) CALCULADORAS.forEach(x => {
-        lista.push({ tipo: "calc", titulo: x.nome, sub: "", kw: "calculadora escore calculadoras e escores", ir: () => { abrirCalculadoras(); calcAtual = x.id; calcDesenhar(); } });
+        lista.push({ tipo: "calc", titulo: x.nome, sub: "", kw: "calculadora escore calculadoras e escores", ir: () => { abrirCalculadoras(); calcAtual = x.id; if (typeof paginaRaiz === "function") paginaRaiz("calc", x.id); calcDesenhar(); } });
     });
     if (typeof PROCEDIMENTOS !== "undefined" && ped.some(x => x.d === "procedimentos")) PROCEDIMENTOS.forEach(x => {
-        lista.push({ tipo: "proc", titulo: x.nome, sub: "", kw: "procedimento descricao de procedimentos", ir: () => { abrirProcedimentos(); procAtual = x.id; procDesenhar(); } });
+        lista.push({ tipo: "proc", titulo: x.nome, sub: "", kw: "procedimento descricao de procedimentos", ir: () => { abrirProcedimentos(); procAtual = x.id; if (typeof paginaRaiz === "function") paginaRaiz("proc", x.id); procDesenhar(); } });
     });
 
     lista.forEach(x => { x._t = buscaNorm(x.titulo); x._k = buscaNorm(`${x.kw || ""} ${x.sub || ""}`); });

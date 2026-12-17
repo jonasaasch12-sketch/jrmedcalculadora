@@ -405,10 +405,16 @@ Todas as telas (login, início, prescrição, condutas e as próximas) seguem o 
   **sem a lateral da tela inicial**, só o botão "Início" (ícone de casa) para voltar (no celular, a aba Início da barra de baixo).
   Modelo: `js/procedimentos.js` (`procModoPagina()`, que grava o passo {modo: "pagina"} no histórico para o "voltar" do celular/tablet
   voltar à tela inicial em vez de sair do app; o "🏠 Início" da página chama `voltarDaPagina()` em js/inicio.js).
-- **Botão "voltar" do celular volta à tela ANTERIOR, nunca direto à tela inicial** (regra do Dr. Jonas, 12/2026, para todo o app): cada tela nova dentro
-  de uma página (abrir uma parte, um passo, responder uma pergunta) grava um passo no histórico (`history.pushState({ modo: "pagina", ... })`) e o
-  `popstate` redesenha a tela daquele passo; o "Início" volta todos os passos de uma vez. Modelo: `svaPasso`/`svaFechar` em adulto/sala-vermelha.js
-  (o popstate de js/inicio.js deixa passar o passo `modo: "pagina"` quando a página está aberta). Tela nova: testar o voltar antes de publicar.
+- **Botão "voltar" do celular/tablet volta SEMPRE à tela ANTERIOR, em qualquer tela** (regra do Dr. Jonas, 12/2026, para todo o app, sem ele precisar pedir de novo;
+  "independente da página que eu abrir ou que eu estiver"). Peça única: `js/voltar.js` (carregado logo depois de js/base.js).
+  1. **Janelas por cima** (receita, menu, fichas, cadastros, painel de atalhos, foto ampliada, janelas do adulto): AUTOMÁTICO, um observador marca cada janela que abre
+     como um passo; voltar fecha a janela; fechou no X, o passo sai do caminho. Janela nova com outra classe: acrescentar em `jrCamadasAbertas()`.
+  2. **Telas dentro de uma página da tela inicial** (calculadora aberta, procedimento aberto, parte da Sala vermelha, tabela/lista das vacinas): a cada troca de tela,
+     `paginaPasso(nome, dados)`; `PAGINAS[nome] = dados => redesenha` (dados null = 1ª tela); `paginaAtual = nome` ao abrir a página (depois do `mostrarInicio`);
+     botão "‹ voltar à lista" = `paginaVoltarUm()`; aberta direto numa tela de dentro (busca do Início) = `paginaRaiz(nome, dados)`; "Início" = `voltarDaPagina()` (volta tudo). js/inicio.js.
+  3. Início ↔ Prescrição/Condutas (js/inicio.js) e conduta aberta (condutas/condutas.js). A Sala vermelha do adulto tem o próprio (`svaPasso`), no mesmo formato.
+  - Todo `popstate` novo começa com `if (typeof jrPopTratado === "function" && jrPopTratado()) return;` (o voltar só fechou uma janela).
+  - **Tela ou janela nova: testar o voltar no celular antes de publicar** (abrir → voltar → tem que aparecer a tela anterior, nunca sair do app nem pular para o Início).
 
 - **Tarja azul no topo:** `#005eb8` (faixa do cabeçalho da Prescrição e da tarja do login). Texto da tarja em branco.
 - **Botão principal:** azul sólido `#005eb8` (hover `#0a6fd6`), cantos 10px, sem degradê e sem sombra forte.

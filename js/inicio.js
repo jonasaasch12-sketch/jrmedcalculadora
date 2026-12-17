@@ -201,6 +201,7 @@ let inicioMontada = false;
 function montarInicio() {
     let tela = document.getElementById("tela-inicio"); if (!tela) return;
     tela.classList.remove("tela-adulto");   /* página do adulto (verde) fechou */
+    paginaAtual = null;
     tela.innerHTML = htmlInicio();
     inicioKitsHtml(); inicioRecentesHtml();
     if (typeof carregarAtalhosMeus === "function") carregarAtalhosMeus().then(inicioKitsHtml).catch(() => { });
@@ -246,7 +247,8 @@ function irDoInicio(destino, busca) {
     if (destino === "sair") { if (window.sairDaConta) sairDaConta(); return; }
     if (destino.startsWith("adulto-")) { if (typeof abrirAdulto === "function") abrirAdulto(destino.slice(7)); return; }
     mostrarAppDoInicio();
-    try { if (history.state && history.state.modo === "inicio") history.pushState({ modo: "prescricao" }, "", location.href); } catch (e) { }
+    /* passo no histórico (o voltar retorna à tela inicial); Condutas grava o próprio passo em trocarModo */
+    try { if (destino !== "condutas" && history.state && history.state.modo === "inicio") history.pushState({ modo: "prescricao" }, "", location.href); } catch (e) { }
     let campo = document.getElementById("searchInput");
     if (destino === "condutas") {
         if (campo) { campo.value = ""; }
@@ -267,16 +269,41 @@ function irDoInicio(destino, busca) {
 // grava um passo {modo: "pagina"} no histórico, para o "voltar" do celular/tablet voltar à tela inicial em vez de sair do app.
 // O botão "🏠 Início" da página usa voltarDaPagina(), que desfaz esse passo.
 function voltarDaPagina() {
-    try { if (history.state && history.state.modo === "pagina") { history.back(); return; } } catch (e) { }
+    /* volta todos os passos da página de uma vez (n = telas abertas dentro dela) */
+    try { let st = history.state; if (st && st.modo === "pagina") { history.go(-((st.n || 0) + 1)); return; } } catch (e) { }
     montarInicio();
     window.scrollTo(0, 0);
+}
+
+// TELAS DENTRO DE UMA PÁGINA (regra do botão voltar, js/voltar.js): cada página registra em PAGINAS[nome] a função que
+// redesenha a tela de um passo (dados = null → a 1ª tela da página) e chama paginaPasso(nome, dados) a cada troca de tela.
+const PAGINAS = {};
+let paginaAtual = null;
+function paginaPasso(nome, dados) {
+    let st = history.state || {}, n = (st.modo === "pagina" && st.n ? st.n : 0) + 1;
+    try { history.pushState({ modo: "pagina", pag: nome, d: dados === undefined ? null : dados, n }, "", location.href); } catch (e) { }
+}
+/* a página abriu direto numa tela de dentro (ex.: busca do Início → uma calculadora): essa é a 1ª tela dela */
+function paginaRaiz(nome, dados) {
+    try { history.replaceState({ modo: "pagina", pag: nome, d: dados === undefined ? null : dados, n: 0 }, "", location.href); } catch (e) { }
+}
+/* botão "‹ voltar à lista" da própria página: desfaz o passo, como o voltar do celular */
+function paginaVoltarUm() {
+    let st = history.state;
+    if (st && st.modo === "pagina" && st.n > 0) { history.back(); return true; }
+    return false;
 }
 
 // Botão "voltar" do navegador/celular: volta para a tela inicial quando ela foi o passo anterior.
 window.addEventListener("popstate", (ev) => {
     if (!inicioAtivo()) return;
+    if (typeof jrPopTratado === "function" && jrPopTratado()) return;   /* só fechou uma janela (js/voltar.js) */
     if (ev.state && ev.state.modo === "inicio") mostrarInicio(true);
-    else if (ev.state && ev.state.modo === "pagina" && document.getElementById("tela-inicio").style.display === "flex") return;  /* passo dentro da página (ex.: parte da Sala vermelha do adulto): a página redesenha */
+    else if (ev.state && ev.state.modo === "pagina" && document.getElementById("tela-inicio").style.display === "flex") {
+        /* passo dentro da página: redesenha a tela daquele passo (a Sala vermelha do adulto redesenha sozinha) */
+        if (paginaAtual && PAGINAS[paginaAtual]) { PAGINAS[paginaAtual](ev.state.pag === paginaAtual ? ev.state.d : null); window.scrollTo(0, 0); }
+        return;
+    }
     else if (document.getElementById("tela-inicio").style.display === "flex") mostrarAppDoInicio();
 });
 

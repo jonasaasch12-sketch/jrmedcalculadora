@@ -196,6 +196,7 @@ let svEscutando = false;
 function abrirSalaVermelha() {
     svParte = null;
     if (typeof mostrarInicio === "function") mostrarInicio();
+    paginaAtual = "sv";
     let tela = document.getElementById("tela-inicio"); if (!tela) return;
     if (!svEscutando) {
         svEscutando = true; tela.addEventListener("click", svClique); tela.addEventListener("input", svDigitou);
@@ -292,11 +293,11 @@ function svClique(ev) {
     if (!document.getElementById("svConteudo")) return;
     let b = ev.target.closest("[data-sv-acao],[data-sv-copiar],[data-sv-parte]"); if (!b) return;
     if (b.dataset.svParte !== undefined) {
-        let id = b.dataset.svParte || null, st = history.state;
-        /* "‹ Todas as partes": desfaz o passo gravado (o popstate redesenha a grade) */
-        if (!id && st && st.modo === "pagina" && st.n > 0) { history.go(-st.n); return; }
+        let id = b.dataset.svParte || null;
+        /* "‹ Todas as partes": desfaz o passo (regra do voltar, js/voltar.js) */
+        if (!id && paginaVoltarUm()) return;
         svParte = id;
-        if (id) { let n = (st && st.modo === "pagina" && st.n ? st.n : 0) + 1; try { history.pushState({ modo: "pagina", sv: id, n }, "", location.href); } catch (e) { } }
+        if (id) paginaPasso("sv", id);
         svAtualizar(); window.scrollTo(0, 0); return;
     }
     if (b.dataset.svAcao === "fechar") { svFechar(); return; }
@@ -309,18 +310,9 @@ function svClique(ev) {
     }
 }
 
-/* Botão "voltar" do celular: volta à tela anterior (parte → grade → tela inicial) */
-window.addEventListener("popstate", ev => {
-    let st = ev.state; if (!st || st.modo !== "pagina" || !document.getElementById("svConteudo")) return;
-    svParte = st.sv || null;
-    svAtualizar(); window.scrollTo(0, 0);
-});
+PAGINAS.sv = d => { svParte = d || null; svAtualizar(); };
 /* "Início" (botão da página ou aba de baixo): volta todos os passos de uma vez, até a tela inicial */
-function svFechar() {
-    let st = history.state;
-    if (st && st.modo === "pagina" && st.n > 0) { try { history.go(-(st.n + 1)); return; } catch (e) { } }
-    if (typeof voltarDaPagina === "function") voltarDaPagina();
-}
+function svFechar() { if (typeof voltarDaPagina === "function") voltarDaPagina(); }
 
 // Item na tela inicial (Pediatria), logo depois de "Condutas".
 if (salaVermelhaAtiva() && typeof INICIO_PEDIATRIA !== "undefined" && !INICIO_PEDIATRIA.some(x => x.d === "sala_vermelha")) {

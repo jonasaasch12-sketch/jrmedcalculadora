@@ -98,6 +98,12 @@ risco real na tela de usuários.
   só o "🏠 Início" para voltar (pedido do Dr. Jonas, 11/2026). Modelo: `js/procedimentos.js` (`procModoPagina`).
 - Toda mudança de tela é testada no celular e no computador, no claro e no escuro: skill `testar-tela`.
 
+## Botão "voltar" (regra do app inteiro)
+
+O "voltar" do celular/tablet SEMPRE volta à tela anterior (Dr. Jonas, 12/2026). Peça única em `js/voltar.js`: janelas por cima (modais, menu, painéis,
+fotos) viram passo sozinhas; telas dentro de uma página usam `paginaPasso(nome, dados)` + `PAGINAS[nome]` + `paginaAtual` (js/inicio.js). Detalhes no CLAUDE.md
+("Botão voltar"). Tela ou janela nova: testar abrir → voltar no celular antes de publicar.
+
 ## Comentários
 
 - Explicar o **porquê**, e registrar o pedido com a data: `(pedido do Dr. Jonas, 10/2026)`.
