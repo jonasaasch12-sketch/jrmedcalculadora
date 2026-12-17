@@ -795,6 +795,7 @@ function irParaSecao(catId, i) {
 // Ícones de traço das categorias (padrão visual 12/2026: sem emoji na interface; mesmo desenho em qualquer celular)
 const ICONES_CATEGORIA = {
     'cat-exame-fisico': '<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+    'cat-sinais-vitais': '<path d="M3 12h4l2-5 3 10 2-5h7"/>',
     'cat-exames': '<path d="M9 3h6M10 3v7l-5 8.5A2 2 0 0 0 6.7 21h10.6a2 2 0 0 0 1.7-2.5L14 10V3"/><path d="M7.5 15h9"/>',
     'cat-sintomaticos': '<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/>',
     'cat-vomitos': '<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/>',

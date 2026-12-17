@@ -22,6 +22,12 @@ const categorias = [
         ]
     },
     {
+        id: "cat-sinais-vitais", titulo: "Sinais Vitais: Valores Normais", dotClass: "dot-exame", cor: "tarja-exame", nome: "Sinais Vitais", icone: "🩺 Sinais Vitais",
+        patologias: [
+            { nome: "Frequência cardíaca e respiratória (pela idade)", remedios: ["ref_sinais_vitais"] }
+        ]
+    },
+    {
         id: "cat-exames", titulo: "Exames: Valores Normais", dotClass: "dot-exame", cor: "tarja-exame", nome: "Exames", icone: "🧪 Exames",
         patologias: [
             { nome: "Laboratório (pela idade)", remedios: ["ref_hemograma"] }
