@@ -3,11 +3,12 @@
 // Não é remédio nem receita: é um QUADRO PARA CONFERIR (referencia: true), sem Copiar, sem + Receita e sem ficha.
 // Usa a idade já digitada na faixa do paciente da Prescrição; calc(p, i) devolve { v: faixa etária, r: texto, html: tabela }.
 // A tabela (html) é montada aqui, só com números desta lista (nada digitado pelo usuário entra no HTML).
-// Fonte: tabela enviada pelo Dr. Jonas (12/2026), de Wintrobe – Hematologia Clínica, 9ª ed. (Manole), e Manual de exames Fleury.
+// Fonte: tabela do PNCQ (pncq.org.br), enviada pelo Dr. Jonas (12/2026), de Wintrobe – Hematologia Clínica, 9ª ed. (Manole), e Manual de exames Fleury.
 // =====================================================
 
-/* Faixas: a tabela da fonte dá idades pontuais (1 semana, 2 semanas, 1 mês, 2 meses); aqui cada uma vale até a seguinte. Limites em dias. */
-const REF_HEMO_FONTE = "Wintrobe – Hematologia Clínica, 9ª ed. (Manole) e Manual de exames Fleury (tabela enviada pelo Dr. Jonas, 12/2026).";
+/* Faixas: a tabela da fonte dá idades pontuais (1 semana, 2 semanas, 1 mês, 2 meses); aqui cada uma vale até a seguinte. Limites em dias.
+   Idade exata de virada (2, 6, 13 anos...) já entra na faixa seguinte: "bateu a idade, muda" (regra do Dr. Jonas, 12/2026). */
+const REF_HEMO_FONTE = "PNCQ (Programa Nacional de Controle de Qualidade), tabela \"Valores normais do hemograma\" (pncq.org.br), com base em Wintrobe – Hematologia Clínica, 9ª ed. (Manole) e Manual de exames Fleury (enviada pelo Dr. Jonas, 12/2026).";
 
 /* Série vermelha: [até (dias, exclusivo), rótulo, Hb, Ht, Hemácias, VCM, HCM, CHCM]; cada valor = [média, mínimo, máximo] (± 2 DP).
    12 a 18 anos: { f: [...], m: [...] } (feminino / masculino). */
@@ -18,9 +19,9 @@ const REF_SERIE_VERMELHA = [
     [22, "2 semanas", [16.5, 12.5, 20.5], [51, 39, 63], [4.9, 3.6, 6.2], [105, 86, 124], [34, 28, 40], [33, 28, 38]],
     [46, "1 mês", [14.0, 10.0, 18.0], [43, 31, 55], [4.2, 3.0, 5.4], [104, 85, 123], [34, 28, 40], [33, 29, 37]],
     [91, "2 meses", [11.5, 9.0, 14.0], [35, 28, 42], [3.8, 2.7, 4.9], [96, 77, 105], [30, 26, 34], [33, 29, 37]],
-    [183, "3 a 6 meses", [11.5, 9.5, 13.5], [35, 29, 42], [3.8, 3.1, 4.5], [91, 74, 108], [30, 25, 35], [33, 30, 36]],
-    [731, "6 meses a 2 anos", [12.0, 10.5, 13.5], [36, 33, 39], [4.5, 3.7, 5.3], [78, 70, 86], [27, 23, 31], [33, 30, 36]],
-    [2192, "2 a 6 anos", [12.5, 11.5, 13.5], [37, 34, 40], [4.6, 3.9, 5.3], [81, 75, 87], [27, 24, 30], [34, 31, 37]],
+    [182.625, "3 a 6 meses", [11.5, 9.5, 13.5], [35, 29, 42], [3.8, 3.1, 4.5], [91, 74, 108], [30, 25, 35], [33, 30, 36]],
+    [730.5, "6 meses a 2 anos", [12.0, 10.5, 13.5], [36, 33, 39], [4.5, 3.7, 5.3], [78, 70, 86], [27, 23, 31], [33, 30, 36]],
+    [2191.5, "2 a 6 anos", [12.5, 11.5, 13.5], [37, 34, 40], [4.6, 3.9, 5.3], [81, 75, 87], [27, 24, 30], [34, 31, 37]],
     [4383, "6 a 12 anos", [13.5, 11.5, 15.5], [40, 35, 45], [4.6, 4.0, 5.2], [86, 77, 95], [29, 25, 33], [34, 31, 37]],
     [Infinity, "12 a 18 anos",
         { f: [14.0, 12.0, 16.0], m: [14.5, 13.0, 16.0] }, { f: [41, 36, 46], m: [43, 37, 49] }, { f: [4.6, 4.1, 5.1], m: [4.9, 4.5, 5.3] },
@@ -30,7 +31,7 @@ const REF_SV_NOMES = [["Hemoglobina", "g/dL"], ["Hematócrito", "%"], ["Hemácia
 
 /* Leucograma (/mm³): colunas por idade; [mín, máx] ou um número só (a fonte dá um valor único, provavelmente a média). */
 const REF_LEUCO_IDADES = [[2, "até 1 dia"], [8, "2 a 7 dias"], [15, "8 a 14 dias"], [31, "15 a 30 dias"], [91, "31 a 90 dias"], [181, "91 a 180 dias"],
-    [731, "6 meses a 2 anos"], [1096, "2 a 3 anos"], [2192, "3 a 6 anos"], [4749, "6 a 13 anos"], [Infinity, "mais de 13 anos"]];
+    [730.5, "6 meses a 2 anos"], [1095.75, "2 a 3 anos"], [2191.5, "3 a 6 anos"], [4748.25, "6 a 13 anos"], [Infinity, "mais de 13 anos"]];
 const REF_LEUCOGRAMA = [
     ["Leucócitos", [[9000, 30000], [5000, 21000], [5000, 20000], [5000, 19500], [6000, 17500], [6000, 17500], [6000, 17000], [5500, 15500], [5000, 14500], [5000, 13000], [5000, 10000]]],
     ["Neutrófilos", [[6000, 26000], [1500, 10000], [1000, 9500], [1000, 9000], [1000, 9000], [1000, 8500], [1500, 8500], [1500, 8500], [1500, 8000], [1800, 8000], [1800, 10000]]],
@@ -43,9 +44,11 @@ const REF_LEUCOGRAMA = [
     ["Monócitos", [[400, 3100], [300, 2700], [200, 2400], [200, 2400], [150, 1500], [150, 1500], [150, 1300], [150, 1300], [150, 1300], [150, 1300], [80, 1200]]]
 ];
 
-/* Plaquetas (/mm³): [até (dias, exclusivo), rótulo, mín, máx]; null = a fonte não traz essa faixa (2 a 13 anos). */
+/* Plaquetas (/mm³): [até (dias, exclusivo), rótulo, mín, máx]; null = a fonte não traz essa faixa.
+   2 a 13 anos: a 1ª tabela do PNCQ pula essa faixa; vem da 2ª tabela do PNCQ ("Valores hematológicos de referência – série branca",
+   enviada pelo Dr. Jonas, 12/2026): 2–6 anos 200–450 mil; 6–12 anos 180–400 mil, usado até os 13 anos (onde começa o "> 13 anos" da 1ª tabela). */
 const REF_PLAQUETAS = [[2, "recém-nascido", 300000, 600000], [8, "2 a 7 dias", 250000, 550000], [15, "8 a 14 dias", 250000, 500000],
-    [91, "15 a 90 dias", 250000, 500000], [731, "91 dias a 2 anos", 200000, 500000], [4749, "2 a 13 anos", null, null], [Infinity, "mais de 13 anos", 140000, 400000]];
+    [91, "15 a 90 dias", 250000, 500000], [730.5, "91 dias a 2 anos", 200000, 500000], [2191.5, "2 a 6 anos", 200000, 450000], [4748.25, "6 a 13 anos", 180000, 400000], [Infinity, "mais de 13 anos", 140000, 400000]];
 
 function refNum(n) { return Number(n).toLocaleString("pt-BR", { maximumFractionDigits: 1 }); }
 function refFaixa(x) { return Array.isArray(x) ? `${refNum(x[0])} a ${refNum(x[1])}` : x === 0 ? "0" : `${refNum(x)} (média)`; }

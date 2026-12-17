@@ -171,6 +171,19 @@ registrarMedicamentos({
             indicacao: "Enterobíase (oxiúro).",
             dose: "10 mg/kg (1 mL/kg) VO em dose única. Repetir a mesma dose após 2 semanas.",
             atencao: "Máximo 600 mg (60 mL). Não recomendado abaixo de 10 kg. Deixa as fezes vermelhas (avisar a família)."
+        },
+        ficha: {
+            apresentacoes: "Suspensão oral 10 mg/mL (embonato de pirvínio), frasco de 40 mL com copo dosador. Comprimido revestido 100 mg (uso adulto).",
+            indicacoes: "Enterobíase (oxiuríase).",
+            dose: "Crianças: 1 mL/kg (10 mg/kg) em dose única. Repetir cerca de 2 semanas depois (reinfestação).",
+            doseMaxima: "600 mg por dose (60 mL da suspensão), qualquer que seja o peso.",
+            via: "Oral, em jejum ou após as refeições. Agitar antes de usar. Sem laxante antes ou depois.",
+            alertasPediatricos: "Fezes podem ficar vermelhas (sem importância). Contém sacarose, sorbitol e 1,62% de álcool. Orientar higiene para evitar reinfestação; parasitológico após a 2ª dose.",
+            contraindicacoes: "Hipersensibilidade ao embonato de pirvínio ou a outro componente. Suspensão: má-absorção de glicose-galactose e deficiência de sacarase-isomaltase.",
+            efeitosAdversos: "Ocasionais e leves: náusea, vômito, cólica e diarreia.",
+            interacoes: "Laxativos e procinéticos diminuem o tempo no intestino e o efeito. Não ingerir bebida alcoólica.",
+            conservacao: "Protegido do calor excessivo e da luz. Sobra do frasco pode ser guardada para a 2ª dose.",
+            fonteRevisao: "Bula Pyverm® (embonato de pirvínio), via Consulta Remédios, consultada em 12/2026."
         }
     },
     "tgi_planoc": {
@@ -390,7 +403,21 @@ registrarMedicamentos({
         detalhes: {
             indicacao: "Protetor de mucosa (citoprotetor): DRGE (refluxos ácidos e não ácidos), esofagite, gastrite e úlcera.",
             dose: "lactentes e menores de 6 anos: 2,5 mL (500 mg) 4x ao dia; maiores de 6 anos: 5 mL (1 g) 4x ao dia.",
-            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: definir na receita (a SBP não fixa)."
+            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: a critério do médico (SBP e bula não fixam na esofagite)."
+        },
+        ficha: {
+            apresentacoes: "Suspensão oral 200 mg/mL: frascos de 50 e 200 mL com seringa dosadora; flaconetes de 2 g/10 mL. Comprimido mastigável 1 g.",
+            dose: "Pediatria (bula): esofagite: menores de 6 anos 500 mg (2,5 mL) 4x/dia; maiores de 6 anos 1 g (5 mL) 4x/dia. Úlcera duodenal: 1 g (5 mL) 4x/dia em todas as idades; manutenção na úlcera duodenal crônica (1 a 10 anos): 1 g 1x à noite. Bula: úlcera cicatriza em 4 a 8 semanas; a bula não fixa a duração na esofagite.",
+            alertasPediatricos: "Agitar antes de usar. Contém sorbitol e sacarina.",
+            indicacoes: "Bula: úlcera duodenal, úlcera gástrica, gastrite de estresse, gastrite crônica, azia e acidez (citoprotetor). Na pediatria (bula): esofagite e úlcera duodenal.",
+            via: "Oral, com o estômago vazio (1 h antes das refeições e ao deitar).",
+            contraindicacoes: "Hipersensibilidade ao sucralfato ou a outro componente da fórmula.",
+            efeitosAdversos: "Constipação, boca seca, dor de estômago, gases e náuseas. Raro: reação alérgica grave.",
+            interacoes: "Diminui a absorção de outros remédios: tomá-los 2 h antes ou depois (quinolonas, tetraciclinas, cimetidina, ranitidina, digoxina, cetoconazol, penicilamina, fenitoína, quinidina, levotiroxina). Pode reduzir o efeito da varfarina. Antiácidos: 30 min antes ou depois; os que contêm alumínio aumentam o alumínio no organismo.",
+            ajusteRenal: "Sem ajuste de dose (quase não é absorvido), mas cautela na insuficiência renal crônica e na diálise: risco de acúmulo de alumínio (osteodistrofia, osteomalácia, encefalopatia).",
+            ajusteHepatico: "Sem ajuste de dose.",
+            conservacao: "Temperatura ambiente (15 °C a 30 °C), protegido da luz e da umidade.",
+            fonteRevisao: "Bula Sucrafilm® (sucralfato), Unither, via Consulta Remédios, consultada em 12/2026. Dose pediátrica da esofagite igual à da SBP (DRGE 2022-2024)."
         }
     },
     "sucra_flaconete": {
@@ -407,7 +434,21 @@ registrarMedicamentos({
         detalhes: {
             indicacao: "Protetor de mucosa (citoprotetor): DRGE (refluxos ácidos e não ácidos), esofagite, gastrite e úlcera.",
             dose: "lactentes e menores de 6 anos: 2,5 mL (500 mg) 4x ao dia; maiores de 6 anos: 5 mL (1 g) 4x ao dia (flaconete de 2 g = 10 mL).",
-            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: definir na receita (a SBP não fixa). Com o flaconete sobra parte de cada um: para doses fracionadas, a suspensão em frasco é mais prática."
+            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: a critério do médico (SBP e bula não fixam na esofagite). Com o flaconete sobra parte de cada um: para doses fracionadas, a suspensão em frasco é mais prática."
+        },
+        ficha: {
+            apresentacoes: "Flaconete 2 g/10 mL (caixa com 20). Também suspensão 200 mg/mL em frasco e comprimido mastigável 1 g.",
+            dose: "Pediatria (bula): esofagite: menores de 6 anos 500 mg (2,5 mL) 4x/dia; maiores de 6 anos 1 g (5 mL) 4x/dia. Úlcera duodenal: 1 g (5 mL) 4x/dia em todas as idades; manutenção na úlcera duodenal crônica (1 a 10 anos): 1 g 1x à noite. Bula: úlcera cicatriza em 4 a 8 semanas; a bula não fixa a duração na esofagite.",
+            alertasPediatricos: "Agitar antes de usar. Contém sorbitol e sacarina.",
+            indicacoes: "Bula: úlcera duodenal, úlcera gástrica, gastrite de estresse, gastrite crônica, azia e acidez (citoprotetor). Na pediatria (bula): esofagite e úlcera duodenal.",
+            via: "Oral, com o estômago vazio (1 h antes das refeições e ao deitar).",
+            contraindicacoes: "Hipersensibilidade ao sucralfato ou a outro componente da fórmula.",
+            efeitosAdversos: "Constipação, boca seca, dor de estômago, gases e náuseas. Raro: reação alérgica grave.",
+            interacoes: "Diminui a absorção de outros remédios: tomá-los 2 h antes ou depois (quinolonas, tetraciclinas, cimetidina, ranitidina, digoxina, cetoconazol, penicilamina, fenitoína, quinidina, levotiroxina). Pode reduzir o efeito da varfarina. Antiácidos: 30 min antes ou depois; os que contêm alumínio aumentam o alumínio no organismo.",
+            ajusteRenal: "Sem ajuste de dose (quase não é absorvido), mas cautela na insuficiência renal crônica e na diálise: risco de acúmulo de alumínio (osteodistrofia, osteomalácia, encefalopatia).",
+            ajusteHepatico: "Sem ajuste de dose.",
+            conservacao: "Temperatura ambiente (15 °C a 30 °C), protegido da luz e da umidade.",
+            fonteRevisao: "Bula Sucrafilm® (sucralfato), Unither, via Consulta Remédios, consultada em 12/2026. Dose pediátrica da esofagite igual à da SBP (DRGE 2022-2024)."
         }
     },
     "sucra_cp": {
@@ -424,7 +465,21 @@ registrarMedicamentos({
         detalhes: {
             indicacao: "Protetor de mucosa (citoprotetor): DRGE (refluxos ácidos e não ácidos), esofagite, gastrite e úlcera.",
             dose: "maiores de 6 anos: 1 g (1 comprimido) 4x ao dia.",
-            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: definir na receita (a SBP não fixa)."
+            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: a critério do médico (SBP e bula não fixam na esofagite)."
+        },
+        ficha: {
+            apresentacoes: "Comprimido mastigável 1 g (caixas com 4 ou 30). Também suspensão 200 mg/mL.",
+            dose: "Pediatria (bula): esofagite: menores de 6 anos 500 mg (2,5 mL) 4x/dia; maiores de 6 anos 1 g (5 mL) 4x/dia. Úlcera duodenal: 1 g (5 mL) 4x/dia em todas as idades; manutenção na úlcera duodenal crônica (1 a 10 anos): 1 g 1x à noite. Bula: úlcera cicatriza em 4 a 8 semanas; a bula não fixa a duração na esofagite.",
+            alertasPediatricos: "Contém lactose, sorbitol e aspartamo (fenilalanina): evitar na fenilcetonúria e na má-absorção de glicose-galactose.",
+            indicacoes: "Bula: úlcera duodenal, úlcera gástrica, gastrite de estresse, gastrite crônica, azia e acidez (citoprotetor). Na pediatria (bula): esofagite e úlcera duodenal.",
+            via: "Oral, com o estômago vazio (1 h antes das refeições e ao deitar).",
+            contraindicacoes: "Hipersensibilidade ao sucralfato ou a outro componente da fórmula.",
+            efeitosAdversos: "Constipação, boca seca, dor de estômago, gases e náuseas. Raro: reação alérgica grave.",
+            interacoes: "Diminui a absorção de outros remédios: tomá-los 2 h antes ou depois (quinolonas, tetraciclinas, cimetidina, ranitidina, digoxina, cetoconazol, penicilamina, fenitoína, quinidina, levotiroxina). Pode reduzir o efeito da varfarina. Antiácidos: 30 min antes ou depois; os que contêm alumínio aumentam o alumínio no organismo.",
+            ajusteRenal: "Sem ajuste de dose (quase não é absorvido), mas cautela na insuficiência renal crônica e na diálise: risco de acúmulo de alumínio (osteodistrofia, osteomalácia, encefalopatia).",
+            ajusteHepatico: "Sem ajuste de dose.",
+            conservacao: "Temperatura ambiente (15 °C a 30 °C), protegido da luz e da umidade.",
+            fonteRevisao: "Bula Sucrafilm® (sucralfato), Unither, via Consulta Remédios, consultada em 12/2026. Dose pediátrica da esofagite igual à da SBP (DRGE 2022-2024)."
         }
     },
     "solucao_mucosite": {

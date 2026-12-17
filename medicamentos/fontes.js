@@ -36,7 +36,7 @@ const REF = {
 };
 
 const FONTES_CARDS = {
-    ref_hemograma: "Wintrobe – Hematologia Clínica, 9ª ed. (Manole) e Manual de exames Fleury (tabela enviada pelo Dr. Jonas, 12/2026)",
+    ref_hemograma: "PNCQ (pncq.org.br), tabela de valores normais do hemograma, com base em Wintrobe – Hematologia Clínica, 9ª ed. (Manole) e Manual de exames Fleury",
     nac_ev: REF.sbp_tox, nac_vo: REF.sbp_tox, carvao: REF.sbp_tox,
     vacina_raiva: REF.gvs_raiva_tetano, vacina_raiva_reexposicao: REF.gvs_raiva_tetano, sar_raiva: REF.gvs_raiva_tetano, ighar_raiva: REF.gvs_raiva_tetano, sat_tetano: REF.gvs_raiva_tetano, ighat_tetano: REF.gvs_raiva_tetano,
     amox_oma: REF.oma, clav_oma: REF.oma, cef_oma: REF.oma,
