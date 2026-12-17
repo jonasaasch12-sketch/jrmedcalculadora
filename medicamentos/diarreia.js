@@ -403,7 +403,7 @@ registrarMedicamentos({
         detalhes: {
             indicacao: "Protetor de mucosa (citoprotetor): DRGE (refluxos ácidos e não ácidos), esofagite, gastrite e úlcera.",
             dose: "lactentes e menores de 6 anos: 2,5 mL (500 mg) 4x ao dia; maiores de 6 anos: 5 mL (1 g) 4x ao dia.",
-            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: definir na receita (a SBP não fixa)."
+            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: a critério do médico (SBP e bula não fixam na esofagite)."
         },
         ficha: {
             apresentacoes: "Suspensão oral 200 mg/mL: frascos de 50 e 200 mL com seringa dosadora; flaconetes de 2 g/10 mL. Comprimido mastigável 1 g.",
@@ -434,7 +434,7 @@ registrarMedicamentos({
         detalhes: {
             indicacao: "Protetor de mucosa (citoprotetor): DRGE (refluxos ácidos e não ácidos), esofagite, gastrite e úlcera.",
             dose: "lactentes e menores de 6 anos: 2,5 mL (500 mg) 4x ao dia; maiores de 6 anos: 5 mL (1 g) 4x ao dia (flaconete de 2 g = 10 mL).",
-            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: definir na receita (a SBP não fixa). Com o flaconete sobra parte de cada um: para doses fracionadas, a suspensão em frasco é mais prática."
+            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: a critério do médico (SBP e bula não fixam na esofagite). Com o flaconete sobra parte de cada um: para doses fracionadas, a suspensão em frasco é mais prática."
         },
         ficha: {
             apresentacoes: "Flaconete 2 g/10 mL (caixa com 20). Também suspensão 200 mg/mL em frasco e comprimido mastigável 1 g.",
@@ -465,7 +465,7 @@ registrarMedicamentos({
         detalhes: {
             indicacao: "Protetor de mucosa (citoprotetor): DRGE (refluxos ácidos e não ácidos), esofagite, gastrite e úlcera.",
             dose: "maiores de 6 anos: 1 g (1 comprimido) 4x ao dia.",
-            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: definir na receita (a SBP não fixa)."
+            atencao: "Tomar com o estômago vazio: 1 h antes das refeições e ao deitar. Separar 2 h de outros remédios (diminui a absorção deles). Pode causar constipação. Duração: a critério do médico (SBP e bula não fixam na esofagite)."
         },
         ficha: {
             apresentacoes: "Comprimido mastigável 1 g (caixas com 4 ou 30). Também suspensão 200 mg/mL.",
