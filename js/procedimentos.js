@@ -179,8 +179,10 @@ function abrirProcedimentos() {
         tela.addEventListener("change", procAtualizarFalta);
     }
     procAtual = null;
+    paginaAtual = "proc";
     procDesenhar();
 }
+PAGINAS.proc = d => { procAtual = d || null; procDesenhar(); };
 
 function fecharProcedimentos() {
     procAtual = null;
@@ -270,11 +272,13 @@ function procTextoFinal() {
 }
 
 function procClique(ev) {
+    /* só na página de Procedimentos (o "Início" da barra de baixo das outras páginas tem o mesmo data-acao) */
+    if (!document.querySelector("#tela-inicio .proc-corpo:not(.calc-corpo):not(.sv-corpo):not(.vac-corpo)")) return;
     let b = ev.target.closest("[data-acao],[data-proc]"); if (!b) return;
-    if (b.dataset.proc) { procAtual = b.dataset.proc; procDesenhar(); return; }
+    if (b.dataset.proc) { procAtual = b.dataset.proc; paginaPasso("proc", procAtual); procDesenhar(); window.scrollTo(0, 0); return; }
     let a = b.dataset.acao;
     if (a === "fechar") fecharProcedimentos();
-    else if (a === "lista") { procAtual = null; procDesenhar(); }
+    else if (a === "lista") { if (!paginaVoltarUm()) { procAtual = null; procDesenhar(); } }
     else if (a === "proximo") { let f = procFaltando()[0]; if (f) { f.focus(); f.scrollIntoView({ block: "center", behavior: "smooth" }); } }
     else if (a === "copiar") {
         /* o Copiar espera: com campo obrigatório vazio (ou conta sem resultado), leva ao campo que falta */

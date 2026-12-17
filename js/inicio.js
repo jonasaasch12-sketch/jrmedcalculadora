@@ -42,9 +42,9 @@ const INICIO_PEDIATRIA = [
     { d: "atalhos", ic: "raio", cor: "var(--in-ata)", t: "Atalhos", s: "Janela por cima do prontuário · Ctrl+V", so: "atalhos" }
 ];
 const INICIO_ADULTO = [
-    { ic: "pilula", t: "Prescrição", s: "Doses padrão do adulto" },
+    { d: "prescricao", ic: "pilula", t: "Prescrição", s: "Doses padrão do adulto" },
     { ic: "livro", t: "Condutas", s: "Emergência e enfermaria" },
-    { ic: "pulso", t: "Emergência", s: "ACLS, sequência rápida" },
+    { d: "sala_vermelha", ic: "pulso", t: "Sala vermelha", s: "PCR, sequência rápida, arritmias" },
     { ic: "prancheta", t: "Exame físico e orientações", s: "Modelos do adulto" }
 ];
 
@@ -112,10 +112,18 @@ function htmlInicio() {
 
     let ped = INICIO_PEDIATRIA.filter(i => i.so !== "atalhos" || inicioTemAtalhos());
     let linhasPed = ped.map(i => `<button type="button" class="in-row" data-ir="${i.d}">${inQuad(i.ic, i.cor)}<div class="in-tx">${e(i.t)}<small>${e(i.s)}</small></div><span class="in-d">${inIcone("seta")}</span></button>`).join("");
-    let linhasAdu = INICIO_ADULTO.map(i => `<div class="in-row">${inQuad(i.ic, "var(--in-adu)")}<div class="in-tx">${e(i.t)}<small>${e(i.s)}</small></div></div>`).join("");
+    /* Parte adulto: no teste, cada item que já existe (adultoTemArea, adulto/adulto.js) abre DIRETO a sua tela, sem página
+       intermediária (pedido do Dr. Jonas, 12/2026); o que ainda não existe fica "Em breve". No oficial, tudo "Em breve" (ADULTO_LIBERADO). */
+    let aduAberto = typeof adultoAtivo === "function" && adultoAtivo();
+    let aduPronto = i => aduAberto && !!i.d && typeof adultoTemArea === "function" && adultoTemArea(i.d);
+    let linhasAdu = INICIO_ADULTO.map(i => aduPronto(i)
+        ? `<button type="button" class="in-row" data-ir="adulto-${i.d}">${inQuad(i.ic, "var(--in-adu)")}<div class="in-tx">${e(i.t)}<small>${e(i.s)}</small></div><span class="in-d">${inIcone("seta")}</span></button>`
+        : `<div class="in-row${aduAberto ? " in-row-breve" : ""}">${inQuad(i.ic, "var(--in-adu)")}<div class="in-tx">${e(i.t)}<small>${e(i.s)}</small></div>${aduAberto ? '<span class="in-d">Em breve</span>' : ""}</div>`).join("");
 
     let menuPed = ped.map(i => `<button type="button" class="in-it" data-ir="${i.d}">${inIcone(i.ic)}${e(i.t)}</button>`).join("");
-    let menuAdu = INICIO_ADULTO.slice(0, 3).map(i => `<div class="in-it off">${inIcone(i.ic)}${e(i.t)}<span class="in-mt">Em breve</span></div>`).join("");
+    let menuAdu = INICIO_ADULTO.slice(0, 3).map(i => aduPronto(i)
+        ? `<button type="button" class="in-it" data-ir="adulto-${i.d}">${inIcone(i.ic)}${e(i.t)}</button>`
+        : `<div class="in-it off">${inIcone(i.ic)}${e(i.t)}<span class="in-mt">Em breve</span></div>`).join("");
 
     return `
   <header class="in-topo-cel">
@@ -145,8 +153,8 @@ function htmlInicio() {
       <div class="in-acab">${inQuad("crianca", "linear-gradient(160deg,#3a9bff,#0a6cff)", true)}<div><h3>Pediatria</h3><p>Recém-nascido a adolescente · doses por peso e idade</p></div></div>
       <div class="in-lista">${linhasPed}</div>
     </section>
-    <section class="in-area off">
-      <div class="in-acab">${inQuad("adulto", "linear-gradient(160deg,#4cc3b3,#1f8f81)", true)}<div><h3>Adulto</h3><p>Clínica médica e emergência do adulto</p></div><span class="in-breve">Em breve</span></div>
+    <section class="in-area${aduAberto ? "" : " off"}">
+      <div class="in-acab">${inQuad("adulto", "linear-gradient(160deg,#4cc3b3,#1f8f81)", true)}<div><h3>Adulto</h3><p>Clínica médica e emergência do adulto</p></div><span class="in-breve">${aduAberto ? "Em construção" : "Em breve"}</span></div>
       <div class="in-lista">${linhasAdu}</div>
     </section>
   </div>
@@ -192,6 +200,8 @@ function inicioRecentesHtml() {
 let inicioMontada = false;
 function montarInicio() {
     let tela = document.getElementById("tela-inicio"); if (!tela) return;
+    tela.classList.remove("tela-adulto");   /* página do adulto (verde) fechou */
+    paginaAtual = null;
     tela.innerHTML = htmlInicio();
     inicioKitsHtml(); inicioRecentesHtml();
     if (typeof carregarAtalhosMeus === "function") carregarAtalhosMeus().then(inicioKitsHtml).catch(() => { });
@@ -235,8 +245,10 @@ function mostrarAppDoInicio() {
 }
 function irDoInicio(destino, busca) {
     if (destino === "sair") { if (window.sairDaConta) sairDaConta(); return; }
+    if (destino.startsWith("adulto-")) { if (typeof abrirAdulto === "function") abrirAdulto(destino.slice(7)); return; }
     mostrarAppDoInicio();
-    try { if (history.state && history.state.modo === "inicio") history.pushState({ modo: "prescricao" }, "", location.href); } catch (e) { }
+    /* passo no histórico (o voltar retorna à tela inicial); Condutas grava o próprio passo em trocarModo */
+    try { if (destino !== "condutas" && history.state && history.state.modo === "inicio") history.pushState({ modo: "prescricao" }, "", location.href); } catch (e) { }
     let campo = document.getElementById("searchInput");
     if (destino === "condutas") {
         if (campo) { campo.value = ""; }
@@ -257,15 +269,41 @@ function irDoInicio(destino, busca) {
 // grava um passo {modo: "pagina"} no histórico, para o "voltar" do celular/tablet voltar à tela inicial em vez de sair do app.
 // O botão "🏠 Início" da página usa voltarDaPagina(), que desfaz esse passo.
 function voltarDaPagina() {
-    try { if (history.state && history.state.modo === "pagina") { history.back(); return; } } catch (e) { }
+    /* volta todos os passos da página de uma vez (n = telas abertas dentro dela) */
+    try { let st = history.state; if (st && st.modo === "pagina") { history.go(-((st.n || 0) + 1)); return; } } catch (e) { }
     montarInicio();
     window.scrollTo(0, 0);
+}
+
+// TELAS DENTRO DE UMA PÁGINA (regra do botão voltar, js/voltar.js): cada página registra em PAGINAS[nome] a função que
+// redesenha a tela de um passo (dados = null → a 1ª tela da página) e chama paginaPasso(nome, dados) a cada troca de tela.
+const PAGINAS = {};
+let paginaAtual = null;
+function paginaPasso(nome, dados) {
+    let st = history.state || {}, n = (st.modo === "pagina" && st.n ? st.n : 0) + 1;
+    try { history.pushState({ modo: "pagina", pag: nome, d: dados === undefined ? null : dados, n }, "", location.href); } catch (e) { }
+}
+/* a página abriu direto numa tela de dentro (ex.: busca do Início → uma calculadora): essa é a 1ª tela dela */
+function paginaRaiz(nome, dados) {
+    try { history.replaceState({ modo: "pagina", pag: nome, d: dados === undefined ? null : dados, n: 0 }, "", location.href); } catch (e) { }
+}
+/* botão "‹ voltar à lista" da própria página: desfaz o passo, como o voltar do celular */
+function paginaVoltarUm() {
+    let st = history.state;
+    if (st && st.modo === "pagina" && st.n > 0) { history.back(); return true; }
+    return false;
 }
 
 // Botão "voltar" do navegador/celular: volta para a tela inicial quando ela foi o passo anterior.
 window.addEventListener("popstate", (ev) => {
     if (!inicioAtivo()) return;
+    if (typeof jrPopTratado === "function" && jrPopTratado()) return;   /* só fechou uma janela (js/voltar.js) */
     if (ev.state && ev.state.modo === "inicio") mostrarInicio(true);
+    else if (ev.state && ev.state.modo === "pagina" && document.getElementById("tela-inicio").style.display === "flex") {
+        /* passo dentro da página: redesenha a tela daquele passo (a Sala vermelha do adulto redesenha sozinha) */
+        if (paginaAtual && PAGINAS[paginaAtual]) { PAGINAS[paginaAtual](ev.state.pag === paginaAtual ? ev.state.d : null); window.scrollTo(0, 0); }
+        return;
+    }
     else if (document.getElementById("tela-inicio").style.display === "flex") mostrarAppDoInicio();
 });
 

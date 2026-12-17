@@ -80,6 +80,7 @@ function empurrarHistorico(estado) {
 }
 window.addEventListener('popstate', (ev) => {
     if (!document.getElementById('area-condutas')) return;
+    if (typeof jrPopTratado === 'function' && jrPopTratado()) return;   /* só fechou uma janela (js/voltar.js) */
     let e = ev.state || { modo: 'prescricao' };
     restaurandoHistorico = true;
     try {

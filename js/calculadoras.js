@@ -17,37 +17,37 @@ function calculadorasAtivo() {
 /* conduta: id da conduta; escore: id do escore dentro dela; ferramenta: função global que devolve o HTML;
    peso/idade: a ferramenta precisa do peso (e da idade) do paciente. Mostrado em ordem alfabética. */
 const CALCULADORAS = [
-    { id: "anafilaxia", nome: "Anafilaxia: critérios diagnósticos (WAO)", conduta: "anafilaxia", escore: "anafilaxia_wao" },
+    { id: "anafilaxia", nome: "Critérios da WAO: diagnóstico de anafilaxia", conduta: "anafilaxia", escore: "anafilaxia_wao" },
     { id: "balanco", nome: "Balanço hídrico e débito urinário", ferramenta: "calcBalancoHidrico", tipo: "calc" },
-    { id: "wdf", nome: "Bronquiolite: escore de Wood-Downes-Ferrés", conduta: "bronquiolite", escore: "wdf" },
-    { id: "cad_gravidade", nome: "CAD: gravidade e critérios de UTI", conduta: "cetoacidose", escore: "gravidade_cad" },
-    { id: "cad_edema", nome: "CAD: sinais de edema cerebral", conduta: "cetoacidose", escore: "edema_cad" },
-    { id: "cad_hidratacao", nome: "CAD: hidratação de 48 h com potássio", conduta: "cetoacidose", ferramenta: "ferramentaCadPasso4", peso: true, tipo: "calc" },
-    { id: "cad_glicose", nome: "CAD: glicose no soro", conduta: "cetoacidose", ferramenta: "ferramentaCadGlicose", peso: true, tipo: "calc" },
-    { id: "cad_transicao", nome: "CAD: transição para insulina SC", conduta: "cetoacidose", ferramenta: "ferramentaCadTransicao", peso: true, tipo: "calc" },
-    { id: "controle_asma", nome: "Asma: avaliação do controle (≤ 5 anos)", conduta: "asma", escore: "controle_asma" },
-    { id: "pram", nome: "Asma: escore PRAM (gravidade da crise)", conduta: "asma", escore: "pram" },
-    { id: "crise", nome: "Crise convulsiva: cronômetro", conduta: "crise_convulsiva", ferramenta: "ferramentaCronometroCrise", tipo: "calc" },
-    { id: "crupe", nome: "Crupe: gravidade (escore clínico)", conduta: "crupe", escore: "crupe_sbp" },
-    { id: "dengue", nome: "Dengue: classificação de risco (grupos)", conduta: "dengue", escore: "dengue_grupo" },
-    { id: "desidratacao", nome: "Desidratação: avaliação da hidratação (planos A, B e C)", conduta: "diarreia", escore: "hidratacao_dai" },
-    { id: "rochester", nome: "Febre sem sinais localizatórios: critérios de Rochester", conduta: "fssl", escore: "rochester_fssl" },
-    { id: "glasgow", nome: "Glasgow pediátrico (escala de coma)", conduta: "tce", escore: "glasgow_ped" },
-    { id: "ictericia", nome: "Icterícia neonatal: precisa de fototerapia?", conduta: "ictericia", ferramenta: "ferramentaIctericia", tipo: "calc" },
-    { id: "kawasaki", nome: "Kawasaki: critérios clássicos", conduta: "kawasaki", escore: "kawasaki_criterios" },
-    { id: "kawasaki_inc", nome: "Kawasaki incompleto: algoritmo", conduta: "kawasaki", escore: "kawasaki_incompleto" },
-    { id: "mcisaac", nome: "Faringoamigdalite: escore de McIsaac", conduta: "faringoamigdalite", escore: "mcisaac" },
-    { id: "bms", nome: "Meningite: Bacterial Meningitis Score", conduta: "meningite", escore: "bms" },
-    { id: "oma", nome: "Otite média aguda: antibiótico ou observar?", conduta: "otite_media", escore: "oma_decisao" },
-    { id: "pecarn_menor", nome: "PECARN: TC de crânio em < 2 anos", conduta: "tce", escore: "pecarn_menor2" },
-    { id: "pecarn_maior", nome: "PECARN: TC de crânio em ≥ 2 anos", conduta: "tce", escore: "pecarn_maior2" },
-    { id: "paracetamol", nome: "Paracetamol: nomograma de Rumack-Matthew (intoxicação)", conduta: "intoxicacoes", ferramenta: "ferramentaNomogramaParacetamol", tipo: "calc" },
+    { id: "wdf", nome: "Wood-Downes-Ferrés (WDF): gravidade da bronquiolite", conduta: "bronquiolite", escore: "wdf" },
+    { id: "cad_gravidade", nome: "Gravidade da CAD: critérios de UTI", conduta: "cetoacidose", escore: "gravidade_cad" },
+    { id: "cad_edema", nome: "Edema cerebral na CAD: sinais de alerta", conduta: "cetoacidose", escore: "edema_cad" },
+    { id: "cad_hidratacao", nome: "Hidratação de 48 h na CAD: soro com potássio", conduta: "cetoacidose", ferramenta: "ferramentaCadPasso4", peso: true, tipo: "calc" },
+    { id: "cad_glicose", nome: "Glicose no soro na CAD: quando e quanto", conduta: "cetoacidose", ferramenta: "ferramentaCadGlicose", peso: true, tipo: "calc" },
+    { id: "cad_transicao", nome: "Transição para insulina SC na CAD", conduta: "cetoacidose", ferramenta: "ferramentaCadTransicao", peso: true, tipo: "calc" },
+    { id: "controle_asma", nome: "Controle da asma: avaliação em ≤ 5 anos", conduta: "asma", escore: "controle_asma" },
+    { id: "pram", nome: "PRAM: gravidade da crise de asma", conduta: "asma", escore: "pram" },
+    { id: "crise", nome: "Cronômetro da crise convulsiva", conduta: "crise_convulsiva", ferramenta: "ferramentaCronometroCrise", tipo: "calc" },
+    { id: "crupe", nome: "Escore clínico do crupe: gravidade", conduta: "crupe", escore: "crupe_sbp" },
+    { id: "dengue", nome: "Classificação de risco da dengue: grupos A a D", conduta: "dengue", escore: "dengue_grupo" },
+    { id: "desidratacao", nome: "Planos A, B e C: avaliação da hidratação na diarreia", conduta: "diarreia", escore: "hidratacao_dai" },
+    { id: "rochester", nome: "Critérios de Rochester: febre sem sinais localizatórios", conduta: "fssl", escore: "rochester_fssl" },
+    { id: "glasgow", nome: "Escala de coma de Glasgow pediátrica", conduta: "tce", escore: "glasgow_ped" },
+    { id: "ictericia", nome: "Indicação de fototerapia: icterícia neonatal", conduta: "ictericia", ferramenta: "ferramentaIctericia", tipo: "calc" },
+    { id: "kawasaki", nome: "Critérios clássicos de Kawasaki", conduta: "kawasaki", escore: "kawasaki_criterios" },
+    { id: "kawasaki_inc", nome: "Algoritmo do Kawasaki incompleto", conduta: "kawasaki", escore: "kawasaki_incompleto" },
+    { id: "mcisaac", nome: "Escore de McIsaac: faringoamigdalite estreptocócica", conduta: "faringoamigdalite", escore: "mcisaac" },
+    { id: "bms", nome: "Bacterial Meningitis Score (BMS): meningite bacteriana", conduta: "meningite", escore: "bms" },
+    { id: "oma", nome: "Antibiótico ou observação: otite média aguda", conduta: "otite_media", escore: "oma_decisao" },
+    { id: "pecarn_menor", nome: "PECARN < 2 anos: TC de crânio no TCE", conduta: "tce", escore: "pecarn_menor2" },
+    { id: "pecarn_maior", nome: "PECARN ≥ 2 anos: TC de crânio no TCE", conduta: "tce", escore: "pecarn_maior2" },
+    { id: "paracetamol", nome: "Nomograma de Rumack-Matthew: intoxicação por paracetamol", conduta: "intoxicacoes", ferramenta: "ferramentaNomogramaParacetamol", tipo: "calc" },
     { id: "pa", nome: "Pressão arterial por percentil (AAP 2017)", ferramenta: "calcPressaoArterial", tipo: "calc" },
-    { id: "phoenix", nome: "Sepse: escore de Phoenix", conduta: "sepse", escore: "phoenix" },
-    { id: "queimados", nome: "Queimados: superfície queimada e hidratação", conduta: "queimados", ferramenta: "ferramentaQueimados", peso: true, idade: true, tipo: "calc" },
-    { id: "raiva", nome: "Raiva: profilaxia pós-exposição (mordedura)", conduta: "mordeduras", escore: "raiva_pep" },
-    { id: "sinusite", nome: "Sinusite: antibiótico ou observar?", conduta: "sinusite", escore: "sinusite_decisao" },
-    { id: "tetano", nome: "Tétano: profilaxia conforme o ferimento", conduta: "mordeduras", escore: "tetano_ferimento" }
+    { id: "phoenix", nome: "Escore de Phoenix: sepse", conduta: "sepse", escore: "phoenix" },
+    { id: "queimados", nome: "Lund-Browder: superfície queimada e hidratação", conduta: "queimados", ferramenta: "ferramentaQueimados", peso: true, idade: true, tipo: "calc" },
+    { id: "raiva", nome: "Profilaxia da raiva pós-exposição: mordeduras", conduta: "mordeduras", escore: "raiva_pep" },
+    { id: "sinusite", nome: "Antibiótico ou observação: sinusite", conduta: "sinusite", escore: "sinusite_decisao" },
+    { id: "tetano", nome: "Profilaxia do tétano conforme o ferimento", conduta: "mordeduras", escore: "tetano_ferimento" }
 ];
 
 const CALC_ICONES = {
@@ -86,8 +86,10 @@ function abrirCalculadoras() {
     /* conduta aberta escondida tem os mesmos ids das ferramentas: volta a área de condutas para a lista */
     if (typeof condutaAberta !== "undefined" && condutaAberta && typeof renderizarListaCondutas === "function") renderizarListaCondutas();
     calcAtual = null;
+    paginaAtual = "calc";
     calcDesenhar();
 }
+PAGINAS.calc = d => { calcAtual = d || null; calcDesenhar(); };
 
 function calcDesenhar() {
     let main = document.querySelector("#tela-inicio main"), e = escaparHtml;
@@ -95,7 +97,7 @@ function calcDesenhar() {
     if (typeof procModoPagina === "function") procModoPagina();
     let x = CALCULADORAS.find(c => c.id === calcAtual);
     let inicio = `<div class="cond-inicio-linha"><button type="button" class="cond-btn-inicio" data-calc-acao="fechar" title="Voltar à tela inicial">${typeof inIcone === "function" ? inIcone("casa") : ""}Início</button></div>`;
-    let topo = inicio + (x ? `<button type="button" class="proc-voltar" data-calc-acao="lista">‹ Calculadoras e escores</button>` : "") + `<h1>${x ? e(x.nome) : "Calculadoras e escores"}</h1>`;
+    let topo = inicio + (x ? `<button type="button" class="proc-voltar" data-calc-acao="lista">‹ Calculadoras e escores</button>` : "") + `<h1>${x ? calcNomeHtml(x.nome) : "Calculadoras e escores"}</h1>`;
     if (!x) {
         main.innerHTML = `<div class="proc-corpo calc-corpo">${topo}
             <input type="search" class="calc-busca" id="calcBusca" placeholder="Buscar (Glasgow, PRAM, PECARN...)" autocomplete="off">
@@ -120,14 +122,49 @@ function calcDesenhar() {
     window.scrollTo(0, 0);
 }
 
+/* Nome da calculadora: o nome do escore (antes dos dois-pontos) em MAIÚSCULAS e negrito; a finalidade, depois, em letra normal (pedido do Dr. Jonas, 12/2026) */
+/* Título da calculadora aberta (a lista em ícones usa calcTile) */
+function calcNomeHtml(nome) {
+    let k = String(nome).indexOf(": ");
+    let cab = k < 0 ? nome : nome.slice(0, k), resto = k < 0 ? "" : nome.slice(k + 2);
+    let forte = `<strong class="calc-nome-escore">${escaparHtml(cab.toLocaleUpperCase("pt-BR"))}</strong>`;
+    return resto ? `${forte}: ${escaparHtml(resto)}` : forte;
+}
+
+/* Lista em ÍCONES por área (pedido do Dr. Jonas, 12/2026): [id, título, cor, ícone, ids]. Calculadora nova: pôr o id numa área. */
+const CALC_TEMAS = [
+    ["resp", "Respiratório", "#0a84ff", '<path d="M12 4v8M12 12c-1 1-3 1.5-4 1M12 12c1 1 3 1.5 4 1"/><path d="M8.5 6.5C6 7 4 10 4 14.5c0 2.5 1 4.5 3 4.5s3-1.5 3-4V8.5"/><path d="M15.5 6.5C18 7 20 10 20 14.5c0 2.5-1 4.5-3 4.5s-3-1.5-3-4V8.5"/>', ["wdf", "pram", "controle_asma", "crupe"]],
+    ["neuro", "Neurologia e trauma", "#5856d6", '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3V4z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3V4z"/>', ["glasgow", "pecarn_menor", "pecarn_maior", "crise", "bms"]],
+    ["infec", "Infecção e febre", "#ff9f0a", '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="M9 12l2 2 4-4"/>', ["rochester", "phoenix", "mcisaac", "oma", "sinusite", "dengue", "kawasaki", "kawasaki_inc", "raiva", "tetano"]],
+    ["hidra", "Hidratação e metabólico", "#34c759", '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>', ["desidratacao", "balanco", "cad_gravidade", "cad_edema", "cad_hidratacao", "cad_glicose", "cad_transicao"]],
+    ["emerg", "Emergência e intoxicação", "#ff3b30", '<path d="M12 3 21 19H3z"/><path d="M12 9v5M12 17h.01"/>', ["anafilaxia", "queimados", "paracetamol"]],
+    ["cardio", "Cardiovascular", "#ff2d55", '<path d="M3 12h4l2-4 3 8 2-4h7"/>', ["pa"]],
+    ["neo", "Neonatologia", "#30b0c7", '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', ["ictericia"]]
+];
+function calcTile(x) {
+    let t = CALC_TEMAS.find(m => m[4].includes(x.id)) || CALC_TEMAS[0];
+    let k = String(x.nome).indexOf(": ");
+    let cab = k < 0 ? x.nome : x.nome.slice(0, k), resto = k < 0 ? "" : x.nome.slice(k + 2);
+    return `<button type="button" class="sva-icone calc-tile" data-calc="${x.id}"><span class="in-q grande" style="background:${t[2]}"><svg class="in-i" viewBox="0 0 24 24" aria-hidden="true">${t[3]}</svg></span><b>${escaparHtml(cab.toLocaleUpperCase("pt-BR"))}</b>${resto ? `<small>${escaparHtml(resto)}</small>` : ""}</button>`;
+}
 function calcListar(termo) {
     let lista = document.getElementById("calcLista"); if (!lista) return;
     let n = s => (typeof normalizar === "function" ? normalizar(s) : String(s).toLowerCase());
     let t = n(termo || "");
-    let itens = CALCULADORAS.filter(calcDisponivel).filter(x => !t || n(x.nome + " " + (x.conduta || "")).includes(t))
-        .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
-    lista.innerHTML = itens.length ? itens.map(x => `<button type="button" class="in-row" data-calc="${x.id}">${calcIcone(x)}<div class="in-tx">${escaparHtml(x.nome)}</div><span class="in-d">${typeof inIcone === "function" ? inIcone("seta") : "›"}</span></button>`).join("")
-        : `<div class="calc-vazio">Nada encontrado.</div>`;
+    let todos = CALCULADORAS.filter(calcDisponivel);
+    lista.classList.add("calc-em-icones");
+    if (t) {
+        let itens = todos.filter(x => n(x.nome + " " + (x.conduta || "")).includes(t)).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+        lista.innerHTML = itens.length ? `<div class="sva-grade">${itens.map(calcTile).join("")}</div>` : `<div class="calc-vazio">Nada encontrado.</div>`;
+        return;
+    }
+    lista.innerHTML = CALC_TEMAS.map(m => {
+        let itens = todos.filter(x => m[4].includes(x.id)).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+        return itens.length ? `<h3 class="calc-grupo">${m[1]}</h3><div class="sva-grade">${itens.map(calcTile).join("")}</div>` : "";
+    }).join("");
+    /* segurança: calculadora sem área não some da tela */
+    let soltas = todos.filter(x => !CALC_TEMAS.some(m => m[4].includes(x.id)));
+    if (soltas.length) lista.innerHTML += `<h3 class="calc-grupo">Outras</h3><div class="sva-grade">${soltas.map(calcTile).join("")}</div>`;
 }
 
 function calcLer(id) { let c = document.getElementById(id); return c ? c.value : ""; }
@@ -157,10 +194,10 @@ function calcDigitou(ev) {
 
 function calcClique(ev) {
     let b = ev.target.closest("[data-calc],[data-calc-acao]"); if (!b) return;
-    if (b.dataset.calc) { calcAtual = b.dataset.calc; calcDesenhar(); return; }
+    if (b.dataset.calc) { calcAtual = b.dataset.calc; paginaPasso("calc", calcAtual); calcDesenhar(); window.scrollTo(0, 0); return; }
     let a = b.dataset.calcAcao;
     if (a === "fechar") { calcAtual = null; if (typeof voltarDaPagina === "function") voltarDaPagina(); }
-    else if (a === "lista") { calcAtual = null; calcDesenhar(); }
+    else if (a === "lista") { if (!paginaVoltarUm()) { calcAtual = null; calcDesenhar(); } }
     else if (a === "conduta") {
         let x = CALCULADORAS.find(c => c.id === calcAtual);
         let main = document.querySelector("#tela-inicio main"); if (main) main.innerHTML = "";  /* evita ids repetidos com a conduta */

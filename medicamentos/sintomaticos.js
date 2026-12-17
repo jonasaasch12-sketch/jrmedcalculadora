@@ -361,5 +361,32 @@ registrarMedicamentos({
             dose: "1 mg/kg/dose EV de 8/8h, diluído em 50-100 mL de SF 0,9%.",
             atencao: "Máximo 100 mg por dose (teto do card de tramadol do app). Risco de depressão respiratória e sonolência."
         }
+    },
+    "cetorolaco_ev": {
+        cat: "cat-sintomaticos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
+        kw: "cetorolaco toragesic toradol anti inflamatorio aine analgesico dor endovenoso intramuscular hospitalar", nome: "Cetorolaco EV/IM (Toragesic)", apres: "Ampola 30 mg / mL",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> ≥ 2 anos: 0,5 mg/kg/dose IM ou EV de 8/8h ou 6/6h. Máx. 60 mg/dia (< 50 kg) ou 120 mg/dia (> 50 kg).", badge: "Máx: 60 ou 120 mg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: o cetorolaco do manual é a partir de 2 anos." };
+            if (parseFloat(String(i).replace(',', '.')) < 2) return { v: "< 2 anos", r: "ATENÇÃO: cetorolaco a partir de 2 anos (Manual HIAS)." };
+            /* 6/6h: teto por dose = máximo diário ÷ 4 (15 mg se < 50 kg; 30 mg se ≥ 50 kg) */
+            let mg = Math.min(p * 0.5, p < 50 ? 15 : 30), ml = (mg / 30).toFixed(2).replace('.', ',');
+            return { v: `${ml} mL`, r: `VIA ENDOVENOSA OU INTRAMUSCULAR (ANALGESIA)\n\n Aspirar ${ml} mL (${(Math.round(mg * 10) / 10).toString().replace('.', ',')} mg) de cetorolaco (30 mg/mL) e fazer EV em bolus (mínimo 15 segundos; se diluir, usar SF 0,9%) ou IM, de 6/6 horas, se dor.` };
+        },
+        detalhes: {
+            indicacao: "Dor moderada a intensa (anti-inflamatório).",
+            dose: "≥ 2 anos: 0,5 mg/kg/dose IM ou EV de 8/8h ou 6/6h (o card faz 6/6h).",
+            atencao: "Máx. 60 mg/dia abaixo de 50 kg e 120 mg/dia acima de 50 kg (no card: 15 ou 30 mg por dose). A partir de 2 anos."
+        },
+        ficha: {
+            apresentacoes: "Ampola 30 mg/mL; comprimido sublingual 10 mg (Toragesic).",
+            dose: "≥ 2 anos: IM ou EV 0,5 mg/kg/dose de 8/8h ou 6/6h. VO: 1 mg/kg/dose de 4/4h ou 6/6h (máx. 10 mg/dose).",
+            doseMaxima: "60 mg/dia (< 50 kg) ou 120 mg/dia (> 50 kg).",
+            via: "Endovenosa, intramuscular ou oral (sublingual).",
+            diluicao: "Pode ser feito em bolus sem diluir; se diluir, usar SF 0,9%.",
+            infusao: "Mínimo de 15 segundos.",
+            alertasPediatricos: "A partir de 2 anos.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
     }
 });

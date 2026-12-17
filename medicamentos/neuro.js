@@ -224,5 +224,367 @@ registrarMedicamentos({
             dose: "20 mg/kg (Peso ÷ 2 mL) VO, 30 min antes do exame. Pode repetir após 60 min se não dormir.",
             atencao: "Máximo 20 mL somando todas as doses. Não usar se estiver em uso de diazepam; metade da dose se usar clonazepam ou clobazam."
         }
+    },
+    "valproato_xpe": {
+        cat: "cat-neuro", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "acido valproico valproato depakene depakote vpa anticonvulsivante epilepsia manutencao xarope", nome: "Ácido Valproico Xarope (Depakene)", apres: "250 mg / 5 mL",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> 10 a 60 mg/kg/dia (usual 40 mg/kg/dia) VO, em 2 a 3 tomadas. Máx. 60 mg/kg/dia ou 3.000 mg/dia.", badge: "Máx: 3.000 mg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            let mgDose = Math.min(p * 40 / 2, 1500), ml = (mgDose / 50).toFixed(1).replace('.', ',');
+            return { v: `${ml} mL 12/12h`, r: `${recHead}1) ÁCIDO VALPROICO XAROPE 250 MG/5 ML ---------- 1 FR\nDAR ${ml} ML (${Math.round(mgDose)} MG), VIA ORAL, DE 12/12 HORAS (40 MG/KG/DIA).` };
+        },
+        detalhes: {
+            indicacao: "Epilepsia (manutenção).",
+            dose: "10 a 60 mg/kg/dia (usual 40 mg/kg/dia) em 2 a 3 tomadas. O card faz 40 mg/kg/dia de 12/12h.",
+            atencao: "Máx. 60 mg/kg/dia ou 3.000 mg/dia. Intolerância digestiva, sedação, plaquetopenia, hepatotoxicidade, pancreatite. Interações: ver ficha."
+        },
+        ficha: {
+            apresentacoes: "Xarope 250 mg/5 mL; comprimidos 300 e 500 mg; cápsula 250 mg; comprimido de liberação lenta 250 e 500 mg; Depakote Sprinkle 125 mg.",
+            dose: "10 a 60 mg/kg/dia (usual 40 mg/kg/dia), em 2 a 3 tomadas.",
+            doseMaxima: "60 mg/kg/dia ou 3.000 mg/dia.",
+            via: "Oral.",
+            intervalo: "12/12h ou 8/8h.",
+            efeitosAdversos: "Intolerância digestiva, sedação, plaquetopenia, hepatotoxicidade, pancreatite.",
+            interacoes: "Diminuem o valproato: fenobarbital, fenitoína, carbamazepina, lamotrigina. O valproato aumenta o epóxido da carbamazepina, a lamotrigina, o fenobarbital e a zidovudina.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "carbamazepina_susp": {
+        cat: "cat-neuro", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "carbamazepina tegretol cbz anticonvulsivante epilepsia focal manutencao suspensao", nome: "Carbamazepina Suspensão (Tegretol)", apres: "20 mg / mL",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> início 5 a 10 mg/kg/dia; manutenção 10 a 20 mg/kg/dia VO de 8/8h ou 12/12h. Máx. 35 mg/kg/dia ou 2.000 mg/dia.", badge: "Máx: 2.000 mg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            let f = x => x.toFixed(1).replace('.', ',');
+            let a = p * 5 / 2 / 20, b = p * 10 / 2 / 20; /* início 5-10 mg/kg/dia ÷ 12/12h */
+            return { v: `${f(a)}-${f(b)} mL`, r: `${recHead}1) CARBAMAZEPINA SUSPENSÃO 20 MG/ML ---------- 1 FR\nINICIAR COM ${f(a)} A ${f(b)} ML, VIA ORAL, DE 12/12 HORAS (5 A 10 MG/KG/DIA). AUMENTAR CONFORME ORIENTAÇÃO ATÉ A MANUTENÇÃO DE 10 A 20 MG/KG/DIA.` };
+        },
+        detalhes: {
+            indicacao: "Epilepsia (manutenção).",
+            dose: "Início 5 a 10 mg/kg/dia; manutenção 10 a 20 mg/kg/dia, de 8/8h ou 12/12h.",
+            atencao: "Máx. 35 mg/kg/dia ou 2.000 mg/dia. Hiponatremia, leucopenia, anemia aplástica, rash e síndrome de Stevens-Johnson. Muitas interações (ver ficha)."
+        },
+        ficha: {
+            apresentacoes: "Suspensão oral 20 mg/mL; comprimidos 200 e 400 mg; 100 mg/5 mL.",
+            dose: "Início 5 a 10 mg/kg/dia; manutenção 10 a 20 mg/kg/dia, de 8/8h ou 12/12h.",
+            doseMaxima: "35 mg/kg/dia ou 2.000 mg/dia.",
+            via: "Oral.",
+            intervalo: "8/8h ou 12/12h.",
+            efeitosAdversos: "Hiponatremia, leucopenia, anemia aplástica, rash, síndrome de Stevens-Johnson.",
+            interacoes: "Aumenta o nível de fenobarbital, lítio e furosemida. Diminui o nível de clobazam, clonazepam, lamotrigina, topiramato, valproato, clozapina, ciclosporina, haloperidol e varfarina.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "clobazam_cp": {
+        cat: "cat-neuro", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "clobazam frisium urbanil clb benzodiazepinico anticonvulsivante epilepsia comprimido", nome: "Clobazam Comprimido (Frisium)", apres: "10 mg e 20 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> 0,5 a 1 mg/kg/dia VO, em 2 a 3 tomadas. Máx. 60 mg/dia.", badge: "Máx: 60 mg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            /* 0,5-1 mg/kg/dia ÷ 12/12h; arredonda para 1/4 de comprimido de 10 mg (2,5 mg); teto 30 mg/dose */
+            let r25 = x => Math.max(2.5, Math.round(x / 2.5) * 2.5), t = x => String(x).replace('.', ',');
+            let a = Math.min(r25(p * 0.25), 30), b = Math.min(r25(p * 0.5), 30);
+            let cp = x => { let q = x / 10; return q === 0.25 ? "1/4" : q === 0.5 ? "1/2" : q === 0.75 ? "3/4" : t(q); };
+            return { v: `${t(a)}-${t(b)} mg 12/12h`, r: `${recHead}1) CLOBAZAM 10 MG ---------- 1 CX\nTOMAR ${t(a)} A ${t(b)} MG (${cp(a)} A ${cp(b)} COMPRIMIDO), VIA ORAL, DE 12/12 HORAS.` };
+        },
+        detalhes: {
+            indicacao: "Epilepsia (terapia adjuvante).",
+            dose: "0,5 a 1 mg/kg/dia em 2 a 3 tomadas (o card faz 12/12h, arredondado em 1/4 de comprimido de 10 mg).",
+            atencao: "Máximo 60 mg/dia. Carbamazepina, fenobarbital e fenitoína diminuem o clobazam."
+        },
+        ficha: {
+            apresentacoes: "Comprimidos de 10 mg e 20 mg.",
+            dose: "0,5 a 1 mg/kg/dia, divididos em 2 a 3 tomadas.",
+            doseMaxima: "60 mg/dia.",
+            via: "Oral.",
+            interacoes: "Diminuem o clobazam: carbamazepina, fenobarbital e fenitoína.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "clonazepam_gts": {
+        cat: "cat-neuro", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "clonazepam rivotril gotas czp benzodiazepinico anticonvulsivante epilepsia distonia", nome: "Clonazepam Gotas (Rivotril)", apres: "2,5 mg / mL (1 gota = 0,1 mg)",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> início 0,01 a 0,03 mg/kg/dia (não exceder 0,05 mg/kg/dia), aumentar 0,25 a 0,5 mg a cada 3 dias; manutenção 0,1 a 0,2 mg/kg/dia de 8/8h ou 12/12h. Máx. 0,2 mg/kg/dia ou 20 mg/dia.", badge: "Máx: 20 mg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            /* início 0,01-0,03 mg/kg/dia ÷ 12/12h; 1 gota = 0,1 mg */
+            let a = Math.max(1, Math.round(p * 0.01 / 2 / 0.1)), b = Math.max(1, Math.round(p * 0.03 / 2 / 0.1));
+            return { v: `${a}-${b} gts 12/12h`, r: `${recHead}1) CLONAZEPAM GOTAS 2,5 MG/ML ---------- 1 FR\nINICIAR COM ${a === b ? a : a + " A " + b} GOTA(S), VIA ORAL, DE 12/12 HORAS. AUMENTAR CONFORME ORIENTAÇÃO.` };
+        },
+        detalhes: {
+            indicacao: "Epilepsia; distonia.",
+            dose: "Início 0,01 a 0,03 mg/kg/dia (não exceder 0,05 mg/kg/dia); aumentar 0,25 a 0,5 mg a cada 3 dias. Manutenção 0,1 a 0,2 mg/kg/dia de 8/8h ou 12/12h. Distonia > 10 anos ou > 30 kg: início 0,25 mg ao deitar; manutenção 1 a 3 mg/dia em 3 tomadas.",
+            atencao: "Máx. 0,2 mg/kg/dia ou 20 mg/dia. Pode causar hipersecreção brônquica. Carbamazepina, fenobarbital e fenitoína diminuem o clonazepam."
+        },
+        ficha: {
+            apresentacoes: "Gotas 2,5 mg/mL (1 gota = 0,1 mg; frasco 20 mL); comprimidos 0,25, 0,5, 1 e 2 mg; comprimido sublingual 0,25 mg.",
+            indicacoes: "Epilepsia; distonia.",
+            dose: "Epilepsia: início 0,01 a 0,03 mg/kg/dia (não exceder 0,05 mg/kg/dia); titular 0,25 a 0,5 mg a cada 3 dias; manutenção 0,1 a 0,2 mg/kg/dia de 8/8h ou 12/12h. Distonia: < 10 anos ou < 30 kg: início 0,01 mg/kg/dia, manutenção 0,1 a 0,2 mg/kg/dia em 3 doses; > 10 anos ou 30 kg: início 0,25 mg ao deitar, ajuste a cada 4 dias ou mais, manutenção 1 a 3 mg/dia em 3 doses.",
+            doseMaxima: "0,2 mg/kg/dia ou 20 mg/dia.",
+            via: "Oral.",
+            efeitosAdversos: "Hipersecreção brônquica.",
+            interacoes: "Diminuem o clonazepam: carbamazepina, fenobarbital e fenitoína.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "etossuximida_sol": {
+        cat: "cat-neuro", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "etossuximida zarontin esm anticonvulsivante ausencia epilepsia solucao oral", nome: "Etossuximida Solução Oral", apres: "50 mg / mL",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> início 5 mg/kg/dia de 8/8h a 12/12h, aumentar 5 a 10 mg/kg/dia por semana; manutenção 20 a 30 mg/kg/dia. Máx. 40 mg/kg/dia ou 2.000 mg/dia. Não indicada abaixo de 3 anos.", badge: "Máx: 2.000 mg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a etossuximida não é indicada abaixo de 3 anos." };
+            if (parseFloat(String(i).replace(',', '.')) < 3) return { v: "< 3 anos", r: "ATENÇÃO: etossuximida não indicada em menores de 3 anos (Manual HIAS)." };
+            let ml = (p * 5 / 2 / 50).toFixed(1).replace('.', ',');
+            return { v: `${ml} mL 12/12h`, r: `${recHead}1) ETOSSUXIMIDA SOLUÇÃO ORAL 50 MG/ML ---------- 1 FR\nINICIAR COM ${ml} ML, VIA ORAL, DE 12/12 HORAS (5 MG/KG/DIA). AUMENTAR 5 A 10 MG/KG/DIA POR SEMANA, CONFORME ORIENTAÇÃO, ATÉ 20 A 30 MG/KG/DIA.` };
+        },
+        detalhes: {
+            indicacao: "Epilepsia (crises de ausência).",
+            dose: "Início 5 mg/kg/dia; aumentar 5 a 10 mg/kg/dia por semana; manutenção 20 a 30 mg/kg/dia.",
+            atencao: "Máx. 40 mg/kg/dia ou 2.000 mg/dia. Não indicada abaixo de 3 anos."
+        },
+        ficha: {
+            apresentacoes: "Solução oral 50 mg/mL.",
+            dose: "Inicial 5 mg/kg/dia de 8/8h a 12/12h; aumentar 5 a 10 mg/kg/dia a cada semana. Manutenção 20 a 30 mg/kg/dia.",
+            doseMaxima: "40 mg/kg/dia ou 2.000 mg/dia.",
+            via: "Oral.",
+            alertasPediatricos: "Não indicada em menores de 3 anos.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49 (Purple Book), enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "lamotrigina_vpa": {
+        cat: "cat-neuro", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "lamotrigina lamictal ltg anticonvulsivante epilepsia valproato", nome: "Lamotrigina: em uso de valproato", apres: "Comprimidos 25, 50 e 100 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> com valproato: início 0,5 mg/kg/dia, meta 1 a 5 mg/kg/dia em 2 tomadas (máx. 5 mg/kg/dia ou 200 mg/dia). Ajuste de 0,5 mg/kg/dia a cada 15 dias.", badge: "Máx: 200 mg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            let mg = p * 0.5 / 2, t = x => (Math.round(x * 10) / 10).toString().replace('.', ',');
+            return { v: `${t(mg)} mg 12/12h`, r: `${recHead}1) LAMOTRIGINA 25 MG COMPRIMIDO ---------- 1 CX\nINICIAR COM ${t(mg)} MG, VIA ORAL, DE 12/12 HORAS (0,5 MG/KG/DIA; PACIENTE EM USO DE VALPROATO). AUMENTAR 0,5 MG/KG/DIA A CADA 15 DIAS, CONFORME ORIENTAÇÃO.` };
+        },
+        detalhes: {
+            indicacao: "Epilepsia, paciente em uso de valproato.",
+            dose: "Início 0,5 mg/kg/dia; meta 1 a 5 mg/kg/dia em 2 tomadas; ajuste de 0,5 mg/kg/dia a cada 15 dias.",
+            atencao: "Máx. 5 mg/kg/dia ou 200 mg/dia com valproato. Titulação lenta pelo risco de rash. Pode piorar mioclonias. Dose pequena: pode precisar de manipulação."
+        },
+        ficha: {
+            apresentacoes: "Comprimidos de 25, 50 e 100 mg.",
+            dose: "Com valproato: início 0,5 mg/kg/dia, meta 1 a 5 mg/kg/dia em 2 tomadas. Sem valproato: início 2 mg/kg/dia, meta 5 a 15 mg/kg/dia em 2 tomadas. Ajuste de 0,5 mg/kg/dia a cada 15 dias.",
+            doseMaxima: "Com valproato: 5 mg/kg/dia ou 200 mg/dia. Sem valproato: 15 mg/kg/dia ou 700 mg/dia.",
+            via: "Oral.",
+            intervalo: "12/12 horas.",
+            alertasPediatricos: "Titulação lenta: o rash cutâneo é mais frequente com introdução rápida ou dose alta. Pode piorar ou desencadear mioclonias.",
+            interacoes: "Diminuem a lamotrigina: carbamazepina, fenobarbital, fenitoína, primidona e anticoncepcionais hormonais. O valproato aumenta a lamotrigina. A lamotrigina diminui o valproato em 25% e aumenta o epóxido da carbamazepina.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "lamotrigina_sem_vpa": {
+        cat: "cat-neuro", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "lamotrigina lamictal ltg anticonvulsivante epilepsia", nome: "Lamotrigina: sem valproato", apres: "Comprimidos 25, 50 e 100 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> sem valproato: início 2 mg/kg/dia, meta 5 a 15 mg/kg/dia em 2 tomadas (máx. 15 mg/kg/dia ou 700 mg/dia). Ajuste de 0,5 mg/kg/dia a cada 15 dias.", badge: "Máx: 700 mg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            let mg = p * 2 / 2, t = x => (Math.round(x * 10) / 10).toString().replace('.', ',');
+            return { v: `${t(mg)} mg 12/12h`, r: `${recHead}1) LAMOTRIGINA 25 MG COMPRIMIDO ---------- 1 CX\nINICIAR COM ${t(mg)} MG, VIA ORAL, DE 12/12 HORAS (2 MG/KG/DIA; SEM VALPROATO). AUMENTAR 0,5 MG/KG/DIA A CADA 15 DIAS, CONFORME ORIENTAÇÃO.` };
+        },
+        detalhes: {
+            indicacao: "Epilepsia, paciente sem valproato.",
+            dose: "Início 2 mg/kg/dia; meta 5 a 15 mg/kg/dia em 2 tomadas; ajuste de 0,5 mg/kg/dia a cada 15 dias.",
+            atencao: "Máx. 15 mg/kg/dia ou 700 mg/dia. Titulação lenta pelo risco de rash. Pode piorar mioclonias."
+        },
+        ficha: {
+            apresentacoes: "Comprimidos de 25, 50 e 100 mg.",
+            dose: "Sem valproato: início 2 mg/kg/dia, meta 5 a 15 mg/kg/dia em 2 tomadas. Com valproato: início 0,5 mg/kg/dia, meta 1 a 5 mg/kg/dia. Ajuste de 0,5 mg/kg/dia a cada 15 dias.",
+            doseMaxima: "Sem valproato: 15 mg/kg/dia ou 700 mg/dia. Com valproato: 5 mg/kg/dia ou 200 mg/dia.",
+            via: "Oral.",
+            intervalo: "12/12 horas.",
+            alertasPediatricos: "Titulação lenta: o rash cutâneo é mais frequente com introdução rápida ou dose alta. Pode piorar ou desencadear mioclonias.",
+            interacoes: "Diminuem a lamotrigina: carbamazepina, fenobarbital, fenitoína, primidona e anticoncepcionais hormonais. O valproato aumenta a lamotrigina.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "oxcarbazepina_susp": {
+        cat: "cat-neuro", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "oxcarbazepina trileptal oxc anticonvulsivante epilepsia focal suspensao", nome: "Oxcarbazepina Suspensão (Trileptal)", apres: "60 mg / mL",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> > 2 anos: início 8 a 10 mg/kg/dia (máx. 600 mg/dia), aumentar 2,5 a 5 mg/kg/dia por semana; meta 8 a 50 mg/kg/dia em 2 a 3 tomadas. Máx. 50 mg/kg/dia ou 2.400 mg/dia.", badge: "Máx: 2.400 mg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p, i) => {
+            if (i === "") return { v: "—", r: "Insira a idade: a oxcarbazepina do manual é para maiores de 2 anos." };
+            if (parseFloat(String(i).replace(',', '.')) < 2) return { v: "< 2 anos", r: "ATENÇÃO: oxcarbazepina indicada acima de 2 anos (Manual HIAS)." };
+            let f = x => x.toFixed(1).replace('.', ',');
+            let a = Math.min(p * 8, 600) / 2 / 60, b = Math.min(p * 10, 600) / 2 / 60;
+            return { v: `${f(a)}-${f(b)} mL 12/12h`, r: `${recHead}1) OXCARBAZEPINA SUSPENSÃO 60 MG/ML ---------- 1 FR\nINICIAR COM ${f(a)} A ${f(b)} ML, VIA ORAL, DE 12/12 HORAS (8 A 10 MG/KG/DIA). AUMENTAR 2,5 A 5 MG/KG/DIA POR SEMANA, CONFORME ORIENTAÇÃO.` };
+        },
+        detalhes: {
+            indicacao: "Epilepsia (manutenção).",
+            dose: "Início 8 a 10 mg/kg/dia (máx. 600 mg/dia); aumentar 2,5 a 5 mg/kg/dia por semana; meta 8 a 50 mg/kg/dia em 2 a 3 tomadas.",
+            atencao: "Máx. 50 mg/kg/dia ou 2.400 mg/dia (ILAE: 3.000 mg/dia). Acima de 2 anos. Aumenta fenitoína, fenobarbital e carbamazepina."
+        },
+        ficha: {
+            apresentacoes: "Suspensão oral 60 mg/mL; comprimidos 300 e 600 mg.",
+            dose: "Inicial 8 a 10 mg/kg/dia (máx. 600 mg/dia); aumentar 2,5 a 5 mg/kg/dia a cada semana; meta 8 a 50 mg/kg/dia em 2 ou 3 tomadas.",
+            doseMaxima: "50 mg/kg/dia ou 2.400 mg/dia (ILAE: 3.000 mg/dia).",
+            via: "Oral.",
+            alertasPediatricos: "Acima de 2 anos.",
+            interacoes: "Aumenta fenitoína, fenobarbital e carbamazepina.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "topiramato_cp": {
+        cat: "cat-neuro", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "topiramato topamax tpm anticonvulsivante epilepsia comprimido", nome: "Topiramato Comprimido (Topamax)", apres: "25, 50 e 100 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> início 1 a 3 mg/kg/dia, aumentar 1 a 2 mg/kg/dia a cada 1 a 2 semanas; meta 5 a 9 mg/kg/dia em 2 tomadas. Máx. 15 mg/kg/dia ou 600 mg/dia.", badge: "Máx: 600 mg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            /* início 1-3 mg/kg/dia ÷ 12/12h, arredondado em 1/2 comprimido de 25 mg (12,5 mg) */
+            let r = x => Math.max(12.5, Math.round(x / 12.5) * 12.5), t = x => String(x).replace('.', ',');
+            let a = r(p * 1 / 2), b = r(p * 3 / 2);
+            return { v: `${t(a)}-${t(b)} mg 12/12h`, r: `${recHead}1) TOPIRAMATO 25 MG COMPRIMIDO ---------- 1 CX\nINICIAR COM ${t(a)} A ${t(b)} MG, VIA ORAL, DE 12/12 HORAS (1 A 3 MG/KG/DIA). AUMENTAR 1 A 2 MG/KG/DIA A CADA 1 A 2 SEMANAS, CONFORME ORIENTAÇÃO.` };
+        },
+        detalhes: {
+            indicacao: "Epilepsia (manutenção).",
+            dose: "Início 1 a 3 mg/kg/dia; meta 5 a 9 mg/kg/dia em 2 tomadas (o card arredonda em 1/2 comprimido de 25 mg).",
+            atencao: "Máx. 15 mg/kg/dia ou 600 mg/dia. Fenitoína e carbamazepina diminuem o topiramato; ele aumenta a fenitoína e diminui o valproato."
+        },
+        ficha: {
+            apresentacoes: "Comprimidos de 25, 50 e 100 mg; cápsula sprinkle 15 e 25 mg.",
+            dose: "Inicial 1 a 3 mg/kg/dia; aumento de 1 a 2 mg/kg/dia a cada 1 a 2 semanas; meta 5 a 9 mg/kg/dia em 2 tomadas.",
+            doseMaxima: "15 mg/kg/dia ou 600 mg/dia.",
+            via: "Oral.",
+            intervalo: "12/12 horas.",
+            interacoes: "Diminuem o topiramato: fenitoína, carbamazepina (mais que o valproato). O topiramato aumenta a fenitoína e diminui o valproato.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "vigabatrina_cp": {
+        cat: "cat-neuro", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "vigabatrina sabril vgb anticonvulsivante espasmos infantis west epilepsia comprimido", nome: "Vigabatrina Comprimido (Sabril)", apres: "500 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> início 50 mg/kg/dia, aumentar por semana conforme resposta até 150 mg/kg/dia em 2 tomadas. Máx. 200 mg/kg/dia (em geral 150).", badge: "", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            /* início 50 mg/kg/dia ÷ 12/12h, arredondado em 1/4 de comprimido de 500 mg (125 mg) */
+            let mg = Math.max(125, Math.round(p * 25 / 125) * 125);
+            let q = mg / 500, cp = q === 0.25 ? "1/4" : q === 0.5 ? "1/2" : q === 0.75 ? "3/4" : String(q).replace('.', ',');
+            return { v: `${mg} mg 12/12h`, r: `${recHead}1) VIGABATRINA 500 MG COMPRIMIDO ---------- 1 CX\nINICIAR COM ${mg} MG (${cp} COMPRIMIDO), VIA ORAL, DE 12/12 HORAS (50 MG/KG/DIA). AUMENTAR POR SEMANA, CONFORME A RESPOSTA, ATÉ 150 MG/KG/DIA.` };
+        },
+        detalhes: {
+            indicacao: "Epilepsia (ex.: espasmos infantis).",
+            dose: "Início 50 mg/kg/dia; aumentar a cada semana até 150 mg/kg/dia em 2 tomadas (o card arredonda em 1/4 de comprimido).",
+            atencao: "Máx. 200 mg/kg/dia (em geral 150 mg/kg/dia). Constrição concêntrica do campo visual, irreversível."
+        },
+        ficha: {
+            apresentacoes: "Comprimido de 500 mg.",
+            dose: "Inicial 50 mg/kg/dia, aumentando a cada semana conforme a resposta, até 150 mg/kg/dia em 2 tomadas.",
+            doseMaxima: "200 mg/kg/dia (geralmente 150 mg/kg/dia).",
+            via: "Oral.",
+            intervalo: "12/12 horas.",
+            efeitosAdversos: "Constrição concêntrica do campo visual, irreversível.",
+            interacoes: "Não interage com outros fármacos; diminui a fenitoína em cerca de 20%.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "gabapentina": {
+        cat: "cat-neuro", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "gabapentina neurontin dor neuropatica cronica anticonvulsivante capsula", nome: "Gabapentina (cápsula 300 mg em 10 mL)", apres: "Cápsula 300 mg (diluída: 30 mg/mL)",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> início 5 mg/kg/dia; média 15 mg/kg/dia; máx. 40 mg/kg/dia, em 3 tomadas. Não ultrapassar 3.600 mg/dia.", badge: "Máx: 3.600 mg/dia", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => {
+            let ml = (Math.min(p * 5 / 3, 1200) / 30).toFixed(1).replace('.', ',');
+            return { v: `${ml} mL 8/8h`, r: `${recHead}1) GABAPENTINA 300 MG CÁPSULA ---------- 1 CX\nABRIR 1 CÁPSULA E DILUIR EM 10 ML DE ÁGUA (30 MG/ML). INICIAR COM ${ml} ML, VIA ORAL, DE 8/8 HORAS (5 MG/KG/DIA). AUMENTAR CONFORME ORIENTAÇÃO.` };
+        },
+        detalhes: {
+            indicacao: "Dor neuropática ou crônica; crises epilépticas (menos usada).",
+            dose: "Início 5 mg/kg/dia; média 15 mg/kg/dia; máx. 40 mg/kg/dia, em 3 tomadas.",
+            atencao: "Não ultrapassar 3.600 mg/dia. Ajustar pela função renal (ver ficha)."
+        },
+        ficha: {
+            apresentacoes: "Cápsula de 300 mg (em geral, diluir 1 cápsula em 10 mL: 30 mg/mL).",
+            indicacoes: "Crises epilépticas (menos usada); dor neuropática ou crônica.",
+            dose: "Inicial 5 mg/kg/dia; média 15 mg/kg/dia; máximo 40 mg/kg/dia, divididos em 3 tomadas.",
+            doseMaxima: "40 mg/kg/dia; não ultrapassar 3.600 mg/dia.",
+            via: "Oral.",
+            intervalo: "8/8 horas.",
+            ajusteRenal: "ClCr < 15: 150 a 300 mg/dia. ClCr 15 a 29: 150 a 600 mg/dia. ClCr 30 a 59: 300 a 900 mg/dia. ClCr 60 a 90: 600 a 1.800 mg/dia.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "metadona_desmame": {
+        cat: "cat-neuro", sub: "🏥 Uso Hospitalar (Desmame de Sedação)",
+        kw: "metadona desmame fentanil abstinencia opioide sedacao uti", nome: "Metadona: Desmame do Fentanil", apres: "Comprimido 10 mg",
+        info: "<strong>Conduta (Manual HIAS 2026):</strong> dose diária de metadona (mg) = média diária de fentanil (mg) dos últimos 3 dias, dividida de 12/12h VO.", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        campoExtra: { rotulo: "Fentanil/dia", unidade: "mg", placeholder: "mg/dia", exemplo: "1.2" },
+        calc: (p, i, extra) => {
+            let fe = parseFloat(String(extra || "").replace(',', '.'));
+            if (!(fe > 0)) return { v: "—", r: "Digite no card a média diária de fentanil (em mg) dos últimos 3 dias." };
+            let dose = Math.round(fe / 2 * 100) / 100, t = x => String(x).replace('.', ',');
+            return { v: `${t(dose)} mg 12/12h`, r: `VIA ORAL (DESMAME DE FENTANIL)\n\n1) METADONA 10 MG COMPRIMIDO: DAR ${t(dose)} MG VO DE 12/12 HORAS (DOSE DIÁRIA ${t(Math.round(fe * 100) / 100)} MG = MÉDIA DIÁRIA DE FENTANIL DOS ÚLTIMOS 3 DIAS).\n\nCONDUTA:\n Separar fentanil e midazolam em bombas distintas.\n Na 2ª dose de metadona, reduzir a vazão do fentanil em 50%; reduzir mais 50% a cada dose seguinte.\n Suspender o fentanil na 5ª ou 6ª dose de metadona.\n Após suspender o fentanil, reduzir a metadona em 20% a cada 48 horas.` };
+        },
+        detalhes: {
+            indicacao: "Desmame de fentanil em infusão contínua.",
+            dose: "Metadona (mg/dia) = média diária de fentanil (mg) dos últimos 3 dias, dividida de 12/12h VO.",
+            atencao: "Digite no card a média diária de fentanil em mg (não em mcg). Reduzir o fentanil em 50% a partir da 2ª dose de metadona; suspender na 5ª ou 6ª dose; depois, reduzir a metadona 20% a cada 48 h."
+        },
+        ficha: {
+            apresentacoes: "Comprimido de 10 mg.",
+            indicacoes: "Desmame de fentanil.",
+            dose: "1) Separar fentanil e midazolam em bombas distintas. 2) Calcular a média diária de fentanil (mg) dos últimos 3 dias. 3) Dose diária de metadona (mg) = essa média. 4) Dividir de 12/12h VO. 5) Na 2ª dose, reduzir a vazão do fentanil em 50%. 6) Reduzir mais 50% a cada dose seguinte. 7) Suspender o fentanil na 5ª ou 6ª dose. 8) Depois, reduzir a metadona em 20% a cada 48 horas.",
+            via: "Oral.",
+            intervalo: "12/12 horas.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "lorazepam_desmame": {
+        cat: "cat-neuro", sub: "🏥 Uso Hospitalar (Desmame de Sedação)",
+        kw: "lorazepam lorax desmame midazolam abstinencia benzodiazepinico sedacao uti", nome: "Lorazepam: Desmame do Midazolam", apres: "Comprimido 1 mg",
+        info: "<strong>Conduta (Manual HIAS 2026):</strong> dose diária de lorazepam (mg) = 1/12 da média diária de midazolam (mg) dos últimos 3 dias, dividida de 6/6h VO.", badge: "", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        campoExtra: { rotulo: "Midazolam/dia", unidade: "mg", placeholder: "mg/dia", exemplo: "48" },
+        calc: (p, i, extra) => {
+            let mi = parseFloat(String(extra || "").replace(',', '.'));
+            if (!(mi > 0)) return { v: "—", r: "Digite no card a média diária de midazolam (em mg) dos últimos 3 dias." };
+            let dia = mi / 12, dose = Math.round(dia / 4 * 100) / 100, t = x => String(Math.round(x * 100) / 100).replace('.', ',');
+            return { v: `${t(dose)} mg 6/6h`, r: `VIA ORAL (DESMAME DE MIDAZOLAM)\n\n1) LORAZEPAM 1 MG COMPRIMIDO: DAR ${t(dose)} MG VO DE 6/6 HORAS (DOSE DIÁRIA ${t(dia)} MG = 1/12 DA MÉDIA DIÁRIA DE MIDAZOLAM DOS ÚLTIMOS 3 DIAS).\n\nCONDUTA:\n Separar fentanil e midazolam em bombas distintas.\n Na 2ª dose de lorazepam, reduzir a vazão do midazolam em 50%; reduzir mais 50% a cada dose seguinte.\n Suspender o midazolam na 5ª ou 6ª dose de lorazepam (em geral após 48 a 72 h de sobreposição).\n Após suspender o midazolam, reduzir o lorazepam em 20% a cada 48 horas.` };
+        },
+        detalhes: {
+            indicacao: "Desmame de midazolam em infusão contínua.",
+            dose: "Lorazepam (mg/dia) = 1/12 da média diária de midazolam (mg) dos últimos 3 dias, dividido de 6/6h VO.",
+            atencao: "Digite no card a média diária de midazolam em mg. Sem lorazepam: diazepam na mesma forma, com a dose total diária de midazolam (mg/kg/24h) dividida por 3."
+        },
+        ficha: {
+            apresentacoes: "Comprimido de 1 mg.",
+            indicacoes: "Desmame de midazolam.",
+            dose: "1) Separar fentanil e midazolam em bombas distintas. 2) Calcular a média diária de midazolam (mg) dos últimos 3 dias. 3) Dose diária de lorazepam (mg) = 1/12 dessa média. 4) Dividir de 6/6h VO. 5) Na 2ª dose, reduzir a vazão do midazolam em 50%. 6) Reduzir mais 50% a cada dose seguinte. 7) Suspender o midazolam na 5ª ou 6ª dose (geralmente após 48 a 72 h de sobreposição). 8) Depois, reduzir o lorazepam em 20% a cada 48 horas. Na falta do lorazepam: diazepam da mesma forma, dose total diária de midazolam (mg/kg/24h) dividida por 3.",
+            via: "Oral.",
+            intervalo: "6/6 horas.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "triexifenidil": {
+        cat: "cat-neuro", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "triexifenidil artane distonia anticolinergico comprimido", nome: "Triexifenidil (Artane)", apres: "Comprimido 2 mg e 5 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> distonia: dose inicial típica 2 mg 2x/dia; ajustes semanais de 2 a 5 mg/dia (máx. 100 mg/dia em 3 a 4 doses).", badgeSt: "static-blue", badge: "2 mg 12/12h", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: () => ({ v: "2 mg 12/12h", r: `${recHead}1) TRIEXIFENIDIL 2 MG COMPRIMIDO ---------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS. AJUSTAR SEMANALMENTE CONFORME ORIENTAÇÃO.` }),
+        detalhes: {
+            indicacao: "Distonia.",
+            dose: "Início 2 mg 2 vezes ao dia; ajustes semanais de 2 a 5 mg/dia.",
+            atencao: "Máximo 100 mg/dia em 3 a 4 doses. Quem não responde com 20 a 30 mg/dia raramente melhora com doses maiores."
+        },
+        ficha: {
+            apresentacoes: "Comprimidos de 2 mg e 5 mg.",
+            indicacoes: "Distonia.",
+            dose: "Dose inicial típica: 2 mg 2 vezes ao dia; ajustes semanais de 2 a 5 mg por dia.",
+            doseMaxima: "100 mg/dia em 3 a 4 doses.",
+            via: "Oral.",
+            alertasPediatricos: "Crianças e adolescentes sem resposta com 20 a 30 mg/dia raramente melhoram com doses mais altas.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "baclofeno": {
+        cat: "cat-neuro", sub: "🏠 Uso Ambulatorial (Vias Orais)",
+        kw: "baclofeno lioresal distonia espasticidade relaxante muscular comprimido", nome: "Baclofeno", apres: "Comprimido 10 mg",
+        info: "<strong>Posologia (Manual HIAS 2026):</strong> distonia: dose inicial típica 5 a 15 mg/dia em 3 tomadas, aumentar 5 a 15 mg/dia a cada 3 dias. Máx. 40 a 60 mg/dia em 3 tomadas.", badgeSt: "static-blue", badge: "5-15 mg/dia", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
+        calc: () => ({ v: "5-15 mg/dia", r: `${recHead}1) BACLOFENO 10 MG COMPRIMIDO ---------- 1 CX\nINICIAR COM 5 A 15 MG POR DIA, VIA ORAL, DIVIDIDOS EM 3 TOMADAS (DE 8/8 HORAS). AUMENTAR 5 A 15 MG/DIA A CADA 3 DIAS, CONFORME ORIENTAÇÃO.` }),
+        detalhes: {
+            indicacao: "Distonia.",
+            dose: "Início 5 a 15 mg/dia em 3 tomadas; aumentar 5 a 15 mg/dia a cada 3 dias.",
+            atencao: "Máximo 40 a 60 mg/dia em 3 tomadas."
+        },
+        ficha: {
+            apresentacoes: "Comprimido de 10 mg.",
+            indicacoes: "Distonia.",
+            dose: "Dose inicial típica: 5 a 15 mg/dia em 3 tomadas, com aumento de 5 a 15 mg/dia a cada 3 dias.",
+            doseMaxima: "40 a 60 mg/dia em 3 tomadas.",
+            via: "Oral.",
+            intervalo: "8/8 horas.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
     }
 });

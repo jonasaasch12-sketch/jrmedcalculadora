@@ -246,5 +246,42 @@ registrarMedicamentos({
             dose: "25 a 250 mcg/kg/min (SBP).",
             atencao: "Causa hipotensão. SBP: doses até 75 mcg/kg/min reduzem o risco de síndrome da infusão do propofol; não recomendado para sedação contínua prolongada na criança."
         }
+    },
+    "rsi_etomidato": {
+        cat: "cat-rsi", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
+        kw: "etomidato hypnomidate sedativo inducao intubacao rsi tce hipotensao", nome: "Etomidato (Sedação)", apres: "2 mg / mL",
+        info: "<strong>Dose (Manual HIAS 2026):</strong> 0,2 a 0,4 mg/kg EV. Regra prática: peso ÷ 10 em mL.", badge: "", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => { let a = (p * 0.1).toFixed(1).replace('.', ','), b = (p * 0.2).toFixed(1).replace('.', ','); return { v: `${a}-${b} mL`, r: `VIA ENDOVENOSA (RSI - SEDAÇÃO)\n\n FAZER ${a} A ${b} ML DE ETOMIDATO (2 MG/ML) IV/IO, AGORA (0,2 A 0,4 MG/KG).` }; },
+        detalhes: {
+            indicacao: "Sedação na sequência rápida de intubação; TCE (reduz PIC) e hipotensão (pouca depressão cardiovascular).",
+            dose: "0,2 a 0,4 mg/kg EV (peso ÷ 10 = mL de 0,2 mg/kg).",
+            atencao: "Cuidado: vômitos, epilepsia focal, sepse ou choque séptico (suprime a síntese de cortisol)."
+        },
+        ficha: {
+            apresentacoes: "2 mg/mL.",
+            indicacoes: "Sedação na intubação; neuroprotetor no TCE; paciente hipotenso (cardioestável).",
+            dose: "0,2 a 0,4 mg/kg EV. Regra prática: peso ÷ 10 em mL.",
+            via: "Endovenosa.",
+            alertasPediatricos: "Evitar em sepse ou choque séptico (suprime a síntese de cortisol). Cuidado com vômitos e epilepsia focal.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
+    },
+    "rsi_cisatracurio": {
+        cat: "cat-rsi", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
+        kw: "cisatracurio nimbium bloqueador neuromuscular relaxante intubacao rsi", nome: "Cisatracúrio (Bloqueador)", apres: "2 mg / mL",
+        info: "<strong>Dose (Manual HIAS 2026):</strong> 0,1 a 0,15 mg/kg EV.", badge: "", recLabel: "Texto para selecionar e copiar:",
+        calc: (p) => { let a = (p * 0.05).toFixed(2).replace('.', ','), b = (p * 0.075).toFixed(2).replace('.', ','); return { v: `${a}-${b} mL`, r: `VIA ENDOVENOSA (RSI - BLOQUEADOR)\n\n FAZER ${a} A ${b} ML DE CISATRACÚRIO (2 MG/ML) IV/IO, AGORA (0,1 A 0,15 MG/KG).` }; },
+        detalhes: {
+            indicacao: "Bloqueio neuromuscular na intubação.",
+            dose: "0,1 a 0,15 mg/kg EV.",
+            atencao: "Só depois do sedativo e com via aérea pronta. Pode causar broncoespasmo, hipotensão e bradicardia. Início de ação e duração moderados."
+        },
+        ficha: {
+            apresentacoes: "2 mg/mL.",
+            dose: "0,1 a 0,15 mg/kg EV.",
+            via: "Endovenosa.",
+            efeitosAdversos: "Broncoespasmo, hipotensão, bradicardia. Início de ação e duração moderados.",
+            fonteRevisao: "Manual de condutas do Hospital Infantil Albert Sabin (HIAS), atualizado em fevereiro/2026 pela turma 49, enviado pelo Dr. Jonas em 12/2026."
+        }
     }
 });

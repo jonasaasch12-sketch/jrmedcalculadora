@@ -21,13 +21,19 @@ const categorias = [
             { nome: "Orientações de Alta", remedios: ["orientacoes_gerais", "orientacoes_geca", "orientacoes_bva", "orientacoes_dengue", "orientacoes_tce"] }
         ]
     },
+    {
+        id: "cat-exames", titulo: "Exames: Valores Normais", dotClass: "dot-exame", cor: "tarja-exame", nome: "Exames", icone: "🧪 Exames",
+        patologias: [
+            { nome: "Laboratório (pela idade)", remedios: ["ref_hemograma"] }
+        ]
+    },
     { 
         id: "cat-sintomaticos", titulo: "Sintomáticos", dotClass: "dot-sintomaticos", cor: "tarja-sintomaticos", nome: "Sintomáticos", icone: "💊 Sintom.",
         patologias: [
             { nome: "Febre e Dor (Vias Orais)", conduta: "fssl", condutaNome: "Febre sem sinais localizatórios", remedios: ["dip_gts", "dip_xpe", "pct_gts", "pct_bebe", "ibu_gts", "ibu_50", "ceto_oral", "dip_cp", "pct_cp", "nimesulida_gts"] },
             { nome: "Cólicas e Distensão Abdominal", remedios: ["buscopan", "buscopan_composto", "simet", "colikids"] },
             { nome: "Dor Moderada a Intensa (Via Oral)", remedios: ["tramadol_gts"] },
-            { nome: "Analgesia e Antitérmico Hospitalar", remedios: ["dip_inj", "buscopan_composto_ev", "tramadol_ev"] }
+            { nome: "Analgesia e Antitérmico Hospitalar", remedios: ["dip_inj", "buscopan_composto_ev", "tramadol_ev", "cetorolaco_ev"] }
         ]
     },
     { 
@@ -43,7 +49,7 @@ const categorias = [
             { nome: "Prurido e Rinite (Vias Orais)", remedios: ["hixizine", "dexclor", "deslo", "fexofenadina", "loratadina", "bilastina", "dexa_elixir"] },
             { nome: "Rinite: Corticoide Nasal (Spray)", remedios: ["bud_nasal_32", "bud_nasal_50", "bud_nasal_64", "bud_nasal_100", "mometasona_nasal", "flutic_furoato", "flutic_propionato"] },
             { nome: "Anafilaxia (Emergência)", conduta: "anafilaxia", condutaNome: "Anafilaxia", remedios: ["adrenalina_im", "anaf_expansao"] },
-            { nome: "Urticária / Reação Alérgica (Hospitalar)", remedios: ["prometa"] }
+            { nome: "Urticária / Reação Alérgica (Hospitalar)", remedios: ["prometa", "difenidramina_ev"] }
         ]
     },
     { 
@@ -74,7 +80,8 @@ const categorias = [
             { nome: "Otite Média Aguda", conduta: "otite_media", condutaNome: "Otite média aguda", remedios: ["amox_oma", "clav_oma", "cef_oma"] },
             { nome: "Sinusite Bacteriana Aguda", conduta: "sinusite", condutaNome: "Sinusite", remedios: ["amox_sinusite", "clav_sinusite", "cef_sinusite"] },
             { nome: "Tosse (Antitussígenos e Expectorantes)", remedios: ["koid_d", "torante", "acetilcisteina_xpe", "acebrofilina", "antux_xpe", "antux_gts", "percoff"] },
-            { nome: "Manejo Avançado e Outros Respiratórios", remedios: ["pulmicort", "hidro_ev"] }
+            { nome: "Influenza (Síndrome Gripal e SRAG)", remedios: ["oseltamivir"] },
+            { nome: "Manejo Avançado e Outros Respiratórios", remedios: ["pulmicort", "hidro_ev", "terbutalina"] }
         ]
     },
     { 
@@ -85,7 +92,8 @@ const categorias = [
             { nome: "Meningite Bacteriana", conduta: "meningite", condutaNome: "Meningite", remedios: ["dexa_meningite", "rifampicina_hib"] },
             { nome: "Febre sem Sinais Localizatórios (Bacteremia Oculta)", conduta: "fssl", condutaNome: "Febre sem sinais localizatórios", remedios: ["cef_fssl"] },
             { nome: "Outros Antibióticos Orais", remedios: ["cefadroxila", "pen_v", "cefdinir", "smx_tmp", "metronidazol_vo", "cipro_vo"] },
-            { nome: "Antibióticos Hospitalares (EV)", remedios: ["amicacina", "cefalotina", "cefepime", "ceftazidima", "cipro_ev", "clindamicina", "meropenem", "metronidazol_ev", "oxacilina", "pen_cristalina", "vancomicina"] }
+            { nome: "Antibióticos Hospitalares (EV)", remedios: ["amicacina", "cefalotina", "cefepime", "ceftazidima", "cipro_ev", "clindamicina", "meropenem", "metronidazol_ev", "oxacilina", "pen_cristalina", "vancomicina", "piptazo_ev", "imipenem_ev", "cefoxitina_ev", "teicoplanina_ev", "polimixina_b_ev", "pen_procaina"] },
+            { nome: "Antivirais e Antifúngicos (Hospitalar)", remedios: ["ganciclovir_ev", "anfo_convencional", "anfo_lipossomal", "micafungina_ev"] }
         ]
     },
     { 
@@ -93,7 +101,7 @@ const categorias = [
         ...(VENTILACAO_LIBERADA || (typeof MODO_TESTE !== 'undefined' && MODO_TESTE) ? { conduta: "ventilacao", condutaNome: "Simulador de ventilador" } : {}),
         patologias: [
             { nome: "Escolha de Material e Dispositivos", remedios: ["rsi_tubo"] },
-            { nome: "Pré-medicação e Indução em Bólus", remedios: ["atropina", "rsi_lido", "rsi_fent", "rsi_ceta", "rsi_midaz", "rsi_propofol", "rsi_roc", "rsi_succi", "rsi_pancuronio"] },
+            { nome: "Pré-medicação e Indução em Bólus", remedios: ["atropina", "rsi_lido", "rsi_fent", "rsi_ceta", "rsi_midaz", "rsi_propofol", "rsi_roc", "rsi_succi", "rsi_pancuronio", "rsi_etomidato", "rsi_cisatracurio"] },
             { nome: "Manutenção por Infusão Contínua", remedios: ["rsi_cont_morfina", "rsi_cont_cetamina", "rsi_cont_clonidina", "rsi_cont_precedex", "rsi_cont_rocuronio", "rsi_cont_pancuronio", "rsi_cont_lidocaina", "rsi_cont_propofol"] }
         ]
     },
@@ -110,7 +118,9 @@ const categorias = [
         id: "cat-neuro", titulo: "Neuro", dotClass: "dot-neuro", cor: "tarja-neuro", nome: "Neuro", icone: "🧠 Neuro",
         patologias: [
             { nome: "Crise Convulsiva Aguda", conduta: "crise_convulsiva", condutaNome: "Crise convulsiva", remedios: ["neuro_diaz", "neuro_midaz", "neuro_midaz_nasal", "neuro_fenitoina", "neuro_levetiracetam", "fenobarbital", "neuro_midaz_continuo"] },
-            { nome: "Anticonvulsivantes de Manutenção", remedios: ["fenobarbital_gts"] },
+            { nome: "Anticonvulsivantes de Manutenção", remedios: ["fenobarbital_gts", "valproato_xpe", "carbamazepina_susp", "oxcarbazepina_susp", "lamotrigina_vpa", "lamotrigina_sem_vpa", "topiramato_cp", "clobazam_cp", "clonazepam_gts", "etossuximida_sol", "vigabatrina_cp", "gabapentina"] },
+            { nome: "Distonia", remedios: ["triexifenidil", "baclofeno"] },
+            { nome: "Desmame de Sedação (Fentanil e Midazolam)", remedios: ["metadona_desmame", "lorazepam_desmame"] },
             { nome: "Sedação para Exames", remedios: ["hidrato_cloral"] }
         ]
     },
@@ -129,8 +139,9 @@ const categorias = [
             { nome: "Dengue: Hidratação por grupo (A a D)", conduta: "dengue", condutaNome: "Dengue", remedios: ["dengue_hidratacao_oral", "dengue_expansao_c", "dengue_choque_d"] },
             { nome: "Disenteria: Antibiótico Hospitalar", remedios: ["cef_disenteria", "cefotax_pac"] },
             { nome: "Correção de Potássio e Sódio", remedios: ["kcl_ev", "kcl_xarope", "nacl3_hiponatremia"] },
-            { nome: "Parasitoses Intestinais (Verminoses)", conduta: "parasitoses", condutaNome: "Parasitoses intestinais", remedios: ["tgi_alben", "tgi_meben", "pyverm", "nitazoxanida", "metro_parasitas", "pele_iver", "smx_tmp"] },
-            { nome: "Constipação, Refluxo e Mucosite", remedios: ["lactulose", "oleo_mineral", "domperidona", "omeprazol", "sucra_susp", "sucra_flaconete", "sucra_cp", "pantoprazol", "solucao_mucosite", "omeprazol_ev", "leite_magnesia", "muvinlax", "fleet"] }
+            { nome: "Parasitoses Intestinais (Verminoses)", conduta: "parasitoses", condutaNome: "Parasitoses intestinais", remedios: ["tgi_alben", "tgi_meben", "pyverm", "secnidazol", "nitazoxanida", "metro_parasitas", "pele_iver", "smx_tmp"] },
+            { nome: "Constipação, Refluxo e Mucosite", remedios: ["lactulose", "oleo_mineral", "domperidona", "omeprazol", "esomeprazol", "sucra_susp", "sucra_flaconete", "sucra_cp", "pantoprazol", "solucao_mucosite", "omeprazol_ev", "leite_magnesia", "muvinlax", "fleet"] },
+            { nome: "Diarreia Crônica, Colestase e Clister", remedios: ["loperamida", "ursacol_atresia", "ursacol_fc", "ursacol_npt", "ursacol_prurido", "clister_glicerina", "clister_sf"] }
         ]
     },
     { 
@@ -157,14 +168,19 @@ const categorias = [
     { 
         id: "cat-especialidades", titulo: "Especialidades", dotClass: "dot-especialidades", cor: "tarja-especialidades", nome: "Especialidades", icone: "👁️‍🗨️ Espec.",
         patologias: [
-            { nome: "Oftalmologia (Olhos)", remedios: ["espec_tobra", "espec_tobra_dexa", "espec_lacribell", "lacrifilm", "tobracort", "compressa_morna"] },
+            { nome: "Oftalmologia (Olhos)", remedios: ["espec_tobra", "espec_tobra_dexa", "cipro_dexa_colirio", "espec_lacribell", "lacrifilm", "tobracort", "compressa_morna"] },
             { nome: "Otorrino: Ouvido", remedios: ["espec_otociriax", "otosporin", "espec_cerumin"] },
             { nome: "Otorrino: Orofaringe (Dor de Garganta)", remedios: ["hexomedine", "bismujet"] },
             { nome: "Genital (Sinéquia, Fimose, Vulvovaginite)", remedios: ["premarin", "postec", "flogo_rosa"] },
             { nome: "Mordeduras: Raiva e Tétano", ...(MORDEDURAS_LIBERADA || (typeof MODO_TESTE !== 'undefined' && MODO_TESTE) ? { conduta: "mordeduras", condutaNome: "Mordeduras: raiva e tétano" } : {}), remedios: ["vacina_raiva", "vacina_raiva_reexposicao", "sar_raiva", "ighar_raiva", "sat_tetano", "ighat_tetano"] },
             { nome: "Toxicologia (Intoxicações)", ...(INTOXICACOES_LIBERADA || (typeof MODO_TESTE !== 'undefined' && MODO_TESTE) ? { conduta: "intoxicacoes", condutaNome: "Intoxicações por medicamentos" } : {}), remedios: ["carvao", "nac_ev", "nac_vo"] },
             { nome: "Doença de Kawasaki", conduta: "kawasaki", condutaNome: "Kawasaki", remedios: ["ivig_kawasaki", "aas_kawasaki_aguda", "aas_kawasaki_baixa"] },
-            { nome: "Hematologia (Ferro e Hemoderivados)", remedios: ["sulfato_ferroso", "sulfato_ferroso_prof", "hemacias", "plaquetas", "plasma", "ivig_neo"] }
+            { nome: "Hematologia (Ferro e Hemoderivados)", remedios: ["sulfato_ferroso", "sulfato_ferroso_prof", "hemacias", "plaquetas", "plasma", "ivig_neo", "albumina_20", "filgrastim"] },
+            { nome: "Hipertensão: Emergência (Hospitalar)", remedios: ["nifedipina_urg", "clonidina_vo", "hidralazina_ev", "nitroprussiato", "esmolol"] },
+            { nome: "Hipertensão: Tratamento Crônico", remedios: ["anlodipina", "enalapril", "captopril", "losartana", "atenolol", "propranolol", "carvedilol", "hidroclorotiazida", "clortalidona", "espironolactona", "hidralazina_vo", "minoxidil"] },
+            { nome: "Anticoagulação (Trombose)", remedios: ["enoxaparina_prof", "enoxaparina_terap", "heparina_continua", "varfarina", "rivaroxabana", "vitamina_k"] },
+            { nome: "Vitaminas (B12 e D)", remedios: ["vitamina_d_trat", "vitamina_b12"] },
+            { nome: "Lise Tumoral e Hipercalemia", remedios: ["alopurinol_lise", "rasburicase", "sorcal"] }
         ]
     }
 ];

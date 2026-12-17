@@ -39,6 +39,42 @@ const TETOS = {
     ondan_ev: 4,          // mL (8 mg)
     ondan_im: 4,          // mL (8 mg)
     pyverm: 60,           // mL (600 mg)
+    oseltamivir: 75,      // mg por dose (> 40 kg), Manual HIAS 2026
+    micafungina_ev: 100,  // mg/dose (> 40 kg) ou mL de 10 mg/mL (≤ 40 kg: 150 mg = 15 mL)
+    piptazo_ev: 23,       // mL de 174 mg/mL (4 g/dose = 16 g/dia)
+    imipenem_ev: 200,     // mL de 5 mg/mL (1 g/dose = 4 g/dia)
+    secnidazol: 66,       // mL de 30 mg/mL (2 g)
+    valproato_xpe: 30,    // mL de 50 mg/mL por dose (3.000 mg/dia ÷ 2)
+    clobazam_cp: 30,      // mg por dose (60 mg/dia ÷ 2)
+    oxcarbazepina_susp: 5, // mL de 60 mg/mL por dose (início: máx. 600 mg/dia ÷ 2)
+    cetorolaco_ev: 1,     // mL de 30 mg/mL (30 mg/dose ≥ 50 kg = 120 mg/dia ÷ 4)
+    difenidramina_ev: 1,  // mL de 50 mg/mL (50 mg/dose)
+    terbutalina: 0.8,     // mL de 0,5 mg/mL SC (0,4 mg)
+    esomeprazol: 20,      // mg/dia (Manual HIAS: > 20 kg 20 mg/dia; máx. 40 mg/dose)
+    ursacol_atresia: 300, // mg/dose 12/12h (600 mg/dia)
+    ursacol_fc: 300,      // mg/dose 12/12h (600 mg/dia)
+    ursacol_npt: 200,     // mg/dose 8/8h (600 mg/dia)
+    ursacol_prurido: 300, // mg/dose 12/12h (600 mg/dia)
+    clister_glicerina: 250, // mL
+    clister_sf: 500,      // mL
+    nifedipina_urg: 10,   // mg/dose
+    hidralazina_ev: 1,    // mL (20 mg/dose)
+    hidralazina_vo: 66.7, // mg/dose 8/8h (200 mg/dia)
+    anlodipina: 5,        // mL (< 6 anos: 5 mg/dia)
+    atenolol: 100,        // mg/dia
+    carvedilol: 25,       // mg/dose
+    propranolol: 120,     // mg/dose 12/12h (240 mg/dia)
+    enalapril: 40,        // mL (40 mg/dia)
+    losartana: 20,        // mL (50 mg/dia)
+    hidroclorotiazida: 37.5, // mg 1x/dia
+    clortalidona: 50,     // mg/dia
+    espironolactona: 50,  // mg/dose 12/12h (100 mg/dia)
+    minoxidil: 16.7,      // mg/dose 8/8h (50 mg/dia)
+    varfarina: 10,        // mg (dose inicial)
+    vitamina_k: 1,        // mL (10 mg)
+    filgrastim: 1,        // mL (300 mcg)
+    rasburicase: 6,       // mg
+    rivaroxabana: 20,     // mg/dia (≥ 50 kg)
     neuro_fenitoina: 30,  // mL (1.500 mg, Whitebook)
     fenobarbital: 10,     // mL de 100 mg/mL (1 g, Whitebook)
     neuro_midaz: 2,       // mL (10 mg)
