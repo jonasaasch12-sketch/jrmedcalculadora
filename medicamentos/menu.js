@@ -24,6 +24,7 @@ const categorias = [
     {
         id: "cat-exames", titulo: "Exames: Valores Normais", dotClass: "dot-exame", cor: "tarja-exame", nome: "Exames", icone: "🧪 Exames",
         patologias: [
+            { nome: "Sinais vitais (pela idade)", remedios: ["ref_sinais_vitais"] },
             { nome: "Laboratório (pela idade)", remedios: ["ref_hemograma"] }
         ]
     },
