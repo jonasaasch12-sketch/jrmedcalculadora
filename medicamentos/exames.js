@@ -3,11 +3,11 @@
 // Não é remédio nem receita: é um QUADRO PARA CONFERIR (referencia: true), sem Copiar, sem + Receita e sem ficha.
 // Usa a idade já digitada na faixa do paciente da Prescrição; calc(p, i) devolve { v: faixa etária, r: texto, html: tabela }.
 // A tabela (html) é montada aqui, só com números desta lista (nada digitado pelo usuário entra no HTML).
-// Fonte: tabela enviada pelo Dr. Jonas (12/2026), de Wintrobe – Hematologia Clínica, 9ª ed. (Manole), e Manual de exames Fleury.
+// Fonte: tabela do PNCQ (pncq.org.br), enviada pelo Dr. Jonas (12/2026), de Wintrobe – Hematologia Clínica, 9ª ed. (Manole), e Manual de exames Fleury.
 // =====================================================
 
 /* Faixas: a tabela da fonte dá idades pontuais (1 semana, 2 semanas, 1 mês, 2 meses); aqui cada uma vale até a seguinte. Limites em dias. */
-const REF_HEMO_FONTE = "Wintrobe – Hematologia Clínica, 9ª ed. (Manole) e Manual de exames Fleury (tabela enviada pelo Dr. Jonas, 12/2026).";
+const REF_HEMO_FONTE = "PNCQ (Programa Nacional de Controle de Qualidade), tabela \"Valores normais do hemograma\" (pncq.org.br), com base em Wintrobe – Hematologia Clínica, 9ª ed. (Manole) e Manual de exames Fleury (enviada pelo Dr. Jonas, 12/2026).";
 
 /* Série vermelha: [até (dias, exclusivo), rótulo, Hb, Ht, Hemácias, VCM, HCM, CHCM]; cada valor = [média, mínimo, máximo] (± 2 DP).
    12 a 18 anos: { f: [...], m: [...] } (feminino / masculino). */
