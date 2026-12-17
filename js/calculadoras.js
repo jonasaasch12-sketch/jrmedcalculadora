@@ -86,8 +86,10 @@ function abrirCalculadoras() {
     /* conduta aberta escondida tem os mesmos ids das ferramentas: volta a área de condutas para a lista */
     if (typeof condutaAberta !== "undefined" && condutaAberta && typeof renderizarListaCondutas === "function") renderizarListaCondutas();
     calcAtual = null;
+    paginaAtual = "calc";
     calcDesenhar();
 }
+PAGINAS.calc = d => { calcAtual = d || null; calcDesenhar(); };
 
 function calcDesenhar() {
     let main = document.querySelector("#tela-inicio main"), e = escaparHtml;
@@ -192,10 +194,10 @@ function calcDigitou(ev) {
 
 function calcClique(ev) {
     let b = ev.target.closest("[data-calc],[data-calc-acao]"); if (!b) return;
-    if (b.dataset.calc) { calcAtual = b.dataset.calc; calcDesenhar(); return; }
+    if (b.dataset.calc) { calcAtual = b.dataset.calc; paginaPasso("calc", calcAtual); calcDesenhar(); window.scrollTo(0, 0); return; }
     let a = b.dataset.calcAcao;
     if (a === "fechar") { calcAtual = null; if (typeof voltarDaPagina === "function") voltarDaPagina(); }
-    else if (a === "lista") { calcAtual = null; calcDesenhar(); }
+    else if (a === "lista") { if (!paginaVoltarUm()) { calcAtual = null; calcDesenhar(); } }
     else if (a === "conduta") {
         let x = CALCULADORAS.find(c => c.id === calcAtual);
         let main = document.querySelector("#tela-inicio main"); if (main) main.innerHTML = "";  /* evita ids repetidos com a conduta */
