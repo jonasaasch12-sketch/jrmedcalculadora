@@ -111,8 +111,12 @@ html[data-theme="dark"] {
     #app-container .subtype-group > .sub-type-title { grid-column: 1 / -1; }
 }
 
-/* Receita fixa à direita (tela larga) */
-@media (min-width: 1280px) and (orientation: landscape) {
+/* Receita fixa à direita (tela larga). Limite baixado de 1280 para 1024 px (pedido do Dr. Jonas, 12/2026): no computador com a escala
+   do Windows em 125% a janela fica com menos de 1280 px e a receita virava o botão flutuante. De 1024 a 1279 px a receita fica mais estreita. */
+@media (min-width: 1024px) and (max-width: 1279px) and (orientation: landscape) {
+    :root { --largura-receita: 290px; }
+}
+@media (min-width: 1024px) and (orientation: landscape) {
     #aplicativo-principal .app-layout { padding-right: calc(var(--largura-receita) + 48px); }
     #modalCarrinho {
         display: block !important; inset: auto; top: calc(var(--altura-topo, 100px) + 18px); right: 24px;
@@ -166,7 +170,7 @@ html[data-theme="dark"] {
 /* Receita: botões "Copiar" e "Limpar receita" sempre visíveis no fim, mesmo com muitos itens */
 #modalCarrinho .cart-acoes { position: sticky; bottom: -18px; margin: 8px -18px -18px; padding: 10px 18px 18px; z-index: 2; }
 /* Computador largo: receita vazia = painel some e os cards usam a largura toda */
-@media (min-width: 1280px) and (orientation: landscape) {
+@media (min-width: 1024px) and (orientation: landscape) {
     body.receita-vazia #modalCarrinho { display: none !important; }
     body.receita-vazia #aplicativo-principal .app-layout { padding-right: 24px; }
 }
