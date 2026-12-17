@@ -104,9 +104,10 @@ js/procedimentos.js        📝 Descrição de procedimentos (tela inicial → P
                            {{rótulo|opção|opção}} ou {{=nome}} (conta feita pela função calc do modelo), \\n = quebra de linha; em vermelho até
                            preencher; "Copiar texto" espera: enquanto faltar campo obrigatório, mostra "Faltam N campos" e leva ao que falta. Página própria como Prescrição/Condutas (sem a lateral do início, subtítulo do app, "🏠 Início"). Lista em ordem alfabética. Nada é salvo. Liberado para todos em 11/2026 (PROCEDIMENTOS_LIBERADO = true)
 js/calculadoras.js         🧮 Calculadoras e escores (tela inicial → Pediatria): os escores e as ferramentas que já existem nas condutas, num lugar só,
-                           em ordem alfabética, com busca. NADA É COPIADO: CALCULADORAS aponta { conduta, escore: id } ou { ferramenta: "função" };
+                           em ÍCONES por área (CALC_TEMAS: Respiratório, Neurologia e trauma, Infecção e febre, Hidratação e metabólico, Emergência, Cardiovascular, Neonatologia;
+                           12/2026), nome do escore em MAIÚSCULAS e negrito e a finalidade embaixo (nome no formato "ESCORE: finalidade"), com busca. NADA É COPIADO: CALCULADORAS aponta { conduta, escore: id } ou { ferramenta: "função" };
                            o escore é desenhado com htmlEscore() com id "calc_<id>". Peso/idade da página escrevem em #pesoInput/#idadeInput.
-                           Escore ou ferramenta nova numa conduta? Acrescentar em CALCULADORAS. Balanço hídrico mora aqui (calcBalancoHidrico).
+                           Escore ou ferramenta nova numa conduta? Acrescentar em CALCULADORAS e o id numa área de CALC_TEMAS. Balanço hídrico mora aqui (calcBalancoHidrico).
                            Botão "📖 Abrir a conduta". Mesma página dos procedimentos (procModoPagina). Liberado para todos em 11/2026 (CALCULADORAS_LIBERADO = true)
 js/pressao-arterial.js     🩺 PA por percentil (item de Calculadoras e escores, calcPressaoArterial): tabelas AAP 2017 (PA_AAP2017, 1 a 17 anos, transcrição do
                            pacote pedbp) + altura pelo LMS do CDC 2000 (PA_ALTURA_LMS); coluna = percentil de altura mais próximo. Classificação da tabela 3 da AAP:
