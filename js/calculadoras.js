@@ -121,23 +121,48 @@ function calcDesenhar() {
 }
 
 /* Nome da calculadora: o nome do escore (antes dos dois-pontos) em MAIÚSCULAS e negrito; a finalidade, depois, em letra normal (pedido do Dr. Jonas, 12/2026) */
-/* Na lista, a finalidade vai na linha de baixo (sem os dois-pontos); no título da calculadora aberta, na mesma linha. */
-function calcNomeHtml(nome, lista) {
+/* Título da calculadora aberta (a lista em ícones usa calcTile) */
+function calcNomeHtml(nome) {
     let k = String(nome).indexOf(": ");
     let cab = k < 0 ? nome : nome.slice(0, k), resto = k < 0 ? "" : nome.slice(k + 2);
     let forte = `<strong class="calc-nome-escore">${escaparHtml(cab.toLocaleUpperCase("pt-BR"))}</strong>`;
-    if (!resto) return forte;
-    return lista ? forte + `<span class="calc-nome-fim">${escaparHtml(resto)}</span>` : `${forte}: ${escaparHtml(resto)}`;
+    return resto ? `${forte}: ${escaparHtml(resto)}` : forte;
 }
 
+/* Lista em ÍCONES por área (pedido do Dr. Jonas, 12/2026): [id, título, cor, ícone, ids]. Calculadora nova: pôr o id numa área. */
+const CALC_TEMAS = [
+    ["resp", "Respiratório", "#0a84ff", '<path d="M12 4v8M12 12c-1 1-3 1.5-4 1M12 12c1 1 3 1.5 4 1"/><path d="M8.5 6.5C6 7 4 10 4 14.5c0 2.5 1 4.5 3 4.5s3-1.5 3-4V8.5"/><path d="M15.5 6.5C18 7 20 10 20 14.5c0 2.5-1 4.5-3 4.5s-3-1.5-3-4V8.5"/>', ["wdf", "pram", "controle_asma", "crupe"]],
+    ["neuro", "Neurologia e trauma", "#5856d6", '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3V4z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3V4z"/>', ["glasgow", "pecarn_menor", "pecarn_maior", "crise", "bms"]],
+    ["infec", "Infecção e febre", "#ff9f0a", '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="M9 12l2 2 4-4"/>', ["rochester", "phoenix", "mcisaac", "oma", "sinusite", "dengue", "kawasaki", "kawasaki_inc", "raiva", "tetano"]],
+    ["hidra", "Hidratação e metabólico", "#34c759", '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>', ["desidratacao", "balanco", "cad_gravidade", "cad_edema", "cad_hidratacao", "cad_glicose", "cad_transicao"]],
+    ["emerg", "Emergência e intoxicação", "#ff3b30", '<path d="M12 3 21 19H3z"/><path d="M12 9v5M12 17h.01"/>', ["anafilaxia", "queimados", "paracetamol"]],
+    ["cardio", "Cardiovascular", "#ff2d55", '<path d="M3 12h4l2-4 3 8 2-4h7"/>', ["pa"]],
+    ["neo", "Neonatologia", "#30b0c7", '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', ["ictericia"]]
+];
+function calcTile(x) {
+    let t = CALC_TEMAS.find(m => m[4].includes(x.id)) || CALC_TEMAS[0];
+    let k = String(x.nome).indexOf(": ");
+    let cab = k < 0 ? x.nome : x.nome.slice(0, k), resto = k < 0 ? "" : x.nome.slice(k + 2);
+    return `<button type="button" class="sva-icone calc-tile" data-calc="${x.id}"><span class="in-q grande" style="background:${t[2]}"><svg class="in-i" viewBox="0 0 24 24" aria-hidden="true">${t[3]}</svg></span><b>${escaparHtml(cab.toLocaleUpperCase("pt-BR"))}</b>${resto ? `<small>${escaparHtml(resto)}</small>` : ""}</button>`;
+}
 function calcListar(termo) {
     let lista = document.getElementById("calcLista"); if (!lista) return;
     let n = s => (typeof normalizar === "function" ? normalizar(s) : String(s).toLowerCase());
     let t = n(termo || "");
-    let itens = CALCULADORAS.filter(calcDisponivel).filter(x => !t || n(x.nome + " " + (x.conduta || "")).includes(t))
-        .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
-    lista.innerHTML = itens.length ? itens.map(x => `<button type="button" class="in-row" data-calc="${x.id}">${calcIcone(x)}<div class="in-tx">${calcNomeHtml(x.nome, true)}</div><span class="in-d">${typeof inIcone === "function" ? inIcone("seta") : "›"}</span></button>`).join("")
-        : `<div class="calc-vazio">Nada encontrado.</div>`;
+    let todos = CALCULADORAS.filter(calcDisponivel);
+    lista.classList.add("calc-em-icones");
+    if (t) {
+        let itens = todos.filter(x => n(x.nome + " " + (x.conduta || "")).includes(t)).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+        lista.innerHTML = itens.length ? `<div class="sva-grade">${itens.map(calcTile).join("")}</div>` : `<div class="calc-vazio">Nada encontrado.</div>`;
+        return;
+    }
+    lista.innerHTML = CALC_TEMAS.map(m => {
+        let itens = todos.filter(x => m[4].includes(x.id)).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+        return itens.length ? `<h3 class="calc-grupo">${m[1]}</h3><div class="sva-grade">${itens.map(calcTile).join("")}</div>` : "";
+    }).join("");
+    /* segurança: calculadora sem área não some da tela */
+    let soltas = todos.filter(x => !CALC_TEMAS.some(m => m[4].includes(x.id)));
+    if (soltas.length) lista.innerHTML += `<h3 class="calc-grupo">Outras</h3><div class="sva-grade">${soltas.map(calcTile).join("")}</div>`;
 }
 
 function calcLer(id) { let c = document.getElementById(id); return c ? c.value : ""; }
