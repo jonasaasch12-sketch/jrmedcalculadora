@@ -88,7 +88,7 @@ registrarMedicamentos({
         cat: "cat-sintomaticos", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "ibuprofeno gotas alivium febre dor sintomaticos oral ambulatorial", nome: "Ibuprofeno Gotas (Alivium)", apres: "100 mg / mL",
         info: "<strong>Posologia:</strong> 1 gota/kg/dose VO de 6/6h ou 8/8h. Liberado >6 meses.", badge: "Teto: 400 mg (<12a) | 600 mg (≥12a)", recLabel: "Texto para selecionar e copiar:",
-        calc: (p, i) => { /* 1 gota = 5 mg. Teto por dose: 400 mg (80 gts) abaixo de 12 anos, 600 mg (120 gts) a partir de 12. Sem idade, usa o teto menor. */ let teto = (i !== "" && parseFloat(i) >= 12) ? 120 : 80; let v = Math.min(Math.round(p), teto); return { v: v + " gts", r: `${recHead}1) IBUPROFENO 100 MG/ML ------------------- 1 FR\nDAR ${v} GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,5°C).` }; },
+        calc: (p, i) => { /* 1 gota = 5 mg. Teto por dose: 400 mg (80 gts) abaixo de 12 anos, 600 mg (120 gts) a partir de 12. Sem idade, usa o teto menor. Abaixo de 6 meses: não prescreve. */ if (i !== "" && parseFloat(i) < 0.5) return { v: "Contraind.", r: "ATENÇÃO: Ibuprofeno não recomendado para menores de 6 meses." }; let teto = (i !== "" && parseFloat(i) >= 12) ? 120 : 80; let v = Math.min(Math.round(p), teto); return { v: v + " gts", r: `${recHead}1) IBUPROFENO 100 MG/ML ------------------- 1 FR\nDAR ${v} GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,5°C).` }; },
         detalhes: {
             indicacao: "Febre e dor; efeito anti-inflamatório.",
             dose: "1 gota/kg/dose (5 mg/kg) VO de 6/6h ou 8/8h.",
@@ -99,7 +99,7 @@ registrarMedicamentos({
         cat: "cat-sintomaticos", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "ibuprofeno gotas febre dor sintomaticos oral ambulatorial", nome: "Ibuprofeno Gotas", apres: "50 mg / mL",
         info: "<strong>Posologia:</strong> Dar 2 x Peso em gotas por via oral de 6/6 horas.", badge: "Teto: 400 mg (<12a) | 600 mg (≥12a)", recLabel: "Texto para selecionar e copiar:",
-        calc: (p, i) => { /* 1 gota = 2,5 mg. Teto por dose: 400 mg (160 gts) abaixo de 12 anos, 600 mg (240 gts) a partir de 12. Sem idade, usa o teto menor. */ let teto = (i !== "" && parseFloat(i) >= 12) ? 240 : 160; let v = Math.min(Math.round(p * 2), teto); return { v: v + " gts", r: `${recHead}1) IBUPROFENO GOTAS 50 MG/ML ---------------- 1 FR\nDAR ${v} GOTAS, VIA ORAL, DE 6/6 HORAS SE FEBRE (>37,5°C).` }; },
+        calc: (p, i) => { /* 1 gota = 2,5 mg. Teto por dose: 400 mg (160 gts) abaixo de 12 anos, 600 mg (240 gts) a partir de 12. Sem idade, usa o teto menor. Abaixo de 6 meses: não prescreve. */ if (i !== "" && parseFloat(i) < 0.5) return { v: "Contraind.", r: "ATENÇÃO: Ibuprofeno não recomendado para menores de 6 meses." }; let teto = (i !== "" && parseFloat(i) >= 12) ? 240 : 160; let v = Math.min(Math.round(p * 2), teto); return { v: v + " gts", r: `${recHead}1) IBUPROFENO GOTAS 50 MG/ML ---------------- 1 FR\nDAR ${v} GOTAS, VIA ORAL, DE 6/6 HORAS SE FEBRE (>37,5°C).` }; },
         detalhes: {
             indicacao: "Febre e dor; efeito anti-inflamatório.",
             dose: "2 gotas/kg/dose (5 mg/kg) VO de 6/6h.",
