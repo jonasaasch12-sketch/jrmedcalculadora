@@ -92,28 +92,49 @@ function montarMedCustomizado(id, regra) {
 // Chamado pelo listener do Firestore (script de autenticação) sempre que a
 // lista de medicamentos da equipe mudar — inclusive em tempo real, quando um
 // colega logado em outro aparelho adiciona ou remove algo.
+// DESEMPENHO NA ABERTURA (12/2026): antes, os 388 cards eram montados até 5 vezes seguidas ao abrir o app (carregamento,
+// confirmação de admin e a 1ª resposta de cada um dos 3 listeners da equipe). Agora:
+//  - dado da equipe igual ao que já está na tela (ex.: lista vazia de novo) não redesenha nada;
+//  - mudanças que chegam juntas são somadas num redesenho só (agendarInicializarApp, espera curta).
+// A sincronização continua em tempo real: qualquer mudança de verdade redesenha logo depois.
+let assinaturaEquipe = { meds: "[]", cats: "[]", fichas: "[]" };
+let timerInicializarApp = null;
+function agendarInicializarApp() {
+    clearTimeout(timerInicializarApp);
+    timerInicializarApp = setTimeout(() => { timerInicializarApp = null; inicializarApp(); }, 40);
+}
+function mudouEquipe(chave, lista) {
+    let nova; try { nova = JSON.stringify(lista || []); } catch (e) { nova = String(Math.random()); }
+    if (nova === assinaturaEquipe[chave]) return false;
+    assinaturaEquipe[chave] = nova;
+    return true;
+}
+
 window.atualizarMedicamentosCustomizados = function(lista) {
+    if (!mudouEquipe("meds", lista)) return;
     medsCustomizados = {};
     lista.forEach(item => {
         medsCustomizados[item.id] = montarMedCustomizado(item.id, item.dados);
     });
-    inicializarApp();
+    agendarInicializarApp();
 };
 
 // Chamado pelo listener do Firestore sempre que a lista de categorias da
 // equipe mudar (criação, edição de cor/emoji/subcategorias, ou exclusão).
 window.atualizarCategoriasCustomizadas = function(lista) {
+    if (!mudouEquipe("cats", lista)) return;
     categoriasCustomizadas = {};
     lista.forEach(item => { categoriasCustomizadas[item.id] = item.dados; });
-    inicializarApp();
+    agendarInicializarApp();
 };
 
 // Chamado pelo listener do Firestore sempre que alguma "ficha completa"
 // (contraindicação/interação/ajuste renal ou hepático) mudar.
 window.atualizarFichasMedicamentos = function(lista) {
+    if (!mudouEquipe("fichas", lista)) return;
     fichasMedicamentos = {};
     lista.forEach(item => { fichasMedicamentos[item.id] = item.dados; });
-    inicializarApp();
+    agendarInicializarApp();
 };
 
 // Monta o bloco "📋 Ficha completa" de um card: mostra os campos preenchidos
@@ -444,7 +465,10 @@ function atualizarAvisoPesoIdade(p, iRaw) {
 // ===================================================== 
 let instanciasRenderizadas = [];
 
+let adminDesenhado = false;   /* se os botões de administrador já estão nos cards (atualizarVisibilidadeAdmin) */
 function inicializarApp() {
+    clearTimeout(timerInicializarApp); timerInicializarApp = null;   /* um redesenho agendado vira este */
+    adminDesenhado = !!window.usuarioEhAdmin;
     let container = document.getElementById('app-container');
     let sidebarMenu = document.getElementById('sidebar-menu');
     let bottomMenu = document.getElementById('bottom-menu');
