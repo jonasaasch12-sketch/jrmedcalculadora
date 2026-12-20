@@ -514,7 +514,7 @@ registrarMedicamentos({
         cat: "cat-pele", sub: "🏠 Uso Ambulatorial (Vias Orais / Tópicos)",
         kw: "penvir penciclovir pomada herpes labial", nome: "Penvir Pomada (Penciclovir)", apres: "Pomada",
         info: "<strong>Conduta:</strong> Aplicar nas lesões de 8/8h por 7 dias.", badgeSt: "static-blue", badge: "Uso Tópico", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "Uso Tópico", r: `USO TÓPICO\n\n1) PENVIR POMADA ------------------------------- 1 TUBO\nAPLICAR NAS LESÕES DE 8/8 HORAS POR 7 DIAS.` }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 12) ? { v: "< 12 anos", r: "ATENÇÃO: penciclovir não recomendado abaixo de 12 anos (bula Penvir). Não prescrever." } : ({ v: "Uso Tópico", r: `USO TÓPICO\n\n1) PENVIR POMADA ------------------------------- 1 TUBO\nAPLICAR NAS LESÕES DE 8/8 HORAS POR 7 DIAS.` }),
         detalhes: {
             indicacao: "Herpes labial.",
             dose: "Aplicar nas lesões de 8/8h por 7 dias.",
