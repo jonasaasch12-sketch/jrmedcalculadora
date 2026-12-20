@@ -55,7 +55,7 @@ registrarMedicamentos({
         kw: "nitrofurantoina macrodantina cistite itu afebril infeccao urinaria baixa antibiotico oral",
         nome: "Nitrofurantoína (Cistite / ITU afebril)", apres: "Cápsula / comprimido 100 mg",
         info: "<strong>Posologia (Whitebook):</strong> 5–7 mg/kg/dia VO de 6/6h por 7 dias. Máx. 100 mg/dose. Não usar na ITU febril. <em>App: dose média de 6 mg/kg/dia.</em>", badge: "Máx: 100 mg/dose", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 1 / 12) return { v: "< 1 mês", r: "ATENÇÃO: nitrofurantoína contraindicada em menores de 1 mês (bula). Não prescrever." }; 
             /* Whitebook (ITU em Pediatria): ITU afebril 5-7 mg/kg/dia VO de 6/6h por 7 dias, máx. 100 mg/dose. Solução não é mais produzida: abrir a cápsula em água filtrada para fracionar. */
             /* Dose média da faixa: 6 mg/kg/dia. */
             let a = Math.min(p * 6 / 4, 100);

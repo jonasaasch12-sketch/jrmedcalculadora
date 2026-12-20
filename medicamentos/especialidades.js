@@ -10,7 +10,7 @@ registrarMedicamentos({
         cat: "cat-especialidades", sub: "🏠 Tópicos Otológicos", 
         kw: "otociriax ciprofloxacino ouvido otite", nome: "Otociriax Gotas", apres: "Uso Otológico",
         info: "<strong>Conduta:</strong> 3 gotas no ouvido de 12/12h por 7 dias.", badgeSt: "static-blue", badge: "3 Gotas", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "3 Gotas", r: `USO OTOLÓGICO\n\n1) OTOCIRIAX GOTAS --------------------------------- 1 FR\nAPLICAR 03 GOTAS NO OUVIDO, DE 12 EM 12 HORAS, DURANTE 7 DIAS.` }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 1) ? { v: "< 1 ano", r: "ATENÇÃO: Otociriax contraindicado em menores de 1 ano (bula). Não prescrever." } : ({ v: "3 Gotas", r: `USO OTOLÓGICO\n\n1) OTOCIRIAX GOTAS --------------------------------- 1 FR\nAPLICAR 03 GOTAS NO OUVIDO, DE 12 EM 12 HORAS, DURANTE 7 DIAS.` }),
         detalhes: {
             indicacao: "Otite externa.",
             dose: "3 gotas no ouvido afetado de 12/12h por 7 dias.",
@@ -43,7 +43,7 @@ registrarMedicamentos({
         cat: "cat-especialidades", sub: "🏠 Tópicos Oftalmológicos", 
         kw: "tobramicina dexametasona tobradex colirio olho conjuntivite alergia", nome: "Tobramicina + Dexametasona", apres: "Colírio",
         info: "<strong>Conduta:</strong> 1 gota de 6/6h por 7 dias.", badgeSt: "static-blue", badge: "1 Gota", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "1 Gota", r: `USO OFTALMOLÓGICO\n\n1) TOBRAMICINA + DEXAMETASONA COLÍRIO ------------------ 1 FR\nAPLICAR 1 GOTA EM CADA OLHO, DE 6/6 HORAS, POR 7 DIAS.` }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 2) ? { v: "< 2 anos", r: "ATENÇÃO: tobramicina + dexametasona não aprovada para menores de 2 anos (bula). Não prescrever." } : ({ v: "1 Gota", r: `USO OFTALMOLÓGICO\n\n1) TOBRAMICINA + DEXAMETASONA COLÍRIO ------------------ 1 FR\nAPLICAR 1 GOTA EM CADA OLHO, DE 6/6 HORAS, POR 7 DIAS.` }),
         detalhes: {
             indicacao: "Conjuntivite bacteriana com inflamação importante.",
             dose: "1 gota em cada olho de 6/6h por 7 dias.",
@@ -226,7 +226,7 @@ registrarMedicamentos({
         cat: "cat-especialidades", sub: "🏠 Tópicos Otológicos",
         kw: "otosporin polimixina neomicina hidrocortisona ouvido otite externa", nome: "Otosporin Solução Otológica", apres: "Uso Otológico (corticoide + antibiótico)",
         info: "<strong>Conduta:</strong> 3 gotas no ouvido de 8/8h por 7 dias.", badgeSt: "static-blue", badge: "3 Gotas", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "3 Gotas", r: `USO OTOLÓGICO\n\n1) OTOSPORIN SOLUÇÃO OTOLÓGICA ------------------- 1 FR\nAPLICAR 03 GOTAS NO OUVIDO ______ DE 8/8 HORAS POR 7 DIAS.` }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 1) ? { v: "< 1 ano", r: "ATENÇÃO: Otosporin contraindicado em menores de 1 ano (bula). Não prescrever." } : ({ v: "3 Gotas", r: `USO OTOLÓGICO\n\n1) OTOSPORIN SOLUÇÃO OTOLÓGICA ------------------- 1 FR\nAPLICAR 03 GOTAS NO OUVIDO ______ DE 8/8 HORAS POR 7 DIAS.` }),
         detalhes: {
             indicacao: "Otite externa (sem IVAS; manipulação ou piscina).",
             dose: "3 gotas no ouvido de 8/8h por 7 dias.",
@@ -248,7 +248,7 @@ registrarMedicamentos({
         cat: "cat-especialidades", sub: "🏠 Tópicos Oftalmológicos",
         kw: "tobracort pomada oftalmologica tobramicina dexametasona hordeolo terçol", nome: "Tobracort Pomada Oftalmológica", apres: "Tobramicina + Dexametasona (pomada)",
         info: "<strong>Conduta:</strong> Aplicar no olho de 8/8h por 7 dias.", badgeSt: "static-blue", badge: "Uso Oftálmico", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "Uso Oftálmico", r: `USO OFTALMOLÓGICO\n\n1) TOBRACORT POMADA OFTALMOLÓGICA -------------- 1 TUBO\nAPLICAR NO OLHO ______ DE 8/8 HORAS POR 7 DIAS.` }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 2) ? { v: "< 2 anos", r: "ATENÇÃO: Tobracort não aprovado para menores de 2 anos (bula). Não prescrever." } : ({ v: "Uso Oftálmico", r: `USO OFTALMOLÓGICO\n\n1) TOBRACORT POMADA OFTALMOLÓGICA -------------- 1 TUBO\nAPLICAR NO OLHO ______ DE 8/8 HORAS POR 7 DIAS.` }),
         detalhes: {
             indicacao: "Hordéolo (terçol).",
             dose: "Aplicar no olho de 8/8h por 7 dias.",
@@ -309,7 +309,7 @@ registrarMedicamentos({
         cat: "cat-especialidades", sub: "🏠 Tópicos Genitais",
         kw: "flogo rosa benzidamina banho de assento vaginite vulvovaginite", nome: "Flogo-Rosa (Banho de Assento)", apres: "Sachê",
         info: "<strong>Conduta:</strong> 1 sachê em 1 L de água morna, banho de assento 2x ao dia por 5 dias.", badgeSt: "static-blue", badge: "1 Sachê", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "1 Sachê", r: `USO TÓPICO\n\n1) FLOGO-ROSA ------------------------------- 10 SACHÊS\nDILUIR 01 SACHÊ EM 1 LITRO DE ÁGUA MORNA E FAZER BANHO DE ASSENTO 2 VEZES AO DIA POR 5 DIAS.` }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 2) ? { v: "< 2 anos", r: "ATENÇÃO: Flogo-Rosa liberado a partir de 2 anos (bula). Não prescrever." } : ({ v: "1 Sachê", r: `USO TÓPICO\n\n1) FLOGO-ROSA ------------------------------- 10 SACHÊS\nDILUIR 01 SACHÊ EM 1 LITRO DE ÁGUA MORNA E FAZER BANHO DE ASSENTO 2 VEZES AO DIA POR 5 DIAS.` }),
         detalhes: {
             indicacao: "Vulvovaginite.",
             dose: "1 sachê em 1 L de água morna, banho de assento 2x/dia por 5 dias.",

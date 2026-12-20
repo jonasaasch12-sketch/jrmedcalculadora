@@ -52,7 +52,7 @@ registrarMedicamentos({
         cat: "cat-vomitos", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "bromoprida gotas vomito nausea antiemetico oral ambulatorial", nome: "Bromoprida Gotas", apres: "4 mg / mL",
         info: "<strong>Posologia:</strong> 1 gota por kg de peso até de 8/8h.", badge: "", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => { let v = Math.min(Math.round(p), 40); return { v: v + " gts", r: `${recHead}1) BROMOPRIDA GOTAS 4 MG/ML --------------- 1 FR\nDAR ${v} GOTAS VIA ORAL ATÉ DE 8/8 HORAS SE NÁUSEAS E VÔMITOS.` }; },
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 1) return { v: "< 1 ano", r: "ATENÇÃO: bromoprida contraindicada em menores de 1 ano (bula). Não prescrever." };  let v = Math.min(Math.round(p), 40); return { v: v + " gts", r: `${recHead}1) BROMOPRIDA GOTAS 4 MG/ML --------------- 1 FR\nDAR ${v} GOTAS VIA ORAL ATÉ DE 8/8 HORAS SE NÁUSEAS E VÔMITOS.` }; },
         detalhes: {
             indicacao: "Náuseas e vômitos.",
             dose: "1 gota/kg/dose VO até de 8/8h.",
@@ -63,7 +63,7 @@ registrarMedicamentos({
         cat: "cat-vomitos", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "dramin dimenidrinato gotas vomito nausea antiemetico oral ambulatorial", nome: "Dimenidrinato Gotas (Dramin)", apres: "25 mg / mL",
         info: "<strong>Posologia:</strong> A partir de 2 anos. 1 gota por kg de peso de 6/6h.", badge: "", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => { let v = Math.min(Math.round(p), 40); return { v: v + " gts", r: `${recHead}1) DIMENIDRINATO GOTAS 25 MG/ML (DRAMIN) -- 1 FR\nDAR ${v} GOTAS VIA ORAL DE 6/6 HORAS SE NÁUSEAS E VÔMITOS.` }; },
+        calc: (p, i) => { if (i !== "" && parseFloat(i) < 2) return { v: "< 2 anos", r: "ATENÇÃO: dimenidrinato (Dramin) liberado a partir de 2 anos. Abaixo disso, não prescrever." }; let v = Math.min(Math.round(p), 40); return { v: v + " gts", r: `${recHead}1) DIMENIDRINATO GOTAS 25 MG/ML (DRAMIN) -- 1 FR\nDAR ${v} GOTAS VIA ORAL DE 6/6 HORAS SE NÁUSEAS E VÔMITOS.` }; },
         detalhes: {
             indicacao: "Náuseas, vômitos e cinetose.",
             dose: "1 gota/kg/dose VO de 6/6h.",

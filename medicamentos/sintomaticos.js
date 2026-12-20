@@ -248,7 +248,7 @@ registrarMedicamentos({
         cat: "cat-sintomaticos", sub: "🏠 Uso Ambulatorial (Vias Orais)",
         kw: "tramadol tramal dor analgesico opioide gotas oral", nome: "Tramadol Gotas", apres: "100 mg / mL (2,5 mg/gota)",
         info: "<strong>Posologia:</strong> 1 mg/kg/dose de 6/6h. Máx. 400 mg/dia.", badge: "Máx: 100 mg/dose", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 1) return { v: "< 1 ano", r: "ATENÇÃO: tramadol gotas só a partir de 1 ano (bula). Não prescrever." }; 
             // 1 mg/kg/dose (faixa 1-2 mg/kg) de 6/6h. Máximo 400 mg/dia = 100 mg/dose (40 gotas).
             let gts = Math.min(Math.round(p / 2.5), 40);
             return { v: gts + " gts", r: `${recHead}1) TRAMADOL GOTAS 100 MG/ML ---------------- 1 FR\nDAR ${gts} GOTAS (${(gts * 2.5).toFixed(1)} MG), VIA ORAL, DE 6/6 HORAS, SE DOR. MÁXIMO 400 MG POR DIA.` };

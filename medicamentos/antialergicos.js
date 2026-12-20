@@ -49,6 +49,7 @@ registrarMedicamentos({
         calc: (p, i) => {
             if (i === "") return { v: "—", r: "Insira a idade acima." };
             let id = parseFloat(i);
+            if (id < 0.5) return { v: "< 6 meses", r: "ATENÇÃO: desloratadina liberada a partir de 6 meses. Abaixo disso, não prescrever." };
             let t = "10 ML"; if(id<2) t="2 ML"; else if(id<5) t="2,5 ML"; else if(id<10) t="5 ML";
             return { v: t.replace("ML", "mL"), r: `${recHead}1) DESLORATADINA XAROPE 0,5 MG/ML ---------- 1 FR\nDAR ${t} VIA ORAL UMA VEZ AO DIA, POR 5 DIAS.` };
         },
