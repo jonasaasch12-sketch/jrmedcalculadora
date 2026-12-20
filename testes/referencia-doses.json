@@ -4355,6 +4355,24 @@
   "70 kg | idade 4": "[26.3–52.5 mL/h] VIA ENDOVENOSA (CHOQUE SÉPTICO - INFUSÃO CONTÍNUA)\n\nSOLUÇÃO: NORADRENALINA 2 MG/ML (1 MG/ML BASE) 2 ML + SG 5% 248 ML (TOTAL 250 ML = 8 MCG/ML).\nVELOCIDADES NA BIC:\n • 0,05 MCG/KG/MIN: 26.3 ML/H\n • 0,1 MCG/KG/MIN: 52.5 ML/H\n • 0,2 MCG/KG/MIN: 105.0 ML/H\n • 0,5 MCG/KG/MIN: 262.5 ML/H\n • 1 MCG/KG/MIN: 525.0 ML/H\n • 2 MCG/KG/MIN: 1050.0 ML/H\n\nTITULAR PELA PA E PELA PERFUSÃO. PODE SER INICIADA EM ACESSO PERIFÉRICO.",
   "70 kg | idade 13": "[26.3–52.5 mL/h] VIA ENDOVENOSA (CHOQUE SÉPTICO - INFUSÃO CONTÍNUA)\n\nSOLUÇÃO: NORADRENALINA 2 MG/ML (1 MG/ML BASE) 2 ML + SG 5% 248 ML (TOTAL 250 ML = 8 MCG/ML).\nVELOCIDADES NA BIC:\n • 0,05 MCG/KG/MIN: 26.3 ML/H\n • 0,1 MCG/KG/MIN: 52.5 ML/H\n • 0,2 MCG/KG/MIN: 105.0 ML/H\n • 0,5 MCG/KG/MIN: 262.5 ML/H\n • 1 MCG/KG/MIN: 525.0 ML/H\n • 2 MCG/KG/MIN: 1050.0 ML/H\n\nTITULAR PELA PA E PELA PERFUSÃO. PODE SER INICIADA EM ACESSO PERIFÉRICO."
  },
+ "notuss": {
+  "3 kg | idade -": "[—] Insira a idade: a dose do Notuss é por idade (a partir de 2 anos).",
+  "3 kg | idade 0.5": "[< 2 anos] ATENÇÃO: Notuss não deve ser usado em menores de 2 anos (bula).",
+  "3 kg | idade 4": "[2,5 mL 8/8h] USO ORAL\n\n1) NOTUSS XAROPE PEDIÁTRICO ------------------ 1 FR\nDAR 2,5 ML, VIA ORAL, DE 8/8 HORAS, POR ATÉ 10 DIAS.",
+  "3 kg | idade 13": "[15 mL 12/12h] USO ORAL\n\n1) NOTUSS XAROPE ADULTO ---------------------- 1 FR\nDAR 15 ML, VIA ORAL, DE 12/12 HORAS, POR ATÉ 10 DIAS.",
+  "10 kg | idade -": "[—] Insira a idade: a dose do Notuss é por idade (a partir de 2 anos).",
+  "10 kg | idade 0.5": "[< 2 anos] ATENÇÃO: Notuss não deve ser usado em menores de 2 anos (bula).",
+  "10 kg | idade 4": "[2,5 mL 8/8h] USO ORAL\n\n1) NOTUSS XAROPE PEDIÁTRICO ------------------ 1 FR\nDAR 2,5 ML, VIA ORAL, DE 8/8 HORAS, POR ATÉ 10 DIAS.",
+  "10 kg | idade 13": "[15 mL 12/12h] USO ORAL\n\n1) NOTUSS XAROPE ADULTO ---------------------- 1 FR\nDAR 15 ML, VIA ORAL, DE 12/12 HORAS, POR ATÉ 10 DIAS.",
+  "25 kg | idade -": "[—] Insira a idade: a dose do Notuss é por idade (a partir de 2 anos).",
+  "25 kg | idade 0.5": "[< 2 anos] ATENÇÃO: Notuss não deve ser usado em menores de 2 anos (bula).",
+  "25 kg | idade 4": "[2,5 mL 8/8h] USO ORAL\n\n1) NOTUSS XAROPE PEDIÁTRICO ------------------ 1 FR\nDAR 2,5 ML, VIA ORAL, DE 8/8 HORAS, POR ATÉ 10 DIAS.",
+  "25 kg | idade 13": "[15 mL 12/12h] USO ORAL\n\n1) NOTUSS XAROPE ADULTO ---------------------- 1 FR\nDAR 15 ML, VIA ORAL, DE 12/12 HORAS, POR ATÉ 10 DIAS.",
+  "70 kg | idade -": "[—] Insira a idade: a dose do Notuss é por idade (a partir de 2 anos).",
+  "70 kg | idade 0.5": "[< 2 anos] ATENÇÃO: Notuss não deve ser usado em menores de 2 anos (bula).",
+  "70 kg | idade 4": "[2,5 mL 8/8h] USO ORAL\n\n1) NOTUSS XAROPE PEDIÁTRICO ------------------ 1 FR\nDAR 2,5 ML, VIA ORAL, DE 8/8 HORAS, POR ATÉ 10 DIAS.",
+  "70 kg | idade 13": "[15 mL 12/12h] USO ORAL\n\n1) NOTUSS XAROPE ADULTO ---------------------- 1 FR\nDAR 15 ML, VIA ORAL, DE 12/12 HORAS, POR ATÉ 10 DIAS."
+ },
  "oleo_mineral": {
   "3 kg | idade -": "[—] Insira a idade acima.",
   "3 kg | idade 0.5": "[Contraind.] ATENÇÃO: Não usar óleo mineral em menores de 4 anos ou com risco de aspiração.",
