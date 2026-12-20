@@ -48,9 +48,11 @@ jobs:
       - name: Montar o site
         run: |
           mkdir _site
-          rsync -a --exclude .git --exclude .github --exclude testes oficial/ _site/
+          # Arquivos internos (instruções do Claude, skills, documentação) não vão para o site (12/2026)
+          INTERNOS="--exclude /CLAUDE.md --exclude /AGENTS.md --exclude /.claude --exclude /docs"
+          rsync -a --exclude .git --exclude .github --exclude testes $INTERNOS oficial/ _site/
           mkdir _site/teste
-          rsync -a --exclude .git --exclude .github --exclude testes --exclude CNAME teste/ _site/teste/
+          rsync -a --exclude .git --exclude .github --exclude testes --exclude CNAME $INTERNOS teste/ _site/teste/
 
       - uses: actions/configure-pages@v6
 
