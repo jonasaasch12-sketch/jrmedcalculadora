@@ -449,6 +449,38 @@ registrarMedicamentos({
             atencao: "Contém corticoide (betametasona): evitar uso prolongado. Não usar em menores de 2 anos."
         }
     },
+    "notuss": {
+        cat: "cat-respiratorio", sub: "🏠 Uso Ambulatorial (Vias Orais / Inalatórios)",
+        kw: "notuss tosse seca gripe resfriado sintomas gripais xarope antitussigeno dropropizina difenidramina pseudoefedrina paracetamol",
+        nome: "Notuss Xarope (Paracetamol + Difenidramina + Pseudoefedrina + Dropropizina)", apres: "Pediátrico (2 a 11 anos) e adulto (12 anos ou mais)",
+        info: "<strong>Posologia (bula):</strong> 2-6a: 2,5 mL do pediátrico | 6-12a: 5 mL do pediátrico, 3 a 4x/dia | ≥ 12a: 15 mL do adulto de 12/12h. No máximo 10 dias.", badge: "", recLabel: "Texto para selecionar e copiar:",
+        calc: (p, i) => {
+            /* Bula Notuss (via Consulta Remédios, 12/2026): pediátrico 2-6 anos 2,5 mL e 6-12 anos 5 mL, 3 a 4x/dia; adulto 15 mL 12/12h; < 2 anos: não usar. Receita com 3x/dia (8/8h), o menor da faixa. */
+            if (i === "") return { v: "—", r: "Insira a idade: a dose do Notuss é por idade (a partir de 2 anos)." };
+            let id = parseFloat(String(i).replace(',', '.'));
+            if (id < 2) return { v: "< 2 anos", r: "ATENÇÃO: Notuss não deve ser usado em menores de 2 anos (bula)." };
+            if (id >= 12) return { v: "15 mL 12/12h", r: `${recHead}1) NOTUSS XAROPE ADULTO ---------------------- 1 FR\nDAR 15 ML, VIA ORAL, DE 12/12 HORAS, POR ATÉ 10 DIAS.` };
+            let ml = id < 6 ? "2,5 ML" : "5 ML";
+            return { v: ml.replace(" ML", " mL") + " 8/8h", r: `${recHead}1) NOTUSS XAROPE PEDIÁTRICO ------------------ 1 FR\nDAR ${ml}, VIA ORAL, DE 8/8 HORAS, POR ATÉ 10 DIAS.` };
+        },
+        detalhes: {
+            indicacao: "Sintomas gripais e tosse seca (sem catarro), de quadro gripal ou outras doenças respiratórias.",
+            dose: "Xarope pediátrico: 2 a 6 anos 2,5 mL; 6 a 12 anos 5 mL; 3 a 4 vezes ao dia. 12 anos ou mais: xarope adulto 15 mL de 12/12h (bula).",
+            atencao: "Não usar em menores de 2 anos nem por mais de 10 dias. Contém paracetamol: não associar a outro produto com paracetamol. Causa sonolência. Evitar em hipertensão, cardiopatia, diabetes, tireoide e glaucoma."
+        },
+        ficha: {
+            apresentacoes: "Xarope pediátrico (por mL: paracetamol 12 mg, cloridrato de difenidramina 1,5 mg, cloridrato de pseudoefedrina 1,5 mg, dropropizina 1,5 mg) e xarope adulto (por mL: paracetamol 50 mg, difenidramina 3 mg, pseudoefedrina 3 mg, dropropizina 3 mg); frascos de 120 mL com copo-medida de 10 mL. Pastilhas (uso adulto).",
+            indicacoes: "Alívio dos sintomas gripais e da tosse seca, do quadro gripal ou de outras doenças do aparelho respiratório.",
+            dose: "Xarope pediátrico: 2 a 6 anos, 2,5 mL (1/4 do copo-medida) 3 a 4 vezes ao dia.\n6 a 12 anos: 5 mL (1/2 copo-medida) 3 a 4 vezes ao dia.\nXarope adulto (a partir de 12 anos): 15 mL de 12/12 horas.",
+            doseMaxima: "Não usar por mais de 10 dias. Sem melhora em 3 dias ou com febre alta: reavaliar.",
+            via: "Oral.",
+            alertasPediatricos: "Não usar em menores de 2 anos. O xarope adulto e as pastilhas não são para menores de 12 anos. Contém paracetamol (somar com outros produtos que tenham paracetamol). Sonolência; doses altas causam nervosismo, tontura e insônia. Contém açúcar.",
+            contraindicacoes: "Hipersensibilidade aos componentes. Hipertensão, doença cardíaca, diabetes, doenças da tireoide, glaucoma e hipertrofia prostática (salvo indicação médica). Uso de inibidores da MAO (esperar 14 dias). Gravidez e lactação.",
+            efeitosAdversos: "Sonolência e distúrbios gastrintestinais leves. Doses muito altas: nervosismo, tontura, insônia. Predispostos: aumento da pressão, estimulação cardíaca e arritmias, aumento da glicemia.",
+            interacoes: "Inibidores da MAO (crise hipertensiva), dissulfiram. Soma o efeito sedativo de álcool, barbitúricos, hipnóticos, opioides, sedativos e tranquilizantes. Evitar com anti-hipertensivos e antidepressivos.",
+            fonteRevisao: "Bula Notuss® (paracetamol + cloridrato de difenidramina + cloridrato de pseudoefedrina + dropropizina), via Consulta Remédios, consultada em 12/2026."
+        }
+    },
     "torante": {
         cat: "cat-respiratorio", sub: "🏠 Uso Ambulatorial (Vias Orais / Inalatórios)",
         kw: "torante hedera helix tosse expectorante xarope antitussigeno", nome: "Torante Xarope (Hedera helix)", apres: "15 mg / mL",
