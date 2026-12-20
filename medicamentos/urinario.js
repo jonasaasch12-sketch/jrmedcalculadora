@@ -183,7 +183,7 @@ registrarMedicamentos({
         kw: "ampicilina itu febril recem nascido lactente menor de 2 meses neonatal infeccao urinaria",
         nome: "Ampicilina EV (ITU febril < 2 meses)", apres: "FA 1 g (diluir a 30 mg/mL)",
         info: "<strong>Conduta (Whitebook):</strong> pela idade gestacional e dias de vida; > 1 mês: 50–100 mg/kg/dia de 6/6h. Por 7–14 dias.", badge: "< 2 meses", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (faixa da fonte do card) */ if (i !== "" && parseFloat(i) >= 2 / 12) return { v: "≥ 2 meses", r: "ATENÇÃO: este card é da ITU febril em menores de 2 meses (Whitebook). A partir de 2 meses, usar o card da ITU da idade." }; 
             /* Whitebook (ITU febril < 2 meses): IG <= 34 sem e <= 7 d 50 mg/kg/dose 12/12h; IG <= 34 sem e 8-28 d 75 mg/kg/dose 12/12h; IG > 34 sem até 28 d 50 mg/kg/dose 8/8h; > 1 mês 50-100 mg/kg/dia 6/6h. Diluir em SF 0,9% a 30 mg/mL, EV em 30 min, por 7-14 dias. */
             let d = mg => `${mg.toFixed(0)} MG`;
             return { v: `${d(p * 50).toLowerCase()} (50 mg/kg)`, r: `VIA ENDOVENOSA (ITU FEBRIL < 2 MESES)\n\nAMPICILINA 1 G - DILUIR EM SF 0,9% A 30 MG/ML E INFUNDIR EM 30 MINUTOS, POR 7 A 14 DIAS:\n • IG ≤ 34 SEMANAS E ≤ 7 DIAS DE VIDA: ${d(p * 50)} (50 MG/KG/DOSE) EV DE 12/12 HORAS\n • IG ≤ 34 SEMANAS E 8 A 28 DIAS: ${d(p * 75)} (75 MG/KG/DOSE) EV DE 12/12 HORAS\n • IG > 34 SEMANAS ATÉ 28 DIAS: ${d(p * 50)} (50 MG/KG/DOSE) EV DE 8/8 HORAS\n • MAIOR DE 1 MÊS: ${d(p * 12.5)} A ${d(p * 25)} (50 A 100 MG/KG/DIA) EV DE 6/6 HORAS` };
@@ -208,7 +208,7 @@ registrarMedicamentos({
         kw: "gentamicina itu febril recem nascido lactente menor de 2 meses neonatal infeccao urinaria aminoglicosideo",
         nome: "Gentamicina EV (ITU febril < 2 meses)", apres: "Ampola 40 mg/mL (diluir a 5 mg/mL)",
         info: "<strong>Conduta (Whitebook):</strong> 4 a 5 mg/kg/dose com intervalo pela idade gestacional e dias de vida. Por 7–14 dias.", badge: "< 2 meses", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (faixa da fonte do card) */ if (i !== "" && parseFloat(i) >= 2 / 12) return { v: "≥ 2 meses", r: "ATENÇÃO: este card é da ITU febril em menores de 2 meses (Whitebook). A partir de 2 meses, usar o card da ITU da idade." }; 
             /* Whitebook (ITU febril < 2 meses): IG <= 29 sem: 0-7 d 5 mg/kg 48/48h; 8-28 d 4 mg/kg 36/36h; >= 29 d 4 mg/kg 24/24h. IG 30-34: 0-7 d 4,5 mg/kg 36/36h; >= 8 d 4 mg/kg 24/24h. IG >= 35 e <= 7 d: 4 mg/kg 24/24h. Diluir em SF 0,9% a 5 mg/mL, EV em 60 min, 7-14 dias. */
             let d = mg => `${(mg / 40).toFixed(2)} ML (${mg.toFixed(1)} MG)`;
             return { v: `${(p * 4 / 40).toFixed(2)}–${(p * 5 / 40).toFixed(2)} mL`, r: `VIA ENDOVENOSA (ITU FEBRIL < 2 MESES)\n\nGENTAMICINA 40 MG/ML - DILUIR EM SF 0,9% A 5 MG/ML E INFUNDIR EM 60 MINUTOS, POR 7 A 14 DIAS:\n\nIG ≤ 29 SEMANAS:\n • 0 A 7 DIAS DE VIDA: ${d(p * 5)} (5 MG/KG/DOSE) DE 48/48 HORAS\n • 8 A 28 DIAS: ${d(p * 4)} (4 MG/KG/DOSE) DE 36/36 HORAS\n • 29 DIAS OU MAIS: ${d(p * 4)} (4 MG/KG/DOSE) DE 24/24 HORAS\n\nIG 30 A 34 SEMANAS:\n • 0 A 7 DIAS: ${d(p * 4.5)} (4,5 MG/KG/DOSE) DE 36/36 HORAS\n • 8 DIAS OU MAIS: ${d(p * 4)} (4 MG/KG/DOSE) DE 24/24 HORAS\n\nIG ≥ 35 SEMANAS E ≤ 7 DIAS:\n • ${d(p * 4)} (4 MG/KG/DOSE) DE 24/24 HORAS` };

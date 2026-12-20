@@ -217,7 +217,7 @@ registrarMedicamentos({
         kw: "ampicilina recem nascido neonato neonatal sepse neonatal meningite idade gestacional dias de vida",
         nome: "Ampicilina EV (Sepse Neonatal)", apres: "FA 1 g (+ 10 mL AD = 100 mg/mL)",
         info: "<strong>Conduta (Whitebook):</strong> dose pela idade gestacional, dias de vida e doença do SNC (ver receita).", badge: "Neonatal", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (faixa da fonte do card) */ if (i !== "" && parseFloat(i) > 0.0767) return { v: "> 28 dias", r: "ATENÇÃO: dose de sepse neonatal (Whitebook) só até 28 dias de vida. Acima disso, usar o card da sepse/infecção da idade." }; 
             /* Whitebook (Sepse em Pediatria, 02/2026). Sem doença do SNC: IG <= 34 sem: <= 7 d 50 mg/kg/dose 12/12h; 8-28 d 75 mg/kg/dose 12/12h; IG > 34 sem: 50 mg/kg/dose 8/8h. Com doença do SNC: <= 7 d 200-300 mg/kg/dia 8/8h; > 7 d 300 mg/kg/dia 6/6h. FA 1 g em 10 mL = 100 mg/mL. */
             let d = mg => `${mg.toFixed(0)} MG = ${(mg / 100).toFixed(2)} ML`;
             return { v: `${(p * 50 / 100).toFixed(2)} mL (50 mg/kg)`, r: `VIA ENDOVENOSA (SEPSE NEONATAL)\n\nAMPICILINA 1 G (RECONSTITUIR EM 10 ML DE AD = 100 MG/ML)\n\nSEM DOENÇA DO SNC:\n • IG ≤ 34 SEMANAS E ≤ 7 DIAS DE VIDA: ${d(p * 50)} (50 MG/KG/DOSE) EV DE 12/12 HORAS\n • IG ≤ 34 SEMANAS E 8 A 28 DIAS: ${d(p * 75)} (75 MG/KG/DOSE) EV DE 12/12 HORAS\n • IG > 34 SEMANAS: ${d(p * 50)} (50 MG/KG/DOSE) EV DE 8/8 HORAS\n\nCOM DOENÇA DO SNC (MENINGITE):\n • ≤ 7 DIAS DE VIDA: ${d(p * 200 / 3)} A ${d(p * 100)} (200 A 300 MG/KG/DIA) EV DE 8/8 HORAS\n • > 7 DIAS DE VIDA: ${d(p * 75)} (300 MG/KG/DIA) EV DE 6/6 HORAS` };
@@ -264,7 +264,7 @@ registrarMedicamentos({
         kw: "cefotaxima claforan recem nascido neonato neonatal sepse neonatal meningite",
         nome: "Cefotaxima EV (Sepse Neonatal)", apres: "FA 500 mg (+ 5 mL AD = 100 mg/mL)",
         info: "<strong>Conduta (Whitebook):</strong> < 1 semana: 50–100 mg/kg/dia 12/12h; 1–4 semanas: 75–150 mg/kg/dia 8/8h.", badge: "Neonatal", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (faixa da fonte do card) */ if (i !== "" && parseFloat(i) > 0.0767) return { v: "> 28 dias", r: "ATENÇÃO: dose de sepse neonatal (Whitebook) só até 28 dias de vida. Acima disso, usar o card da sepse/infecção da idade." }; 
             /* Whitebook (Sepse em Pediatria, 02/2026): neonatos < 1 semana 50-100 mg/kg/dia EV de 12/12h; 1-4 semanas 75-150 mg/kg/dia EV de 8/8h. FA 500 mg em 5 mL de AD = 100 mg/mL. */
             let d = mg => `${mg.toFixed(0)} MG = ${(mg / 100).toFixed(2)} ML`;
             return { v: `${(p * 25 / 100).toFixed(2)}–${(p * 50 / 100).toFixed(2)} mL 12/12h`, r: `VIA ENDOVENOSA (SEPSE NEONATAL)\n\nCEFOTAXIMA 500 MG (RECONSTITUIR EM 5 ML DE AD = 100 MG/ML)\n\n • < 1 SEMANA DE VIDA: ${d(p * 25)} A ${d(p * 50)} (50 A 100 MG/KG/DIA) EV DE 12/12 HORAS\n • 1 A 4 SEMANAS DE VIDA: ${d(p * 25)} A ${d(p * 50)} (75 A 150 MG/KG/DIA) EV DE 8/8 HORAS` };
@@ -429,7 +429,7 @@ registrarMedicamentos({
         kw: "adrenalina epinefrina reanimacao neonatal sala de parto recem nascido rn bradicardia veia umbilical cateter umbilical parada",
         nome: "Adrenalina Intravascular: Reanimação Neonatal", apres: "Ampola 1 mg/mL diluída em SF (0,1 mg/mL)",
         info: "<strong>Posologia (SBP 2026):</strong> 0,02 mg/kg (0,2 mL/kg da diluída a 0,1 mg/mL), na veia umbilical, rápido + flush de 3 mL de SF. Repetir a cada 3 a 5 min.", badge: "RN ≥34 semanas", recLabel: "Texto para copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (faixa da fonte do card) */ if (i !== "" && parseFloat(i) > 0.0767) return { v: "> 28 dias", r: "ATENÇÃO: reanimação neonatal (PRN-SBP) vale para o recém-nascido até 28 dias. Acima disso, usar a adrenalina do PALS." }; 
             /* PRN-SBP 2026 (Quadro 8 / Anexo 7): 1 mL de adrenalina 1 mg/mL + 9 mL de SF = 0,1 mg/mL; dose 0,02 mg/kg = 0,2 mL/kg, seringa de 1 mL */
             let ml = Math.round(p * 0.2 * 100) / 100, t = String(ml).replace('.', ','), mg = String(Math.round(p * 0.02 * 1000) / 1000).replace('.', ',');
             return { v: ml + " mL", r: `VIA ENDOVENOSA (VEIA UMBILICAL) - REANIMAÇÃO NEONATAL\n\n Diluir 1 mL de adrenalina 1 mg/mL em 9 mL de SF 0,9% (0,1 mg/mL).\n Aspirar ${t} mL (${mg} mg = 0,02 mg/kg) em seringa de 1 mL e infundir rápido na veia umbilical, seguido de flush de 3 mL de SF.\n Repetir a cada 3 a 5 minutos se a FC continuar < 60 bpm.` };
@@ -458,7 +458,7 @@ registrarMedicamentos({
         kw: "adrenalina epinefrina endotraqueal canula traqueal tubo reanimacao neonatal sala de parto recem nascido rn",
         nome: "Adrenalina Endotraqueal: Reanimação Neonatal (dose única)", apres: "Ampola 1 mg/mL diluída em SF (0,1 mg/mL)",
         info: "<strong>Posologia (SBP 2026):</strong> 0,1 mg/kg (1 mL/kg da diluída a 0,1 mg/mL) dentro da cânula traqueal. Uso único, enquanto se faz o cateter umbilical.", badge: "Uso único", recLabel: "Texto para copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (faixa da fonte do card) */ if (i !== "" && parseFloat(i) > 0.0767) return { v: "> 28 dias", r: "ATENÇÃO: reanimação neonatal (PRN-SBP) vale para o recém-nascido até 28 dias. Acima disso, usar a adrenalina do PALS." }; 
             /* PRN-SBP 2026: via traqueal 0,1 mg/kg = 1,0 mL/kg da diluída (0,1 mg/mL), seringa de 5 mL, dose única; sem flush */
             let ml = Math.round(p * 1.0 * 10) / 10, t = String(ml).replace('.', ','), mg = String(Math.round(p * 0.1 * 100) / 100).replace('.', ',');
             return { v: ml + " mL", r: `VIA ENDOTRAQUEAL (CÂNULA TRAQUEAL) - REANIMAÇÃO NEONATAL\n\n Diluir 1 mL de adrenalina 1 mg/mL em 9 mL de SF 0,9% (0,1 mg/mL).\n Aspirar ${t} mL (${mg} mg = 0,1 mg/kg) em seringa de 5 mL e infundir no interior da cânula traqueal (não no conector). Ventilar em seguida.\n DOSE ÚNICA, enquanto o cateter venoso umbilical é obtido. Não fazer flush de SF.` };
@@ -485,7 +485,7 @@ registrarMedicamentos({
         kw: "expansor de volume soro fisiologico sf expansao hipovolemia reanimacao neonatal sala de parto recem nascido rn choque",
         nome: "Expansor de Volume (SF 0,9%): Reanimação Neonatal", apres: "SF 0,9%",
         info: "<strong>Posologia (SBP 2026):</strong> 10 mL/kg na veia umbilical, lentamente, em 5 a 10 min. Pode repetir 10 mL/kg 1 vez, após corrigir a técnica.", badge: "10 mL/kg", recLabel: "Texto para copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (faixa da fonte do card) */ if (i !== "" && parseFloat(i) > 0.0767) return { v: "> 28 dias", r: "ATENÇÃO: reanimação neonatal (PRN-SBP) vale para o recém-nascido até 28 dias. Acima disso, usar a expansão de volume do PALS." }; 
             /* PRN-SBP 2026: SF 0,9% 10 mL/kg em 5-10 min; dose adicional de 10 mL/kg se sem resposta após corrigir VPP, massagem, acesso e adrenalina */
             let ml = Math.round(p * 10);
             return { v: ml + " mL", r: `VIA ENDOVENOSA (VEIA UMBILICAL) - REANIMAÇÃO NEONATAL\n\n SF 0,9% ${ml} mL (10 mL/kg), na veia umbilical, lentamente, em 5 a 10 minutos (2 seringas de 20 mL).\n Sem resposta: conferir cânula, O2 a 100%, VPP, massagem, acesso e dose da adrenalina; depois, pode repetir ${ml} mL.` };
