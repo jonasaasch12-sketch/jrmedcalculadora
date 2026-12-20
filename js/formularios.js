@@ -387,7 +387,8 @@ async function excluirMedicamentoCustom(idRemedio) {
 
 // Chamado pelo script do Firebase assim que sabemos se o usuário é admin,
 // para redesenhar os cards já exibindo (ou escondendo) o botão "Remover".
-window.atualizarVisibilidadeAdmin = function() { inicializarApp(); };
+// Só redesenha se o estado de administrador mudou (quem não é admin não precisa de um redesenho a mais na abertura).
+window.atualizarVisibilidadeAdmin = function() { if (!!window.usuarioEhAdmin !== adminDesenhado) agendarInicializarApp(); };
 
 // Registra o Service Worker para funcionar melhor com internet instável no plantão.
 // Só funciona quando hospedado via https:// (ex: Firebase Hosting) — em file://

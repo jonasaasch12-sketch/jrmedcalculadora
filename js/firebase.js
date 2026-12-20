@@ -564,7 +564,7 @@ window.carregarUsuarios = async function () {
         let semPermissao = (e.code || "").includes("permission");
         caixa.innerHTML = semPermissao
             ? '<div class="usu-erro"><strong>Falta liberar a coleção "usuarios" no Firebase.</strong> No console do Firebase → Firestore Database → Regras, acrescente o bloco de regras que o Claude enviou e clique em Publicar.</div>'
-            : `<div class="usu-erro">Não foi possível carregar: ${e.message}</div>`;
+            : `<div class="usu-erro">Não foi possível carregar: ${escaparHtml(String(e.message || e.code || "erro desconhecido"))}</div>`;   /* texto do erro escapado antes de ir para a tela */
     }
 };
 
