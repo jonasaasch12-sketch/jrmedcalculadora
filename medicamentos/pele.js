@@ -459,7 +459,7 @@ registrarMedicamentos({
         cat: "cat-pele", sub: "🏠 Uso Ambulatorial (Vias Orais / Tópicos)", 
         kw: "trok-g trokg pomada creme corticoide pele ambulatorial topica", nome: "Trok-G", apres: "Creme",
         info: "<strong>Conduta:</strong> Fina camada 1-2x/dia (Max 2 semanas).", badgeSt: "static-blue", badge: "Uso Tópico", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "Uso Tópico", r: `USO TÓPICO\n\n1) TROK-G -------------------------------------- 1 BISNAGA\nAPLICAR FINA CAMADA 1 A 2 VEZES AO DIA (MÁXIMO 2 SEMANAS).` }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 2) ? { v: "< 2 anos", r: "ATENÇÃO: Trok-G contraindicado em menores de 2 anos (bula). Não prescrever." } : ({ v: "Uso Tópico", r: `USO TÓPICO\n\n1) TROK-G -------------------------------------- 1 BISNAGA\nAPLICAR FINA CAMADA 1 A 2 VEZES AO DIA (MÁXIMO 2 SEMANAS).` }),
         detalhes: {
             indicacao: "Dermatites com infecção fúngica ou bacteriana associada.",
             dose: "Fina camada 1 a 2 vezes ao dia.",
@@ -481,7 +481,7 @@ registrarMedicamentos({
         cat: "cat-pele", sub: "🏠 Uso Ambulatorial (Vias Orais / Tópicos)",
         kw: "quadriderm creme betametasona gentamicina tolnaftato clioquinol dermatite", nome: "Quadriderm Creme", apres: "Creme",
         info: "<strong>Conduta:</strong> Aplicar 2 vezes ao dia por 5 dias.", badgeSt: "static-blue", badge: "Uso Tópico", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "Uso Tópico", r: `USO TÓPICO\n\n1) QUADRIDERM CREME ---------------------------- 1 TUBO\nAPLICAR 2 VEZES AO DIA POR 5 DIAS.` }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 3) ? { v: "< 3 anos", r: "ATENÇÃO: Quadriderm contraindicado em menores de 3 anos (bula). Não prescrever." } : ({ v: "Uso Tópico", r: `USO TÓPICO\n\n1) QUADRIDERM CREME ---------------------------- 1 TUBO\nAPLICAR 2 VEZES AO DIA POR 5 DIAS.` }),
         detalhes: {
             indicacao: "Dermatites com infecção associada.",
             dose: "Aplicar 2x/dia por 5 dias.",

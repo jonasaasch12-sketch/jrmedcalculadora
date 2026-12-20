@@ -23,6 +23,8 @@ const atualizar = process.argv.includes('--atualizar');
 
 // Tetos por dose: o 1º número do resultado (quadro azul do card) nunca pode passar disso.
 const TETOS = {
+    vigabatrina_cp: 1500, // mg por dose (3 g/dia, bula Sabril)
+    loperamida: 4,        // mg por dose (bula Imosec: máx. 16 mg/dia)
     gluconato_calcio_pals: 30, // mL (3.000 mg)
     cefdinir: 6,               // mL de 250 mg/5 mL = 300 mg/dose (600 mg/dia, bula)
     pantoprazol: 40,           // mg/dia (bula, ≥ 40 kg)

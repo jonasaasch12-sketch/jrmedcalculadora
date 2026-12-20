@@ -155,7 +155,7 @@ registrarMedicamentos({
         cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "mebendazol verme vermifugo parasitose oral ambulatorial", nome: "Mebendazol Suspensão", apres: "20 mg / mL",
         info: "<strong>Conduta:</strong> 5 mL dose única. Repetir em 14 dias.", badgeSt: "static-blue", badge: "5 mL", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "5 mL", r: `${recHead}1) MEBENDAZOL 20 MG/ML ------------------- 1 FR\nDAR 5 ML VIA ORAL, DOSE ÚNICA. REPETIR APÓS 14 DIAS.` }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 1) ? { v: "< 1 ano", r: "ATENÇÃO: mebendazol contraindicado em menores de 1 ano (bula). Não prescrever." } : ({ v: "5 mL", r: `${recHead}1) MEBENDAZOL 20 MG/ML ------------------- 1 FR\nDAR 5 ML VIA ORAL, DOSE ÚNICA. REPETIR APÓS 14 DIAS.` }),
         detalhes: {
             indicacao: "Verminoses (ascaridíase, ancilostomíase, tricuríase, enterobíase).",
             dose: "5 mL (100 mg) VO em dose única. Repetir em 14 dias.",
@@ -869,9 +869,9 @@ registrarMedicamentos({
             if (i === "") return { v: "—", r: "Insira a idade: a loperamida é contraindicada abaixo de 2 anos (bula)." };
             if (parseFloat(String(i).replace(',', '.')) < 2) return { v: "< 2 anos", r: "ATENÇÃO: loperamida contraindicada em menores de 2 anos (bula)." };
             /* 0,08-0,24 mg/kg/dose; arredonda em 1/2 comprimido (1 mg) */
-            let r1 = x => Math.max(1, Math.round(x)), a = r1(p * 0.08), b = Math.max(a, Math.floor(p * 0.24));
+            let r1 = x => Math.max(1, Math.round(x)), a = Math.min(r1(p * 0.08), 4), b = Math.min(Math.max(a, Math.floor(p * 0.24)), 4); /* teto 4 mg/dose (bula Imosec: dose inicial do adulto 4 mg, máx. 16 mg/dia) */
             let cp = x => x === 1 ? "1/2" : String(x / 2).replace('.', ',');
-            return { v: `${a}-${b} mg`, r: `${recHead}1) LOPERAMIDA 2 MG COMPRIMIDO ---------- 1 CX\nTOMAR ${a === b ? a : a + " A " + b} MG (${a === b ? cp(a) : cp(a) + " A " + cp(b)} COMPRIMIDO), VIA ORAL, 2 A 3 VEZES AO DIA. NÃO USAR SE A DIARREIA FOR INFECCIOSA (COM FEBRE OU SANGUE).` };
+            return { v: `${a}-${b} mg`, r: `${recHead}1) LOPERAMIDA 2 MG COMPRIMIDO ---------- 1 CX\nTOMAR ${a === b ? a : a + " A " + b} MG (${a === b ? cp(a) : cp(a) + " A " + cp(b)} COMPRIMIDO), VIA ORAL, 2 A 3 VEZES AO DIA (MÁXIMO 16 MG POR DIA). NÃO USAR SE A DIARREIA FOR INFECCIOSA (COM FEBRE OU SANGUE).` };
         },
         detalhes: {
             indicacao: "Diarreia não infecciosa.",

@@ -453,14 +453,14 @@ registrarMedicamentos({
         info: "<strong>Posologia (Manual HIAS 2026):</strong> início 50 mg/kg/dia, aumentar por semana conforme resposta até 150 mg/kg/dia em 2 tomadas. Máx. 200 mg/kg/dia (em geral 150).", badge: "", recLabel: "Texto para selecionar e copiar:",
         calc: (p) => {
             /* início 50 mg/kg/dia ÷ 12/12h, arredondado em 1/4 de comprimido de 500 mg (125 mg) */
-            let mg = Math.max(125, Math.round(p * 25 / 125) * 125);
+            let mg = Math.min(Math.max(125, Math.round(p * 25 / 125) * 125), 1500); /* teto 1.500 mg/dose = 3 g/dia (bula Sabril: acima de 3 g/dia só em casos excepcionais) */
             let q = mg / 500, cp = q === 0.25 ? "1/4" : q === 0.5 ? "1/2" : q === 0.75 ? "3/4" : String(q).replace('.', ',');
-            return { v: `${mg} mg 12/12h`, r: `${recHead}1) VIGABATRINA 500 MG COMPRIMIDO ---------- 1 CX\nINICIAR COM ${mg} MG (${cp} COMPRIMIDO), VIA ORAL, DE 12/12 HORAS (50 MG/KG/DIA). AUMENTAR POR SEMANA, CONFORME A RESPOSTA, ATÉ 150 MG/KG/DIA.` };
+            return { v: `${mg} mg 12/12h`, r: `${recHead}1) VIGABATRINA 500 MG COMPRIMIDO ---------- 1 CX\nINICIAR COM ${mg} MG (${cp} COMPRIMIDO), VIA ORAL, DE 12/12 HORAS (${mg === 1500 ? "3 G/DIA, TETO DA BULA" : "50 MG/KG/DIA"}). AUMENTAR POR SEMANA, CONFORME A RESPOSTA, ATÉ 150 MG/KG/DIA.` };
         },
         detalhes: {
             indicacao: "Epilepsia (ex.: espasmos infantis).",
             dose: "Início 50 mg/kg/dia; aumentar a cada semana até 150 mg/kg/dia em 2 tomadas (o card arredonda em 1/4 de comprimido).",
-            atencao: "Máx. 200 mg/kg/dia (em geral 150 mg/kg/dia). Constrição concêntrica do campo visual, irreversível."
+            atencao: "Máx. 200 mg/kg/dia (em geral 150 mg/kg/dia); o card não passa de 1.500 mg/dose (3 g/dia, bula Sabril). Constrição concêntrica do campo visual, irreversível."
         },
         ficha: {
             apresentacoes: "Comprimido de 500 mg.",

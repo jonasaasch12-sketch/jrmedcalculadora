@@ -48,7 +48,7 @@ registrarMedicamentos({
         cat: "cat-antibioticos", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "amoxicilina clavulanato clavulin pneumonia otite antibiotico oral ambulatorial", nome: "Amoxicilina + Clavulanato", apres: "400 mg + 57 mg / 5 mL",
         info: "<strong>Posologia:</strong> 45 mg/kg/dia de 12/12h por 7 dias.", badge: "", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => { let v = round05((p * 45 * 5) / 800), tot = Math.ceil(parseFloat(v) * 2 * 7); /* total do tratamento em mL: 2 doses x 7 dias */ return { v: v + " mL", r: `${recHead}1) AMOXICILINA + CLAVULANATO 400+57 MG/5ML - ${tot} ML\nDAR ${v} ML, VIA ORAL, DE 12/12 HORAS POR 7 DIAS.\nCONSERVAR NA GELADEIRA (NÃO NA PORTA).` }; },
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 2 / 12) return { v: "< 2 meses", r: "ATENÇÃO: amoxicilina + clavulanato BD (400 + 57 mg) liberada a partir de 2 meses (bula). Não prescrever." };  let v = round05((p * 45 * 5) / 800), tot = Math.ceil(parseFloat(v) * 2 * 7); /* total do tratamento em mL: 2 doses x 7 dias */ return { v: v + " mL", r: `${recHead}1) AMOXICILINA + CLAVULANATO 400+57 MG/5ML - ${tot} ML\nDAR ${v} ML, VIA ORAL, DE 12/12 HORAS POR 7 DIAS.\nCONSERVAR NA GELADEIRA (NÃO NA PORTA).` }; },
         detalhes: {
             indicacao: "Pneumonia, otite e sinusite com falha à amoxicilina.",
             dose: "45 mg/kg/dia VO de 12/12h por 7 dias.",

@@ -542,7 +542,7 @@ registrarMedicamentos({
         cat: "cat-respiratorio", sub: "🏠 Uso Ambulatorial (Vias Orais / Inalatórios)",
         kw: "acebrofilina brondilat tosse expectorante broncodilatador xarope", nome: "Acebrofilina Xarope Pediátrico", apres: "25 mg / 5 mL",
         info: "<strong>Posologia:</strong> Peso ÷ 5 mL de 12/12h por 5 dias (máx. 10 mL).", badge: "Máx: 10 mL/dose", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 2) return { v: "< 2 anos", r: "ATENÇÃO: acebrofilina contraindicada em menores de 2 anos (bula). Não prescrever." }; 
             let v = Math.min(parseFloat(round05(p / 5)), 10).toFixed(1);
             return { v: v + " mL", r: `${recHead}1) ACEBROFILINA XAROPE 25 MG/5 ML -------- 1 FR\nDAR ${v} ML, VIA ORAL, DE 12/12 HORAS, POR 5 DIAS.` };
         },
@@ -759,7 +759,7 @@ registrarMedicamentos({
         cat: "cat-respiratorio", sub: "🏠 Uso Ambulatorial (Vias Orais)",
         kw: "percoff levodropropizina tosse seca antitussigeno xarope", nome: "Percoff Xarope", apres: "6 mg / mL",
         info: "<strong>Posologia:</strong> < 12 anos: 5 mL; > 12 anos: 10 mL, de 8/8h por 5 dias.", badge: "Tosse seca", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: (p, i) => {
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 2) return { v: "< 2 anos", r: "ATENÇÃO: levodropropizina (Percoff) contraindicada em menores de 2 anos (bula). Não prescrever." }; 
             let id = parseFloat(i);
             let ml = !isNaN(id) && id >= 12 ? 10 : 5;
             let obs = isNaN(id) ? "\n(< 12 anos: 5 mL; > 12 anos: 10 mL.)" : "";
