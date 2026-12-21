@@ -280,8 +280,8 @@ registrarMedicamentos({
         cat: "cat-sintomaticos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
         kw: "buscopan composto hioscina escopolamina dipirona colica dor abdominal endovenoso hospitalar injetavel", nome: "Buscopan Composto EV", apres: "Ampola 6,67 + 333,4 mg/mL",
         info: "<strong>Conduta:</strong> 0,03 x Peso em mL EV lento (5 min).", badge: "", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
-            let v = (p * 0.03).toFixed(2);
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 0.25) return { v: "< 3 meses", r: "ATENÇÃO: Buscopan Composto não deve ser usado em menores de 3 meses (bula). Não prescrever." }; 
+            let v = Math.min(p * 0.03, 5).toFixed(2); /* teto 5 mL = 1 ampola por vez (bula Buscopan Composto) */
             return { v: v + " mL", r: `VIA ENDOVENOSA (CÓLICA / DOR ABDOMINAL)\n\n Fazer ${v} mL de Buscopan Composto EV LENTO, em 5 minutos, de 8/8 ou 6/6 horas, se dor.` };
         },
         detalhes: {
@@ -352,7 +352,7 @@ registrarMedicamentos({
         cat: "cat-sintomaticos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
         kw: "tramadol tramal injetavel endovenoso ev dor intensa analgesico opioide", nome: "Tramadol EV", apres: "Ampola 50 mg / mL",
         info: "<strong>Conduta:</strong> 1 mg/kg/dose de 8/8h, diluído em 50-100 mL de SF 0,9%.", badge: "Máx: 100 mg/dose", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 1) return { v: "< 1 ano", r: "ATENÇÃO: tramadol injetável só a partir de 1 ano (bula Tramal). Não prescrever." }; 
             let mg = Math.min(p * 1, 100), ml = mg / 50;
             return { v: `${ml.toFixed(1)} mL`, r: `VIA ENDOVENOSA\n\n1) TRAMADOL 50 MG/ML: aspirar ${ml.toFixed(1)} mL (${mg.toFixed(0)} mg = 1 mg/kg) + 50 a 100 mL de SF 0,9%, EV, de 8/8 horas, se dor intensa.` };
         },

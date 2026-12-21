@@ -757,8 +757,8 @@ registrarMedicamentos({
         cat: "cat-diarreia", sub: "🏥 Uso Hospitalar (Via Retal)",
         kw: "fleet enema lavagem intestinal fecaloma constipacao via retal", nome: "Fleet Enema", apres: "Solução retal",
         info: "<strong>Conduta:</strong> 2,5 mL/kg via retal.", badge: "", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
-            let ml = Math.round(p * 2.5);
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 2) return { v: "< 2 anos", r: "ATENÇÃO: Fleet Enema (fosfato de sódio) não usar abaixo de 2 anos (risco de hiperfosfatemia). Não prescrever." }; 
+            let ml = Math.min(Math.round(p * 2.5), 133); /* teto 133 mL = 1 frasco adulto; mais de 1 frasco em 24 h pode ser prejudicial (bula) */
             return { v: `${ml} mL`, r: `VIA RETAL\n\n1) FLEET ENEMA: aplicar ${ml} mL (2,5 mL/kg) via retal.` };
         },
         detalhes: {
