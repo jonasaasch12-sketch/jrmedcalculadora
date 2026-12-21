@@ -8,6 +8,13 @@
 // =====================================================
 const categoriasAdulto = [
     {
+        /* 1ª categoria, como na pediatria (pedido do Dr. Jonas, 12/2026). Também abre pela tela inicial → Adulto → "Exame físico e orientações" */
+        id: "ad-cat-exame-fisico", titulo: "Exame Físico", curto: "Exame", cor: "tarja-exame", icone: "cat-exame-fisico",
+        patologias: [
+            { nome: "Avaliação Geral", remedios: ["ad_exame_masculino", "ad_exame_feminino"] }
+        ]
+    },
+    {
         id: "ad-cat-sintomaticos", titulo: "Sintomáticos", curto: "Sintom.", cor: "tarja-sintomaticos",
         patologias: [
             { nome: "Febre e Dor (Vias Orais)", remedios: ["ad_dipirona_vo@500", "ad_paracetamol_vo@500", "ad_ibuprofeno_600_cp", "ad_cetoprofeno_100_cp", "ad_nimesulida_100_cp"] },
