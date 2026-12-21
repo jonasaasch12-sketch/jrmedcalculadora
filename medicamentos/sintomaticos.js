@@ -77,7 +77,7 @@ registrarMedicamentos({
         cat: "cat-sintomaticos", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "paracetamol bebe solução oral febre dor oral ambulatorial", nome: "Paracetamol Bebê", apres: "100 mg / mL",
         info: "<strong>Posologia:</strong> Dar 0,15 x Peso mL por via oral de 6/6 horas.", badge: "", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => { let v = Math.min(parseFloat(round05(0.15 * p)), 7).toFixed(1); /* teto 7 mL = 700 mg/dose, o mesmo das gotas 200 mg/mL (35 gotas) */ return { v: v + " mL", r: `${recHead}1) PARACETAMOL SOLUÇÃO BEBÊ 100 MG/ML ------ 1 FR\nDAR ${v} ML, VIA ORAL, DE 6/6 HORAS SE DOR OU FEBRE (>37,5°C).` }; },
+        calc: (p) => { let v = Math.min(parseFloat(round05(0.15 * p)), 10).toFixed(1); /* teto 10 mL = 1 g/dose = 4 g/dia de 6/6h, a dose máxima da bula do paracetamol */ return { v: v + " mL", r: `${recHead}1) PARACETAMOL SOLUÇÃO BEBÊ 100 MG/ML ------ 1 FR\nDAR ${v} ML, VIA ORAL, DE 6/6 HORAS SE DOR OU FEBRE (>37,5°C).` }; },
         detalhes: {
             indicacao: "Febre e dor leve a moderada em lactentes.",
             dose: "0,15 mL/kg/dose (15 mg/kg) VO de 6/6h, se dor ou febre.",

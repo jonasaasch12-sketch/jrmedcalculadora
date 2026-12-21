@@ -23,10 +23,10 @@ const atualizar = process.argv.includes('--atualizar');
 
 // Tetos por dose: o 1º número do resultado (quadro azul do card) nunca pode passar disso.
 const TETOS = {
-    amox: 10,             // mL de 250 mg/5 mL = 500 mg/dose (bula Amoxil, > 40 kg)
-    amox400: 10.5,        // mL de 400 mg/5 mL = 840 mg/dose (bula, até 875 mg de 12/12h)
-    clav: 10.5,           // mL de 400+57 mg/5 mL = 840 mg de amoxicilina/dose
-    pct_bebe: 7,          // mL de 100 mg/mL = 700 mg/dose (igual às gotas)
+    amox: 40,             // mL de 250 mg/5 mL = 2 g/dose (6 g/dia, bula Amoxil)
+    amox400: 37.5,        // mL de 400 mg/5 mL = 3 g/dose de 12/12h (bula Amoxil)
+    clav: 11,             // mL de 400+57 mg/5 mL = 880 mg de amoxicilina/dose (adulto da bula: 875 mg)
+    pct_bebe: 10,         // mL de 100 mg/mL = 1 g/dose (bula: 4 g/dia)
     vigabatrina_cp: 1500, // mg por dose (3 g/dia, bula Sabril)
     loperamida: 4,        // mg por dose (bula Imosec: máx. 16 mg/dia)
     gluconato_calcio_pals: 30, // mL (3.000 mg)
