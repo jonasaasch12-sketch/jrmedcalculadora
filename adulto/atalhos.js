@@ -7,10 +7,132 @@
 // A busca usa a MESMA conta da Prescrição do adulto (adultoBuscaGrupos / adultoBuscaCampos / adultoRankear): cada remédio uma vez só,
 // nada marcado, sinônimos, mais parecido primeiro (regras fixas da busca, CLAUDE.md).
 // "Meus atalhos" do adulto: só neste aparelho (localStorage "jrmed_atalhos_meus_adulto"), à parte dos da pediatria.
-// Da pediatria só se usam peças que não guardam dado: atalhosCopiar, limparAtalhos, ehTablet, ehCelular, ATALHOS_CSS e os limites ATALHOS_MAX*.
-// Carregado depois de adulto/adulto.js e de js/atalhos.js.
+// SEPARADO DA PEDIATRIA (regra do Dr. Jonas, 12/2026: "não pode mexer nada da pediatria"): nada aqui chama, troca ou fecha peça da janela da
+// pediatria (js/atalhos.js). A ideia veio de lá, mas o estilo, a cópia para a área de transferência, a limpeza da lista e a detecção de
+// tablet/celular são cópias próprias do adulto. Só as funções de texto comuns ao site (escaparHtml, textoNaoPrescreve, textoReceitaDeItens) são usadas.
+// Carregado depois de adulto/adulto.js.
 // =====================================================
 const ATALHOS_AD_CHAVE_MEUS = "jrmed_atalhos_meus_adulto";
+const ATALHOS_AD_MAX = 30, ATALHOS_AD_MAX_TEXTO = 5000, ATALHOS_AD_MAX_NOME = 40, ATALHOS_AD_MAX_KIT = 15;
+
+/* aparelho (cópia própria do adulto): tablet abre em painel; celular não tem atalhos */
+function adultoEhTablet() {
+    let toque = /Android|iPad/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    return toque && Math.min(screen.width, screen.height) >= 600;
+}
+function adultoEhCelular() { return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && !adultoEhTablet(); }
+
+/* só aceita os três formatos, com limite de tamanho */
+function atalhosAdLimpar(lista) {
+    if (!Array.isArray(lista)) return [];
+    return lista.map(a => {
+        if (!a || typeof a.nome !== "string" || !a.nome.trim()) return null;
+        let nome = a.nome.trim().slice(0, ATALHOS_AD_MAX_NOME);
+        if (a.tipo === "card" && typeof a.id === "string") return { tipo: "card", id: a.id.slice(0, 80), nome };
+        if (a.tipo === "kit" && Array.isArray(a.ids)) {
+            let ids = a.ids.filter(x => typeof x === "string").map(x => x.slice(0, 80)).slice(0, ATALHOS_AD_MAX_KIT);
+            return ids.length ? { tipo: "kit", nome, ids } : null;
+        }
+        if (typeof a.texto === "string" && a.texto.trim()) return { tipo: "texto", nome, texto: a.texto.slice(0, ATALHOS_AD_MAX_TEXTO) };
+        return null;
+    }).filter(Boolean).slice(0, ATALHOS_AD_MAX);
+}
+
+/* copia pela própria janela (o foco está nela quando o médico clica) */
+function atalhosAdCopiar(doc, texto, botao) {
+    let win = doc.defaultView;
+    let ok = () => {
+        if (!botao) return;
+        let antes = botao.textContent;
+        botao.classList.add("copiado"); botao.textContent = "✓ Copiado";
+        setTimeout(() => { botao.classList.remove("copiado"); botao.textContent = antes; }, 1100);
+    };
+    let reserva = () => {
+        let ta = doc.createElement("textarea");
+        ta.value = texto; ta.style.position = "fixed"; ta.style.opacity = "0";
+        doc.body.appendChild(ta); ta.select();
+        try { doc.execCommand("copy"); ok(); } catch (e) { }
+        ta.remove();
+    };
+    try { win.navigator.clipboard.writeText(texto).then(ok, reserva); } catch (e) { reserva(); }
+}
+
+/* estilo da janela (mesmo desenho da janela da pediatria; o azul vira verde no adultoVerde, atalhosAdCss) */
+const ATALHOS_AD_CSS = `
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--texto)}
+:root{--fundo:#eef2f6;--card:#fff;--texto:#0b1220;--suave:#2f3b4a;--borda:#9aa7b5;--azul:#0b3d6b;--acento:#0d47a1;--ok:#1b5e20}
+:root.escuro{--fundo:#0b0f14;--card:#161c24;--texto:#ffffff;--suave:#d5dde6;--borda:#56616e;--azul:#0d2a47;--acento:#8cc4ff;--ok:#81c784}
+:root.escuro .b.forte{color:#0b1220}
+.topo{display:flex;align-items:center;gap:8px;background:var(--azul);color:#fff;padding:8px 10px;position:sticky;top:0;z-index:2}
+.logo{font-weight:800;letter-spacing:.3px;white-space:nowrap}
+.logo span{opacity:.9;font-weight:700}
+.esp{flex:1}
+.dica{background:#fff8d6;color:#3d2e00;font-size:13px;font-weight:700;text-align:center;padding:5px 10px;border-bottom:1px solid #e3cf7a}
+:root.escuro .dica{background:#3a3110;color:#ffe9a0;border-color:#5c4d17}
+.topo #at-novo-pac{background:#fff;color:var(--azul);font-weight:800;white-space:nowrap}
+.topo #at-novo-pac:hover{background:#e3f0ff}
+body.min .topo #at-novo-pac{display:none}
+.topo button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.topo button:hover{background:rgba(255,255,255,.28)}
+.corpo{padding:10px;display:grid;gap:10px}
+.sec{background:var(--card);border:1px solid var(--borda);border-radius:10px;padding:10px}
+.sec h2{margin:0 0 8px;font-size:12.5px;font-weight:800;letter-spacing:1px;color:var(--texto);display:flex;align-items:center;justify-content:space-between}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.b{border:1px solid var(--borda);background:var(--fundo);color:var(--texto);border-radius:8px;padding:8px 11px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:left}
+.b:hover{border-color:var(--acento);color:var(--acento)}
+.b.forte{background:var(--acento);border-color:var(--acento);color:#fff;font-weight:600}
+.b.forte:hover{filter:brightness(1.08);color:#fff}
+.b.copiado,.b.forte.copiado{background:var(--ok);border-color:var(--ok);color:#fff}
+input{width:100%;border:1px solid var(--borda);background:var(--card);color:var(--texto);border-radius:7px;padding:7px 9px;font:inherit;font-size:15px;font-weight:600;border-width:1.5px}
+input::placeholder,textarea::placeholder{color:#55606e;font-weight:500;opacity:1}
+:root.escuro input::placeholder,:root.escuro textarea::placeholder{color:#aab4bf}
+label.campo{display:block;font-size:12.5px;font-weight:700;color:var(--texto)}
+label.campo input{margin-top:3px}
+input:focus{outline:2px solid var(--acento);outline-offset:-1px}
+.sub{font-size:12.5px;font-weight:700;color:var(--suave);margin:8px 0 4px}
+.meu{display:inline-flex}
+.meu .x{border-left:0;border-radius:0 8px 8px 0;padding:7px 7px;color:var(--suave)}
+.meu .b:first-child{border-radius:8px 0 0 8px}
+.meu .mais{color:var(--acento);font-weight:800;padding:7px 9px;font-size:13px}
+.meu .mais.copiado{color:#fff}
+.novo{display:none;gap:6px;flex-direction:column;margin-top:6px}
+.novo.on{display:flex}
+textarea{width:100%;min-height:130px;border:1px solid var(--borda);background:var(--card);color:var(--texto);border-radius:7px;padding:6px 8px;font:inherit;font-size:12.5px;resize:vertical}
+.linha2{display:flex;gap:6px}
+.linha2 .peso{width:90px;flex:none}
+.res{display:grid;gap:6px;margin-top:8px}
+.item{border:1px solid var(--borda);border-radius:8px;padding:7px 9px;background:var(--fundo)}
+.item .n{font-weight:700;font-size:14.5px}
+.item .a{font-size:13px;color:var(--suave);font-weight:500}
+.item .d{margin:4px 0 6px;font-size:16px;color:var(--acento);font-weight:600;white-space:pre-line}
+.vazio{font-size:13.5px;color:var(--suave);padding:6px 2px}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.cab .x{padding:2px 7px;font-size:12px;color:var(--suave)}
+.txt{font:600 13px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;margin-top:4px;color:var(--texto)}
+.forte.b{flex:1;text-align:center}
+body.min .corpo{display:none}
+body.min .rod{display:none}
+body.painel .topo{gap:6px;padding:8px}
+body.painel .logo .marca{display:none}
+body.painel .topo button{padding:6px 8px}
+body.min .dica{display:none}
+body.min{cursor:pointer}
+body.min #at-min{display:none}
+body.min .topo .esp{text-align:right}
+body.min .topo .esp::after{content:"▲";font-size:14px;opacity:.9}
+.abas{display:flex;gap:6px}
+.aba{flex:1;line-height:1.15;border:1.5px solid var(--borda);background:var(--card);color:var(--texto);border-radius:8px;padding:7px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.aba.on{background:var(--acento);border-color:var(--acento);color:#fff}
+:root.escuro .aba.on{color:#0b1220}
+.aviso{background:#fff3cd;color:#3d2e00;border:1px solid #e0b84a;border-radius:8px;padding:7px 9px;font-size:13px;font-weight:600}
+:root.escuro .aviso{background:#3a3110;color:#ffe9a0;border-color:#5c4d17}
+.onde{font-weight:600;color:var(--suave)}
+.sis{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sis .n{font-size:14px}
+.ja{font-size:12.5px;font-weight:700;color:var(--ok)}
+.rod{font-size:12px;font-weight:600;color:var(--suave);text-align:center;padding:0 10px 10px}
+`;
 
 let janelaAtalhosAdulto = null;
 let atalhosAdEstado = { minimizado: false, painel: null };
@@ -20,16 +142,16 @@ let atalhosAdEsc = { calc: {}, sis: {}, kit: {} }; /* escolhas dos botões em ca
 let atalhosAdIndice = null;
 
 function atalhosAdDisponivel() {
-    return typeof adultoAtivo === "function" && adultoAtivo() && !(typeof ehCelular === "function" && ehCelular());
+    return typeof adultoAtivo === "function" && adultoAtivo() && !adultoEhCelular();
 }
 
 /* ----- Meus atalhos do adulto (só neste aparelho) ----- */
 function atalhosAdCarregar() {
-    try { atalhosAdMeus = limparAtalhos(JSON.parse(localStorage.getItem(ATALHOS_AD_CHAVE_MEUS) || "[]")); }
+    try { atalhosAdMeus = atalhosAdLimpar(JSON.parse(localStorage.getItem(ATALHOS_AD_CHAVE_MEUS) || "[]")); }
     catch (e) { atalhosAdMeus = []; }
 }
 function atalhosAdGravar(lista) {
-    atalhosAdMeus = limparAtalhos(lista);
+    atalhosAdMeus = atalhosAdLimpar(lista);
     try { localStorage.setItem(ATALHOS_AD_CHAVE_MEUS, JSON.stringify(atalhosAdMeus)); } catch (e) { }
 }
 
@@ -125,10 +247,10 @@ function atalhosAdRolarTopo(doc, campoId) {
 function htmlAtalhosAdulto() {
     return `
 <div class="topo">
-  <div class="logo"><span class="marca">JR MED </span><span>⚡ Atalhos · Adulto</span></div>
-  <div class="esp"></div>
+  <div class="logo"><span class="marca">JR MED</span></div>
   <button id="at-novo-pac" title="Limpa peso, idade, busca e a receita do adulto">↺ Novo paciente</button>
   <button id="at-min" title="Diminuir / aumentar a janela">Diminuir</button>
+  <div class="esp"></div>
   ${atalhosAdEstado.painel ? `<button id="at-fechar" title="Fechar os atalhos">✕</button>` : ""}
 </div>
 <div class="dica">Clique no botão, depois Ctrl+V no prontuário</div>
@@ -149,7 +271,7 @@ function htmlAtalhosAdulto() {
         <div class="res" id="at-sis-res"></div>
       </div>
       <div id="at-aba-kit" hidden>
-        <input id="at-kit-nome" placeholder="Nome da prescrição (ex.: Cistite, Lombalgia)" maxlength="${ATALHOS_MAX_NOME}">
+        <input id="at-kit-nome" placeholder="Nome da prescrição (ex.: Cistite, Lombalgia)" maxlength="${ATALHOS_AD_MAX_NOME}">
         <div class="sub">Itens da prescrição</div>
         <div id="at-kit-lista"></div>
         <input id="at-kit-busca" placeholder="Buscar remédio para incluir">
@@ -159,8 +281,8 @@ function htmlAtalhosAdulto() {
       </div>
       <div id="at-aba-texto" hidden>
         <div class="aviso">⚠️ <b>Não coloque dados de pacientes</b> (nome, prontuário, CPF, data de nascimento). Use só o modelo em branco.</div>
-        <input id="at-novo-nome" placeholder="Nome do botão (ex.: Evolução Hospital X)" maxlength="${ATALHOS_MAX_NOME}">
-        <textarea id="at-novo-texto" placeholder="Cole aqui o seu modelo (ex.: o modelo de prontuário do hospital)" maxlength="${ATALHOS_MAX_TEXTO}"></textarea>
+        <input id="at-novo-nome" placeholder="Nome do botão (ex.: Evolução Hospital X)" maxlength="${ATALHOS_AD_MAX_NOME}">
+        <textarea id="at-novo-texto" placeholder="Cole aqui o seu modelo (ex.: o modelo de prontuário do hospital)" maxlength="${ATALHOS_AD_MAX_TEXTO}"></textarea>
         <div class="linha2"><button class="b forte" id="at-novo-salvar">Salvar</button></div>
       </div>
       <div class="linha2"><button class="b" id="at-novo-cancelar">Fechar</button></div>
@@ -181,9 +303,11 @@ function htmlAtalhosAdulto() {
 }
 /* o CSS da janela da pediatria, pintado de verde pelo mesmo caminho das telas do adulto, + os botões de escolha */
 function atalhosAdCss() {
-    let css = typeof adultoVerde === "function" ? adultoVerde(ATALHOS_CSS) : ATALHOS_CSS;
+    let css = typeof adultoVerde === "function" ? adultoVerde(ATALHOS_AD_CSS) : ATALHOS_AD_CSS;
     return css + `
 .res>.item{min-width:0}
+body.painel .logo .marca{display:inline}
+.topo button{flex:none}
 .ops{margin-top:6px}
 .b.op{padding:6px 10px;font-size:13.5px}
 .b.op.on{background:var(--acento);border-color:var(--acento);color:#fff}
@@ -320,22 +444,22 @@ function montarAtalhosAdulto(win) {
             else est[g] = { id: s.id, op: s.op === b.dataset.opcao ? null : b.dataset.opcao };
             redesenhar[b.dataset.modo]();
         } else if (b.dataset.copiarCard) {
-            let m = farmaciaAdulto[b.dataset.copiarCard]; if (m) atalhosCopiar(doc, m.calc({}).r, b);
+            let m = farmaciaAdulto[b.dataset.copiarCard]; if (m) atalhosAdCopiar(doc, m.calc({}).r, b);
         } else if (b.dataset.receita) {
             let res = atalhosAdCalc(b.dataset.receita, pac);
             if (!res || textoNaoPrescreve(res.r)) { win.alert(AVISO_NAO_PRESCREVE); return; }
-            atalhosCopiar(doc, res.r, b);
+            atalhosAdCopiar(doc, res.r, b);
         } else if (b.dataset.add) {
             if (atalhosAdAdicionar(b.dataset.add, pac, win)) atalhosAdMarcar(b, "✓ Na receita");
         } else if (b.dataset.tirar) {
             carrinhoAdulto.splice(+b.dataset.tirar, 1); atalhosAdMudouReceita();
         } else if (b.id === "at-copiar-receita") {
-            atalhosCopiar(doc, textoReceitaDeItens(carrinhoAdulto), b);
+            atalhosAdCopiar(doc, textoReceitaDeItens(carrinhoAdulto), b);
         } else if (b.id === "at-limpar") {
             if (win.confirm("Limpar a receita do adulto?")) { carrinhoAdulto = []; atalhosAdMudouReceita(); }
         } else if (b.dataset.meu) {
             let a = atalhosAdMeus[+b.dataset.meu]; if (!a) return;
-            if (a.tipo === "texto") { atalhosCopiar(doc, a.texto, b); return; }
+            if (a.tipo === "texto") { atalhosAdCopiar(doc, a.texto, b); return; }
             if (a.tipo === "kit") {
                 let r = textoKitAtalhoAdulto(a, pac);
                 if (!r.texto) {
@@ -343,7 +467,7 @@ function montarAtalhosAdulto(win) {
                         : "Os itens desta prescrição não existem mais no JR MED. Apague e crie de novo.");
                     return;
                 }
-                atalhosCopiar(doc, r.texto, b);
+                atalhosAdCopiar(doc, r.texto, b);
                 let avisos = [];
                 if (r.faltam.length) avisos.push(`${r.faltam.length} item(ns) não existem mais no JR MED`);
                 if (r.bloqueados.length) avisos.push(`NÃO entrou na receita (falta peso/idade ou não indicado): ${r.bloqueados.join(", ")}`);
@@ -352,7 +476,7 @@ function montarAtalhosAdulto(win) {
             }
             let m = atalhosAdMed(a.id);
             if (!m) { win.alert("Este card não existe mais no JR MED. Apague o atalho (✕)."); return; }
-            if (atalhoAdEhTextoPronto(m)) { atalhosCopiar(doc, atalhosAdCalc(a.id, pac).r, b); return; }
+            if (atalhoAdEhTextoPronto(m)) { atalhosAdCopiar(doc, atalhosAdCalc(a.id, pac).r, b); return; }
             if (atalhosAdAdicionar(a.id, pac, win)) atalhosAdMarcar(b, "✓ Na receita");
         } else if (b.dataset.apagar) {
             let a = atalhosAdMeus[+b.dataset.apagar];
@@ -370,7 +494,7 @@ function montarAtalhosAdulto(win) {
             if (b.dataset.aba === "kit") atalhosAdKitHtml(doc);
             ({ texto: $("at-novo-nome"), kit: $("at-kit-nome"), sistema: $("at-sis-busca") })[b.dataset.aba].focus();
         } else if (b.dataset.kitIncluir) {
-            if (atalhosAdKitNovo.length >= ATALHOS_MAX_KIT) { win.alert(`Até ${ATALHOS_MAX_KIT} itens por prescrição.`); return; }
+            if (atalhosAdKitNovo.length >= ATALHOS_AD_MAX_KIT) { win.alert(`Até ${ATALHOS_AD_MAX_KIT} itens por prescrição.`); return; }
             atalhosAdKitNovo.push(b.dataset.kitIncluir); atalhosAdKitHtml(doc);
         } else if (b.dataset.kitTirar) {
             atalhosAdKitNovo.splice(+b.dataset.kitTirar, 1); atalhosAdKitHtml(doc);
@@ -378,12 +502,12 @@ function montarAtalhosAdulto(win) {
             let nome = $("at-kit-nome").value.trim();
             if (!nome) { $("at-kit-nome").focus(); win.alert("Dê um nome à prescrição (ex.: Cistite, Lombalgia) no primeiro campo."); return; }
             if (!atalhosAdKitNovo.length) { $("at-kit-busca").focus(); win.alert("Inclua pelo menos um item na prescrição."); return; }
-            if (atalhosAdMeus.length >= ATALHOS_MAX) { win.alert(`Limite de ${ATALHOS_MAX} atalhos. Apague algum para adicionar outro.`); return; }
+            if (atalhosAdMeus.length >= ATALHOS_AD_MAX) { win.alert(`Limite de ${ATALHOS_AD_MAX} atalhos. Apague algum para adicionar outro.`); return; }
             atalhosAdGravar(atalhosAdMeus.concat([{ tipo: "kit", nome, ids: atalhosAdKitNovo.slice() }]));
             atalhosAdKitNovo = []; $("at-kit-nome").value = ""; $("at-kit-busca").value = "";
             atalhosAdKitHtml(doc); $("at-novo").classList.remove("on"); atalhosAdMeusHtml(doc);
         } else if (b.dataset.sis) {
-            if (atalhosAdMeus.length >= ATALHOS_MAX) { win.alert(`Limite de ${ATALHOS_MAX} atalhos. Apague algum para adicionar outro.`); return; }
+            if (atalhosAdMeus.length >= ATALHOS_AD_MAX) { win.alert(`Limite de ${ATALHOS_AD_MAX} atalhos. Apague algum para adicionar outro.`); return; }
             if (!atalhosAdMed(b.dataset.sis)) return;
             atalhosAdGravar(atalhosAdMeus.concat([{ tipo: "card", id: b.dataset.sis, nome: atalhosAdNome(b.dataset.sis) }]));
             atalhosAdMeusHtml(doc); atalhosAdSistemaHtml(doc);
@@ -392,7 +516,7 @@ function montarAtalhosAdulto(win) {
         } else if (b.id === "at-novo-salvar") {
             let nome = $("at-novo-nome").value.trim(), texto = $("at-novo-texto").value.trim();
             if (!nome || !texto) { (nome ? $("at-novo-texto") : $("at-novo-nome")).focus(); return; }
-            if (atalhosAdMeus.length >= ATALHOS_MAX) { win.alert(`Limite de ${ATALHOS_MAX} atalhos. Apague algum para adicionar outro.`); return; }
+            if (atalhosAdMeus.length >= ATALHOS_AD_MAX) { win.alert(`Limite de ${ATALHOS_AD_MAX} atalhos. Apague algum para adicionar outro.`); return; }
             atalhosAdGravar(atalhosAdMeus.concat([{ tipo: "texto", nome, texto }]));
             $("at-novo-nome").value = ""; $("at-novo-texto").value = ""; $("at-novo").classList.remove("on");
             atalhosAdMeusHtml(doc);
@@ -418,21 +542,26 @@ function montarAtalhosAdulto(win) {
     atalhosAdResultados(doc);
 }
 
-/* Tablet: painel à direita dentro do JR MED (igual à pediatria, abrirPainelAtalhos) */
+/* Tablet: painel à direita dentro do JR MED (mesma ideia do painel da pediatria).
+   É uma "janela do adulto" (id "ad-..." + classe modal-overlay aberto): o botão voltar do tablet já fecha esse tipo de janela sozinho
+   (js/voltar.js tira o "aberto"), sem nenhuma mudança na pediatria; o observador abaixo termina de fechar. */
 function abrirPainelAtalhosAdulto() {
     let painel = document.createElement("div");
-    painel.id = "painelAtalhosAdulto";
-    painel.style.cssText = "position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);z-index:9999;box-shadow:-8px 0 30px rgba(0,0,0,.35);background:#eef2f6;transition:height .15s";
+    painel.id = "ad-painelAtalhos";
+    painel.className = "modal-overlay aberto";
+    painel.style.cssText = "position:fixed;top:0;right:0;bottom:0;left:auto;width:min(400px,100vw);z-index:9999;box-shadow:-8px 0 30px rgba(0,0,0,.35);background:#eef2f6;backdrop-filter:none;transition:height .15s";
     let ifr = document.createElement("iframe");
     ifr.title = "JR MED · Atalhos do adulto";
     ifr.style.cssText = "border:0;width:100%;height:100%;display:block";
     painel.appendChild(ifr);
     document.body.appendChild(painel);
-    if (!document.getElementById("estiloPainelAtalhosAdulto")) {
-        let st = document.createElement("style"); st.id = "estiloPainelAtalhosAdulto";
-        st.textContent = "#painelAtalhosAdulto.min{bottom:auto;height:52px}";
+    if (!document.getElementById("ad-estiloPainelAtalhos")) {
+        let st = document.createElement("style"); st.id = "ad-estiloPainelAtalhos";
+        st.textContent = "#ad-painelAtalhos.min{bottom:auto !important;height:52px}";
         document.head.appendChild(st);
     }
+    new MutationObserver((m, obs) => { if (!painel.classList.contains("aberto")) { obs.disconnect(); if (atalhosAdEstado.painel === painel) fecharPainelAtalhosAdulto(); } })
+        .observe(painel, { attributes: true, attributeFilter: ["class"] });
     atalhosAdEstado.painel = painel;
     janelaAtalhosAdulto = ifr.contentWindow;
     let meta = ifr.contentDocument.createElement("meta");
@@ -444,19 +573,6 @@ function fecharPainelAtalhosAdulto() {
     if (atalhosAdEstado.painel) atalhosAdEstado.painel.remove();
     atalhosAdEstado.painel = null; janelaAtalhosAdulto = null; atalhosAdEstado.minimizado = false;
 }
-/* fecha a janela/painel de atalhos do adulto (para não ficar com as duas abertas) */
-function fecharAtalhosAdulto() {
-    if (atalhosAdEstado.painel) { fecharPainelAtalhosAdulto(); return; }
-    try { if (janelaAtalhosAdulto && !janelaAtalhosAdulto.closed) janelaAtalhosAdulto.close(); } catch (e) { }
-    janelaAtalhosAdulto = null;
-}
-/* fecha a da pediatria antes de abrir a do adulto */
-function fecharAtalhosPediatria() {
-    if (typeof atalhosEstado === "undefined") return;
-    if (atalhosEstado.painel) { if (typeof fecharPainelAtalhos === "function") fecharPainelAtalhos(); return; }
-    try { if (janelaAtalhos && !janelaAtalhos.closed) janelaAtalhos.close(); } catch (e) { }
-    janelaAtalhos = null;
-}
 
 async function abrirAtalhosAdulto() {
     if (!atalhosAdDisponivel()) return;
@@ -467,9 +583,8 @@ async function abrirAtalhosAdulto() {
         return;
     }
     if (janelaAtalhosAdulto && !janelaAtalhosAdulto.closed) { try { janelaAtalhosAdulto.focus(); } catch (e) { } return; }
-    fecharAtalhosPediatria();
     atalhosAdEstado.minimizado = false;
-    if (typeof ehTablet === "function" && ehTablet()) { abrirPainelAtalhosAdulto(); return; }
+    if (adultoEhTablet()) { abrirPainelAtalhosAdulto(); return; }
     let win = null;
     if ("documentPictureInPicture" in window) {
         try { win = await documentPictureInPicture.requestWindow({ width: 380, height: 640 }); } catch (e) { win = null; }
@@ -487,25 +602,3 @@ async function abrirAtalhosAdulto() {
 
 /* Tela inicial → Adulto → "Atalhos" (ADULTO_AREAS.atalhos; no celular não existe, igual à pediatria) */
 if (typeof ADULTO_AREAS !== "undefined" && atalhosAdDisponivel()) ADULTO_AREAS.atalhos = () => abrirAtalhosAdulto();
-
-/* Botão "voltar" do tablet fecha o painel do adulto, igual ao da pediatria (regra do app inteiro, js/voltar.js). O painel do adulto
-   entra na lista de janelas por cima daqui mesmo, sem mexer no arquivo da pediatria. */
-if (typeof jrCamadasAbertas === "function") {
-    const jrCamadasSemAdulto = jrCamadasAbertas;
-    jrCamadasAbertas = function () {
-        let lista = jrCamadasSemAdulto(), p = document.getElementById("painelAtalhosAdulto");
-        if (p) lista.push({ el: p, chave: "atalhos-adulto", fechar: fecharPainelAtalhosAdulto });
-        return lista;
-    };
-}
-
-/* Os botões de Atalhos da pediatria (Menu, cabeçalho, tela inicial): com a tela do adulto aberta, o do Menu abre os do ADULTO;
-   abrindo os da pediatria, os do adulto fecham (para não ficar com as duas janelas e confundir). */
-if (typeof document !== "undefined") {
-    document.addEventListener("click", (ev) => {
-        let alvo = ev.target.closest && ev.target.closest('#btnAtalhosCfg, #btnAtalhosTopo, [data-ir="atalhos"]'); if (!alvo) return;
-        let telaAdulto = typeof adultoTela !== "undefined" && adultoTela && adultoTela.isConnected;
-        if (alvo.id === "btnAtalhosCfg" && telaAdulto && atalhosAdDisponivel()) { ev.stopImmediatePropagation(); ev.preventDefault(); abrirAtalhosAdulto(); return; }
-        fecharAtalhosAdulto();
-    }, true);
-}
