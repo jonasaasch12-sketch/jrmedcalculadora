@@ -121,6 +121,7 @@ body.min{cursor:pointer}
 body.min #at-min{display:none}
 body.min .topo .esp{text-align:right}
 body.min .topo .esp::after{content:"▲";font-size:14px;opacity:.9}
+body.min .topo{padding:8px 10px;gap:6px}
 .abas{display:flex;gap:6px}
 .aba{flex:1;line-height:1.15;border:1.5px solid var(--borda);background:var(--card);color:var(--texto);border-radius:8px;padding:7px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .aba.on{background:var(--acento);border-color:var(--acento);color:#fff}
@@ -403,7 +404,7 @@ function alternarAtalhosAdMinimizado(doc, win) {
     let b = doc.getElementById("at-min");
     if (b) b.textContent = atalhosAdEstado.minimizado ? "Aumentar" : "Diminuir";
     if (atalhosAdEstado.painel) atalhosAdEstado.painel.classList.toggle("min", atalhosAdEstado.minimizado);
-    else { try { atalhosAdEstado.minimizado ? win.resizeTo(260, 90) : win.resizeTo(380, 640); } catch (e) { } }
+    else { try { atalhosAdEstado.minimizado ? win.resizeTo(150, 90) : win.resizeTo(380, 640); } catch (e) { } }
 }
 function atalhosAdMarcar(b, rotulo) {
     let antes = b.textContent;
@@ -557,7 +558,7 @@ function abrirPainelAtalhosAdulto() {
     document.body.appendChild(painel);
     if (!document.getElementById("ad-estiloPainelAtalhos")) {
         let st = document.createElement("style"); st.id = "ad-estiloPainelAtalhos";
-        st.textContent = "#ad-painelAtalhos.min{bottom:auto !important;height:52px}";
+        st.textContent = "#ad-painelAtalhos.min{bottom:auto !important;height:52px;width:150px !important}";
         document.head.appendChild(st);
     }
     new MutationObserver((m, obs) => { if (!painel.classList.contains("aberto")) { obs.disconnect(); if (atalhosAdEstado.painel === painel) fecharPainelAtalhosAdulto(); } })
