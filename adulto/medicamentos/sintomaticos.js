@@ -163,7 +163,7 @@ registrarMedicamentosAdulto({
     "ad_cetoprofeno_100_cp": {
         cat: "ad-cat-sintomaticos", nome: "Cetoprofeno 100 mg Comprimido", apres: "Comprimido de liberação retardada 100 mg (Profenid Entérico)",
         kw: "cetoprofeno profenid enterico comprimido 100 mg dor inflamacao aine antiinflamatorio",
-        calc: pac => adultoAvisoIdade(pac, 18, "Cetoprofeno comprimido") || { v: "1 cp", r: `${AD_USO_ORAL}1) CETOPROFENO 100 MG (LIBERAÇÃO RETARDADA) -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, DURANTE OU LOGO APÓS AS REFEIÇÕES, SE DOR.` },
+        calc: pac => adultoAvisoIdade(pac, 18, "Cetoprofeno comprimido") || { v: "1 cp", r: `${AD_USO_ORAL}1) CETOPROFENO 100 MG (LIBERAÇÃO RETARDADA) -- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 12/12 HORAS, DURANTE 5 DIAS. TOMAR COM AS REFEIÇÕES OU LOGO APÓS.` },
         detalhes: { indicacao: "Dor e inflamação.", dose: "200 mg por dia, em 2 tomadas.", atencao: "Máximo 300 mg por dia. Contraindicado no 3º trimestre da gravidez." },
         ficha: {
             apresentacoes: "Comprimido revestido de liberação retardada 100 mg.",
