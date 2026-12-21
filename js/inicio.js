@@ -45,7 +45,9 @@ const INICIO_ADULTO = [
     { d: "prescricao", ic: "pilula", t: "Prescrição", s: "Doses padrão do adulto" },
     { ic: "livro", t: "Condutas", s: "Emergência e enfermaria" },
     { d: "sala_vermelha", ic: "pulso", t: "Sala vermelha", s: "PCR, sequência rápida, arritmias" },
-    { d: "exame", ic: "prancheta", t: "Exame físico e orientações", s: "Modelos do adulto" }
+    { d: "exame", ic: "prancheta", t: "Exame físico e orientações", s: "Modelos do adulto" },
+    /* Atalhos do adulto (adulto/atalhos.js, 12/2026): mesma regra da pediatria, dados e cor do adulto; não aparece no celular */
+    { d: "atalhos", ic: "raio", t: "Atalhos", s: "Janela por cima do prontuário · Ctrl+V", so: "atalhos" }
 ];
 
 function inicioTemAtalhos() {
@@ -116,7 +118,7 @@ function htmlInicio() {
        intermediária (pedido do Dr. Jonas, 12/2026); o que ainda não existe fica "Em breve". No oficial, tudo "Em breve" (ADULTO_LIBERADO). */
     let aduAberto = typeof adultoAtivo === "function" && adultoAtivo();
     let aduPronto = i => aduAberto && !!i.d && typeof adultoTemArea === "function" && adultoTemArea(i.d);
-    let linhasAdu = INICIO_ADULTO.map(i => aduPronto(i)
+    let linhasAdu = INICIO_ADULTO.filter(i => i.so !== "atalhos" || inicioTemAtalhos()).map(i => aduPronto(i)
         ? `<button type="button" class="in-row" data-ir="adulto-${i.d}">${inQuad(i.ic, "var(--in-adu)")}<div class="in-tx">${e(i.t)}<small>${e(i.s)}</small></div><span class="in-d">${inIcone("seta")}</span></button>`
         : `<div class="in-row${aduAberto ? " in-row-breve" : ""}">${inQuad(i.ic, "var(--in-adu)")}<div class="in-tx">${e(i.t)}<small>${e(i.s)}</small></div>${aduAberto ? '<span class="in-d">Em breve</span>' : ""}</div>`).join("");
 
