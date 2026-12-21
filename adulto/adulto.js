@@ -753,6 +753,32 @@ function adultoRedesenharCardBusca(card) {
     card.replaceWith(n); adultoRecalcular();
 }
 
+/* Ordena a busca (regras fixas da busca, CLAUDE.md): entradas = [{ id, campos, lugar }] (um card numa seção do menu).
+   Devolve ids (do mais parecido para o menos) e grupos2 (cada remédio uma vez só, juntando ADULTO_BUSCA_MESMO).
+   Usada pela Prescrição do adulto (adultoFiltrar) e pela janela de Atalhos do adulto (adulto/atalhos.js). */
+function adultoRankear(entradas, grupos) {
+    /* nota de cada remédio (melhor seção); se algum casou certo, os que só casaram por erro de digitação saem ("itu" não traz urticária) */
+    let melhor = new Map(), algumCerto = false, onde = new Map();
+    entradas.forEach(({ id, campos, lugar: nomeSub }) => {
+        let r = adultoNotaBusca(campos, grupos); if (!r.n) return;
+        if (!r.erro) algumCerto = true;
+        let ja = melhor.get(id);
+        let lugar = String(nomeSub).replace(/🏥/g, "").trim(); if (!onde.has(id)) onde.set(id, []); if (!onde.get(id).includes(lugar)) onde.get(id).push(lugar);
+        if (!ja || r.n > ja.n || (ja.erro && !r.erro)) melhor.set(id, { n: r.n, erro: r.erro && (!ja || ja.erro), ord: ja ? ja.ord : melhor.size });
+    });
+    let ids = [...melhor.entries()].filter(([, r]) => !(algumCerto && r.erro)).sort((a, b) => (b[1].n - a[1].n) || (a[1].ord - b[1].ord)).map(([id]) => id);
+    /* junta o mesmo remédio de cards diferentes (ADULTO_BUSCA_MESMO): fica no lugar do que casou melhor; só os que casaram viram botão */
+    let grupos2 = new Map();
+    ids.forEach(id => {
+        let g = adultoGrupoDoCard(id);
+        if (!grupos2.has(g.chave)) grupos2.set(g.chave, { g, membros: [], onde: [] });
+        let x = grupos2.get(g.chave);
+        x.onde.push(...(onde.get(id) || []).filter(o => !x.onde.includes(o)));
+    });
+    grupos2.forEach(x => { x.membros = x.g.membros.filter(([id]) => melhor.has(id) && ids.includes(id)); });
+    return { ids, grupos2 };
+}
+
 /* Buscando: o menu some e aparece UMA lista, cada remédio uma vez só (o card que está em 3 seções aparecia 3 vezes),
    do mais certeiro para o menos, e o card com botões começa SEM nada marcado ("@?"): o médico toca no que quer
    (pedido do Dr. Jonas, 12/2026). A nota de cada remédio é a melhor entre as seções em que ele está no menu. */
@@ -771,31 +797,18 @@ function adultoFiltrar() {
         adultoBuscaEsc = {};  /* busca nova começa em branco */
         if (aviso) aviso.textContent = ""; return;
     }
-    /* nota de cada remédio (melhor seção); se algum casou certo, os que só casaram por erro de digitação saem ("itu" não traz urticária) */
-    let melhor = new Map(), algumCerto = false, onde = new Map();
+    /* cada card de cada seção do menu vira uma "entrada" da busca (a mesma conta serve à janela de Atalhos do adulto) */
+    let entradas = [];
     cats.forEach(cat => {
         let nomeCat = cat.querySelector(".section-header").textContent;
         cat.querySelectorAll(".subtype-group").forEach(sub => {
             let nomeSub = sub.querySelector(".sub-type-title").textContent;
             sub.querySelectorAll(".med-card[data-ad-id]").forEach(card => {
-                let r = adultoNotaBusca(adultoBuscaCampos(card, nomeCat, nomeSub), grupos); if (!r.n) return;
-                if (!r.erro) algumCerto = true;
-                let id = card.dataset.adId, ja = melhor.get(id);
-                let lugar = nomeSub.replace(/🏥/g, "").trim(); if (!onde.has(id)) onde.set(id, []); if (!onde.get(id).includes(lugar)) onde.get(id).push(lugar);
-                if (!ja || r.n > ja.n || (ja.erro && !r.erro)) melhor.set(id, { n: r.n, erro: r.erro && (!ja || ja.erro), ord: ja ? ja.ord : melhor.size });
+                entradas.push({ id: card.dataset.adId, campos: adultoBuscaCampos(card, nomeCat, nomeSub), lugar: nomeSub });
             });
         });
     });
-    let ids = [...melhor.entries()].filter(([, r]) => !(algumCerto && r.erro)).sort((a, b) => (b[1].n - a[1].n) || (a[1].ord - b[1].ord)).map(([id]) => id);
-    /* junta o mesmo remédio de cards diferentes (ADULTO_BUSCA_MESMO): fica no lugar do que casou melhor; só os que casaram viram botão */
-    let grupos2 = new Map();
-    ids.forEach(id => {
-        let g = adultoGrupoDoCard(id);
-        if (!grupos2.has(g.chave)) grupos2.set(g.chave, { g, membros: [], onde: [] });
-        let x = grupos2.get(g.chave);
-        x.onde.push(...(onde.get(id) || []).filter(o => !x.onde.includes(o)));
-    });
-    grupos2.forEach(x => { x.membros = x.g.membros.filter(([id]) => melhor.has(id) && ids.includes(id)); });
+    let { ids, grupos2 } = adultoRankear(entradas, grupos);
     if (lista) {
         /* só redesenha se a lista mudou (não perde o botão já tocado nem a ficha aberta) */
         let assinatura = [...grupos2.values()].map(x => x.g.chave + ":" + x.membros.map(m => m[0]).join("+")).join(",");
@@ -825,6 +838,7 @@ function adultoFiltrar() {
 
 /* Receita em construção: mesma peça da pediatria (painel à direita no computador; janela pela aba Receita no celular) */
 function adultoAtualizarReceita() {
+    if (typeof atalhosAdAtualizarReceita === "function") atalhosAdAtualizarReceita();  /* janela de Atalhos do adulto (adulto/atalhos.js) */
     if (!adultoTela) return;
     let n = carrinhoAdulto.length, e = escaparHtml;
     adultoTela.querySelector("#ad-cartBadgeCount").textContent = n;
