@@ -432,7 +432,7 @@ registrarMedicamentos({
         cat: "cat-antialergicos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
         kw: "difenidramina difenidrin benadryl anti histaminico alergia urticaria reacao alergica distonia endovenoso", nome: "Difenidramina EV/IM", apres: "Frasco-ampola 50 mg / mL",
         info: "<strong>Posologia (Manual HIAS 2026):</strong> 1 mg/kg/dose EV de 6/6h ou 8/8h (máx. 50 mg/dose), infundir em 10 a 15 min.", badge: "Máx: 50 mg/dose", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 2) return { v: "< 2 anos", r: "ATENÇÃO: difenidramina injetável contraindicada em menores de 2 anos (bula Difenidrin). Não prescrever." }; 
             let mg = Math.min(p, 50), ml = (mg / 50).toFixed(2).replace('.', ',');
             return { v: `${ml} mL`, r: `VIA ENDOVENOSA (ANTI-HISTAMÍNICO)\n\n Aspirar ${ml} mL (${Math.round(mg)} mg) de difenidramina (50 mg/mL), diluir em 10 mL de SF 0,9% e infundir EV em 10 a 15 minutos, de 6/6 horas.` };
         },
