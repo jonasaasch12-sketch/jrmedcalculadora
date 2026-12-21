@@ -121,7 +121,8 @@ body.min{cursor:pointer}
 body.min #at-min{display:none}
 body.min .topo .esp{text-align:right}
 body.min .topo .esp::after{content:"▲";font-size:14px;opacity:.9}
-body.min .topo{padding:8px 10px;gap:6px}
+body.min .topo{padding:8px 10px;gap:6px;min-height:100vh}
+body.min{background:var(--azul)}
 .abas{display:flex;gap:6px}
 .aba{flex:1;line-height:1.15;border:1.5px solid var(--borda);background:var(--card);color:var(--texto);border-radius:8px;padding:7px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .aba.on{background:var(--acento);border-color:var(--acento);color:#fff}
@@ -404,7 +405,10 @@ function alternarAtalhosAdMinimizado(doc, win) {
     let b = doc.getElementById("at-min");
     if (b) b.textContent = atalhosAdEstado.minimizado ? "Aumentar" : "Diminuir";
     if (atalhosAdEstado.painel) atalhosAdEstado.painel.classList.toggle("min", atalhosAdEstado.minimizado);
-    else { try { atalhosAdEstado.minimizado ? win.resizeTo(150, 90) : win.resizeTo(380, 640); } catch (e) { } }
+    /* computador: o Chrome não deixa a janela por cima ficar menor que 240 × 52 (por dentro); minimizada fica nesse mínimo,
+       só a barra verde, sem faixa branca embaixo (borda e barra de endereço da janela somadas por fora) */
+    else { try { let bx = Math.max(0, win.outerWidth - win.innerWidth), by = Math.max(0, win.outerHeight - win.innerHeight);
+        atalhosAdEstado.minimizado ? win.resizeTo(240 + bx, 52 + by) : win.resizeTo(380, 640); } catch (e) { } }
 }
 function atalhosAdMarcar(b, rotulo) {
     let antes = b.textContent;
