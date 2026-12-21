@@ -92,7 +92,7 @@ registrarMedicamentos({
         cat: "cat-rsi", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
         kw: "propofol diprivan indutor sedativo bolus intubacao rsi hospitalar injetavel", nome: "Propofol 1% (Bólus de Indução)", apres: "10 mg / mL",
         info: "<strong>Dose:</strong> 1 mg/kg.", badge: "", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => { let v = p * 0.1; return { v: v.toFixed(1) + " mL", r: `VIA ENDOVENOSA (RSI - INDUTOR BÓLUS)\n\n FAZER ${v.toFixed(1)} ML DE PROPOFOL 1% (10 MG/ML) PURO IV/IO, AGORA.` }; },
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 3) return { v: "< 3 anos", r: "ATENÇÃO: propofol liberado a partir de 3 anos (bula Diprivan). Usar outro indutor." };  let v = p * 0.1; return { v: v.toFixed(1) + " mL", r: `VIA ENDOVENOSA (RSI - INDUTOR BÓLUS)\n\n FAZER ${v.toFixed(1)} ML DE PROPOFOL 1% (10 MG/ML) PURO IV/IO, AGORA.` }; },
         detalhes: {
             indicacao: "Indução na sequência rápida de intubação.",
             dose: "1 mg/kg IV/IO, puro.",
@@ -240,7 +240,7 @@ registrarMedicamentos({
         kw: "propofol 1% inducao sedacao infusao continua manutenção sedacao rsi tabela contínuo propofol contínuo puro",
         nome: "Propofol 1% (Infusão Contínua)", apres: "Solução Pura (10 mg/mL)",
         info: "Doses (SBP): 25 a 250 mcg/kg/min.", badge: "Fatores: 25mcg=0.15 | 100mcg=0.6 | 250mcg=1.5", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => ({ v: 'Dose (25 mcg): ' + (p * 0.15).toFixed(1) + ' ml/h', r: 'VIA ENDOVENOSA (INFUSÃO CONTÍNUA - SOLUÇÃO PURA)\n\n VELOCIDADES NA BIC:\n • 25 mcg/kg/min: ' + (p * 0.15).toFixed(1) + ' mL/h\n • 100 mcg/kg/min: ' + (p * 0.6).toFixed(1) + ' mL/h\n • 250 mcg/kg/min: ' + (p * 1.5).toFixed(1) + ' mL/h' }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 3) ? { v: "< 3 anos", r: "ATENÇÃO: propofol contínuo (sedação na UTI) contraindicado em menores de 3 anos (bula Diprivan). Usar outra sedação." } : ({ v: 'Dose (25 mcg): ' + (p * 0.15).toFixed(1) + ' ml/h', r: 'VIA ENDOVENOSA (INFUSÃO CONTÍNUA - SOLUÇÃO PURA)\n\n VELOCIDADES NA BIC:\n • 25 mcg/kg/min: ' + (p * 0.15).toFixed(1) + ' mL/h\n • 100 mcg/kg/min: ' + (p * 0.6).toFixed(1) + ' mL/h\n • 250 mcg/kg/min: ' + (p * 1.5).toFixed(1) + ' mL/h' }),
         detalhes: {
             indicacao: "Sedação contínua após a intubação.",
             dose: "25 a 250 mcg/kg/min (SBP).",

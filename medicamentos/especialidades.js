@@ -473,7 +473,7 @@ registrarMedicamentos({
         calc: (p) => {
             /* AHA 2017: 30-50 mg/kg/dia (moderada) ou 80-100 mg/kg/dia (alta) em 4 tomadas. Mostra só a dose em mg por tomada (arredondada de 5 em 5) */
             let r5 = x => Math.round(x / 5) * 5;
-            let m1 = r5(p * 30 / 4), m2 = r5(p * 50 / 4), a1 = r5(p * 80 / 4), a2 = r5(p * 100 / 4);
+            let m1 = Math.min(r5(p * 30 / 4), 1000), m2 = Math.min(r5(p * 50 / 4), 1000), a1 = Math.min(r5(p * 80 / 4), 1000), a2 = Math.min(r5(p * 100 / 4), 1000); /* teto 1 g por tomada = 4 g/dia, a dose máxima diária da bula do AAS (8 comprimidos de 500 mg) */
             return { v: `${m1}-${m2} mg 6/6h`, r: `${recHead}1) ÁCIDO ACETILSALICÍLICO (AAS)\nOPÇÃO DOSE MODERADA (30 A 50 MG/KG/DIA): DAR ${m1} A ${m2} MG, VIA ORAL, DE 6/6 HORAS.\nOPÇÃO DOSE ALTA (80 A 100 MG/KG/DIA): DAR ${a1} A ${a2} MG, VIA ORAL, DE 6/6 HORAS.\nMANTER ATÉ 48 A 72 HORAS SEM FEBRE; DEPOIS, PASSAR PARA A DOSE BAIXA (ANTIAGREGANTE).` };
         },
         detalhes: {

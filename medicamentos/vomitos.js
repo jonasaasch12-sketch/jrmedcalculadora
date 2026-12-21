@@ -74,7 +74,7 @@ registrarMedicamentos({
         cat: "cat-vomitos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)", 
         kw: "ondansetrona ev endovenosa vomito nausea hospitalar injetavel", nome: "Ondansetrona Injetável: EV", apres: "Ampola 2 mg / mL",
         info: "<strong>Conduta:</strong> 0,075 x Peso em mL. Diluir em 50 mL de SF 0,9% e correr lento.", badge: "Teto Máx: 8 mg (4 mL)", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => { let v = Math.min(p * 0.075, 4).toFixed(2); /* 0,15 mg/kg/dose, teto de 8 mg (4 mL a 2 mg/mL) */ return { v: v + " mL", r: `VIA ENDOVENOSA (ANTIEMÉTICO)\n\n Aspirar ${v} mL de Ondansetrona (2 mg/mL). Diluir em 50 mL de SF 0,9% e infundir por via EV lenta agora.` }; },
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 1 / 12) return { v: "< 1 mês", r: "ATENÇÃO: ondansetrona injetável só a partir de 1 mês (bula Zofran). Não prescrever." };  let v = Math.min(p * 0.075, 4).toFixed(2); /* 0,15 mg/kg/dose, teto de 8 mg (4 mL a 2 mg/mL) */ return { v: v + " mL", r: `VIA ENDOVENOSA (ANTIEMÉTICO)\n\n Aspirar ${v} mL de Ondansetrona (2 mg/mL). Diluir em 50 mL de SF 0,9% e infundir por via EV lenta agora.` }; },
         detalhes: {
             indicacao: "Náuseas e vômitos em ambiente hospitalar.",
             dose: "0,15 mg/kg/dose (Peso x 0,075 mL) EV.",
@@ -85,7 +85,7 @@ registrarMedicamentos({
         cat: "cat-vomitos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)", 
         kw: "ondansetrona im intramuscular vomito nausea hospitalar injetavel", nome: "Ondansetrona Injetável: IM", apres: "Ampola 2 mg / mL",
         info: "<strong>Conduta:</strong> 0,075 x Peso em mL. Aplicar pura, IM profunda.", badge: "Teto Máx: 8 mg (4 mL)", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => { let v = Math.min(p * 0.075, 4).toFixed(2); /* mesma dose do EV: 0,15 mg/kg/dose, teto de 8 mg (pedido do Dr. Jonas, 12/2026) */ return { v: v + " mL", r: `VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar ${v} mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.` }; },
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 1 / 12) return { v: "< 1 mês", r: "ATENÇÃO: ondansetrona injetável só a partir de 1 mês (bula Zofran). Não prescrever." };  let v = Math.min(p * 0.075, 4).toFixed(2); /* mesma dose do EV: 0,15 mg/kg/dose, teto de 8 mg (pedido do Dr. Jonas, 12/2026) */ return { v: v + " mL", r: `VIA INTRAMUSCULAR (ANTIEMÉTICO)\n\n Aspirar ${v} mL de Ondansetrona (2 mg/mL) e aplicar pura, por via intramuscular profunda, agora.` }; },
         detalhes: {
             indicacao: "Náuseas e vômitos em ambiente hospitalar, sem acesso venoso.",
             dose: "0,15 mg/kg/dose (Peso x 0,075 mL) IM.",
@@ -96,7 +96,7 @@ registrarMedicamentos({
         cat: "cat-vomitos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)", 
         kw: "bromoprida ev vomito nausea hospitalar injetavel", nome: "Bromoprida EV", apres: "Ampola 5 mg / mL",
         info: "<strong>Conduta:</strong> 0,03 x Peso em mL + 20 mL de Água Destilada EV.", badge: "", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => { let v = (p * 0.03).toFixed(2); return { v: v + " mL", r: `VIA ENDOVENOSA (ANTIEMÉTICO)\n\n Aspirar ${v} mL de Bromoprida (5 mg/mL). Diluir em 20 mL de AD e infundir por via EV lenta agora.` }; },
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 1) return { v: "< 1 ano", r: "ATENÇÃO: bromoprida contraindicada em menores de 1 ano (bula Digesan). Não prescrever." };  let v = (p * 0.03).toFixed(2); return { v: v + " mL", r: `VIA ENDOVENOSA (ANTIEMÉTICO)\n\n Aspirar ${v} mL de Bromoprida (5 mg/mL). Diluir em 20 mL de AD e infundir por via EV lenta agora.` }; },
         detalhes: {
             indicacao: "Náuseas e vômitos em ambiente hospitalar.",
             dose: "Peso x 0,03 mL (0,15 mg/kg) EV.",

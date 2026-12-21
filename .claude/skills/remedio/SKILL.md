@@ -58,6 +58,11 @@ ajusteRenal, ajusteHepatico, conservacao, fonteRevisao`. A ordem de exibição �
   Para comparar: `parseFloat(String(i).replace(',', '.'))`, lembrando que vazio vira `NaN`.
 - Devolve `{ v, r }`. O `v` é o quadro azul: curto, com o número logo seguido da unidade (`"11.5 mL"`).
   É esse primeiro número que o teste de teto lê.
+- **Travas de idade e de dose (auditoria pedida pelo Dr. Jonas, 12/2026):** todo card tem que travar abaixo da idade mínima (`r` com `ATENÇÃO:`) e não passar da dose máxima.
+  Fonte da trava: **SBP primeiro, bula depois** (a SBP não traz? vale a bula). **Card que já tem trava ou limite não se mexe** (foi o Dr. Jonas que pôs).
+  **Teto = dose máxima por dia da doença/bula, e o máximo por dose quando a bula tiver** (ex.: amoxicilina 6 g/dia, 3 g por dose de 12/12h; paracetamol 1 g/dose e 4 g/dia):
+  nunca um corte fixo menor, que segure a dose de quem precisa (a dose comum de adulto NÃO é teto). Card só de recém-nascido (reanimação neonatal, sepse neonatal)
+  ou de faixa de idade (ITU < 2 meses) trava fora da faixa da fonte e manda usar o card da idade.
 - **Teto com `Math.min(...)` depois do arredondamento.** Arredondar depois do teto pode passar dele.
 - `round05()` arredonda para 0,5 e devolve texto: usar `parseFloat(round05(...))`.
 - Comentário dentro do `calc`: `/* */`. Um `//` em função de uma linha apaga o resto da linha.

@@ -23,6 +23,9 @@ const atualizar = process.argv.includes('--atualizar');
 
 // Tetos por dose: o 1º número do resultado (quadro azul do card) nunca pode passar disso.
 const TETOS = {
+    buscopan_composto_ev: 5, // mL (1 ampola por vez, bula)
+    fleet: 133,           // mL (1 frasco adulto, bula)
+    aas_kawasaki_aguda: 1000, // mg por tomada (4 g/dia, bula do AAS)
     amox: 40,             // mL de 250 mg/5 mL = 2 g/dose (6 g/dia, bula Amoxil)
     amox400: 37.5,        // mL de 400 mg/5 mL = 3 g/dose de 12/12h (bula Amoxil)
     clav: 11,             // mL de 400+57 mg/5 mL = 880 mg de amoxicilina/dose (adulto da bula: 875 mg)
