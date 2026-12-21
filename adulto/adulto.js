@@ -27,7 +27,9 @@ let adultoEscutando = false;
 
 /* Áreas do adulto que já têm tela (a chave é o "d" do item em INICIO_ADULTO, js/inicio.js) */
 const ADULTO_AREAS = {
-    prescricao: () => adultoDesenharPrescricao()
+    prescricao: () => adultoDesenharPrescricao(),
+    /* tela inicial → Adulto → "Exame físico e orientações": abre a Prescrição já na categoria Exame Físico (igual à pediatria, irParaCategoria) */
+    exame: () => { adultoDesenharPrescricao(); let c = adultoTela && adultoTela.querySelector("#ad-cat-exame-fisico"); if (c) adultoIrPara(c, c.querySelector(".section-header")); }
 };
 
 function adultoTemArea(area) {
@@ -417,6 +419,8 @@ function adultoAlergias() {
    "enjoo" ou "GECA" levam direto à seção certa. Seção nova no menu: acrescentar aqui os jeitos comuns de falar dela.
    Sem acento e em minúsculas (a busca tira os acentos do que foi digitado). */
 const ADULTO_SINONIMOS_GRUPOS = [
+    /* exame físico (categoria própria, ad-cat-exame-fisico) */
+    ["exame fisico|exame|modelo de exame|exame normal|exame do prontuario|prontuario|evolucao", "avaliacao geral|exame fisico"],
     /* sintomáticos */
     ["febre|febril|antitermico|hipertermia", "febre|antitermico"],
     ["analgesico|analgesia|dor leve", "dor|analgesia"],
