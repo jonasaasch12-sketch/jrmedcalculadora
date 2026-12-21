@@ -45,6 +45,27 @@ jobs:
         continue-on-error: true
         run: node teste/testes/verificar.js
 
+      # Adulto e padrões (12/2026). Enquanto o Adulto está só no teste, falha aqui é AVISO e o site é publicado.
+      # Quando ADULTO_LIBERADO virar true na versão oficial, a mesma falha passa a BLOQUEAR sozinha.
+      - name: Verificar Adulto e padrões da versão oficial (avisa; bloqueia depois que o Adulto for liberado)
+        run: |
+          falhou=""
+          for t in verificar-adulto conferir-padroes; do
+            node "oficial/testes/$t.js" || falhou="$falhou $t"
+          done
+          if [ -z "$falhou" ]; then exit 0; fi
+          if grep -rqE '^const ADULTO_LIBERADO *= *true' oficial/adulto; then
+            echo "::error title=Versão oficial::Publicação bloqueada. Falhou:$falhou"
+            exit 1
+          fi
+          echo "::warning title=Versão oficial::Falhou:$falhou (só aviso: o Adulto ainda não foi liberado)"
+
+      - name: Verificar Adulto e padrões da versão de teste (só avisa)
+        run: |
+          for t in verificar-adulto conferir-padroes; do
+            node "teste/testes/$t.js" || echo "::warning title=Versão de teste::Falhou: $t"
+          done
+
       - name: Montar o site
         run: |
           mkdir _site
