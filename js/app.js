@@ -857,7 +857,8 @@ const CORES_CATEGORIA = {
     "tarja-alergias": "#c026d3", "tarja-especialidades": "#0d9488", "tarja-cad": "#be123c", "tarja-personalizada": "#334155"
 };
 
-/* Idade digitada em dias, meses ou anos; os cálculos recebem sempre em anos (texto) */
+/* Idade digitada em dias, meses ou anos; os cálculos recebem sempre em anos (texto).
+   ÚNICO jeito de ler a idade do paciente em qualquer tela: ler #idadeInput direto ignora a caixinha (3 meses vira 3 anos). */
 function idadeComoAnos() {
     let raw = document.getElementById('idadeInput').value;
     if (raw === "") return "";
@@ -868,6 +869,12 @@ function idadeComoAnos() {
     return String(anos);
 }
 
+/* A mesma idade com até 2 casas, para preencher campos "Idade (anos)" (calculadoras, ventilador). Corta, não arredonda para cima. */
+function idadeAnosCurta() {
+    let anos = idadeComoAnos();
+    return anos === "" ? "" : String(Math.floor(parseFloat(anos) * 100 + 1e-6) / 100);
+}
+
 /* Ao sair do campo: NÃO muda o número nem a unidade que a pessoa digitou (sem arredondar). Só recalcula. */
 function ajustarUnidadeIdade() { calcularTudo(); }
 
@@ -875,6 +882,8 @@ function calcularTudo() {
     calcularTudoSemTrava();
     /* trava os botões de todo card cujo texto não é receita (aviso de idade/peso ou falta de dado) */
     instanciasRenderizadas.forEach(inst => travarBotoesCard(document.getElementById('card-' + inst.instanceId), (document.getElementById('rec-' + inst.instanceId) || {}).innerText));
+    /* peso, idade, caixinha dias/meses/anos ou "Novo paciente": as condutas e as ferramentas delas também se refazem */
+    document.dispatchEvent(new CustomEvent('jr-paciente'));
 }
 function calcularTudoSemTrava() {
     let pRaw = document.getElementById('pesoInput').value;

@@ -4806,14 +4806,14 @@
   "70 kg | idade 13": "[Orientações] ORIENTAÇÕES - ESCABIOSE (SARNA): TRATAMENTO DE TODA A FAMÍLIA\n\n1) TRATAR TODOS DA CASA AO MESMO TEMPO:\n- Todas as pessoas que moram na casa e os contatos próximos devem ser tratados no mesmo dia, mesmo quem não tem coceira.\n- Procurar a UBS para que seja prescrito o tratamento de todos os contactantes.\n- Repetir o tratamento conforme a receita: permetrina após 7 dias, ivermectina após 14 dias.\n\n2) ROUPAS E OBJETOS:\n- Lavar e ferver todas as roupas de cama, de banho e de uso pessoal por 3 dias consecutivos.\n- Secar ao sol e passar ferro quente em todas as roupas.\n- Passar ferro quente no colchão, no sofá e em outros estofados.\n- O que não puder ser lavado (bichos de pelúcia, almofadas, sapatos) deve ficar fechado em saco plástico por 7 dias.\n- Não compartilhar roupas, toalhas e roupas de cama.\n\n3) CUIDADOS:\n- Manter as unhas curtas e limpas e evitar coçar, para não infeccionar as lesões.\n- A coceira pode continuar por até 2 a 4 semanas depois do tratamento. Isso não quer dizer que o tratamento falhou.\n\nRETORNAR SE:\n- Lesões com pus, vermelhidão que aumenta ou febre;\n- Coceira ou lesões novas depois de 4 semanas do tratamento."
  },
  "pele_iver": {
-  "3 kg | idade -": "[Contraind.] USO ORAL\n\n1) IVERMECTINA 6 MG -------------------------------------- 1 CX\nVERIFICAR CONTRAINDICAÇÃO (<15 kg).",
+  "3 kg | idade -": "[Contraind.] ATENÇÃO: Ivermectina indicada apenas para maiores de 5 anos e 15 kg (SBP). Preferir permetrina 5% tópica.",
   "3 kg | idade 0.5": "[Contraind.] ATENÇÃO: Ivermectina indicada apenas para maiores de 5 anos e 15 kg (SBP). Preferir permetrina 5% tópica.",
   "3 kg | idade 4": "[Contraind.] ATENÇÃO: Ivermectina indicada apenas para maiores de 5 anos e 15 kg (SBP). Preferir permetrina 5% tópica.",
-  "3 kg | idade 13": "[Contraind.] USO ORAL\n\n1) IVERMECTINA 6 MG -------------------------------------- 1 CX\nVERIFICAR CONTRAINDICAÇÃO (<15 kg).",
-  "10 kg | idade -": "[Contraind.] USO ORAL\n\n1) IVERMECTINA 6 MG -------------------------------------- 1 CX\nVERIFICAR CONTRAINDICAÇÃO (<15 kg).",
+  "3 kg | idade 13": "[Contraind.] ATENÇÃO: Ivermectina indicada apenas para maiores de 5 anos e 15 kg (SBP). Preferir permetrina 5% tópica.",
+  "10 kg | idade -": "[Contraind.] ATENÇÃO: Ivermectina indicada apenas para maiores de 5 anos e 15 kg (SBP). Preferir permetrina 5% tópica.",
   "10 kg | idade 0.5": "[Contraind.] ATENÇÃO: Ivermectina indicada apenas para maiores de 5 anos e 15 kg (SBP). Preferir permetrina 5% tópica.",
   "10 kg | idade 4": "[Contraind.] ATENÇÃO: Ivermectina indicada apenas para maiores de 5 anos e 15 kg (SBP). Preferir permetrina 5% tópica.",
-  "10 kg | idade 13": "[Contraind.] USO ORAL\n\n1) IVERMECTINA 6 MG -------------------------------------- 1 CX\nVERIFICAR CONTRAINDICAÇÃO (<15 kg).",
+  "10 kg | idade 13": "[Contraind.] ATENÇÃO: Ivermectina indicada apenas para maiores de 5 anos e 15 kg (SBP). Preferir permetrina 5% tópica.",
   "25 kg | idade -": "[0.5 cp] USO ORAL\n\n1) IVERMECTINA 6 MG -------------------------------------- 1 CX\nTOMAR MEIO COMPRIMIDO VIA ORAL, DOSE ÚNICA. REPETIR EM 14 DIAS.",
   "25 kg | idade 0.5": "[Contraind.] ATENÇÃO: Ivermectina indicada apenas para maiores de 5 anos e 15 kg (SBP). Preferir permetrina 5% tópica.",
   "25 kg | idade 4": "[Contraind.] ATENÇÃO: Ivermectina indicada apenas para maiores de 5 anos e 15 kg (SBP). Preferir permetrina 5% tópica.",

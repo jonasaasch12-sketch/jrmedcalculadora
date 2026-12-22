@@ -18,6 +18,8 @@ médico ache a informação no mesmo lugar em qualquer doença. As 30 condutas a
 - Material enviado com parte de adulto: ignorar a parte de adulto.
 - **A dose nunca é escrita na conduta.** As medicações são ids de cards (`remedios: ["amox_oma"]`), e o
   app calcula com o peso e a idade digitados. Card que falta: skill `remedio`.
+- **Ferramenta que usa a idade do paciente:** ler por `idadeComoAnos()` (nunca `#idadeInput` direto: "3 meses" viraria 3 anos) e se refazer
+  escutando `jr-paciente` (`document.addEventListener('jr-paciente', ...)`). Modelo: condutas/queimados.js. O verificar.js reprova quem ler direto.
 - A fonte da conduta diverge de um card que existe: **não mudar o card sem perguntar.** Quando o
   Dr. Jonas escolhe a dose do card, a conduta passa a usar o card.
 

@@ -315,7 +315,7 @@ function atualizarCadTransicao() {
     document.getElementById('tr-tipo').innerHTML = bot('tipo', [['novo', 'Novo (1ª vez)'], ['previo', 'Já usava insulina']]);
     document.getElementById('tr-esq').innerHTML = bot('esquema', [['sus', 'NPH + regular (SUS)'], ['analogo', 'Glargina + ultrarrápida']]);
     let p = parseFloat((document.getElementById('pesoInput') || {}).value);
-    let idade = parseFloat((document.getElementById('idadeInput') || {}).value);
+    let idade = parseFloat(idadeComoAnos());
     if (!(p > 0)) { corpo.innerHTML = '<div class="cond-nota">Digite o <strong>peso</strong> no topo para calcular as doses.</div>'; return; }
     if (E.tipo === 'novo' && isNaN(idade)) { corpo.innerHTML = '<div class="cond-nota">Digite a <strong>idade</strong> no topo: a dose da basal muda antes e depois dos 4 anos.</div>'; return; }
     let menor4 = idade < 4, kb = menor4 ? 0.3 : 0.5, basalTot = p * kb;
@@ -355,7 +355,7 @@ function copiarCadTransicao(botao) {
     navigator.clipboard?.writeText(document.getElementById('tr-texto').innerText);
     let o = botao.innerHTML; botao.innerHTML = "✓ Copiado"; setTimeout(() => { botao.innerHTML = o; }, 1200);
 }
-['pesoInput', 'idadeInput'].forEach(id => document.getElementById(id)?.addEventListener('input', () => atualizarCadTransicao()));
+document.addEventListener('jr-paciente', () => atualizarCadTransicao());
 
 registrarConduta({
     id: "cetoacidose",

@@ -73,7 +73,8 @@ registrarMedicamentos({
         calc: (p, i) => { 
             // SBP (Ectoparasitoses): só para maiores de 5 anos e 15 kg; reservada às formas graves ou refratárias ao tratamento tópico.
             if (i !== "" && parseFloat(i) <= 5) return { v: "Contraind.", r: "ATENÇÃO: Ivermectina indicada apenas para maiores de 5 anos e 15 kg (SBP). Preferir permetrina 5% tópica." };
-            let c = "Contraind.", t = "VERIFICAR CONTRAINDICAÇÃO (<15 kg).";
+            if (!(p >= 15)) return { v: "Contraind.", r: "ATENÇÃO: Ivermectina indicada apenas para maiores de 5 anos e 15 kg (SBP). Preferir permetrina 5% tópica." };
+            let c = "", t = "";
             if (p >= 15 && p <= 25) { c = "0.5 cp"; t = "TOMAR MEIO COMPRIMIDO VIA ORAL, DOSE ÚNICA. REPETIR EM 14 DIAS."; }
             else if (p > 25 && p <= 45) { c = "1 cp"; t = "TOMAR 01 COMPRIMIDO VIA ORAL, DOSE ÚNICA. REPETIR EM 14 DIAS."; }
             else if (p > 45) { c = "2 cp"; t = "TOMAR 02 COMPRIMIDOS VIA ORAL, DOSE ÚNICA. REPETIR EM 14 DIAS."; }
