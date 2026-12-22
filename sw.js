@@ -9,7 +9,7 @@
 
 // A versão de teste (/teste/) usa um cache separado, para uma não apagar o da outra.
 const PREFIXO_CACHE = self.registration.scope.includes("/teste/") ? "jrmed-teste-cache-" : "jrmed-cache-";
-const CACHE_NOME = PREFIXO_CACHE + "v244"; // troque o número (v5, v6...) sempre que quiser forçar a limpeza do cache antigo
+const CACHE_NOME = PREFIXO_CACHE + "v245"; // troque o número (v5, v6...) sempre que quiser forçar a limpeza do cache antigo
 
 // Todo arquivo .js/.css carregado pelo index.html PRECISA estar aqui
 // (o teste "node testes/verificar.js" avisa se faltar algum).
@@ -94,6 +94,13 @@ const ARQUIVOS_ESSENCIAIS = [
   "./condutas/meningite.js",
   "./condutas/itu.js",
   "./condutas/pele_bacteriana.js",
+  "./adulto/porta.js"
+];
+
+// Parte ADULTO: salva para uso sem internet só onde ela abre (no teste; no oficial, depois de liberada).
+// Mesma lista de ADULTO_ARQUIVOS e mesmo valor de ADULTO_LIBERADO de adulto/porta.js (testes/verificar-adulto.js confere).
+const ADULTO_LIBERADO = false;
+const ARQUIVOS_ADULTO = [
   "./adulto/medicamentos/registro.js",
   "./adulto/medicamentos/exame_fisico.js",
   "./adulto/medicamentos/sintomaticos.js",
@@ -118,6 +125,7 @@ const ARQUIVOS_ESSENCIAIS = [
   "./adulto/sala-vermelha.js",
   "./adulto/atalhos.js"
 ];
+const ARQUIVOS_OFFLINE = ADULTO_LIBERADO || self.registration.scope.includes("/teste/") ? ARQUIVOS_ESSENCIAIS.concat(ARQUIVOS_ADULTO) : ARQUIVOS_ESSENCIAIS;
 
 // Tempo máximo esperando a rede antes de entregar a cópia salva (Wi-Fi ruim de hospital).
 const ESPERA_REDE_MS = 2500;
@@ -143,7 +151,7 @@ function podeGuardar(pedido, url, mesmoSite, resposta) {
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NOME).then((cache) => cache.addAll(ARQUIVOS_ESSENCIAIS))
+    caches.open(CACHE_NOME).then((cache) => cache.addAll(ARQUIVOS_OFFLINE))
   );
   self.skipWaiting();
 });

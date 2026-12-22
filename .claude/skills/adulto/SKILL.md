@@ -29,11 +29,13 @@ O Dr. Jonas não deve precisar ditar padrão de tela de novo.
 | Remédios do adulto | `adulto/medicamentos/<categoria>.js`, com `registrarMedicamentosAdulto({...})` → `farmaciaAdulto` |
 | Menu do adulto | `adulto/menu.js` (`categoriasAdulto`) |
 | Condutas do adulto | `adulto/condutas/<doenca>.js` |
+| Porta do adulto | `adulto/porta.js`: único arquivo do adulto na abertura (`ADULTO_LIBERADO`, `ADULTO_AREAS_PRONTAS`, `ADULTO_ARQUIVOS`, `abrirAdulto`); carrega o resto depois da tela inicial |
 | Tela do adulto | `adulto/adulto.js`: `#aplicativo-adulto`, cópia da tela da pediatria com as mesmas classes e ids `ad-` (`abrirAdulto(area)`, `ADULTO_AREAS`). Cada item do bloco Adulto abre DIRETO a sua tela: nada de página intermediária |
 | Aparência | a da pediatria, copiada na hora por `adultoCopiarEstilos()` (`ADULTO_TROCAS_CSS`). Não escrever CSS do adulto |
 | Testes | `testes/verificar-adulto.js` e `testes/referencia-doses-adulto.json` |
 
-- Arquivo novo do adulto: no fim do `index.html` (antes de `adulto/adulto.js`) **e** em `ARQUIVOS_ESSENCIAIS` do `sw.js`, subindo o `CACHE_NOME`.
+- Arquivo novo do adulto: em `ADULTO_ARQUIVOS` (adulto/porta.js, na ordem certa) **e** em `ARQUIVOS_ADULTO` do `sw.js`, subindo o `CACHE_NOME`. **Nunca no `index.html`** (deixaria a abertura lenta; o teste reprova).
+- Área nova: em `ADULTO_AREAS` (na tela dela) **e** em `ADULTO_AREAS_PRONTAS` (adulto/porta.js).
 - `calc(paciente)` → `{ v, r }`, com `paciente = { peso, idade, clcr, gestante }` (todos opcionais, números; gestante true/false).
   Dose que depende de um dado que não veio: `r` = "ATENÇÃO: Insira ...".
 - Ids com o prefixo `ad_` (ex.: `ad_dipirona_cp`), para nunca coincidir com um id da pediatria.
@@ -53,7 +55,8 @@ O Dr. Jonas não deve precisar ditar padrão de tela de novo.
 ## Só no teste
 
 - `ADULTO_LIBERADO = false` (com `MODO_TESTE`): no oficial o bloco continua "Em breve". Trava no código, não só no CSS.
-- Para liberar: o Dr. Jonas pede, troca-se a constante e atualiza-se o `CLAUDE.md`.
+- Para liberar: o Dr. Jonas pede, troca-se `ADULTO_LIBERADO` em `adulto/porta.js` **e** no `sw.js` (o teste acusa se ficarem diferentes) e atualiza-se o `CLAUDE.md`.
+  A partir daí, falha em `verificar-adulto.js` ou `conferir-padroes.js` no oficial **bloqueia a publicação inteira** (pediatria junto): avisar o Dr. Jonas.
 
 ## Antes de publicar
 

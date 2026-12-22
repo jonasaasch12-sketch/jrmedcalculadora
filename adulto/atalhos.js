@@ -10,17 +10,10 @@
 // SEPARADO DA PEDIATRIA (regra do Dr. Jonas, 12/2026: "não pode mexer nada da pediatria"): nada aqui chama, troca ou fecha peça da janela da
 // pediatria (js/atalhos.js). A ideia veio de lá, mas o estilo, a cópia para a área de transferência, a limpeza da lista e a detecção de
 // tablet/celular são cópias próprias do adulto. Só as funções de texto comuns ao site (escaparHtml, textoNaoPrescreve, textoReceitaDeItens) são usadas.
-// Carregado depois de adulto/adulto.js.
+// Carregado depois de adulto/adulto.js. Tablet/celular (adultoEhTablet, adultoEhCelular, atalhosAdDisponivel): adulto/porta.js.
 // =====================================================
 const ATALHOS_AD_CHAVE_MEUS = "jrmed_atalhos_meus_adulto";
 const ATALHOS_AD_MAX = 30, ATALHOS_AD_MAX_TEXTO = 5000, ATALHOS_AD_MAX_NOME = 40, ATALHOS_AD_MAX_KIT = 15;
-
-/* aparelho (cópia própria do adulto): tablet abre em painel; celular não tem atalhos */
-function adultoEhTablet() {
-    let toque = /Android|iPad/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-    return toque && Math.min(screen.width, screen.height) >= 600;
-}
-function adultoEhCelular() { return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && !adultoEhTablet(); }
 
 /* só aceita os três formatos, com limite de tamanho */
 function atalhosAdLimpar(lista) {
@@ -142,10 +135,6 @@ let atalhosAdMeus = [];
 let atalhosAdKitNovo = [];                      /* chaves ("id" ou "id@opção") escolhidas na aba "Prescrição pronta", antes de salvar */
 let atalhosAdEsc = { calc: {}, sis: {}, kit: {} }; /* escolhas dos botões em cada lista: chave do grupo → { id, op } (tudo começa sem nada marcado) */
 let atalhosAdIndice = null;
-
-function atalhosAdDisponivel() {
-    return typeof adultoAtivo === "function" && adultoAtivo() && !adultoEhCelular();
-}
 
 /* ----- Meus atalhos do adulto (só neste aparelho) ----- */
 function atalhosAdCarregar() {
