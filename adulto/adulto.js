@@ -6,7 +6,7 @@
 // mesma aparência no computador e no celular). Só os dados são outros. Ela mora num contêiner próprio (#aplicativo-adulto) e os estilos
 // da pediatria ganham uma cópia para ele na hora (adultoCopiarEstilos): mudou a aparência da pediatria, muda a do adulto junto.
 //
-// SÓ NO TESTE até o Dr. Jonas liberar: ADULTO_LIBERADO = false. No oficial o bloco continua "Em breve"
+// SÓ NO TESTE até o Dr. Jonas liberar: ADULTO_LIBERADO = false (adulto/porta.js, que também carrega este arquivo). No oficial o bloco continua "Em breve"
 // e nada abre (a trava é aqui no código: adultoAtivo()).
 //
 // Dados próprios: farmaciaAdulto (adulto/medicamentos/registro.js), categoriasAdulto (adulto/menu.js)
@@ -14,25 +14,17 @@
 // nem instanciasRenderizadas (são da pediatria).
 // Carregado depois de js/inicio.js (usa mostrarInicio, inIcone, escaparHtml, textoReceitaDeItens, textoNaoPrescreve, travarBotoesCard).
 // =====================================================
-const ADULTO_LIBERADO = false;
-
 /* receita do adulto: separada da receita da pediatria (carrinhoPrescricao) */
 let carrinhoAdulto = [];
 
-function adultoAtivo() {
-    return ADULTO_LIBERADO || (typeof MODO_TESTE !== "undefined" && MODO_TESTE);
-}
-
 let adultoEscutando = false;
 
-/* Áreas do adulto que já têm tela (a chave é o "d" do item em INICIO_ADULTO, js/inicio.js) */
+/* Áreas do adulto que já têm tela: pôr a chave também em ADULTO_AREAS_PRONTAS (adulto/porta.js) (a chave é o "d" do item em INICIO_ADULTO, js/inicio.js) */
 const ADULTO_AREAS = {
-    prescricao: () => adultoDesenharPrescricao()
+    prescricao: () => adultoDesenharPrescricao(),
+    /* tela inicial → Adulto → "Exame físico e orientações": abre a Prescrição já na categoria Exame Físico (igual à pediatria, irParaCategoria) */
+    exame: () => { adultoDesenharPrescricao(); let c = adultoTela && adultoTela.querySelector("#ad-cat-exame-fisico"); if (c) adultoIrPara(c, c.querySelector(".section-header")); }
 };
-
-function adultoTemArea(area) {
-    return adultoAtivo() && !!ADULTO_AREAS[area];
-}
 
 /* ---------- Estilo: o mesmo da pediatria ----------
    Cada regra de CSS da Prescrição da pediatria (#aplicativo-principal, #app-container, #modalCarrinho...) ganha uma cópia com os nomes do adulto.
@@ -150,8 +142,9 @@ let adultoFichasAbertas = new Set();
 let adultoTela = null;        /* #aplicativo-adulto: só existe no documento enquanto está aberto */
 let adultoGuardaConfig = null; /* o Menu (configurações) da pediatria vem emprestado enquanto o adulto está aberto */
 
-function abrirAdulto(area) {
-    if (!adultoTemArea(area)) return;
+/* chamado por abrirAdulto (adulto/porta.js), com todos os arquivos já carregados */
+function adultoAbrirArea(area) {
+    if (!adultoTemArea(area) || !ADULTO_AREAS[area]) return;
     if (typeof mostrarInicio === "function") mostrarInicio();
     adultoCopiarEstilos();
     ADULTO_AREAS[area]();
@@ -417,6 +410,8 @@ function adultoAlergias() {
    "enjoo" ou "GECA" levam direto à seção certa. Seção nova no menu: acrescentar aqui os jeitos comuns de falar dela.
    Sem acento e em minúsculas (a busca tira os acentos do que foi digitado). */
 const ADULTO_SINONIMOS_GRUPOS = [
+    /* exame físico (categoria própria, ad-cat-exame-fisico) */
+    ["exame fisico|exame|modelo de exame|exame normal|exame do prontuario|prontuario|evolucao", "avaliacao geral|exame fisico"],
     /* sintomáticos */
     ["febre|febril|antitermico|hipertermia", "febre|antitermico"],
     ["analgesico|analgesia|dor leve", "dor|analgesia"],
@@ -749,6 +744,32 @@ function adultoRedesenharCardBusca(card) {
     card.replaceWith(n); adultoRecalcular();
 }
 
+/* Ordena a busca (regras fixas da busca, CLAUDE.md): entradas = [{ id, campos, lugar }] (um card numa seção do menu).
+   Devolve ids (do mais parecido para o menos) e grupos2 (cada remédio uma vez só, juntando ADULTO_BUSCA_MESMO).
+   Usada pela Prescrição do adulto (adultoFiltrar) e pela janela de Atalhos do adulto (adulto/atalhos.js). */
+function adultoRankear(entradas, grupos) {
+    /* nota de cada remédio (melhor seção); se algum casou certo, os que só casaram por erro de digitação saem ("itu" não traz urticária) */
+    let melhor = new Map(), algumCerto = false, onde = new Map();
+    entradas.forEach(({ id, campos, lugar: nomeSub }) => {
+        let r = adultoNotaBusca(campos, grupos); if (!r.n) return;
+        if (!r.erro) algumCerto = true;
+        let ja = melhor.get(id);
+        let lugar = String(nomeSub).replace(/🏥/g, "").trim(); if (!onde.has(id)) onde.set(id, []); if (!onde.get(id).includes(lugar)) onde.get(id).push(lugar);
+        if (!ja || r.n > ja.n || (ja.erro && !r.erro)) melhor.set(id, { n: r.n, erro: r.erro && (!ja || ja.erro), ord: ja ? ja.ord : melhor.size });
+    });
+    let ids = [...melhor.entries()].filter(([, r]) => !(algumCerto && r.erro)).sort((a, b) => (b[1].n - a[1].n) || (a[1].ord - b[1].ord)).map(([id]) => id);
+    /* junta o mesmo remédio de cards diferentes (ADULTO_BUSCA_MESMO): fica no lugar do que casou melhor; só os que casaram viram botão */
+    let grupos2 = new Map();
+    ids.forEach(id => {
+        let g = adultoGrupoDoCard(id);
+        if (!grupos2.has(g.chave)) grupos2.set(g.chave, { g, membros: [], onde: [] });
+        let x = grupos2.get(g.chave);
+        x.onde.push(...(onde.get(id) || []).filter(o => !x.onde.includes(o)));
+    });
+    grupos2.forEach(x => { x.membros = x.g.membros.filter(([id]) => melhor.has(id) && ids.includes(id)); });
+    return { ids, grupos2 };
+}
+
 /* Buscando: o menu some e aparece UMA lista, cada remédio uma vez só (o card que está em 3 seções aparecia 3 vezes),
    do mais certeiro para o menos, e o card com botões começa SEM nada marcado ("@?"): o médico toca no que quer
    (pedido do Dr. Jonas, 12/2026). A nota de cada remédio é a melhor entre as seções em que ele está no menu. */
@@ -767,31 +788,18 @@ function adultoFiltrar() {
         adultoBuscaEsc = {};  /* busca nova começa em branco */
         if (aviso) aviso.textContent = ""; return;
     }
-    /* nota de cada remédio (melhor seção); se algum casou certo, os que só casaram por erro de digitação saem ("itu" não traz urticária) */
-    let melhor = new Map(), algumCerto = false, onde = new Map();
+    /* cada card de cada seção do menu vira uma "entrada" da busca (a mesma conta serve à janela de Atalhos do adulto) */
+    let entradas = [];
     cats.forEach(cat => {
         let nomeCat = cat.querySelector(".section-header").textContent;
         cat.querySelectorAll(".subtype-group").forEach(sub => {
             let nomeSub = sub.querySelector(".sub-type-title").textContent;
             sub.querySelectorAll(".med-card[data-ad-id]").forEach(card => {
-                let r = adultoNotaBusca(adultoBuscaCampos(card, nomeCat, nomeSub), grupos); if (!r.n) return;
-                if (!r.erro) algumCerto = true;
-                let id = card.dataset.adId, ja = melhor.get(id);
-                let lugar = nomeSub.replace(/🏥/g, "").trim(); if (!onde.has(id)) onde.set(id, []); if (!onde.get(id).includes(lugar)) onde.get(id).push(lugar);
-                if (!ja || r.n > ja.n || (ja.erro && !r.erro)) melhor.set(id, { n: r.n, erro: r.erro && (!ja || ja.erro), ord: ja ? ja.ord : melhor.size });
+                entradas.push({ id: card.dataset.adId, campos: adultoBuscaCampos(card, nomeCat, nomeSub), lugar: nomeSub });
             });
         });
     });
-    let ids = [...melhor.entries()].filter(([, r]) => !(algumCerto && r.erro)).sort((a, b) => (b[1].n - a[1].n) || (a[1].ord - b[1].ord)).map(([id]) => id);
-    /* junta o mesmo remédio de cards diferentes (ADULTO_BUSCA_MESMO): fica no lugar do que casou melhor; só os que casaram viram botão */
-    let grupos2 = new Map();
-    ids.forEach(id => {
-        let g = adultoGrupoDoCard(id);
-        if (!grupos2.has(g.chave)) grupos2.set(g.chave, { g, membros: [], onde: [] });
-        let x = grupos2.get(g.chave);
-        x.onde.push(...(onde.get(id) || []).filter(o => !x.onde.includes(o)));
-    });
-    grupos2.forEach(x => { x.membros = x.g.membros.filter(([id]) => melhor.has(id) && ids.includes(id)); });
+    let { ids, grupos2 } = adultoRankear(entradas, grupos);
     if (lista) {
         /* só redesenha se a lista mudou (não perde o botão já tocado nem a ficha aberta) */
         let assinatura = [...grupos2.values()].map(x => x.g.chave + ":" + x.membros.map(m => m[0]).join("+")).join(",");
@@ -821,6 +829,7 @@ function adultoFiltrar() {
 
 /* Receita em construção: mesma peça da pediatria (painel à direita no computador; janela pela aba Receita no celular) */
 function adultoAtualizarReceita() {
+    if (typeof atalhosAdAtualizarReceita === "function") atalhosAdAtualizarReceita();  /* janela de Atalhos do adulto (adulto/atalhos.js) */
     if (!adultoTela) return;
     let n = carrinhoAdulto.length, e = escaparHtml;
     adultoTela.querySelector("#ad-cartBadgeCount").textContent = n;

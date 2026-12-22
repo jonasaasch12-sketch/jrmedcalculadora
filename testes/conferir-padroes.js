@@ -64,7 +64,9 @@ const achar = (regra, alvo, detalhe) => { if (!achados.some(a => a.regra === reg
 // ---------- carrega os dados como o app (mesma ordem do index.html) ----------
 const html = ler('index.html');
 const locais = [...html.matchAll(/<(?:script[^>]*\bsrc|link[^>]*\bhref)="([^"]+)"/g)].map(m => m[1]).filter(u => !/^(https?:)?\/\//.test(u));
-const scripts = locais.filter(u => u.endsWith('.js'));
+// Arquivos do adulto: a lista está em adulto/porta.js (carregados depois da tela inicial), não no index.html
+const doAdulto = [...ler('adulto/porta.js').matchAll(/^\s*"(adulto\/[^"]+\.js)"/gm)].map(m => m[1]);
+const scripts = locais.filter(u => u.endsWith('.js')).concat(doAdulto);
 // Objeto "de mentira" para o que só existe no navegador (document, window...): aceita qualquer uso.
 const falso = () => new Proxy(function () { }, { get: (t, k) => (k === Symbol.toPrimitive ? () => '' : falso()), apply: () => falso() });
 const condutas = [], arquivoDaConduta = {}, arquivoDoCard = {};

@@ -38,6 +38,7 @@ Ordem dos scripts: `base` → `modo-teste` → `registro` → categorias de rem�
 
 ## Arquivo novo
 
+- (Adulto é diferente: `ADULTO_ARQUIVOS` em `adulto/porta.js` e `ARQUIVOS_ADULTO` no `sw.js`, nunca no `index.html`.)
 - `.js` ou `.css` novo entra em **três lugares**: `index.html`, `ARQUIVOS_ESSENCIAIS` do `sw.js`, e
   o número de `CACHE_NOME` sobe. Arquivo apagado sai dos três.
 - Caminhos sempre relativos: `js/app.js`, nunca `/js/app.js`.

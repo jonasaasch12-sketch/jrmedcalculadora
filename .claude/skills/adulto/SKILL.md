@@ -29,11 +29,13 @@ O Dr. Jonas não deve precisar ditar padrão de tela de novo.
 | Remédios do adulto | `adulto/medicamentos/<categoria>.js`, com `registrarMedicamentosAdulto({...})` → `farmaciaAdulto` |
 | Menu do adulto | `adulto/menu.js` (`categoriasAdulto`) |
 | Condutas do adulto | `adulto/condutas/<doenca>.js` |
+| Porta do adulto | `adulto/porta.js`: único arquivo do adulto na abertura (`ADULTO_LIBERADO`, `ADULTO_AREAS_PRONTAS`, `ADULTO_ARQUIVOS`, `abrirAdulto`); carrega o resto depois da tela inicial |
 | Tela do adulto | `adulto/adulto.js`: `#aplicativo-adulto`, cópia da tela da pediatria com as mesmas classes e ids `ad-` (`abrirAdulto(area)`, `ADULTO_AREAS`). Cada item do bloco Adulto abre DIRETO a sua tela: nada de página intermediária |
 | Aparência | a da pediatria, copiada na hora por `adultoCopiarEstilos()` (`ADULTO_TROCAS_CSS`). Não escrever CSS do adulto |
 | Testes | `testes/verificar-adulto.js` e `testes/referencia-doses-adulto.json` |
 
-- Arquivo novo do adulto: no fim do `index.html` (antes de `adulto/adulto.js`) **e** em `ARQUIVOS_ESSENCIAIS` do `sw.js`, subindo o `CACHE_NOME`.
+- Arquivo novo do adulto: em `ADULTO_ARQUIVOS` (adulto/porta.js, na ordem certa) **e** em `ARQUIVOS_ADULTO` do `sw.js`, subindo o `CACHE_NOME`. **Nunca no `index.html`** (deixaria a abertura lenta; o teste reprova).
+- Área nova: em `ADULTO_AREAS` (na tela dela) **e** em `ADULTO_AREAS_PRONTAS` (adulto/porta.js).
 - `calc(paciente)` → `{ v, r }`, com `paciente = { peso, idade, clcr, gestante }` (todos opcionais, números; gestante true/false).
   Dose que depende de um dado que não veio: `r` = "ATENÇÃO: Insira ...".
 - Ids com o prefixo `ad_` (ex.: `ad_dipirona_cp`), para nunca coincidir com um id da pediatria.
@@ -53,7 +55,8 @@ O Dr. Jonas não deve precisar ditar padrão de tela de novo.
 ## Só no teste
 
 - `ADULTO_LIBERADO = false` (com `MODO_TESTE`): no oficial o bloco continua "Em breve". Trava no código, não só no CSS.
-- Para liberar: o Dr. Jonas pede, troca-se a constante e atualiza-se o `CLAUDE.md`.
+- Para liberar: o Dr. Jonas pede, troca-se `ADULTO_LIBERADO` em `adulto/porta.js` **e** no `sw.js` (o teste acusa se ficarem diferentes) e atualiza-se o `CLAUDE.md`.
+  A partir daí, falha em `verificar-adulto.js` ou `conferir-padroes.js` no oficial **bloqueia a publicação inteira** (pediatria junto): avisar o Dr. Jonas.
 
 ## Antes de publicar
 
@@ -115,3 +118,16 @@ A busca (`adultoFiltrar`, adulto/adulto.js; refeita a pedido do Dr. Jonas, 12/20
 de palavra (nada de "asma" achar "plasma"); aceita erro de digitação (só quando nada casa certo) e a mesma raiz (hipertensão ↔ hipertensiva); sinônimos e siglas
 do PS em `ADULTO_SINONIMOS` ("pressao alta" = hipertensão, "itu" = cistite/pielonefrite...); ordena por relevância (seção da doença e nome primeiro). Buscando, o menu some e aparece **uma lista com cada remédio uma vez só** (`#ad-buscaLista`; pedido do Dr. Jonas, 12/2026: o salbutamol aparecia 3 vezes, uma por seção), com as seções onde ele está numa linha pequena em cima (`data-onde`), e o card com botões **começa sem nada marcado** (chave `"id@?"`: quadro "—", texto "ATENÇÃO: Escolha uma das opções acima.", Copiar e + Receita travados até o toque); apagar a busca volta ao menu e a próxima busca começa em branco de novo. **O mesmo remédio em cards diferentes** (via ou apresentação: dipirona VO × injetável, cetoprofeno comprimido/LP/EV, adrenalina IM/PCR/bomba...) vira **um card só na busca** (`ADULTO_BUSCA_MESMO`, pedido do Dr. Jonas, 12/2026): 1ª fila = via/apresentação, 2ª fila = os botões do próprio card, tudo sem nada marcado (`adultoBuscaEsc`, à parte das escolhas do menu; opção escolhida na busca = chave `"id@!opção"`); só viram botão os cards que casaram com a busca. Associação (dipirona + orfenadrina) é outro remédio. No menu nada muda. **Remédio novo numa via que já existe em outro card: acrescentar em `ADULTO_BUSCA_MESMO`.** Volta à
 ordem do menu quando a busca é apagada. **Sinônimos por seção** (`ADULTO_SINONIMOS_GRUPOS`, cerca de 700 jeitos de falar; pedido do Dr. Jonas, 12/2026: "um médico recém-formado pesquisa a doença, não lembra o remédio"): cada linha = jeitos de falar (leigo, sigla, termo técnico: "vômito/enjoo/náusea", "GECA/caganeira/piriri/diarreia", "ITU/ardência para urinar") → palavras do NOME DA SEÇÃO do menu, que pesam mais; o que foi digitado vale um pouco mais que o sinônimo; a seção cujo nome casa mais inteiro sobe ("Diarreia Aguda" antes de "Diarreia Infecciosa"); `ADULTO_FRASES_FIXAS` impede "depressão respiratória" de casar com depressão. **Seção nova no menu: acrescentar a linha dela em `ADULTO_SINONIMOS_GRUPOS`.** 3º campo opcional da linha = seção que vem primeiro quando empata (ex.: pressão alta → "urgencia hipertensiva": captopril antes do nitroprussiato, pedido do Dr. Jonas).
+
+- **AGENTE DO ADULTO NÃO MEXE NA PEDIATRIA** (regra do Dr. Jonas, 12/2026: "aqui você é o agente do adulto... não é para mexer nada lá"): nenhum arquivo, nenhuma função
+  e nenhum comportamento da pediatria muda por causa do adulto, nem em tempo de execução (não trocar função da pediatria, não fechar/abrir janela dela, não
+  interceptar botão dela). Ideia da pediatria só quando o Dr. Jonas sugerir, e entra como **cópia própria no adulto** (nunca chamando a peça da pediatria que guarda dado ou estado).
+  Os pontos de contato já combinados (index.html, sw.js, o bloco Adulto em js/inicio.js, css/padrao.css) só para ligar coisa do adulto. Precisou de mais: não fazer; dizer a ele o que fica de fora.
+
+## Atalhos do adulto
+
+- **Atalhos do adulto** (`adulto/atalhos.js`, 12/2026; pedido do Dr. Jonas: "a regra do atalho é a mesma da pediatria, porém com conteúdos, prescrições, exame físico, tudo voltado para o adulto. E cor também do adulto"): cópia da janela de Atalhos da pediatria (`js/atalhos.js`: janela por cima do prontuário no computador, painel à direita no tablet, não existe no celular), com os dados do adulto: exame físico ♂/♀ (`ad_exame_masculino`/`ad_exame_feminino`), calculadora (peso, idade, busca) com "+ Receita" na **receita do adulto** (`carrinhoAdulto`, a mesma da Prescrição do adulto; `adultoAtualizarReceita` atualiza a janela), "Meus atalhos" do adulto (Do sistema / Prescrição pronta / Texto meu) salvos **só no aparelho** (`localStorage` `jrmed_atalhos_meus_adulto`, à parte dos da pediatria; na conta precisaria mexer em js/firebase.js, que é da pediatria: perguntar antes). Sem "orientações de alta" (o adulto ainda não tem esses cards). **Verde:** o CSS da janela da pediatria (`ATALHOS_CSS`) passa por `adultoVerde`. **Busca = a da Prescrição do adulto** (`adultoRankear`, adulto/adulto.js, usada pelas duas): cada remédio uma vez, nada marcado (1ª fila = via/apresentação, 2ª fila = botões do card), aviso "N remédios...", sinônimos. Abre pela tela inicial → Adulto → "Atalhos" (`ADULTO_AREAS.atalhos`, item `so: "atalhos"` em `INICIO_ADULTO`, mostrado por `atalhosAdDisponivel()`). **Totalmente separado da pediatria** (regra abaixo): estilo (`ATALHOS_AD_CSS`), cópia (`atalhosAdCopiar`), limpeza da lista (`atalhosAdLimpar`), limites (`ATALHOS_AD_MAX*`) e tablet/celular (`adultoEhTablet`/`adultoEhCelular`) são cópias próprias; nada chama, troca ou fecha a janela de atalhos da pediatria. Painel do tablet = janela do adulto (`#ad-painelAtalhos`, classe `modal-overlay aberto`): o voltar do tablet já fecha esse tipo de janela sem mudar a pediatria. **Topo da janela** (pedido do Dr. Jonas, 12/2026: o "Diminuir" ficava escondido): só "JR MED", logo depois "↺ Novo paciente" e "Diminuir" ao lado, ✕ no fim; sem o nome "Atalhos". **Minimizada = estreita** (pedido dele: cobria muito o prontuário): janela no mínimo que o Chrome aceita para a janela por cima, **240 × 52 por dentro** (`win.resizeTo` somando a borda; menor que isso o Chrome não deixa), só a barra verde, sem faixa branca; painel do tablet 150 × 52; só "JR MED ▲" (e ✕ no tablet).
+
+## Exame físico do adulto
+
+- **Exame físico do adulto** (`adulto/medicamentos/exame_fisico.js`, 12/2026): 1ª categoria do menu (`ad-cat-exame-fisico`, "Avaliação Geral": `ad_exame_masculino` e `ad_exame_feminino`), texto = modelo do próprio Dr. Jonas (foto enviada), sem a parte de ouvidos (pedido dele). Abre também pela tela inicial → Adulto → "Exame físico e orientações" (`ADULTO_AREAS.exame`, `d: "exame"` em `INICIO_ADULTO`). Sinônimos "exame/prontuário" em `ADULTO_SINONIMOS_GRUPOS`.

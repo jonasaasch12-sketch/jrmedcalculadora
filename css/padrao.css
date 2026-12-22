@@ -17,7 +17,10 @@ html:root {
     --p-perigo: #c8102e; --p-perigo-claro: #fbe9ec; --p-perigo-texto: #a10d25;
     --p-atencao: #b45309; --p-atencao-claro: #fdf3e7; --p-atencao-texto: #7a3a06;
     --p-seguro: #0f7a3d; --p-seguro-claro: #e6f4ec;
-    --p-seta: #9aa5ae; --p-linha-secao: #c9dcf0; --p-logo: linear-gradient(135deg, #0f766e, #14b8a6); --p-sombra: 0 1px 2px rgba(16, 24, 40, .06); --p-sombra-alta: 0 10px 30px rgba(16, 24, 40, .12);
+    --p-seta: #9aa5ae; --p-linha-secao: #c9dcf0; --p-logo: linear-gradient(135deg, #0f766e, #14b8a6); --p-sombra: 0 1px 2px rgba(16, 24, 40, .06); --p-sombra-alta: 0 10px 30px rgba(16, 24, 40, .12); --p-sombra-hover: 0 12px 28px rgba(7, 45, 84, .12);
+    --p-tarja-escura: #072d54; --p-hero-bg: linear-gradient(150deg, #e4effb 0%, #eef5fc 52%, #e4f4f2 100%); --p-hero-borda: #c9ddf1; --p-hero-tit: #082747; --p-hero-sub: #3d4f62; --p-hero-selo-bg: rgba(255, 255, 255, .84); --p-hero-selo-borda: rgba(0, 94, 184, .16); --p-hero-sombra: 0 16px 38px rgba(7, 45, 84, .12);
+    --p-cta-bg: linear-gradient(135deg, #e4effb 0%, #e4f4f2 100%); --p-cta-borda: #c5dcf1;
+    --p-marca-verde: #0f766e; --p-marca-verde-claro: #e6f6f4; --p-marca-brilho: #5eead4;
     --p-r-campo: 8px; --p-r-cartao: 12px;
     --p-fonte: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     /* as camadas antigas leem estas: ficam iguais ao padrão */
@@ -34,7 +37,10 @@ html:root[data-theme="dark"] {
     --p-perigo: #ff6b7d; --p-perigo-claro: #3a1620; --p-perigo-texto: #ff8f9f;
     --p-atencao: #f5a524; --p-atencao-claro: #33240e; --p-atencao-texto: #f8c77a;
     --p-seguro: #3cc98a; --p-seguro-claro: #0f2c1f;
-    --p-seta: #6f8193; --p-linha-secao: #24415f; --p-sombra: none; --p-sombra-alta: 0 10px 30px rgba(0, 0, 0, .5);
+    --p-seta: #6f8193; --p-linha-secao: #24415f; --p-sombra: none; --p-sombra-alta: 0 10px 30px rgba(0, 0, 0, .5); --p-sombra-hover: 0 14px 32px rgba(0, 0, 0, .5);
+    --p-tarja-escura: #061b33; --p-hero-bg: linear-gradient(150deg, #0d2138 0%, #112840 55%, #0e2c2d 100%); --p-hero-borda: #20374f; --p-hero-tit: #f1f5f9; --p-hero-sub: #b8c7d8; --p-hero-selo-bg: rgba(255, 255, 255, .07); --p-hero-selo-borda: rgba(140, 196, 255, .22); --p-hero-sombra: 0 18px 42px rgba(0, 0, 0, .52);
+    --p-cta-bg: linear-gradient(135deg, #0f243b 0%, #0e2e2f 100%); --p-cta-borda: #213c54;
+    --p-marca-verde: #2dd4bf; --p-marca-verde-claro: #0f302c; --p-marca-brilho: #5eead4;
     --primary: var(--p-botao); --primary-dark: #8cc4ff; --primary-soft: var(--p-azul-claro);
     --bg-app: var(--p-fundo); --surface: var(--p-cartao); --surface-2: var(--p-cartao-2); --surface-3: #202c38;
     --text-main: var(--p-texto); --text-soft: #c5d0db; --text-muted: var(--p-legenda);
@@ -42,11 +48,11 @@ html:root[data-theme="dark"] {
 }
 /* ADULTO = VERDE (regra do Dr. Jonas, 12/2026, "nunca esquecer"): página do adulto aberta dentro da tela inicial (#tela-inicio.tela-adulto, ex.: Sala vermelha
    do adulto) ganha o mesmo verde de #aplicativo-adulto: cada azul vira o verde de mesmo brilho (adultoParaVerde, adulto/adulto.js). Cores de categoria e alertas ficam. */
-#tela-inicio.tela-adulto {
+#tela-inicio.tela-adulto, #adulto-aviso {
     --p-azul: #006b5f; --p-azul-hover: #067f70; --p-azul-claro: #d8f6f3; --p-azul-texto: #006b5f; --p-botao: #006b5f; --p-tarja: #006b5f;
     --primary: var(--p-azul); --primary-dark: #00554b; --primary-soft: var(--p-azul-claro); --p-linha-secao: #c4ece6;
 }
-html:root[data-theme="dark"] #tela-inicio.tela-adulto {
+html:root[data-theme="dark"] #tela-inicio.tela-adulto, html:root[data-theme="dark"] #adulto-aviso {
     --p-azul: #00b9a4; --p-azul-hover: #00d7bd; --p-azul-claro: #0c3430; --p-azul-texto: #00d7bd; --p-botao: #108173; --p-tarja: #006b5f;
     --primary: var(--p-botao); --primary-dark: #00d7bd; --p-linha-secao: #1d4a44;
 }
@@ -489,3 +495,398 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #tela-inicio .calc-tile b { font-size: 14px; line-height: 1.25; }
 #tela-inicio .calc-tile small { font: 400 13px/1.3 var(--p-fonte); color: var(--p-legenda); }
 #tela-inicio .calc-tile { min-height: 150px; }
+
+/* Aviso "Carregando a parte Adulto" (adulto/porta.js): no pé da tela inicial, acima da barra de baixo do celular */
+#adulto-aviso {
+    position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 300;
+    display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 32px); padding: 4px 4px 4px 16px; box-sizing: border-box;
+    background: var(--p-cartao); color: var(--p-texto); border: 1px solid var(--p-azul); border-radius: var(--p-r-cartao); box-shadow: var(--p-sombra-alta);
+    font: 500 15px/1.35 var(--p-fonte);
+}
+#adulto-aviso span { flex: 1 1 auto; min-width: 0; }
+#adulto-aviso button { flex: none; width: auto; min-width: 44px; min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--p-legenda); font: inherit; cursor: pointer; }
+#adulto-aviso button[data-ad-tentar] { min-width: max-content; color: var(--p-azul-texto); font-weight: 700; white-space: nowrap; }
+
+/* ---------- 18. Página inicial pública (redesenho institucional, pedido do Dr. Jonas, 12/2026) ---------- */
+#paginaInicialPublica {
+    background: var(--p-fundo); color: var(--p-texto); font-family: var(--p-fonte);
+}
+#paginaInicialPublica *, #paginaInicialPublica *::before, #paginaInicialPublica *::after { box-sizing: border-box; }
+#paginaInicialPublica .pub-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+#paginaInicialPublica .p-ic { transition: transform .22s cubic-bezier(.22, 1, .36, 1), color .22s cubic-bezier(.22, 1, .36, 1); }
+#paginaInicialPublica .pub-ic-sm { width: 16px; height: 16px; }
+
+/* Cabeçalho institucional azul-marinho (aprovado pelo Dr. Jonas) + interatividade no hover */
+#paginaInicialPublica .pub-topo {
+    position: sticky; top: 0; z-index: 30; display: block; height: 66px; padding: 0;
+    background: var(--p-tarja-escura); color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+#paginaInicialPublica .pub-topo-inner {
+    width: 100%; max-width: 1120px; margin: 0 auto; height: 100%; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+#paginaInicialPublica .pub-marca {
+    display: inline-flex; align-items: center; gap: 12px; min-width: 0; text-decoration: none; color: inherit; cursor: pointer;
+}
+#paginaInicialPublica .pub-marca .logo-login {
+    width: 42px; height: 42px; min-width: 42px; border-radius: 10px; margin: 0; font-size: 16px; font-weight: 800;
+    background: var(--p-logo); color: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); border: 1px solid rgba(255, 255, 255, .24);
+    transition: transform .24s cubic-bezier(.22, 1, .36, 1), box-shadow .24s cubic-bezier(.22, 1, .36, 1), filter .24s;
+}
+#paginaInicialPublica .pub-marca:hover .logo-login {
+    transform: translateY(-2px) scale(1.06); box-shadow: 0 8px 20px rgba(20, 184, 166, .38); filter: brightness(1.06);
+}
+#paginaInicialPublica .pub-marca b { display: block; font-size: 18px; font-weight: 800; color: #fff; line-height: 1.1; letter-spacing: -.01em; }
+#paginaInicialPublica .pub-marca small { display: block; font-size: 12px; color: rgba(255, 255, 255, .8); opacity: 1; margin-top: 2px; transition: color .2s; }
+#paginaInicialPublica .pub-marca:hover small { color: var(--p-marca-brilho); }
+#paginaInicialPublica .pub-nav { display: flex; align-items: center; gap: 28px; }
+#paginaInicialPublica .pub-nav a {
+    position: relative; color: rgba(255, 255, 255, .84); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 0;
+    transition: color .2s cubic-bezier(.22, 1, .36, 1);
+}
+#paginaInicialPublica .pub-nav a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px;
+    background: var(--p-marca-brilho); transform: scaleX(0); transform-origin: left;
+    transition: transform .24s cubic-bezier(.22, 1, .36, 1);
+}
+#paginaInicialPublica .pub-nav a:hover { color: #fff; }
+#paginaInicialPublica .pub-nav a:hover::after { transform: scaleX(1); }
+#paginaInicialPublica .pub-entrar {
+    height: 40px; padding: 0 20px; border: 0; border-radius: var(--p-r-campo);
+    background: #fff; color: var(--p-tarja-escura); font: 700 14px var(--p-fonte); cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: transform .2s cubic-bezier(.22, 1, .36, 1), background .2s, box-shadow .2s;
+}
+#paginaInicialPublica .pub-entrar:hover { background: var(--p-azul-claro); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0, 0, 0, .22); }
+#paginaInicialPublica .pub-entrar:hover .p-ic { transform: translateX(3px); }
+#paginaInicialPublica .pub-entrar:active { transform: translateY(0) scale(.98); }
+
+/* Hero azul suave clínico com identidade JR MED destacada */
+#paginaInicialPublica .pub-hero {
+    background: var(--p-hero-bg); color: var(--p-hero-tit); border-bottom: 1px solid var(--p-hero-borda); padding: 48px 0 54px;
+}
+#paginaInicialPublica .pub-hero-grid {
+    display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: 40px; align-items: center;
+}
+#paginaInicialPublica .pub-hero-marca {
+    display: inline-flex; align-items: center; gap: 14px; margin-bottom: 20px;
+    padding: 8px 16px 8px 8px; border-radius: 14px;
+    background: var(--p-hero-selo-bg); border: 1px solid var(--p-hero-selo-borda);
+    box-shadow: var(--p-sombra);
+    transition: transform .24s cubic-bezier(.22, 1, .36, 1), box-shadow .24s, border-color .24s;
+}
+#paginaInicialPublica .pub-hero-marca:hover {
+    transform: translateY(-2px); box-shadow: var(--p-sombra-hover); border-color: var(--p-marca-verde);
+}
+#paginaInicialPublica .pub-hero-logo {
+    width: 48px; height: 48px; min-width: 48px; border-radius: 11px; margin: 0; font-size: 19px; font-weight: 900;
+    background: var(--p-logo); color: #fff; box-shadow: 0 5px 14px rgba(15, 118, 110, .24); border: 1px solid rgba(255, 255, 255, .3);
+    transition: transform .24s cubic-bezier(.22, 1, .36, 1), box-shadow .24s;
+}
+#paginaInicialPublica .pub-hero-marca:hover .pub-hero-logo {
+    transform: scale(1.06) rotate(-2deg); box-shadow: 0 8px 20px rgba(15, 118, 110, .36);
+}
+#paginaInicialPublica .pub-hero-nome {
+    display: block; font-size: 16px; font-weight: 800; color: var(--p-hero-tit); letter-spacing: .02em; line-height: 1.15;
+}
+#paginaInicialPublica .pub-hero-submarca {
+    display: block; font-size: 12px; font-weight: 700; color: var(--p-marca-verde); letter-spacing: .04em; text-transform: uppercase; margin-top: 2px;
+}
+#paginaInicialPublica .pub-eyebrow {
+    margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--p-azul-texto); background: none; padding: 0; border-radius: 0; display: block;
+}
+#paginaInicialPublica .pub-hero h1 {
+    margin: 0 0 16px; font-size: 38px; font-weight: 800; line-height: 1.12; letter-spacing: -.028em; color: var(--p-hero-tit);
+}
+#paginaInicialPublica .pub-hero-desc {
+    margin: 0 0 26px; font-size: 16.5px; line-height: 1.6; color: var(--p-hero-sub); max-width: 560px;
+}
+#paginaInicialPublica .pub-gov-desc {
+    margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--p-legenda); max-width: 480px;
+}
+#paginaInicialPublica .pub-botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+#paginaInicialPublica .pub-btn-primario {
+    min-height: 46px; padding: 0 24px; border: 0; border-radius: var(--p-r-campo);
+    background: var(--p-botao); color: #fff; font: 700 15px var(--p-fonte); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 4px 12px rgba(0, 94, 184, .22);
+    transition: transform .2s cubic-bezier(.22, 1, .36, 1), background .2s, box-shadow .2s;
+}
+#paginaInicialPublica .pub-btn-primario:hover {
+    background: var(--p-azul-hover); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0, 94, 184, .3);
+}
+#paginaInicialPublica .pub-btn-primario:hover .p-ic { transform: translateX(4px); }
+#paginaInicialPublica .pub-btn-primario:active { transform: translateY(0) scale(.98); }
+#paginaInicialPublica .pub-btn-secundario {
+    min-height: 46px; padding: 0 20px; border: 1px solid var(--p-campo); border-radius: var(--p-r-campo);
+    background: var(--p-cartao); color: var(--p-hero-tit); font: 600 15px var(--p-fonte); text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform .2s cubic-bezier(.22, 1, .36, 1), background .2s, border-color .2s, box-shadow .2s;
+}
+#paginaInicialPublica .pub-btn-secundario:hover {
+    background: var(--p-cartao-2); border-color: var(--p-azul); color: var(--p-azul-texto);
+    transform: translateY(-2px); box-shadow: var(--p-sombra-hover);
+}
+#paginaInicialPublica .pub-btn-secundario:hover .p-ic { transform: translateY(2px); }
+#paginaInicialPublica .pub-btn-secundario:active { transform: translateY(0) scale(.98); }
+#paginaInicialPublica .pub-pontos {
+    display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none;
+    font-size: 13px; color: var(--p-hero-sub);
+}
+#paginaInicialPublica .pub-pontos li {
+    display: inline-flex; align-items: center; gap: 7px; padding: 4px 8px 4px 4px; border-radius: 8px;
+    transition: background .2s, transform .2s cubic-bezier(.22, 1, .36, 1);
+}
+#paginaInicialPublica .pub-pontos li:hover { background: var(--p-hero-selo-bg); transform: translateX(2px); }
+#paginaInicialPublica .pub-ic-chk {
+    width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    color: var(--p-seguro); transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+#paginaInicialPublica .pub-pontos li:hover .pub-ic-chk { transform: scale(1.16); }
+#paginaInicialPublica .pub-ic-chk .p-ic { width: 15px; height: 15px; }
+
+/* Card interativo de Dipirona (Peso + Idade + chips rápidos) */
+#paginaInicialPublica .pub-demo {
+    background: var(--p-cartao); color: var(--p-texto); border: 1px solid var(--p-borda); border-radius: 16px;
+    box-shadow: var(--p-hero-sombra); overflow: hidden; position: relative;
+    transition: transform .28s cubic-bezier(.22, 1, .36, 1), box-shadow .28s, border-color .28s;
+}
+#paginaInicialPublica .pub-demo:hover { transform: translateY(-3px); box-shadow: var(--p-sombra-hover); border-color: var(--p-azul); }
+#paginaInicialPublica .pub-demo::before { content: ""; display: block; height: 4px; background: var(--p-logo); }
+#paginaInicialPublica .pub-demo-topo {
+    padding: 12px 16px; background: var(--p-cartao-2); border-bottom: 1px solid var(--p-borda);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+#paginaInicialPublica .pub-demo-tit { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--p-legenda); }
+#paginaInicialPublica .pub-demo-selo {
+    padding: 3px 8px; border-radius: 6px; background: var(--p-azul-claro); color: var(--p-azul-texto);
+    font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+}
+#paginaInicialPublica .pub-demo-campos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#paginaInicialPublica .pub-demo-campo {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--p-legenda);
+}
+#paginaInicialPublica .pub-demo-input-box {
+    display: inline-flex; align-items: center; height: 36px; padding: 0 9px;
+    background: var(--p-cartao); border: 1px solid var(--p-campo); border-radius: var(--p-r-campo);
+    transition: border-color .18s, box-shadow .18s;
+}
+#paginaInicialPublica .pub-demo-input-box:hover { border-color: var(--p-azul); }
+#paginaInicialPublica .pub-demo-input-box:focus-within {
+    border: 2px solid var(--p-azul); padding: 0 8px; box-shadow: 0 0 0 3px var(--p-azul-claro);
+}
+#paginaInicialPublica .pub-demo-input-box input {
+    width: 44px; border: 0; background: transparent; color: var(--p-texto); text-align: right;
+    font: 700 15px var(--p-fonte); font-variant-numeric: tabular-nums; outline: 0;
+}
+#paginaInicialPublica .pub-demo-input-box span { font-size: 12.5px; color: var(--p-legenda); margin-left: 4px; }
+#paginaInicialPublica .pub-demo-input-box select {
+    border: 0; background: transparent; color: var(--p-legenda); font: 600 12.5px var(--p-fonte);
+    margin-left: 4px; padding: 0; outline: 0; cursor: pointer;
+}
+#paginaInicialPublica .pub-atalhos-peso { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 0; }
+#paginaInicialPublica .pub-chip-peso {
+    padding: 5px 10px; border-radius: 999px; border: 1px solid var(--p-borda);
+    background: var(--p-cartao-2); color: var(--p-legenda); font: 600 12px var(--p-fonte); cursor: pointer;
+    transition: transform .18s cubic-bezier(.22, 1, .36, 1), background .18s, border-color .18s, color .18s;
+}
+#paginaInicialPublica .pub-chip-peso:hover {
+    background: var(--p-azul-claro); border-color: var(--p-azul); color: var(--p-azul-texto); transform: translateY(-1px);
+}
+#paginaInicialPublica .pub-chip-peso.on { background: var(--p-botao); border-color: var(--p-botao); color: #fff; }
+#paginaInicialPublica .pub-demo-corpo { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 13px; }
+#paginaInicialPublica .pub-demo-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+#paginaInicialPublica .pub-demo-cab h2 { margin: 0; font-size: 18px; font-weight: 700; color: var(--p-texto); letter-spacing: -.01em; }
+#paginaInicialPublica .pub-demo-cab p { margin: 2px 0 0; font-size: 12.5px; color: var(--p-legenda); }
+#paginaInicialPublica .pub-demo-dose {
+    padding: 8px 14px; border-radius: var(--p-r-campo); background: var(--p-azul-claro); color: var(--p-azul-texto);
+    text-align: right; flex: none; transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+#paginaInicialPublica .pub-demo:hover .pub-demo-dose { transform: scale(1.03); }
+#paginaInicialPublica .pub-demo-dose.perigo { background: var(--p-perigo-claro); color: var(--p-perigo-texto); }
+#paginaInicialPublica .pub-demo-dose b { display: block; font-size: 20px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+#paginaInicialPublica .pub-demo-dose small { display: block; font-size: 11.5px; font-weight: 600; margin-top: 3px; opacity: .9; }
+#paginaInicialPublica .pub-demo-mem {
+    padding: 10px 12px; border-radius: var(--p-r-campo); background: var(--p-cartao-2); border: 1px solid var(--p-borda);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12.5px; color: var(--p-texto); font-variant-numeric: tabular-nums;
+}
+#paginaInicialPublica .pub-demo-tag {
+    padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700;
+    background: var(--p-fundo); color: var(--p-legenda);
+}
+#paginaInicialPublica .pub-demo-tag.seguro { background: var(--p-seguro-claro); color: var(--p-seguro); }
+#paginaInicialPublica .pub-demo-tag.alerta { background: var(--p-atencao-claro); color: var(--p-atencao-texto); }
+#paginaInicialPublica .pub-demo-tag.perigo { background: var(--p-perigo-claro); color: var(--p-perigo-texto); }
+#paginaInicialPublica .pub-demo-rec {
+    margin: 0; padding: 12px 14px; border-radius: var(--p-r-campo); background: var(--p-cartao-2); border: 1px solid var(--p-borda);
+    font: 500 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--p-texto);
+    white-space: pre-wrap; word-break: break-word;
+}
+#paginaInicialPublica .pub-demo-ref {
+    padding-top: 10px; border-top: 1px solid var(--p-borda); display: flex; align-items: center; gap: 7px;
+    font-size: 12px; color: var(--p-legenda);
+}
+#paginaInicialPublica .pub-demo-ref .p-ic { width: 15px; height: 15px; color: var(--p-azul-texto); }
+#paginaInicialPublica .pub-demo-ref:hover .p-ic { transform: scale(1.15); }
+#paginaInicialPublica .pub-demo-ref strong { color: var(--p-texto); }
+
+/* Faixa de números reais (interativa ao passar o mouse) */
+#paginaInicialPublica .pub-metricas { background: var(--p-cartao); border-bottom: 1px solid var(--p-borda); padding: 18px 0; }
+#paginaInicialPublica .pub-metricas-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+#paginaInicialPublica .pub-metrica {
+    padding: 14px 16px; border-radius: var(--p-r-cartao); border: 1px solid transparent;
+    transition: transform .22s cubic-bezier(.22, 1, .36, 1), background .22s, border-color .22s, box-shadow .22s;
+}
+#paginaInicialPublica .pub-metrica:hover {
+    background: var(--p-azul-claro); border-color: var(--p-borda); transform: translateY(-3px); box-shadow: var(--p-sombra);
+}
+#paginaInicialPublica .pub-metrica b {
+    display: block; font-size: 30px; font-weight: 800; color: var(--p-azul-texto); line-height: 1.1; font-variant-numeric: tabular-nums;
+    transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+#paginaInicialPublica .pub-metrica:hover b { transform: scale(1.04); transform-origin: left; }
+#paginaInicialPublica .pub-metrica span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--p-legenda); }
+
+/* Seção editorial: Na prática + Prévia Sala Vermelha */
+#paginaInicialPublica .pub-bloco { padding: 54px 0; }
+#paginaInicialPublica .pub-bloco.superficie { background: var(--p-cartao); border-top: 1px solid var(--p-borda); border-bottom: 1px solid var(--p-borda); }
+#paginaInicialPublica .pub-bloco h2 { margin: 0 0 10px; font-size: 26px; font-weight: 800; letter-spacing: -.02em; color: var(--p-texto); line-height: 1.2; }
+#paginaInicialPublica .pub-pratica-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); gap: 40px; align-items: start; }
+#paginaInicialPublica .pub-lista-num { margin: 22px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--p-borda); }
+#paginaInicialPublica .pub-lista-num li {
+    display: flex; gap: 14px; padding: 15px 12px; border-bottom: 1px solid var(--p-borda); align-items: flex-start; border-radius: 10px;
+    transition: background .2s cubic-bezier(.22, 1, .36, 1), transform .2s cubic-bezier(.22, 1, .36, 1), box-shadow .2s;
+}
+#paginaInicialPublica .pub-lista-num li:hover { background: var(--p-cartao); transform: translateX(4px); box-shadow: var(--p-sombra); }
+#paginaInicialPublica .pub-num {
+    width: 34px; height: 34px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--p-azul-claro); color: var(--p-azul-texto);
+    font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; flex: none; margin-top: 2px;
+    transition: transform .22s cubic-bezier(.22, 1, .36, 1), background .22s, color .22s;
+}
+#paginaInicialPublica .pub-lista-num li:hover .pub-num { background: var(--p-azul); color: #fff; transform: scale(1.1); }
+#paginaInicialPublica .pub-num.perigo { background: var(--p-perigo-claro); color: var(--p-perigo); }
+#paginaInicialPublica .pub-lista-num li:hover .pub-num.perigo { background: var(--p-perigo); color: #fff; transform: scale(1.1); }
+#paginaInicialPublica .pub-lista-num h3 { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--p-texto); transition: color .2s; }
+#paginaInicialPublica .pub-lista-num li:hover h3 { color: var(--p-azul-texto); }
+#paginaInicialPublica .pub-lista-num li.pub-item-sv:hover h3 { color: var(--p-perigo); }
+#paginaInicialPublica .pub-lista-num p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--p-legenda); }
+
+/* Prévia lateral da Sala Vermelha */
+#paginaInicialPublica .pub-sv {
+    background: var(--p-cartao); border: 1px solid var(--p-borda); border-radius: 14px;
+    box-shadow: var(--p-sombra-alta); overflow: hidden;
+    transition: transform .26s cubic-bezier(.22, 1, .36, 1), box-shadow .26s;
+}
+#paginaInicialPublica .pub-sv:hover { transform: translateY(-3px); box-shadow: var(--p-sombra-hover); }
+#paginaInicialPublica .pub-sv-topo {
+    padding: 13px 16px; background: var(--p-perigo); border-bottom: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+}
+#paginaInicialPublica .pub-sv-topo span { display: inline-flex; align-items: center; gap: 7px; }
+#paginaInicialPublica .pub-sv-topo .p-ic { width: 17px; height: 17px; color: #fff; }
+#paginaInicialPublica .pub-sv:hover .pub-sv-topo .p-ic { transform: scale(1.18); }
+#paginaInicialPublica .pub-sv-corpo { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+#paginaInicialPublica .pub-sv-item {
+    padding: 12px 14px; border-radius: var(--p-r-cartao); background: var(--p-cartao-2); border: 1px solid var(--p-borda);
+    transition: transform .2s cubic-bezier(.22, 1, .36, 1), border-color .2s, background .2s;
+}
+#paginaInicialPublica .pub-sv-item:hover { transform: translateY(-2px); border-color: var(--p-perigo); background: var(--p-cartao); }
+#paginaInicialPublica .pub-sv-linha { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#paginaInicialPublica .pub-sv-linha b { font-size: 14.5px; color: var(--p-texto); }
+#paginaInicialPublica .pub-sv-pill {
+    padding: 4px 10px; border-radius: 6px; background: var(--p-perigo); color: #fff;
+    font-size: 13.5px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap;
+    transition: transform .2s cubic-bezier(.22, 1, .36, 1);
+}
+#paginaInicialPublica .pub-sv-item:hover .pub-sv-pill { transform: scale(1.06); }
+#paginaInicialPublica .pub-sv-pill.suave { background: var(--p-perigo-claro); color: var(--p-perigo-texto); font-size: 12.5px; }
+#paginaInicialPublica .pub-sv-item p { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--p-legenda); }
+#paginaInicialPublica .pub-sv-item strong { color: var(--p-texto); }
+#paginaInicialPublica .pub-sv-nota { margin: 2px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--p-legenda); }
+
+/* Governança clínica e acesso (com ícones e elevação no hover) */
+#paginaInicialPublica .pub-gov-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 36px; align-items: start; }
+#paginaInicialPublica .pub-gov-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+#paginaInicialPublica .pub-gov-card {
+    background: var(--p-cartao-2); border: 1px solid var(--p-borda); border-top: 4px solid var(--p-azul);
+    border-radius: var(--p-r-cartao); padding: 20px; box-shadow: var(--p-sombra);
+    transition: transform .24s cubic-bezier(.22, 1, .36, 1), box-shadow .24s, border-color .24s, background .24s;
+}
+#paginaInicialPublica .pub-gov-card:hover {
+    transform: translateY(-4px); box-shadow: var(--p-sombra-hover); background: var(--p-cartao); border-color: var(--p-azul);
+}
+#paginaInicialPublica .pub-gov-card.pub-gov-verde { border-top-color: var(--p-marca-verde); }
+#paginaInicialPublica .pub-gov-card.pub-gov-verde:hover { border-color: var(--p-marca-verde); }
+#paginaInicialPublica .pub-gov-ico {
+    width: 36px; height: 36px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--p-azul-claro); color: var(--p-azul-texto); margin-bottom: 12px;
+    transition: transform .24s cubic-bezier(.22, 1, .36, 1), background .24s, color .24s;
+}
+#paginaInicialPublica .pub-gov-card:hover .pub-gov-ico { background: var(--p-azul); color: #fff; transform: scale(1.1) rotate(-3deg); }
+#paginaInicialPublica .pub-gov-card.pub-gov-verde .pub-gov-ico { background: var(--p-marca-verde-claro); color: var(--p-marca-verde); }
+#paginaInicialPublica .pub-gov-card.pub-gov-verde:hover .pub-gov-ico { background: var(--p-marca-verde); color: #fff; transform: scale(1.1) rotate(3deg); }
+#paginaInicialPublica .pub-gov-rotulo { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--p-legenda); }
+#paginaInicialPublica .pub-gov-card h3 { margin: 6px 0 4px; font-size: 16.5px; font-weight: 700; color: var(--p-texto); }
+#paginaInicialPublica .pub-gov-destaque { font-size: 12.5px; font-weight: 700; color: var(--p-marca-verde); margin: 0 0 8px; }
+#paginaInicialPublica .pub-gov-destaque.seguro { color: var(--p-azul-texto); }
+#paginaInicialPublica .pub-gov-card p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--p-legenda); }
+
+/* Faixa institucional de chamada final + aviso + rodapé */
+#paginaInicialPublica .pub-fim { padding: 40px 0 48px; }
+#paginaInicialPublica .pub-cta-faixa {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    padding: 26px 28px; margin-bottom: 24px; border-radius: 16px;
+    background: var(--p-cta-bg); border: 1px solid var(--p-cta-borda); color: var(--p-hero-tit); box-shadow: var(--p-sombra);
+    transition: transform .24s cubic-bezier(.22, 1, .36, 1), box-shadow .24s;
+}
+#paginaInicialPublica .pub-cta-faixa:hover { transform: translateY(-2px); box-shadow: var(--p-sombra-hover); }
+#paginaInicialPublica .pub-cta-esq { display: flex; align-items: center; gap: 16px; min-width: 0; }
+#paginaInicialPublica .pub-cta-logo {
+    width: 48px; height: 48px; min-width: 48px; border-radius: 11px; margin: 0; font-size: 19px; font-weight: 900;
+    background: var(--p-logo); color: #fff; border: 1px solid rgba(255, 255, 255, .3); box-shadow: 0 5px 14px rgba(15, 118, 110, .24);
+    transition: transform .24s cubic-bezier(.22, 1, .36, 1), box-shadow .24s;
+}
+#paginaInicialPublica .pub-cta-faixa:hover .pub-cta-logo { transform: scale(1.07) rotate(-2deg); box-shadow: 0 8px 20px rgba(15, 118, 110, .35); }
+#paginaInicialPublica .pub-cta-faixa h2 { margin: 0 0 4px; font-size: 20px; font-weight: 800; color: var(--p-hero-tit); letter-spacing: -.015em; }
+#paginaInicialPublica .pub-cta-faixa p { margin: 0; font-size: 14px; color: var(--p-hero-sub); line-height: 1.45; }
+#paginaInicialPublica .pub-aviso {
+    display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px;
+    background: var(--p-atencao-claro); border: 1px solid var(--p-borda); border-left: 4px solid var(--p-atencao);
+    border-radius: var(--p-r-cartao); color: var(--p-atencao-texto); font-size: 13.5px; line-height: 1.55;
+}
+#paginaInicialPublica .pub-aviso:hover .p-ic { transform: scale(1.15); }
+#paginaInicialPublica .pub-aviso .p-ic { width: 20px; height: 20px; color: var(--p-atencao); margin-top: 1px; }
+#paginaInicialPublica .pub-rodape {
+    margin-top: 28px; padding: 20px 0 0; border-top: 1px solid var(--p-borda);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px;
+    text-align: left; font-size: 13px; color: var(--p-legenda);
+}
+#paginaInicialPublica .pub-rodape a { color: var(--p-azul-texto); text-decoration: none; font-weight: 600; transition: color .18s; }
+#paginaInicialPublica .pub-rodape a:hover { color: var(--p-marca-verde); text-decoration: underline; }
+#paginaInicialPublica .pub-rodape-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+
+@media (max-width: 849px) {
+    #paginaInicialPublica .pub-wrap, #paginaInicialPublica .pub-topo-inner { padding: 0 16px; }
+    #paginaInicialPublica .pub-topo { height: 60px; }
+    #paginaInicialPublica .pub-marca .logo-login { width: 38px; height: 38px; min-width: 38px; font-size: 15px; }
+    #paginaInicialPublica .pub-nav { display: none; }
+    #paginaInicialPublica .pub-hero { padding: 28px 0 34px; }
+    #paginaInicialPublica .pub-hero-grid, #paginaInicialPublica .pub-pratica-grid, #paginaInicialPublica .pub-gov-grid { grid-template-columns: 1fr; gap: 24px; }
+    #paginaInicialPublica .pub-hero h1 { font-size: 28px; }
+    #paginaInicialPublica .pub-hero-desc { font-size: 15.5px; }
+    #paginaInicialPublica .pub-metricas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #paginaInicialPublica .pub-bloco { padding: 34px 0; }
+    #paginaInicialPublica .pub-bloco h2 { font-size: 22px; }
+    #paginaInicialPublica .pub-gov-cards { grid-template-columns: 1fr; }
+    #paginaInicialPublica .pub-cta-faixa { padding: 22px 18px; }
+    #paginaInicialPublica .pub-cta-faixa .pub-btn-primario { width: 100%; }
+    #paginaInicialPublica .pub-rodape { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #paginaInicialPublica *, #paginaInicialPublica *::before, #paginaInicialPublica *::after { transition-duration: .01ms !important; }
+}
+
