@@ -13,11 +13,32 @@
     /* Página inicial pública: "Entrar" mostra o login; "Página inicial" volta para a apresentação. */
     function abrirLoginDaPagina() { document.documentElement.classList.add('login-aberto'); setTimeout(function () { var e = document.getElementById('emailInput'); if (e) e.focus(); }, 0); }
     function voltarPaginaInicial() { document.documentElement.classList.remove('login-aberto'); window.scrollTo(0, 0); }
-    /* Demonstração interativa na página pública (mesma fórmula de dip_gts em medicamentos/sintomaticos.js: 0,6 gota/kg, teto 40 gotas, mínimo 5 kg). */
+    /* Demonstração interativa na página pública (mesma fórmula de dip_gts em medicamentos/sintomaticos.js: 0,6 gota/kg, teto 40 gotas, mínimo 3 meses e 5 kg). */
+    function pubDefinirDemo(peso, idade, unid) {
+        var inp = document.getElementById('pubDemoPeso');
+        var idInp = document.getElementById('pubDemoIdade');
+        var idSel = document.getElementById('pubDemoIdadeUnid');
+        if (inp) inp.value = String(peso);
+        if (idInp) idInp.value = String(idade);
+        if (idSel) idSel.value = unid || 'anos';
+        pubAtualizarDemo();
+    }
     function pubAtualizarDemo() {
         var inp = document.getElementById('pubDemoPeso');
+        var idInp = document.getElementById('pubDemoIdade');
+        var idSel = document.getElementById('pubDemoIdadeUnid');
         if (!inp) return;
         var p = parseFloat(String(inp.value || '').replace(',', '.'));
+        var iRaw = idInp ? String(idInp.value || '').trim() : '';
+        var iNum = iRaw === '' ? null : parseFloat(iRaw.replace(',', '.'));
+        var unid = idSel ? idSel.value : 'anos';
+        var iAnos = (iNum === null || isNaN(iNum) || iNum < 0) ? null : (unid === 'meses' ? iNum / 12 : (unid === 'dias' ? iNum / 365 : iNum));
+        var chips = document.querySelectorAll('#paginaInicialPublica .pub-chip-peso');
+        for (var k = 0; k < chips.length; k++) {
+            var c = chips[k];
+            var ativo = parseFloat(c.getAttribute('data-peso')) === p && c.getAttribute('data-idade') === iRaw && c.getAttribute('data-unid') === unid;
+            c.classList.toggle('on', ativo);
+        }
         var doseEl = document.getElementById('pubDemoDose');
         var subEl = document.getElementById('pubDemoDoseSub');
         var memEl = document.getElementById('pubDemoMemoria');
@@ -27,17 +48,20 @@
         if (!p || isNaN(p) || p <= 0) {
             doseEl.textContent = '—';
             subEl.textContent = 'Informe o peso';
-            memEl.textContent = 'Informe um peso em kg para simular o cálculo.';
-            tagEl.textContent = 'Aguardando peso';
+            memEl.textContent = 'Informe o peso (kg) e a idade para simular o cálculo.';
+            tagEl.textContent = 'Aguardando dados';
             tagEl.className = 'pub-demo-tag';
             boxEl.className = 'pub-demo-dose';
-            recEl.textContent = 'ATENÇÃO: Informe o peso acima para simular o cálculo.';
+            recEl.textContent = 'ATENÇÃO: Informe o peso e a idade acima para simular o cálculo.';
             return;
         }
-        if (p < 5) {
+        var menorIdade = iAnos !== null && iAnos < 0.25;
+        var menorPeso = p < 5;
+        if (menorIdade || menorPeso) {
+            var motivo = menorIdade && menorPeso ? 'Menor de 3 meses e < 5 kg' : (menorIdade ? 'Menor de 3 meses' : 'Abaixo de 5 kg');
             doseEl.textContent = 'Contraind.';
-            subEl.textContent = 'Abaixo de 5 kg';
-            memEl.textContent = 'Trava de segurança: dipirona indicada a partir de 3 meses e 5 kg (SBP).';
+            subEl.textContent = motivo;
+            memEl.textContent = 'Trava de segurança (' + motivo + '): dipirona indicada a partir de 3 meses e 5 kg (SBP).';
             tagEl.textContent = 'Trava de segurança';
             tagEl.className = 'pub-demo-tag perigo';
             boxEl.className = 'pub-demo-dose perigo';
@@ -128,19 +152,22 @@
     <div id="paginaInicialPublica">
         <header class="pub-topo">
             <div class="pub-topo-inner">
-                <div class="pub-marca">
+                <a class="pub-marca" href="#paginaInicialPublica">
                     <div class="logo-futurista logo-login" aria-hidden="true">JR</div>
                     <div>
                         <b>JR MED</b>
                         <small>Prescrição e condutas clínicas</small>
                     </div>
-                </div>
+                </a>
                 <nav class="pub-nav" aria-label="Navegação da página inicial">
                     <a href="#pubPratica">Na prática</a>
                     <a href="#pubMetodologia">Metodologia</a>
                     <a href="#pubAcesso">Quem pode usar</a>
                 </nav>
-                <button type="button" class="pub-entrar" onclick="abrirLoginDaPagina()">Entrar</button>
+                <button type="button" class="pub-entrar" onclick="abrirLoginDaPagina()">
+                    Entrar
+                    <svg class="p-ic pub-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
             </div>
         </header>
 
@@ -157,16 +184,22 @@
                     <h1>Calculadora de doses pediátricas e condutas clínicas para o plantão.</h1>
                     <p class="pub-hero-desc">Cálculo imediato por peso e idade, teto de segurança validado, alerta ativo de alergias e condutas passo a passo — sempre com a referência científica visível para conferência antes de prescrever.</p>
                     <div class="pub-botoes">
-                        <button type="button" class="pub-btn-primario" onclick="abrirLoginDaPagina()">Entrar no JR MED</button>
-                        <a href="#pubPratica" class="pub-btn-secundario">Conhecer os recursos</a>
+                        <button type="button" class="pub-btn-primario" onclick="abrirLoginDaPagina()">
+                            Entrar no JR MED
+                            <svg class="p-ic pub-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </button>
+                        <a href="#pubPratica" class="pub-btn-secundario">
+                            Conhecer os recursos
+                            <svg class="p-ic pub-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                        </a>
                     </div>
                     <ul class="pub-pontos">
                         <li>
-                            <svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                            <span class="pub-ic-chk" aria-hidden="true"><svg class="p-ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
                             Acesso restrito a profissionais com registro (CRM, COREN, CRF) e acadêmicos de medicina
                         </li>
                         <li>
-                            <svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                            <span class="pub-ic-chk" aria-hidden="true"><svg class="p-ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
                             Funciona no celular e no computador, inclusive offline no plantão
                         </li>
                     </ul>
@@ -176,15 +209,32 @@
                     <div class="pub-demo-topo">
                         <div class="pub-demo-tit">
                             <span class="pub-demo-selo">Exemplo interativo</span>
-                            <span>Altere o peso para testar</span>
                         </div>
-                        <label class="pub-demo-campo" for="pubDemoPeso">
-                            Peso
-                            <span class="pub-demo-input-box">
-                                <input id="pubDemoPeso" type="number" inputmode="decimal" min="1" max="120" step="0.5" value="16" oninput="pubAtualizarDemo()" aria-label="Peso de exemplo em quilogramas">
-                                <span>kg</span>
-                            </span>
-                        </label>
+                        <div class="pub-demo-campos">
+                            <label class="pub-demo-campo" for="pubDemoPeso">
+                                Peso
+                                <span class="pub-demo-input-box">
+                                    <input id="pubDemoPeso" type="number" inputmode="decimal" min="1" max="120" step="0.5" value="16" oninput="pubAtualizarDemo()" aria-label="Peso de exemplo em quilogramas">
+                                    <span>kg</span>
+                                </span>
+                            </label>
+                            <label class="pub-demo-campo" for="pubDemoIdade">
+                                Idade
+                                <span class="pub-demo-input-box">
+                                    <input id="pubDemoIdade" type="number" inputmode="decimal" min="0" max="18" step="1" value="4" oninput="pubAtualizarDemo()" aria-label="Idade de exemplo">
+                                    <select id="pubDemoIdadeUnid" onchange="pubAtualizarDemo()" aria-label="Unidade da idade">
+                                        <option value="anos" selected>anos</option>
+                                        <option value="meses">meses</option>
+                                        <option value="dias">dias</option>
+                                    </select>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="pub-atalhos-peso">
+                        <button type="button" class="pub-chip-peso" data-peso="5.5" data-idade="2" data-unid="meses" onclick="pubDefinirDemo(5.5, 2, 'meses')">2 meses · 5,5 kg (Trava idade)</button>
+                        <button type="button" class="pub-chip-peso on" data-peso="16" data-idade="4" data-unid="anos" onclick="pubDefinirDemo(16, 4, 'anos')">4 anos · 16 kg (Padrão)</button>
+                        <button type="button" class="pub-chip-peso" data-peso="70" data-idade="14" data-unid="anos" onclick="pubDefinirDemo(70, 14, 'anos')">14 anos · 70 kg (Teto)</button>
                     </div>
                     <div class="pub-demo-corpo">
                         <div class="pub-demo-cab">
@@ -255,7 +305,7 @@ DAR 10 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,
                                 <p>Diagnóstico, condução hospitalar em ordem cronológica, critérios de internação clicáveis e terapia ambulatorial no mesmo fluxo, com citações diretas às diretrizes.</p>
                             </div>
                         </li>
-                        <li>
+                        <li class="pub-item-sv">
                             <span class="pub-num perigo">03</span>
                             <div>
                                 <h3>Sala Vermelha: PALS e sequência rápida de intubação</h3>
@@ -310,12 +360,18 @@ DAR 10 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,
                 </div>
                 <div class="pub-gov-cards" id="pubAcesso">
                     <article class="pub-gov-card pub-gov-azul">
+                        <div class="pub-gov-ico" aria-hidden="true">
+                            <svg class="p-ic" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.2 3.4 9.9 8 11 4.6-1.1 8-5.8 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </div>
                         <div class="pub-gov-rotulo">Fontes e controle de qualidade</div>
                         <h3>Diretrizes e bulas oficiais</h3>
                         <div class="pub-gov-destaque seguro">Verificação automática em 72 cenários</div>
                         <p>Conteúdo fundamentado em diretrizes da SBP, AHA/PALS, Ministério da Saúde e bulas de referência, com conferência automática de tetos e receitas a cada atualização.</p>
                     </article>
                     <article class="pub-gov-card pub-gov-verde">
+                        <div class="pub-gov-ico" aria-hidden="true">
+                            <svg class="p-ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
                         <div class="pub-gov-rotulo">Quem pode utilizar</div>
                         <h3>Acesso profissional restrito</h3>
                         <div class="pub-gov-destaque">Sem instalação · Navegador e offline</div>
@@ -335,7 +391,10 @@ DAR 10 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,
                             <p>Acesse com sua conta ou cadastre-se com seu registro profissional em menos de 1 minuto.</p>
                         </div>
                     </div>
-                    <button type="button" class="pub-btn-primario" onclick="abrirLoginDaPagina()">Entrar ou criar conta</button>
+                    <button type="button" class="pub-btn-primario" onclick="abrirLoginDaPagina()">
+                        Entrar ou criar conta
+                        <svg class="p-ic pub-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </button>
                 </div>
 
                 <div class="pub-aviso">
