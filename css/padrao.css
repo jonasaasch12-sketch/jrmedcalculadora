@@ -1059,6 +1059,20 @@ html.estilo-apple #tela-login .login-box, #tela-login .login-box {
     content: ""; flex: 1; height: 1px; background: var(--p-borda);
 }
 
+/* No computador, o Google só aparece em "Este computador é só meu" (classe html.google-permitido, index.html) */
+html:not(.google-permitido) #tela-login .com-google, html.google-permitido #tela-login .sem-google { display: none !important; }
+#tela-login .login-sub > span, #tela-login .login-hero-desc > span { font: inherit; color: inherit; letter-spacing: inherit; }
+#tela-login .login-pc { display: none; }
+html.no-computador #tela-login:not(.modo-cadastro) .login-pc {
+    display: block; margin-top: 16px; padding: 12px 14px; border: 1px solid var(--p-borda); border-radius: 10px;
+}
+#tela-login .login-pc-linha {
+    display: flex; align-items: center; gap: 9px; margin: 0; cursor: pointer;
+    font: 600 13.5px var(--p-fonte); color: var(--p-texto);
+}
+#tela-login .login-pc-linha input { width: 18px; height: 18px; flex: none; margin: 0; accent-color: var(--p-marca-verde); cursor: pointer; }
+#tela-login .login-pc p { margin: 7px 0 0; font-size: 12px; line-height: 1.5; text-align: left; color: var(--p-legenda); }
+
 /* Campos e botões do formulário */
 #tela-login .login-campo-topo {
     display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;

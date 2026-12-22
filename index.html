@@ -13,6 +13,21 @@
     /* Página inicial pública: "Entrar" mostra o login; "Página inicial" volta para a apresentação. */
     function abrirLoginDaPagina() { document.documentElement.classList.add('login-aberto'); window.scrollTo(0, 0); setTimeout(function () { var e = document.getElementById('emailInput'); if (e) e.focus(); }, 0); }
     function voltarPaginaInicial() { document.documentElement.classList.remove('login-aberto'); var m = document.getElementById('mensagemErro'); if (m) m.innerText = ''; window.scrollTo(0, 0); }
+    /* Entrar com o Google deixa a conta Google aberta no navegador, mesmo depois do "Sair" do JR MED. Por isso, no computador o botão
+       do Google só aparece para quem marcar "Este computador é só meu" (pedido do Dr. Jonas, 12/2026). Celular e tablet: sempre.
+       A classe html.google-permitido manda na tela (css/padrao.css); js/firebase.js confere de novo antes de abrir o Google. */
+    function ehComputador() { return !window.matchMedia('(pointer: coarse)').matches; }
+    function computadorPessoal() { try { return localStorage.getItem('jrmed_pc_pessoal') === '1'; } catch (e) { return false; } }
+    function googlePermitido() { return !ehComputador() || computadorPessoal(); }
+    function mostrarGoogleSePode() {
+        document.documentElement.classList.toggle('no-computador', ehComputador());
+        document.documentElement.classList.toggle('google-permitido', googlePermitido());
+    }
+    function marcarComputadorPessoal(sim) {
+        try { if (sim) localStorage.setItem('jrmed_pc_pessoal', '1'); else { localStorage.removeItem('jrmed_pc_pessoal'); localStorage.removeItem('jrmed_google_hint'); } } catch (e) { }
+        mostrarGoogleSePode();
+    }
+    mostrarGoogleSePode();
     /* Demonstração interativa na página pública (mesma fórmula de dip_gts em medicamentos/sintomaticos.js: 0,6 gota/kg, teto 40 gotas, mínimo 3 meses e 5 kg). */
     function pubDefinirDemo(peso, idade, unid) {
         var inp = document.getElementById('pubDemoPeso');
@@ -448,7 +463,7 @@ DAR 10 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,
                         </div>
                     </div>
                     <h1 class="login-hero-tit">Entre para prescrever com segurança no plantão.</h1>
-                    <p class="login-hero-desc">Use sua conta Google ou seu e-mail cadastrado. O mesmo acesso funciona no computador do consultório e no celular — inclusive sem internet após o primeiro acesso.</p>
+                    <p class="login-hero-desc"><span class="com-google">Use sua conta Google ou seu e-mail cadastrado.</span><span class="sem-google">Use seu e-mail e a senha do JR MED.</span> O mesmo acesso funciona no computador do consultório e no celular — inclusive sem internet após o primeiro acesso.</p>
                     <ul class="login-seg-lista">
                         <li>
                             <span class="login-seg-ico" aria-hidden="true"><svg class="p-ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
@@ -459,9 +474,13 @@ DAR 10 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,
                         </li>
                         <li>
                             <span class="login-seg-ico" aria-hidden="true"><svg class="p-ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-                            <div>
+                            <div class="com-google">
                                 <strong>1º acesso com Google protegido</strong>
                                 <span>Quem entra pela primeira vez com 1 toque ainda informa o registro profissional antes de abrir a calculadora.</span>
+                            </div>
+                            <div class="sem-google">
+                                <strong>Google só em computador pessoal</strong>
+                                <span>Num computador compartilhado, a conta Google continuaria aberta no navegador depois que você sai.</span>
                             </div>
                         </li>
                         <li>
@@ -485,8 +504,9 @@ DAR 10 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,
                             </div>
                         </div>
                         <h2 id="loginCardTitulo" class="login-titulo">Entrar no JR MED</h2>
-                        <p id="loginCardSub" class="login-sub">Escolha a forma mais prática para acessar a calculadora e as condutas.</p>
+                        <p id="loginCardSub" class="login-sub"><span class="com-google">Escolha a forma mais prática para acessar a calculadora e as condutas.</span><span class="sem-google">Entre com seu e-mail e a senha do JR MED.</span></p>
 
+                        <div class="login-bloco-google com-google">
                         <button type="button" id="btnEntrarGoogle" class="btn-google">
                             <span class="login-google-ic" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" width="19" height="19">
@@ -505,6 +525,7 @@ DAR 10 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,
                         </p>
 
                         <div class="login-divisor"><span id="loginDivisorTxt">ou entre com e-mail e senha</span></div>
+                        </div>
 
                         <label class="login-label" for="emailInput">E-mail</label>
                         <div class="login-input-group">
@@ -527,12 +548,20 @@ DAR 10 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,
                             <svg class="p-ic login-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                         </button>
 
+                        <p id="mensagemErro" class="login-erro" role="status" aria-live="polite"></p>
+
+                        <!-- só no computador: libera o botão do Google em computador pessoal -->
+                        <div class="login-pc">
+                            <label class="login-pc-linha"><input type="checkbox" id="pcPessoal" onchange="marcarComputadorPessoal(this.checked)"> <span>Este computador é só meu</span></label>
+                            <script>document.getElementById('pcPessoal').checked = computadorPessoal();</script>
+                            <p class="sem-google">Marque só no seu computador pessoal, para entrar também com o Google. <strong>Criou a conta com o Google?</strong> Digite seu e-mail e toque em "Esqueci minha senha" para criar uma senha do JR MED.</p>
+                            <p class="com-google">Computador do hospital ou usado por outras pessoas? Desmarque.</p>
+                        </div>
+
                         <div class="login-rodape-card">
                             <p id="loginCriarPrompt" class="login-criar-prompt">Ainda não tem cadastro no JR MED?</p>
                             <button type="button" id="btnCadastrar" class="btn-register">Criar conta profissional</button>
                         </div>
-
-                        <p id="mensagemErro" class="login-erro" role="status" aria-live="polite"></p>
                     </div>
                     <p class="login-rodape">© 2026 JR MED · <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a> · <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade (LGPD)</a></p>
                 </section>
