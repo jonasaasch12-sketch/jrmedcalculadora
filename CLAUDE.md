@@ -361,6 +361,9 @@ funcionar na raiz e em `/teste/`. `js/modo-teste.js` detecta `/teste/` (constant
 
 - `calc(p, i)`: `p` = peso (kg, número), `i` = idade em anos (**texto**, pode ser `""`).
   Retorna `{ v, r }`. Sempre aplicar o **teto** com `Math.min(...)` *depois* do arredondamento.
+- **Idade do paciente: SEMPRE por `idadeComoAnos()`** (js/app.js; `idadeAnosCurta()` para preencher campo "Idade (anos)"). Nunca ler `#idadeInput` direto: ignora a caixinha
+  dias/meses/anos (12/2026: nas condutas "3 meses" virava 3 anos e a trava não funcionava). Tela que mostra dose e precisa se refazer: escutar o aviso `jr-paciente`
+  (sai de `calcularTudo()` a cada mudança de peso, idade, caixinha ou "Novo paciente"). O teste (verificar.js, item 5) reprova quem ler direto.
 - Receita (`r`): 1ª linha = via (`USO ORAL`, `VIA ENDOVENOSA`, `NEBULIZAÇÃO ...`, `ORIENTAÇÕES ...`):
   é por ela que a receita copiada agrupa os itens. **Nada antes da via** (nem emoji, nem título): sem ela, a receita
   completa põe o item em "USO ORAL". Receita de casa: em MAIÚSCULAS, padrão `1) NOME CONC ---- QTD`.
