@@ -55,11 +55,10 @@ Regra nova combinada com o Dr. Jonas: escrever aqui e na skill da área, no mesm
 
 ```
 index.html                 telas (login, cabeçalho, painel, modais) + lista de <script>
-                           Página inicial pública (apresentação com vídeo, #paginaInicialPublica): em todas as versões (liberada em 11/2026). O script do <head>
-                           põe html.pagina-publica-ativa; html.verificando-acesso se o aparelho já entrou antes (cópia do perfil ou a marca jrmed_sessao_conhecida); o CSS fica em css/inicio.css.
-                           Textos para os buscadores (título, descrição, JSON-LD, perguntas frequentes); as telas internas levam data-nosnippet.
-                           Vídeo video/apresentacao.mp4 (cerca de 1 min, com narração) e capa video/apresentacao-capa.jpg, no início da página (formato de celular). Fonte e como refazer: testes/video-fonte/ (não é publicada).
-                           O vídeo mostra uma dose de exemplo (dipirona, 4 anos, 16 kg).
+                           Página inicial pública (#paginaInicialPublica): redesenho institucional em 12/2026 (pedido do Dr. Jonas; sem nome pessoal na página pública, logo verde-azulado mantido, vídeo ocultado até nova gravação). O script do <head>
+                           põe html.pagina-publica-ativa (e html.verificando-acesso se o aparelho já entrou antes) e traz pubAtualizarDemo() (exemplo interativo de dipirona com a fórmula SBP de dip_gts: 0,6 gota/kg, teto 40 gotas, mínimo 5 kg).
+                           Aparência nova em css/padrao.css (seção 18, só variáveis --p-*). Textos para buscadores (título, descrição, JSON-LD); telas internas com data-nosnippet.
+                           Arquivos antigos de vídeo (video/apresentacao.mp4 e testes/video-fonte/) permanecem no repositório para regravação futura.
 css/estilo.css             aparência base (inclui tema escuro: html[data-theme="dark"])
 css/visual.css             camada visual "profissional" (tokens, Inter, cabeçalho, menu de configurações)
 css/layout-b.css           Layout B (proposta do Figma): barra lateral de ícones, faixa do paciente, cards um embaixo do outro,

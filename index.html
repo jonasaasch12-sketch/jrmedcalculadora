@@ -13,6 +13,51 @@
     /* Página inicial pública: "Entrar" mostra o login; "Página inicial" volta para a apresentação. */
     function abrirLoginDaPagina() { document.documentElement.classList.add('login-aberto'); setTimeout(function () { var e = document.getElementById('emailInput'); if (e) e.focus(); }, 0); }
     function voltarPaginaInicial() { document.documentElement.classList.remove('login-aberto'); window.scrollTo(0, 0); }
+    /* Demonstração interativa na página pública (mesma fórmula de dip_gts em medicamentos/sintomaticos.js: 0,6 gota/kg, teto 40 gotas, mínimo 5 kg). */
+    function pubAtualizarDemo() {
+        var inp = document.getElementById('pubDemoPeso');
+        if (!inp) return;
+        var p = parseFloat(String(inp.value || '').replace(',', '.'));
+        var doseEl = document.getElementById('pubDemoDose');
+        var subEl = document.getElementById('pubDemoDoseSub');
+        var memEl = document.getElementById('pubDemoMemoria');
+        var tagEl = document.getElementById('pubDemoTag');
+        var recEl = document.getElementById('pubDemoReceita');
+        var boxEl = document.getElementById('pubDemoBox');
+        if (!p || isNaN(p) || p <= 0) {
+            doseEl.textContent = '—';
+            subEl.textContent = 'Informe o peso';
+            memEl.textContent = 'Informe um peso em kg para simular o cálculo.';
+            tagEl.textContent = 'Aguardando peso';
+            tagEl.className = 'pub-demo-tag';
+            boxEl.className = 'pub-demo-dose';
+            recEl.textContent = 'ATENÇÃO: Informe o peso acima para simular o cálculo.';
+            return;
+        }
+        if (p < 5) {
+            doseEl.textContent = 'Contraind.';
+            subEl.textContent = 'Abaixo de 5 kg';
+            memEl.textContent = 'Trava de segurança: dipirona indicada a partir de 3 meses e 5 kg (SBP).';
+            tagEl.textContent = 'Trava de segurança';
+            tagEl.className = 'pub-demo-tag perigo';
+            boxEl.className = 'pub-demo-dose perigo';
+            recEl.textContent = 'ATENÇÃO: Dipirona indicada a partir de 3 meses de idade e 5 kg (SBP).';
+            return;
+        }
+        var bruto = Math.round(p * 0.6);
+        var teto = bruto > 40;
+        var v = Math.min(bruto, 40);
+        var mg = v * 25;
+        var mgKg = (mg / p).toFixed(1).replace('.', ',');
+        var pTxt = String(p).replace('.', ',');
+        doseEl.textContent = v + ' gts';
+        subEl.textContent = '6/6h se dor ou febre';
+        memEl.textContent = '0,6 gota/kg × ' + pTxt + ' kg = ' + bruto + (teto ? ' → ' + v : '') + ' gotas (' + mg + ' mg · ' + mgKg + ' mg/kg)';
+        tagEl.textContent = teto ? 'Teto atingido (máx. 40 gts · 1 g)' : 'Dentro do teto (máx. 40 gts)';
+        tagEl.className = teto ? 'pub-demo-tag alerta' : 'pub-demo-tag seguro';
+        boxEl.className = 'pub-demo-dose';
+        recEl.textContent = 'USO ORAL\n\n1) DIPIRONA 500 MG/ML --------------------- 1 FR\nDAR ' + v + ' GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,5°C).';
+    }
     </script>
     <script>
     /* A apresentação aparece para visitantes novos. Em aparelhos que já autenticaram antes,
@@ -79,84 +124,217 @@
     <!-- ========================================== -->
     <!-- TELA DE LOGIN                              -->
     <!-- ========================================== -->
-    <!-- Página inicial pública (apresentação do JR MED). Ativada por html.pagina-publica-ativa (ver css/inicio.css) -->
+    <!-- Página inicial pública (apresentação do JR MED). Ativada por html.pagina-publica-ativa (css/inicio.css e css/padrao.css) -->
     <div id="paginaInicialPublica">
         <header class="pub-topo">
-            <div class="pub-marca"><div class="logo-futurista logo-login" aria-hidden="true">JR</div><div><b>JR MED</b><small>Prescrição e condutas médicas</small></div></div>
-            <button type="button" class="pub-entrar" onclick="abrirLoginDaPagina()">Entrar</button>
+            <div class="pub-topo-inner">
+                <div class="pub-marca">
+                    <div class="logo-futurista logo-login" aria-hidden="true">JR</div>
+                    <div>
+                        <b>JR MED</b>
+                        <small>Prescrição e condutas clínicas</small>
+                    </div>
+                </div>
+                <nav class="pub-nav" aria-label="Navegação da página inicial">
+                    <a href="#pubPratica">Na prática</a>
+                    <a href="#pubMetodologia">Metodologia</a>
+                    <a href="#pubAcesso">Quem pode usar</a>
+                </nav>
+                <button type="button" class="pub-entrar" onclick="abrirLoginDaPagina()">Entrar</button>
+            </div>
         </header>
-        <section class="pub-capa">
-            <p class="pub-selo">Acesso restrito a profissionais de saúde</p>
-            <h1>Calculadora de doses pediátricas e prescrição médica</h1>
-            <p>O JR MED reúne cálculo de doses por peso e idade, prescrições e condutas clínicas em uma plataforma de apoio à prática médica. Consulte as referências e confira cada decisão antes de prescrever.</p>
-            <div class="pub-botoes">
-                <button type="button" class="pub-btn-primario" onclick="abrirLoginDaPagina()">Entrar no JR MED</button>
-                <a href="#pubVideo" class="pub-btn-secundario">Ver como funciona</a>
+
+        <section class="pub-hero">
+            <div class="pub-wrap pub-hero-grid">
+                <div>
+                    <p class="pub-eyebrow">Plataforma de apoio à decisão clínica · Uso profissional</p>
+                    <h1>Calculadora de doses pediátricas e condutas clínicas para o plantão.</h1>
+                    <p class="pub-hero-desc">Cálculo imediato por peso e idade, teto de segurança validado, alerta ativo de alergias e condutas passo a passo — sempre com a referência científica visível para conferência antes de prescrever.</p>
+                    <div class="pub-botoes">
+                        <button type="button" class="pub-btn-primario" onclick="abrirLoginDaPagina()">Entrar no JR MED</button>
+                        <a href="#pubPratica" class="pub-btn-secundario">Conhecer os recursos</a>
+                    </div>
+                    <ul class="pub-pontos">
+                        <li>
+                            <svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                            Acesso restrito a profissionais com registro (CRM, COREN, CRF) e acadêmicos de medicina
+                        </li>
+                        <li>
+                            <svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                            Funciona no celular e no computador, inclusive offline no plantão
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pub-demo" aria-label="Exemplo interativo de cálculo de dose">
+                    <div class="pub-demo-topo">
+                        <div class="pub-demo-tit">
+                            <span class="pub-demo-selo">Exemplo interativo</span>
+                            <span>Altere o peso para testar</span>
+                        </div>
+                        <label class="pub-demo-campo" for="pubDemoPeso">
+                            Peso
+                            <span class="pub-demo-input-box">
+                                <input id="pubDemoPeso" type="number" inputmode="decimal" min="1" max="120" step="0.5" value="16" oninput="pubAtualizarDemo()" aria-label="Peso de exemplo em quilogramas">
+                                <span>kg</span>
+                            </span>
+                        </label>
+                    </div>
+                    <div class="pub-demo-corpo">
+                        <div class="pub-demo-cab">
+                            <div>
+                                <h2>Dipirona Gotas</h2>
+                                <p>500 mg/mL (1 gota = 25 mg) · Solução oral</p>
+                            </div>
+                            <div id="pubDemoBox" class="pub-demo-dose">
+                                <b id="pubDemoDose">10 gts</b>
+                                <small id="pubDemoDoseSub">6/6h se dor ou febre</small>
+                            </div>
+                        </div>
+                        <div class="pub-demo-mem">
+                            <span id="pubDemoMemoria">0,6 gota/kg × 16 kg = 10 gotas (250 mg · 15,6 mg/kg)</span>
+                            <span id="pubDemoTag" class="pub-demo-tag seguro">Dentro do teto (máx. 40 gts)</span>
+                        </div>
+                        <pre id="pubDemoReceita" class="pub-demo-rec">USO ORAL
+
+1) DIPIRONA 500 MG/ML --------------------- 1 FR
+DAR 10 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,5°C).</pre>
+                        <div class="pub-demo-ref">
+                            <svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            <span><strong>Fonte:</strong> SBP — Documento Científico Manejo da febre aguda · Rev. out/2026</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
-        <section class="pub-secao" id="pubVideo">
-            <h2>Veja como usar, em 1 minuto</h2>
-            <div class="pub-video-grade">
-                <figure class="pub-video-figura">
-                    <video class="pub-video" controls playsinline preload="none" poster="video/apresentacao-capa.jpg" aria-label="Vídeo de cerca de 1 minuto: como usar o JR MED">
-                        <source src="video/apresentacao.mp4" type="video/mp4">
-                        Seu navegador não mostra o vídeo.
-                    </video>
-                    <figcaption class="pub-legenda">Vídeo de cerca de 1 minuto, com narração. Os dados das telas são de exemplo.</figcaption>
-                </figure>
-                <ol class="pub-video-passos">
-                    <li><strong>Busque</strong> o remédio, a doença ou o sintoma.</li>
-                    <li><strong>Digite</strong> a idade e o peso. A dose aparece na hora, com a fonte.</li>
-                    <li><strong>Adicione</strong> à receita e copie tudo de uma vez.</li>
-                    <li><strong>Veja</strong> as condutas passo a passo, com critérios de internação.</li>
-                    <li><strong>Informe</strong> as alergias. O app avisa o remédio compatível.</li>
-                </ol>
+
+        <section class="pub-metricas" aria-label="Números da plataforma">
+            <div class="pub-wrap pub-metricas-grid">
+                <div class="pub-metrica">
+                    <b>389</b>
+                    <span>Protocolos de prescrição pediátrica com teto verificado</span>
+                </div>
+                <div class="pub-metrica">
+                    <b>34</b>
+                    <span>Condutas clínicas passo a passo com critérios de internação</span>
+                </div>
+                <div class="pub-metrica">
+                    <b>100%</b>
+                    <span>Modo offline no plantão após o primeiro acesso</span>
+                </div>
+                <div class="pub-metrica">
+                    <b>Zero</b>
+                    <span>Dados de pacientes armazenados · Conformidade LGPD</span>
+                </div>
             </div>
         </section>
-        <section class="pub-secao">
-            <h2>O que tem no JR MED</h2>
-            <div class="pub-grade">
-                <article class="pub-card"><h3>Prescrição</h3><p>Doses por peso e idade, com a fonte de cada dose e a receita pronta para copiar.</p></article>
-                <article class="pub-card"><h3>Condutas</h3><p>Passo a passo de cada doença: diagnóstico, emergência e ambulatório, com escores e critérios de internação.</p></article>
-                <article class="pub-card"><h3>Emergência</h3><p>Sequências rápidas de intubação (RSI) e PALS, separadas por etapa.</p></article>
-                <article class="pub-card"><h3>Exame físico e orientações</h3><p>Modelos de exame físico e de orientação de alta, prontos para copiar.</p></article>
-                <article class="pub-card"><h3>Alergias</h3><p>Informe as alergias do paciente e o app mostra o alerta nos remédios que podem causar reação.</p></article>
-                <article class="pub-card"><h3>Celular e computador</h3><p>Funciona no navegador, sem instalar nada. Pode ser usado no plantão, no celular ou no computador.</p></article>
+
+        <section class="pub-bloco" id="pubPratica">
+            <div class="pub-wrap pub-pratica-grid">
+                <div>
+                    <p class="pub-eyebrow">Feito para o ritmo do plantão</p>
+                    <h2>O essencial para prescrever com agilidade e conferir cada detalhe.</h2>
+                    <ol class="pub-lista-num">
+                        <li>
+                            <span class="pub-num">01</span>
+                            <div>
+                                <h3>Prescrição por peso e idade com travas de segurança</h3>
+                                <p>Cálculo imediato com respeito ao teto máximo, bloqueio automático de cópia fora da faixa etária ou ponderal indicada e agrupamento da receita completa por via de administração.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="pub-num">02</span>
+                            <div>
+                                <h3>Condutas clínicas estruturadas e escores clicáveis</h3>
+                                <p>Diagnóstico, condução hospitalar em ordem cronológica, critérios de internação clicáveis e terapia ambulatorial no mesmo fluxo, com citações diretas às diretrizes.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="pub-num perigo">03</span>
+                            <div>
+                                <h3>Sala Vermelha: PALS e sequência rápida de intubação</h3>
+                                <p>Doses de emergência, energia do desfibrilador choque a choque e preparo visível de imediato, sem precisar abrir menus durante uma intercorrência grave.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="pub-num">04</span>
+                            <div>
+                                <h3>Alerta ativo de alergias e atalhos sobre o prontuário</h3>
+                                <p>Ao informar uma alergia no topo, os medicamentos compatíveis exibem aviso imediato. No computador, a janela de Atalhos permanece acessível ao lado do prontuário eletrônico.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <aside class="pub-sv" aria-label="Prévia da Sala Vermelha">
+                    <div class="pub-sv-topo">
+                        <span>
+                            <svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12h4l2.5-6 4 12 2.5-6h6"/></svg>
+                            Sala Vermelha · Exemplo 16 kg
+                        </span>
+                        <span>PALS / AHA</span>
+                    </div>
+                    <div class="pub-sv-corpo">
+                        <div class="pub-sv-item">
+                            <div class="pub-sv-linha">
+                                <b>Epinefrina (Adrenalina) IV/IO</b>
+                                <span class="pub-sv-pill">1,6 mL</span>
+                            </div>
+                            <p><strong>Preparo (1:10.000):</strong> diluir 1 ampola (1 mL) em 9 mL de Água Destilada (0,1 mg/mL). Fazer 1,6 mL (0,01 mg/kg) e repetir a cada 3 a 5 minutos.</p>
+                        </div>
+                        <div class="pub-sv-item">
+                            <div class="pub-sv-linha">
+                                <b>Desfibrilação (FV / TV sem pulso)</b>
+                                <span class="pub-sv-pill suave">1º: 32 J · 2º: 64 J</span>
+                            </div>
+                            <p>1º choque 2 J/kg · 2º choque 4 J/kg · subsequentes ≥ 4 J/kg (máx. 10 J/kg ou 200 J).</p>
+                        </div>
+                        <p class="pub-sv-nota">Leitura direta para situações críticas: o vermelho é reservado exclusivamente a emergência, contraindicações e alertas de alergia.</p>
+                    </div>
+                </aside>
             </div>
         </section>
-        <section class="pub-secao">
-            <h2>Calculadora de doses pediátricas por peso e idade</h2>
-            <p class="pub-texto">O JR MED reúne recursos de apoio à prescrição pediátrica para profissionais de saúde. Informe o peso e a idade da criança para consultar os cálculos de doses disponíveis no sistema, conferir apresentações de medicamentos e preparar textos de prescrição.</p>
-            <p class="pub-texto">A plataforma também reúne conteúdos de apoio sobre condutas clínicas, atendimento de urgência e emergência, sequência rápida de intubação e suporte avançado de vida pediátrico (PALS). As informações e referências devem ser conferidas pelo profissional antes de orientar ou prescrever qualquer tratamento.</p>
-            <h2>Perguntas frequentes sobre o JR MED</h2>
-            <div class="pub-grade">
-                <article class="pub-card">
-                    <h3>O JR MED é uma calculadora de doses pediátricas?</h3>
-                    <p>Sim. O sistema oferece cálculos de doses conforme os dados de peso e idade informados pelo profissional, de acordo com os medicamentos cadastrados e suas referências.</p>
-                </article>
-                <article class="pub-card">
-                    <h3>Quem pode utilizar o JR MED?</h3>
-                    <p>O acesso é destinado a profissionais e estudantes da área da saúde, conforme os critérios de cadastro e os Termos de Uso da plataforma.</p>
-                </article>
-                <article class="pub-card">
-                    <h3>O JR MED substitui protocolos ou avaliação médica?</h3>
-                    <p>Não. É uma ferramenta de apoio. O profissional deve conferir doses, contraindicações, alergias e protocolos institucionais e manter a responsabilidade pela decisão clínica.</p>
-                </article>
-                <article class="pub-card">
-                    <h3>É necessário instalar um aplicativo?</h3>
-                    <p>Não. O JR MED funciona diretamente pelo navegador em celulares e computadores com acesso à internet.</p>
-                </article>
+
+        <section class="pub-bloco superficie" id="pubMetodologia">
+            <div class="pub-wrap pub-gov-grid">
+                <div>
+                    <p class="pub-eyebrow">Governança clínica e acesso</p>
+                    <h2>Curadoria médica transparente e verificação contínua.</h2>
+                    <p class="pub-hero-desc">Cada dose publicada no JR MED passa por revisão baseada em diretrizes e bulas oficiais e por conferência automatizada antes de ir ao ar.</p>
+                </div>
+                <div class="pub-gov-cards" id="pubAcesso">
+                    <article class="pub-gov-card">
+                        <div class="pub-gov-rotulo">Fontes e controle de qualidade</div>
+                        <h3>Diretrizes e bulas oficiais</h3>
+                        <div class="pub-gov-destaque seguro">Verificação automática em 72 cenários</div>
+                        <p>Conteúdo fundamentado em diretrizes da SBP, AHA/PALS, Ministério da Saúde e bulas de referência, com conferência automática de tetos e receitas a cada atualização.</p>
+                    </article>
+                    <article class="pub-gov-card">
+                        <div class="pub-gov-rotulo">Quem pode utilizar</div>
+                        <h3>Acesso profissional restrito</h3>
+                        <div class="pub-gov-destaque">Sem instalação · Navegador e offline</div>
+                        <p>Destinado a médicos, enfermeiros, farmacêuticos e acadêmicos de medicina, mediante cadastro com registro profissional. Conteúdo atual voltado à pediatria, com módulo adulto em construção.</p>
+                    </article>
+                </div>
             </div>
         </section>
-        <section class="pub-secao pub-aviso-bloco">
-            <div class="pub-aviso"><strong>Ferramenta de apoio à decisão.</strong> As doses são calculadas automaticamente e devem ser sempre conferidas pelo profissional prescritor antes do uso, considerando o quadro clínico completo, alergias, contraindicações e protocolos vigentes na instituição.</div>
+
+        <section class="pub-fim">
+            <div class="pub-wrap">
+                <div class="pub-aviso">
+                    <svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+                    <div><strong>Ferramenta de apoio à decisão clínica.</strong> As doses são calculadas automaticamente e devem ser sempre conferidas pelo profissional prescritor antes do uso, considerando o quadro clínico completo, alergias, contraindicações e protocolos vigentes na instituição.</div>
+                </div>
+                <footer class="pub-rodape">
+                    <div>© 2026 <strong>JR MED</strong> · Plataforma de prescrição e condutas clínicas</div>
+                    <div class="pub-rodape-links">
+                        <span>Contato: <a href="mailto:jrmedprescricao@gmail.com">jrmedprescricao@gmail.com</a></span>
+                        <a href="termos.html">Termos de Uso</a>
+                        <a href="privacidade.html">Política de Privacidade (LGPD)</a>
+                    </div>
+                </footer>
+            </div>
         </section>
-        <section class="pub-secao">
-            <h2>Para quem é</h2>
-            <p class="pub-texto">Para médicos, enfermeiros e farmacêuticos que prescrevem. Hoje o conteúdo é de pediatria, e o adulto vem depois. O acesso é restrito. No cadastro, você informa o seu registro profissional.</p>
-            <p class="pub-texto">Seus dados são protegidos conforme a LGPD. Leia a <a href="privacidade.html">Política de Privacidade</a> e os <a href="termos.html">Termos de Uso</a>.</p>
-        </section>
-        <footer class="pub-rodape">© 2026 JR MED · Contato: <a href="mailto:jrmedprescricao@gmail.com">jrmedprescricao@gmail.com</a></footer>
     </div>
     <!-- Enquanto o Firebase confere a sessão (ver css/inicio.css, html.verificando-acesso) -->
     <div id="telaVerificando" class="login-container" data-nosnippet role="status" aria-live="polite">
