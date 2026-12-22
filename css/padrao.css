@@ -18,6 +18,8 @@ html:root {
     --p-atencao: #b45309; --p-atencao-claro: #fdf3e7; --p-atencao-texto: #7a3a06;
     --p-seguro: #0f7a3d; --p-seguro-claro: #e6f4ec;
     --p-seta: #9aa5ae; --p-linha-secao: #c9dcf0; --p-logo: linear-gradient(135deg, #0f766e, #14b8a6); --p-sombra: 0 1px 2px rgba(16, 24, 40, .06); --p-sombra-alta: 0 10px 30px rgba(16, 24, 40, .12);
+    --p-tarja-escura: #072d54; --p-hero-bg: linear-gradient(135deg, #072d54 0%, #004e98 56%, #0b5d7a 100%); --p-hero-sub: rgba(255, 255, 255, .86); --p-hero-sombra: 0 22px 48px rgba(4, 24, 48, .32);
+    --p-marca-verde: #0f766e; --p-marca-brilho: #5eead4;
     --p-r-campo: 8px; --p-r-cartao: 12px;
     --p-fonte: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     /* as camadas antigas leem estas: ficam iguais ao padrão */
@@ -35,6 +37,8 @@ html:root[data-theme="dark"] {
     --p-atencao: #f5a524; --p-atencao-claro: #33240e; --p-atencao-texto: #f8c77a;
     --p-seguro: #3cc98a; --p-seguro-claro: #0f2c1f;
     --p-seta: #6f8193; --p-linha-secao: #24415f; --p-sombra: none; --p-sombra-alta: 0 10px 30px rgba(0, 0, 0, .5);
+    --p-tarja-escura: #061b33; --p-hero-bg: linear-gradient(135deg, #06182c 0%, #092f59 58%, #0b414f 100%); --p-hero-sub: rgba(232, 237, 242, .86); --p-hero-sombra: 0 22px 48px rgba(0, 0, 0, .55);
+    --p-marca-verde: #2dd4bf; --p-marca-brilho: #5eead4;
     --primary: var(--p-botao); --primary-dark: #8cc4ff; --primary-soft: var(--p-azul-claro);
     --bg-app: var(--p-fundo); --surface: var(--p-cartao); --surface-2: var(--p-cartao-2); --surface-3: #202c38;
     --text-main: var(--p-texto); --text-soft: #c5d0db; --text-muted: var(--p-legenda);
@@ -507,71 +511,95 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 }
 #paginaInicialPublica *, #paginaInicialPublica *::before, #paginaInicialPublica *::after { box-sizing: border-box; }
 #paginaInicialPublica .pub-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Cabeçalho institucional escuro com logo JR em destaque */
 #paginaInicialPublica .pub-topo {
-    position: sticky; top: 0; z-index: 30; height: 64px; padding: 0;
-    background: var(--p-cartao); color: var(--p-texto); border-bottom: 1px solid var(--p-borda);
+    position: sticky; top: 0; z-index: 30; display: block; height: 66px; padding: 0;
+    background: var(--p-tarja-escura); color: #fff; border-bottom: 1px solid rgba(255, 255, 255, .12);
 }
 #paginaInicialPublica .pub-topo-inner {
-    max-width: 1120px; margin: 0 auto; height: 100%; padding: 0 24px;
+    width: 100%; max-width: 1120px; margin: 0 auto; height: 100%; padding: 0 24px;
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-#paginaInicialPublica .pub-marca { display: flex; align-items: center; gap: 11px; min-width: 0; }
+#paginaInicialPublica .pub-marca { display: flex; align-items: center; gap: 12px; min-width: 0; }
 #paginaInicialPublica .pub-marca .logo-login {
-    width: 36px; height: 36px; min-width: 36px; border-radius: 9px; margin: 0; font-size: 14px;
-    background: var(--p-logo); color: #fff; box-shadow: none;
+    width: 42px; height: 42px; min-width: 42px; border-radius: 10px; margin: 0; font-size: 16px; font-weight: 800;
+    background: var(--p-logo); color: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); border: 1px solid rgba(255, 255, 255, .24);
 }
-#paginaInicialPublica .pub-marca b { display: block; font-size: 16px; font-weight: 800; color: var(--p-texto); line-height: 1.1; letter-spacing: -.01em; }
-#paginaInicialPublica .pub-marca small { display: block; font-size: 12px; color: var(--p-legenda); opacity: 1; margin-top: 1px; }
-#paginaInicialPublica .pub-nav { display: flex; align-items: center; gap: 24px; }
-#paginaInicialPublica .pub-nav a { color: var(--p-legenda); text-decoration: none; font-size: 14px; font-weight: 500; }
-#paginaInicialPublica .pub-nav a:hover { color: var(--p-azul-texto); }
+#paginaInicialPublica .pub-marca b { display: block; font-size: 18px; font-weight: 800; color: #fff; line-height: 1.1; letter-spacing: -.01em; }
+#paginaInicialPublica .pub-marca small { display: block; font-size: 12px; color: var(--p-hero-sub); opacity: 1; margin-top: 2px; }
+#paginaInicialPublica .pub-nav { display: flex; align-items: center; gap: 26px; }
+#paginaInicialPublica .pub-nav a { color: var(--p-hero-sub); text-decoration: none; font-size: 14px; font-weight: 500; }
+#paginaInicialPublica .pub-nav a:hover { color: #fff; }
 #paginaInicialPublica .pub-entrar {
-    height: 40px; padding: 0 18px; border: 0; border-radius: var(--p-r-campo);
-    background: var(--p-botao); color: #fff; font: 600 14px var(--p-fonte); cursor: pointer;
+    height: 40px; padding: 0 20px; border: 0; border-radius: var(--p-r-campo);
+    background: #fff; color: var(--p-tarja-escura); font: 700 14px var(--p-fonte); cursor: pointer;
 }
-#paginaInicialPublica .pub-entrar:hover { background: var(--p-azul-hover); }
+#paginaInicialPublica .pub-entrar:hover { background: var(--p-azul-claro); }
 
-/* Hero editorial em 2 colunas */
+/* Hero azul clínico profundo com identidade JR MED forte */
 #paginaInicialPublica .pub-hero {
-    background: var(--p-cartao); border-bottom: 1px solid var(--p-borda); padding: 48px 0 52px;
+    background: var(--p-hero-bg); color: #fff; padding: 52px 0 58px;
 }
 #paginaInicialPublica .pub-hero-grid {
     display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 40px; align-items: center;
 }
+#paginaInicialPublica .pub-hero-marca {
+    display: inline-flex; align-items: center; gap: 14px; margin-bottom: 22px;
+    padding: 8px 16px 8px 8px; border-radius: 14px;
+    background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18);
+}
+#paginaInicialPublica .pub-hero-logo {
+    width: 48px; height: 48px; min-width: 48px; border-radius: 11px; margin: 0; font-size: 19px; font-weight: 900;
+    background: var(--p-logo); color: #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, .28); border: 1px solid rgba(255, 255, 255, .28);
+}
+#paginaInicialPublica .pub-hero-nome {
+    display: block; font-size: 16px; font-weight: 800; color: #fff; letter-spacing: .02em; line-height: 1.15;
+}
+#paginaInicialPublica .pub-hero-submarca {
+    display: block; font-size: 12px; font-weight: 600; color: var(--p-marca-brilho); letter-spacing: .04em; text-transform: uppercase; margin-top: 2px;
+}
 #paginaInicialPublica .pub-eyebrow {
-    margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
     color: var(--p-azul-texto); background: none; padding: 0; border-radius: 0; display: block;
 }
 #paginaInicialPublica .pub-hero h1 {
-    margin: 0 0 16px; font-size: 38px; font-weight: 800; line-height: 1.12; letter-spacing: -.028em; color: var(--p-texto);
+    margin: 0 0 16px; font-size: 38px; font-weight: 800; line-height: 1.12; letter-spacing: -.028em; color: #fff;
 }
 #paginaInicialPublica .pub-hero-desc {
-    margin: 0 0 24px; font-size: 16.5px; line-height: 1.6; color: var(--p-legenda); max-width: 560px;
+    margin: 0 0 26px; font-size: 16.5px; line-height: 1.6; color: var(--p-hero-sub); max-width: 560px;
 }
-#paginaInicialPublica .pub-botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+#paginaInicialPublica .pub-gov-desc {
+    margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--p-legenda); max-width: 480px;
+}
+#paginaInicialPublica .pub-botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
 #paginaInicialPublica .pub-btn-primario {
-    min-height: 44px; padding: 0 22px; border: 0; border-radius: var(--p-r-campo);
-    background: var(--p-botao); color: #fff; font: 600 15px var(--p-fonte); cursor: pointer;
+    min-height: 46px; padding: 0 24px; border: 0; border-radius: var(--p-r-campo);
+    background: #fff; color: var(--p-tarja-escura); font: 700 15px var(--p-fonte); cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
 }
-#paginaInicialPublica .pub-btn-primario:hover { background: var(--p-azul-hover); }
+#paginaInicialPublica .pub-btn-primario:hover { background: var(--p-azul-claro); }
 #paginaInicialPublica .pub-btn-secundario {
-    min-height: 44px; padding: 0 18px; border: 1px solid var(--p-campo); border-radius: var(--p-r-campo);
-    background: var(--p-cartao); color: var(--p-texto); font: 600 15px var(--p-fonte); text-decoration: none;
+    min-height: 46px; padding: 0 20px; border: 1px solid rgba(255, 255, 255, .36); border-radius: var(--p-r-campo);
+    background: rgba(255, 255, 255, .1); color: #fff; font: 600 15px var(--p-fonte); text-decoration: none;
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 }
-#paginaInicialPublica .pub-btn-secundario:hover { border-color: var(--p-azul); color: var(--p-azul-texto); }
+#paginaInicialPublica .pub-btn-secundario:hover { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .6); }
 #paginaInicialPublica .pub-pontos {
     display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none;
-    font-size: 13px; color: var(--p-legenda);
+    font-size: 13px; color: var(--p-hero-sub);
 }
 #paginaInicialPublica .pub-pontos li { display: inline-flex; align-items: center; gap: 6px; }
-#paginaInicialPublica .pub-pontos .p-ic { width: 15px; height: 15px; color: var(--p-seguro); }
+#paginaInicialPublica .pub-pontos .p-ic { width: 15px; height: 15px; color: var(--p-marca-brilho); }
 
-/* Card interativo de demonstração no Hero */
+/* Card interativo flutuando sobre o azul profundo */
 #paginaInicialPublica .pub-demo {
-    background: var(--p-cartao); border: 1px solid var(--p-borda); border-radius: 14px;
-    box-shadow: var(--p-sombra-alta); overflow: hidden;
+    background: var(--p-cartao); color: var(--p-texto); border: 1px solid rgba(255, 255, 255, .18); border-radius: 16px;
+    box-shadow: var(--p-hero-sombra); overflow: hidden; position: relative;
+}
+#paginaInicialPublica .pub-demo::before {
+    content: ""; display: block; height: 4px; background: var(--p-logo);
 }
 #paginaInicialPublica .pub-demo-topo {
     padding: 12px 16px; background: var(--p-cartao-2); border-bottom: 1px solid var(--p-borda);
@@ -632,38 +660,42 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #paginaInicialPublica .pub-demo-ref .p-ic { width: 15px; height: 15px; color: var(--p-azul-texto); }
 #paginaInicialPublica .pub-demo-ref strong { color: var(--p-texto); }
 
-/* Faixa de números reais */
-#paginaInicialPublica .pub-metricas { background: var(--p-cartao-2); border-bottom: 1px solid var(--p-borda); padding: 24px 0; }
+/* Faixa de números reais em destaque azul clínico */
+#paginaInicialPublica .pub-metricas { background: var(--p-cartao); border-bottom: 1px solid var(--p-borda); padding: 26px 0; }
 #paginaInicialPublica .pub-metricas-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 #paginaInicialPublica .pub-metrica { padding-left: 20px; border-left: 1px solid var(--p-borda); }
 #paginaInicialPublica .pub-metrica:first-child { padding-left: 0; border-left: 0; }
-#paginaInicialPublica .pub-metrica b { display: block; font-size: 28px; font-weight: 800; color: var(--p-texto); line-height: 1.1; font-variant-numeric: tabular-nums; }
+#paginaInicialPublica .pub-metrica b { display: block; font-size: 30px; font-weight: 800; color: var(--p-azul-texto); line-height: 1.1; font-variant-numeric: tabular-nums; }
 #paginaInicialPublica .pub-metrica span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--p-legenda); }
 
 /* Seção editorial: Na prática + Prévia Sala Vermelha */
-#paginaInicialPublica .pub-bloco { padding: 52px 0; }
+#paginaInicialPublica .pub-bloco { padding: 54px 0; }
 #paginaInicialPublica .pub-bloco.superficie { background: var(--p-cartao); border-top: 1px solid var(--p-borda); border-bottom: 1px solid var(--p-borda); }
 #paginaInicialPublica .pub-bloco h2 { margin: 0 0 10px; font-size: 26px; font-weight: 800; letter-spacing: -.02em; color: var(--p-texto); line-height: 1.2; }
 #paginaInicialPublica .pub-pratica-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); gap: 40px; align-items: start; }
-#paginaInicialPublica .pub-lista-num { margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--p-borda); }
-#paginaInicialPublica .pub-lista-num li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--p-borda); }
-#paginaInicialPublica .pub-num { font-size: 12.5px; font-weight: 800; color: var(--p-azul-texto); font-variant-numeric: tabular-nums; padding-top: 3px; flex: none; }
-#paginaInicialPublica .pub-num.perigo { color: var(--p-perigo); }
+#paginaInicialPublica .pub-lista-num { margin: 22px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--p-borda); }
+#paginaInicialPublica .pub-lista-num li { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--p-borda); align-items: flex-start; }
+#paginaInicialPublica .pub-num {
+    width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--p-azul-claro); color: var(--p-azul-texto);
+    font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; flex: none; margin-top: 2px;
+}
+#paginaInicialPublica .pub-num.perigo { background: var(--p-perigo-claro); color: var(--p-perigo); }
 #paginaInicialPublica .pub-lista-num h3 { margin: 0 0 4px; font-size: 16px; font-weight: 700; color: var(--p-texto); }
 #paginaInicialPublica .pub-lista-num p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--p-legenda); }
 
-/* Prévia lateral da Sala Vermelha */
+/* Prévia lateral da Sala Vermelha com cabeçalho vermelho clínico forte */
 #paginaInicialPublica .pub-sv {
     background: var(--p-cartao); border: 1px solid var(--p-borda); border-radius: 14px;
     box-shadow: var(--p-sombra-alta); overflow: hidden;
 }
 #paginaInicialPublica .pub-sv-topo {
-    padding: 12px 16px; background: var(--p-perigo-claro); border-bottom: 1px solid var(--p-borda);
+    padding: 13px 16px; background: var(--p-perigo); border-bottom: 0;
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    color: var(--p-perigo-texto); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
+    color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;
 }
 #paginaInicialPublica .pub-sv-topo span { display: inline-flex; align-items: center; gap: 7px; }
-#paginaInicialPublica .pub-sv-topo .p-ic { width: 16px; height: 16px; color: var(--p-perigo); }
+#paginaInicialPublica .pub-sv-topo .p-ic { width: 16px; height: 16px; color: #fff; }
 #paginaInicialPublica .pub-sv-corpo { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 #paginaInicialPublica .pub-sv-item {
     padding: 12px 14px; border-radius: var(--p-r-cartao); background: var(--p-cartao-2); border: 1px solid var(--p-borda);
@@ -679,20 +711,34 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #paginaInicialPublica .pub-sv-item strong { color: var(--p-texto); }
 #paginaInicialPublica .pub-sv-nota { margin: 2px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--p-legenda); }
 
-/* Governança clínica e acesso */
+/* Governança clínica e acesso (dupla de cores JR MED: azul clínico + verde-petróleo) */
 #paginaInicialPublica .pub-gov-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 36px; align-items: start; }
-#paginaInicialPublica .pub-gov-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+#paginaInicialPublica .pub-gov-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 #paginaInicialPublica .pub-gov-card {
-    background: var(--p-cartao-2); border: 1px solid var(--p-borda); border-radius: var(--p-r-cartao); padding: 18px;
+    background: var(--p-cartao-2); border: 1px solid var(--p-borda); border-top: 4px solid var(--p-azul);
+    border-radius: var(--p-r-cartao); padding: 20px; box-shadow: var(--p-sombra);
 }
+#paginaInicialPublica .pub-gov-card.pub-gov-verde { border-top-color: var(--p-marca-verde); }
 #paginaInicialPublica .pub-gov-rotulo { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--p-legenda); }
-#paginaInicialPublica .pub-gov-card h3 { margin: 6px 0 4px; font-size: 16px; font-weight: 700; color: var(--p-texto); }
-#paginaInicialPublica .pub-gov-destaque { font-size: 12.5px; font-weight: 600; color: var(--p-azul-texto); margin: 0 0 8px; }
-#paginaInicialPublica .pub-gov-destaque.seguro { color: var(--p-seguro); }
+#paginaInicialPublica .pub-gov-card h3 { margin: 6px 0 4px; font-size: 16.5px; font-weight: 700; color: var(--p-texto); }
+#paginaInicialPublica .pub-gov-destaque { font-size: 12.5px; font-weight: 700; color: var(--p-marca-verde); margin: 0 0 8px; }
+#paginaInicialPublica .pub-gov-destaque.seguro { color: var(--p-azul-texto); }
 #paginaInicialPublica .pub-gov-card p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--p-legenda); }
 
-/* Aviso clínico e rodapé */
-#paginaInicialPublica .pub-fim { padding: 36px 0 44px; }
+/* Faixa institucional de chamada final + aviso + rodapé */
+#paginaInicialPublica .pub-fim { padding: 40px 0 48px; }
+#paginaInicialPublica .pub-cta-faixa {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    padding: 26px 28px; margin-bottom: 24px; border-radius: 16px;
+    background: var(--p-hero-bg); color: #fff; box-shadow: var(--p-sombra-alta);
+}
+#paginaInicialPublica .pub-cta-esq { display: flex; align-items: center; gap: 16px; min-width: 0; }
+#paginaInicialPublica .pub-cta-logo {
+    width: 48px; height: 48px; min-width: 48px; border-radius: 11px; margin: 0; font-size: 19px; font-weight: 900;
+    background: var(--p-logo); color: #fff; border: 1px solid rgba(255, 255, 255, .28); box-shadow: 0 6px 16px rgba(0, 0, 0, .25);
+}
+#paginaInicialPublica .pub-cta-faixa h2 { margin: 0 0 4px; font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -.015em; }
+#paginaInicialPublica .pub-cta-faixa p { margin: 0; font-size: 14px; color: var(--p-hero-sub); line-height: 1.45; }
 #paginaInicialPublica .pub-aviso {
     display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px;
     background: var(--p-atencao-claro); border: 1px solid var(--p-borda); border-left: 4px solid var(--p-atencao);
@@ -710,8 +756,10 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 
 @media (max-width: 849px) {
     #paginaInicialPublica .pub-wrap, #paginaInicialPublica .pub-topo-inner { padding: 0 16px; }
+    #paginaInicialPublica .pub-topo { height: 60px; }
+    #paginaInicialPublica .pub-marca .logo-login { width: 38px; height: 38px; min-width: 38px; font-size: 15px; }
     #paginaInicialPublica .pub-nav { display: none; }
-    #paginaInicialPublica .pub-hero { padding: 28px 0 32px; }
+    #paginaInicialPublica .pub-hero { padding: 28px 0 34px; }
     #paginaInicialPublica .pub-hero-grid, #paginaInicialPublica .pub-pratica-grid, #paginaInicialPublica .pub-gov-grid { grid-template-columns: 1fr; gap: 24px; }
     #paginaInicialPublica .pub-hero h1 { font-size: 28px; }
     #paginaInicialPublica .pub-hero-desc { font-size: 15.5px; }
@@ -720,6 +768,8 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
     #paginaInicialPublica .pub-bloco { padding: 34px 0; }
     #paginaInicialPublica .pub-bloco h2 { font-size: 22px; }
     #paginaInicialPublica .pub-gov-cards { grid-template-columns: 1fr; }
+    #paginaInicialPublica .pub-cta-faixa { padding: 22px 18px; }
+    #paginaInicialPublica .pub-cta-faixa .pub-btn-primario { width: 100%; }
     #paginaInicialPublica .pub-rodape { flex-direction: column; align-items: flex-start; }
 }
 
