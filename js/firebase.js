@@ -198,34 +198,50 @@ function mensagemDeErro(error) {
     }
 }
 
+const CHAVE_GOOGLE_HINT = 'jrmed_google_hint';
+const btnTrocarGoogle = document.getElementById('btnTrocarGoogle');
+function lerGoogleHint() { try { return (localStorage.getItem(CHAVE_GOOGLE_HINT) || '').trim(); } catch (e) { return ''; } }
+function atualizarBotaoTrocarGoogle() { if (btnTrocarGoogle) btnTrocarGoogle.style.display = lerGoogleHint() ? 'block' : 'none'; }
+function guardarGoogleHint(email) { try { if (email) localStorage.setItem(CHAVE_GOOGLE_HINT, email.trim().toLowerCase()); } catch (e) { } atualizarBotaoTrocarGoogle(); }
+function limparGoogleHint() { try { localStorage.removeItem(CHAVE_GOOGLE_HINT); } catch (e) { } atualizarBotaoTrocarGoogle(); }
+atualizarBotaoTrocarGoogle();
+
 let entrouComSenha = false; // acabou de digitar a senha ou entrou via Google: não pede a digital logo em seguida
 let entrandoGoogle = false;
-if (btnEntrarGoogle) {
-    btnEntrarGoogle.addEventListener('click', async () => {
-        if (entrandoGoogle) return;
-        entrandoGoogle = true;
-        btnEntrarGoogle.disabled = true;
-        marcarAtividade();
-        entrouComSenha = true;
-        msgErro.style.color = "#0f172a";
-        msgErro.innerText = "Abrindo sua conta Google...";
-        try {
-            const provider = new GoogleAuthProvider();
+async function entrarComGoogle(trocarConta) {
+    if (entrandoGoogle) return;
+    entrandoGoogle = true;
+    if (btnEntrarGoogle) btnEntrarGoogle.disabled = true;
+    if (btnTrocarGoogle) btnTrocarGoogle.disabled = true;
+    marcarAtividade();
+    entrouComSenha = true;
+    msgErro.style.color = "#0f172a";
+    msgErro.innerText = "Abrindo sua conta Google...";
+    try {
+        const provider = new GoogleAuthProvider();
+        if (trocarConta) {
             provider.setCustomParameters({ prompt: 'select_account' });
-            await signInWithPopup(auth, provider);
-            if (modoCadastro) trocarModoCadastro(false);
-            msgErro.innerText = "";
-        } catch (error) {
-            entrouComSenha = false;
-            const txt = mensagemDeErro(error);
-            msgErro.style.color = "#dc2626";
-            msgErro.innerText = txt;
-        } finally {
-            entrandoGoogle = false;
-            btnEntrarGoogle.disabled = false;
+        } else {
+            const hint = lerGoogleHint();
+            if (hint) provider.setCustomParameters({ login_hint: hint });
         }
-    });
+        const cred = await signInWithPopup(auth, provider);
+        if (cred?.user?.email) guardarGoogleHint(cred.user.email);
+        if (modoCadastro) trocarModoCadastro(false);
+        msgErro.innerText = "";
+    } catch (error) {
+        entrouComSenha = false;
+        const txt = mensagemDeErro(error);
+        msgErro.style.color = "#dc2626";
+        msgErro.innerText = txt;
+    } finally {
+        entrandoGoogle = false;
+        if (btnEntrarGoogle) btnEntrarGoogle.disabled = false;
+        if (btnTrocarGoogle) btnTrocarGoogle.disabled = false;
+    }
 }
+if (btnEntrarGoogle) btnEntrarGoogle.addEventListener('click', () => entrarComGoogle(false));
+if (btnTrocarGoogle) btnTrocarGoogle.addEventListener('click', () => entrarComGoogle(true));
 btnEntrar.addEventListener('click', () => {
     marcarAtividade();
     entrouComSenha = true;
@@ -560,6 +576,7 @@ document.getElementById('btnExcluirConta').addEventListener('click', async () =>
         try { await deleteDoc(doc(db, COLECAO_ATALHOS, u.uid)); } catch (e) { }
         await deleteDoc(doc(db, COLECAO_USUARIOS, u.uid));
         ['jrmed_perfil', 'jrmed_atalhos_meus', 'jrmed_digital', CHAVE_ATIVIDADE].forEach(k => { try { localStorage.removeItem(k); } catch (e) { } });
+        limparGoogleHint();
         await deleteUser(u);
         fecharModal('modalMeusDados');
         msgErro.style.color = "#16a34a";
@@ -747,7 +764,7 @@ onAuthStateChanged(auth, async (user) => {
         if (!lerAtividade()) marcarAtividade();
         let ehAdmin = EMAILS_ADMIN.includes(user.email);
         // Versão de teste (/teste/): só administradores entram.
-        if (MODO_TESTE && !ehAdmin) { registrarAcesso(user); sairDaVerificacao(); document.documentElement.classList.add('login-aberto'); telaLogin.style.display = "none"; appPrincipal.style.display = "block"; mostrarBloqueioTeste(user.email); return; }
+        if (MODO_TESTE && !ehAdmin) { limparGoogleHint(); registrarAcesso(user); sairDaVerificacao(); document.documentElement.classList.add('login-aberto'); telaLogin.style.display = "none"; appPrincipal.style.display = "block"; mostrarBloqueioTeste(user.email); return; }
         // Celular com digital ativada: pede a digital antes de mostrar o app.
         if (!entrouComSenha && window.digitalAtivadaPara && digitalAtivadaPara(user.uid)) {
             sairDaVerificacao();
