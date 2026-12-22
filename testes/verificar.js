@@ -8,7 +8,8 @@
 //  2. Nenhuma dose passa do teto definido em TETOS (abaixo).
 //  3. Todo id do menu existe; todo remédio aparece no menu.
 //  4. Todo arquivo .js/.css usado pelo index.html existe e está no sw.js (modo offline).
-//  5. Fotografia das doses: compara o texto da receita de TODOS os remédios com
+//  5. Idade em dias, meses e anos: a mesma dose na Prescrição e nas Condutas.
+//  6. Fotografia das doses: compara o texto da receita de TODOS os remédios com
 //     testes/referencia-doses.json e mostra exatamente o que mudou.
 //     Mudança intencional? Rode com --atualizar e confira o diff no git.
 // Não precisa instalar nada: só Node.js.
@@ -233,8 +234,38 @@ for (const u of locais) {
     if (/\.(js|css)$/.test(u) && !sw.includes(`"./${u}"`)) falha(`"${u}" não está em ARQUIVOS_ESSENCIAIS do sw.js (ficaria fora do modo offline)`);
 }
 
-// ---------- 5: fotografia das doses ----------
-console.log('5. Fotografia das doses');
+// ---------- 5: idade em dias, meses e anos ----------
+// 12/2026: as condutas liam o número da idade sem a caixinha ("3 meses" virava 3 anos) e a trava de idade não funcionava.
+console.log('5. Idade em dias, meses e anos (Prescrição e Condutas)');
+{
+    const ler = arq => fs.readFileSync(path.join(RAIZ, arq), 'utf8');
+    const funcao = (arq, nome) => { const m = ler(arq).match(new RegExp('^function ' + nome + '\\([\\s\\S]*?\\n\\}', 'm')); if (!m) falha(`não achei a função ${nome} em ${arq}`); return m ? m[0] : ''; };
+    const campos = { pesoInput: { value: '' }, idadeInput: { value: '' }, idadeUnidade: { value: 'anos' } };
+    ctx.document = { getElementById: id => campos[id] || null };
+    vm.runInContext(funcao('js/app.js', 'idadeComoAnos') + '\n' + funcao('condutas/condutas.js', 'calcCondutaMed'), ctx);
+    const por = (peso, n, un) => { campos.pesoInput.value = String(peso); campos.idadeInput.value = String(n); campos.idadeUnidade.value = un; };
+    const anos = () => vm.runInContext('idadeComoAnos()', ctx);
+    for (const [n, un, certo] of [[3, 'meses', 0.25], [6, 'meses', 0.5], [18, 'meses', 1.5], [24, 'meses', 2], [15, 'dias', 15 / 365.25], [366, 'dias', 366 / 365.25], [4, 'anos', 4]]) {
+        por(10, n, un);
+        if (Math.abs(parseFloat(anos()) - certo) > 1e-9) falha(`idade "${n} ${un}" virou ${anos()} ano(s); o certo é ${certo}`);
+    }
+    // todo card, aberto dentro de uma conduta, tem de dar o mesmo resultado que com a idade já em anos
+    const naConduta = vm.runInContext('calcCondutaMed', ctx);
+    for (const [peso, n, un, i] of [[4, 15, 'dias', 15 / 365.25], [6, 3, 'meses', 3 / 12], [8, 8, 'meses', 8 / 12], [11, 18, 'meses', 18 / 12], [16, 4, 'anos', 4]]) {
+        por(peso, n, un);
+        const errados = ids.filter(id => !farmaciaJR[id].campoExtra && naConduta(farmaciaJR[id]).r !== farmaciaJR[id].calc(peso, String(i)).r);
+        if (errados.length) falha(`Condutas com ${n} ${un}: ${errados.length} card(s) com a dose de outra idade (ex.: ${errados.slice(0, 5).join(', ')})`);
+    }
+    // ninguém lê a idade direto do campo: só por idadeComoAnos() (js/app.js). As telas com campo de idade próprio ficam na lista.
+    const podem = ['js/app.js', 'js/sala-vermelha.js', 'js/vacinas.js', 'js/calculadoras.js', 'js/atalhos.js'];
+    for (const pasta of ['js', 'condutas']) for (const arq of fs.readdirSync(path.join(RAIZ, pasta)).filter(a => a.endsWith('.js')).map(a => pasta + '/' + a)) {
+        if (!podem.includes(arq) && /['"#]idadeInput\b/.test(ler(arq))) falha(`${arq} lê a idade direto do campo #idadeInput; usar idadeComoAnos(), senão dias e meses viram anos`);
+    }
+    delete ctx.document;
+}
+
+// ---------- 6: fotografia das doses ----------
+console.log('6. Fotografia das doses');
 const atual = {};
 for (const id of ids) {
     atual[id] = {};

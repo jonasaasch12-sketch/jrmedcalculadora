@@ -59,10 +59,10 @@ function montarEstruturaCondutas() {
     area.style.display = 'none';
     layout.parentNode.insertBefore(area, layout.nextSibling);
 
-    // Peso/idade mudaram → recalcula as doses mostradas na conduta aberta
-    ['pesoInput', 'idadeInput'].forEach(id => document.getElementById(id)?.addEventListener('input', () => {
+    // Peso, idade ou unidade da idade mudaram (aviso de calcularTudo) → recalcula as doses mostradas na conduta aberta
+    document.addEventListener('jr-paciente', () => {
         if (modoAtual === 'condutas' && condutaAberta) atualizarDosesConduta();
-    }));
+    });
     // A busca do topo filtra a lista de doenças quando estamos em Condutas
     document.getElementById('searchInput')?.addEventListener('input', () => {
         if (modoAtual === 'condutas' && !condutaAberta) renderizarListaCondutas();
@@ -452,7 +452,7 @@ function htmlMedConduta(rid) {
 function calcCondutaMed(med, box) {
     let pRaw = document.getElementById('pesoInput').value;
     let p = parseFloat(pRaw);
-    let iRaw = document.getElementById('idadeInput').value;
+    let iRaw = idadeComoAnos(); /* em anos, já convertida de dias/meses */
     if ((isNaN(p) || p <= 0) && !med.ignoraPeso) return { v: "—", r: "Insira o peso ou digite a idade acima." };
     let extra = med.campoExtra ? (((box && box.querySelector('[data-extra]')) || {}).value || "") : undefined;
     try { return med.calc(p, iRaw, extra); } catch (e) { return { v: "Erro", r: "Erro de cálculo." }; }

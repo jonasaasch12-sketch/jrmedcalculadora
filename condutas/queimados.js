@@ -59,12 +59,21 @@ const QUEIMADOS_REGIOES = [
     { id: "cabeca_p", nome: "Cabeça (couro cabeludo / nuca)", v: "p", cab: true, val: f => LUND_BROWDER.A[f] }
 ];
 
-const queimadosEstado = { faixa: null, marcadas: {} };
+const queimadosEstado = { faixa: null, marcadas: {}, idade: null };
 
 function faixaPelaIdade() {
-    let i = parseFloat((document.getElementById('idadeInput') || {}).value);
+    let i = parseFloat(idadeComoAnos());
     if (isNaN(i)) return 2;
     return i < 1 ? 0 : i < 5 ? 1 : i < 10 ? 2 : i < 15 ? 3 : i < 16 ? 4 : 5;
+}
+/* A idade do topo mudou: a faixa do boneco acompanha (a escolhida nos botões vale até a idade mudar de novo) */
+function queimadosSeguirIdade() {
+    let idade = idadeComoAnos();
+    if (queimadosEstado.faixa !== null && (idade === "" || idade === queimadosEstado.idade)) return false;
+    let antes = queimadosEstado.faixa;
+    queimadosEstado.idade = idade;
+    queimadosEstado.faixa = faixaPelaIdade();
+    return antes !== queimadosEstado.faixa;
 }
 
 function svgFiguraQueimados(vista) {
@@ -87,7 +96,7 @@ function svgFiguraQueimados(vista) {
 
 // Chamada pela seção da conduta (campo "ferramenta").
 function ferramentaQueimados() {
-    if (queimadosEstado.faixa === null) queimadosEstado.faixa = faixaPelaIdade();
+    queimadosSeguirIdade();
     let botoes = LUND_BROWDER.faixas.map((t, k) =>
         `<button type="button" class="qm-faixa${k === queimadosEstado.faixa ? ' ativa' : ''}" onclick="trocarFaixaQueimados(${k})">${t}</button>`).join('');
     setTimeout(atualizarQueimados, 0);
@@ -148,7 +157,7 @@ function atualizarQueimados() {
 // Crianças ≤ 30 kg: somar manutenção com glicose (Holliday-Segar). Diurese-alvo por peso.
 function htmlHidratacaoQueimado(scq) {
     let p = parseFloat((document.getElementById('pesoInput') || {}).value);
-    let idade = parseFloat((document.getElementById('idadeInput') || {}).value);
+    let idade = parseFloat(idadeComoAnos());
     if (!scq) return '';
     if (isNaN(p) || p <= 0) return `<div class="cond-nota">Digite o <strong>peso</strong> no topo para calcular a hidratação.</div>`;
     let eletrica = !!queimadosEstado.eletrica;
@@ -173,7 +182,10 @@ function htmlHidratacaoQueimado(scq) {
 }
 
 // Peso/idade mudaram → refaz o cálculo, se o boneco estiver na tela.
-['pesoInput', 'idadeInput'].forEach(id => document.getElementById(id)?.addEventListener('input', () => { if (document.getElementById('qm')) atualizarQueimados(); }));
+document.addEventListener('jr-paciente', () => {
+    if (!document.getElementById('qm')) return;
+    if (queimadosSeguirIdade()) trocarFaixaQueimados(queimadosEstado.faixa); else atualizarQueimados();
+});
 
 registrarConduta({
     id: "queimados",

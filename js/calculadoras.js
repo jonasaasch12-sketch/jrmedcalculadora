@@ -168,10 +168,8 @@ function calcListar(termo) {
 }
 
 function calcLer(id) { let c = document.getElementById(id); return c ? c.value : ""; }
-function calcLerIdadeAnos() {
-    let u = document.getElementById("idadeUnidade");
-    return (!u || u.value === "anos") ? calcLer("idadeInput") : "";
-}
+/* idade do topo em anos, já convertida de dias/meses (campo "Idade (anos)" das calculadoras) */
+function calcLerIdadeAnos() { return typeof idadeAnosCurta === "function" ? idadeAnosCurta() : ""; }
 /* escreve no campo do topo da Prescrição e avisa quem escuta (cálculos e ferramentas das condutas) */
 function calcEscrever(id, valor) {
     let c = document.getElementById(id); if (!c) return;

@@ -438,9 +438,9 @@ function vmHtmlTopo(al) {
 
 function vmHtmlStandby() {
     let e = vmEstado, cfg = e.tipo && e.motivo ? vmConfig() : null;
-    let pesoApp = (document.getElementById('pesoInput') || {}).value || "", idadeApp = (document.getElementById('idadeInput') || {}).value || "";
+    let pesoApp = (document.getElementById('pesoInput') || {}).value || "", idadeApp = idadeAnosCurta();
     if (!e.peso && pesoApp) e.peso = pesoApp.replace(",", ".");
-    if (e.idade === "" && idadeApp) e.idade = idadeApp.replace(",", ".");
+    if (e.idade === "" && idadeApp) e.idade = idadeApp;
     let h = `<div class="vmx-sb-titulo">Novo paciente</div>
         <div class="vmx-sb-rot">Tipo de paciente</div>
         <div class="vmx-sb-tipos">
