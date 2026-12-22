@@ -6,7 +6,7 @@
 // mesma aparência no computador e no celular). Só os dados são outros. Ela mora num contêiner próprio (#aplicativo-adulto) e os estilos
 // da pediatria ganham uma cópia para ele na hora (adultoCopiarEstilos): mudou a aparência da pediatria, muda a do adulto junto.
 //
-// SÓ NO TESTE até o Dr. Jonas liberar: ADULTO_LIBERADO = false. No oficial o bloco continua "Em breve"
+// SÓ NO TESTE até o Dr. Jonas liberar: ADULTO_LIBERADO = false (adulto/porta.js, que também carrega este arquivo). No oficial o bloco continua "Em breve"
 // e nada abre (a trava é aqui no código: adultoAtivo()).
 //
 // Dados próprios: farmaciaAdulto (adulto/medicamentos/registro.js), categoriasAdulto (adulto/menu.js)
@@ -14,27 +14,17 @@
 // nem instanciasRenderizadas (são da pediatria).
 // Carregado depois de js/inicio.js (usa mostrarInicio, inIcone, escaparHtml, textoReceitaDeItens, textoNaoPrescreve, travarBotoesCard).
 // =====================================================
-const ADULTO_LIBERADO = false;
-
 /* receita do adulto: separada da receita da pediatria (carrinhoPrescricao) */
 let carrinhoAdulto = [];
 
-function adultoAtivo() {
-    return ADULTO_LIBERADO || (typeof MODO_TESTE !== "undefined" && MODO_TESTE);
-}
-
 let adultoEscutando = false;
 
-/* Áreas do adulto que já têm tela (a chave é o "d" do item em INICIO_ADULTO, js/inicio.js) */
+/* Áreas do adulto que já têm tela: pôr a chave também em ADULTO_AREAS_PRONTAS (adulto/porta.js) (a chave é o "d" do item em INICIO_ADULTO, js/inicio.js) */
 const ADULTO_AREAS = {
     prescricao: () => adultoDesenharPrescricao(),
     /* tela inicial → Adulto → "Exame físico e orientações": abre a Prescrição já na categoria Exame Físico (igual à pediatria, irParaCategoria) */
     exame: () => { adultoDesenharPrescricao(); let c = adultoTela && adultoTela.querySelector("#ad-cat-exame-fisico"); if (c) adultoIrPara(c, c.querySelector(".section-header")); }
 };
-
-function adultoTemArea(area) {
-    return adultoAtivo() && !!ADULTO_AREAS[area];
-}
 
 /* ---------- Estilo: o mesmo da pediatria ----------
    Cada regra de CSS da Prescrição da pediatria (#aplicativo-principal, #app-container, #modalCarrinho...) ganha uma cópia com os nomes do adulto.
@@ -152,8 +142,9 @@ let adultoFichasAbertas = new Set();
 let adultoTela = null;        /* #aplicativo-adulto: só existe no documento enquanto está aberto */
 let adultoGuardaConfig = null; /* o Menu (configurações) da pediatria vem emprestado enquanto o adulto está aberto */
 
-function abrirAdulto(area) {
-    if (!adultoTemArea(area)) return;
+/* chamado por abrirAdulto (adulto/porta.js), com todos os arquivos já carregados */
+function adultoAbrirArea(area) {
+    if (!adultoTemArea(area) || !ADULTO_AREAS[area]) return;
     if (typeof mostrarInicio === "function") mostrarInicio();
     adultoCopiarEstilos();
     ADULTO_AREAS[area]();

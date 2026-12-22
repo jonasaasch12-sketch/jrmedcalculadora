@@ -238,6 +238,7 @@ function mostrarInicio(semHistorico) {
     if (typeof fecharConfig === "function") fecharConfig();
     if (!semHistorico) { try { if (!(history.state && history.state.modo === "inicio")) history.pushState({ modo: "inicio" }, "", location.href); } catch (e) { } }
     window.scrollTo(0, 0);
+    if (typeof adultoPreparar === "function") adultoPreparar();   /* carrega a parte Adulto por trás (adulto/porta.js) */
 }
 function mostrarAppDoInicio() {
     document.getElementById("tela-inicio").style.display = "none";

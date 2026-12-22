@@ -173,7 +173,7 @@ condutas/<doenca>.js       uma doença por arquivo: registrarConduta({...}); as 
 
 **Estrutura pronta, ainda sem nenhum remédio nem conduta.** No teste, cada item do bloco Adulto da tela inicial (e da lateral) que já existe abre
 **direto** a sua tela, sem página intermediária (pedido do Dr. Jonas, 12/2026): hoje só "Prescrição" → Prescrição do adulto (`abrirAdulto("prescricao")`,
-adulto/adulto.js, ainda vazia). Os outros itens ficam "Em breve". Área nova: uma entrada em `ADULTO_AREAS` (adulto/adulto.js) com a mesma chave do `d` do item
+adulto/adulto.js, ainda vazia). Os outros itens ficam "Em breve". Área nova: uma entrada em `ADULTO_AREAS` (adulto/adulto.js) e em `ADULTO_AREAS_PRONTAS` (adulto/porta.js) com a mesma chave do `d` do item
 em `INICIO_ADULTO`; `adultoTemArea()` decide o que fica clicável. No oficial continua só o bloco "Em breve" (`INICIO_ADULTO`, js/inicio.js). A parte adulto é construída **separada da pediatria**:
 o maior risco é um card ou uma receita de adulto aparecer numa tela de criança, ou o contrário. Passo a passo: skill `adulto`.
 
@@ -193,8 +193,12 @@ o maior risco é um card ou uma receita de adulto aparecer numa tela de criança
   - **Texto próprio, fonte citada:** dose é dado técnico, mas o texto das fontes tem dono. Escrever card e ficha com palavras nossas (padrão JR MED), sem copiar
     trechos nem tabelas, sem logotipo de ninguém; `fonteRevisao` com o nome e a data da consulta (ex.: "Bula Novalgina (Sanofi), via Consulta Remédios, consultada em 12/2026").
 - **Pastas próprias:** `adulto/medicamentos/registro.js` (`farmaciaAdulto`, `registrarMedicamentosAdulto`, recusa id sem `ad_` ou repetido), `adulto/medicamentos/<categoria>.js`,
-  `adulto/menu.js` (`categoriasAdulto`, vazio), `adulto/condutas/<doenca>.js` (pasta criada com a 1ª conduta), `adulto/adulto.js` (a tela, `ADULTO_LIBERADO`, `carrinhoAdulto`).
-  Scripts do adulto no fim do index.html (depois de js/busca.js), nesta ordem: registro → categorias → menu → condutas → adulto.js.
+  `adulto/menu.js` (`categoriasAdulto`, vazio), `adulto/condutas/<doenca>.js` (pasta criada com a 1ª conduta), `adulto/porta.js` (`ADULTO_LIBERADO`, lista dos arquivos), `adulto/adulto.js` (a tela, `carrinhoAdulto`).
+  **O Adulto não pesa na abertura (aprovado pelo Dr. Jonas, 12/2026):** o index.html carrega só `adulto/porta.js` (trava `ADULTO_LIBERADO`, áreas prontas em
+  `ADULTO_AREAS_PRONTAS` e a lista `ADULTO_ARQUIVOS`). O resto entra depois que a tela inicial aparece (`adultoPreparar`, chamado em `mostrarInicio`), na ordem da lista:
+  registro → categorias → unificar → menu → condutas → adulto.js → páginas. No oficial, antes de liberar, nada do adulto é baixado. Sem internet: `ARQUIVOS_ADULTO` do sw.js.
+  **Arquivo novo do adulto: em `ADULTO_ARQUIVOS` (porta.js) e em `ARQUIVOS_ADULTO` (sw.js), nunca no index.html.** Tocou antes de carregar: aviso "Carregando..." e abre sozinho;
+  falhou: "Tentar de novo" (continua de onde parou). Nada fora de `adulto/` pode contar com função ou dado do adulto na abertura, só com os da porta.
   **Nada de adulto em `medicamentos/` ou `condutas/`** (essas são da pediatria). Aparência: no `css/padrao.css` (não criar arquivo de estilo).
 - **Dados próprios:** os remédios do adulto vão para `farmaciaAdulto` (com `registrarMedicamentosAdulto`), **nunca** para `farmaciaJR`.
   Menu próprio (`categoriasAdulto`), receita própria (`carrinhoAdulto`), atalhos próprios (decisão do Dr. Jonas). Ids com o prefixo `ad_`.
@@ -229,7 +233,7 @@ o maior risco é um card ou uma receita de adulto aparecer numa tela de criança
   da Prescrição da pediatria trocando os ids (`ADULTO_TROCAS_CSS`); mudou a aparência da pediatria, muda a do adulto. Peça nova na tela do adulto:
   usar a classe da pediatria e, se ela tiver id próprio no CSS, pôr o par em `ADULTO_TROCAS_CSS`. O contêiner só existe enquanto está aberto (entra antes de
   `#aplicativo-principal`) e sai sozinho quando a tela inicial ou a pediatria aparecem. O Menu (configurações) da pediatria vem emprestado e volta ao fechar.
-- **Só no teste até o Dr. Jonas liberar:** `ADULTO_LIBERADO = false` (adulto/adulto.js, combinada com `MODO_TESTE` em `adultoAtivo()`). No oficial continua "Em breve":
+- **Só no teste até o Dr. Jonas liberar:** `ADULTO_LIBERADO = false` (adulto/porta.js **e** sw.js, sempre iguais; combinada com `MODO_TESTE` em `adultoAtivo()`). No oficial continua "Em breve":
   `abrirAdulto()` não faz nada e o bloco não tem botão.
 - **Sala vermelha do adulto** (`adulto/sala-vermelha.js`, 12/2026; tela inicial → Adulto → "Sala vermelha", `ADULTO_AREAS.sala_vermelha`): cópia da Sala vermelha da pediatria
   (mesma página e classes `sv-*`/`fx-*`, ids próprios `svaPeso`/`data-sva-*`). SRI em passos, PCR (RCP de alta qualidade, choque a choque, assistolia/AESP, Hs e Ts),
@@ -247,13 +251,13 @@ o maior risco é um card ou uma receita de adulto aparecer numa tela de criança
 - **Exame físico do adulto** (`adulto/medicamentos/exame_fisico.js`, 12/2026): 1ª categoria do menu (`ad-cat-exame-fisico`, "Avaliação Geral": `ad_exame_masculino` e `ad_exame_feminino`), texto = modelo do próprio Dr. Jonas (foto enviada), sem a parte de ouvidos (pedido dele). Abre também pela tela inicial → Adulto → "Exame físico e orientações" (`ADULTO_AREAS.exame`, `d: "exame"` em `INICIO_ADULTO`). Sinônimos "exame/prontuário" em `ADULTO_SINONIMOS_GRUPOS`.
 - **Atalhos do adulto** (`adulto/atalhos.js`, 12/2026; pedido do Dr. Jonas: "a regra do atalho é a mesma da pediatria, porém com conteúdos, prescrições, exame físico, tudo voltado para o adulto. E cor também do adulto"): cópia da janela de Atalhos da pediatria (`js/atalhos.js`: janela por cima do prontuário no computador, painel à direita no tablet, não existe no celular), com os dados do adulto: exame físico ♂/♀ (`ad_exame_masculino`/`ad_exame_feminino`), calculadora (peso, idade, busca) com "+ Receita" na **receita do adulto** (`carrinhoAdulto`, a mesma da Prescrição do adulto; `adultoAtualizarReceita` atualiza a janela), "Meus atalhos" do adulto (Do sistema / Prescrição pronta / Texto meu) salvos **só no aparelho** (`localStorage` `jrmed_atalhos_meus_adulto`, à parte dos da pediatria; na conta precisaria mexer em js/firebase.js, que é da pediatria: perguntar antes). Sem "orientações de alta" (o adulto ainda não tem esses cards). **Verde:** o CSS da janela da pediatria (`ATALHOS_CSS`) passa por `adultoVerde`. **Busca = a da Prescrição do adulto** (`adultoRankear`, adulto/adulto.js, usada pelas duas): cada remédio uma vez, nada marcado (1ª fila = via/apresentação, 2ª fila = botões do card), aviso "N remédios...", sinônimos. Abre pela tela inicial → Adulto → "Atalhos" (`ADULTO_AREAS.atalhos`, item `so: "atalhos"` em `INICIO_ADULTO`, mostrado por `atalhosAdDisponivel()`). **Totalmente separado da pediatria** (regra abaixo): estilo (`ATALHOS_AD_CSS`), cópia (`atalhosAdCopiar`), limpeza da lista (`atalhosAdLimpar`), limites (`ATALHOS_AD_MAX*`) e tablet/celular (`adultoEhTablet`/`adultoEhCelular`) são cópias próprias; nada chama, troca ou fecha a janela de atalhos da pediatria. Painel do tablet = janela do adulto (`#ad-painelAtalhos`, classe `modal-overlay aberto`): o voltar do tablet já fecha esse tipo de janela sem mudar a pediatria. **Topo da janela** (pedido do Dr. Jonas, 12/2026: o "Diminuir" ficava escondido): só "JR MED", logo depois "↺ Novo paciente" e "Diminuir" ao lado, ✕ no fim; sem o nome "Atalhos". **Minimizada = estreita** (pedido dele: cobria muito o prontuário): janela no mínimo que o Chrome aceita para a janela por cima, **240 × 52 por dentro** (`win.resizeTo` somando a borda; menor que isso o Chrome não deixa), só a barra verde, sem faixa branca; painel do tablet 150 × 52; só "JR MED ▲" (e ✕ no tablet).
 - **Testes próprios:** `node testes/verificar-adulto.js` (separação da pediatria, cálculo em 8 pacientes de teste, menu, fotografia em `testes/referencia-doses-adulto.json`;
-  `--atualizar` aceita doses novas). Ainda não roda na publicação automática (não trava nada): rodar à mão antes de publicar. Um erro no adulto não pode travar a publicação da pediatria;
+  `--atualizar` aceita doses novas). Na publicação (`publicar.yml`, 12/2026), este teste e o conferir-padroes rodam no oficial e no teste como **aviso**; quando `ADULTO_LIBERADO` for true no oficial, a falha de um dos dois passa a **bloquear** sozinha. Rodar à mão antes de publicar. Enquanto o adulto não for liberado, um erro nele não pode travar a publicação da pediatria;
   `testes/verificar.js` (pediatria) não carrega nada de `adulto/`. Toda mudança no adulto confere também que a fotografia das doses da pediatria não mudou.
 - **AGENTE DO ADULTO NÃO MEXE NA PEDIATRIA** (regra do Dr. Jonas, 12/2026: "aqui você é o agente do adulto... não é para mexer nada lá"): nenhum arquivo, nenhuma função
   e nenhum comportamento da pediatria muda por causa do adulto, nem em tempo de execução (não trocar função da pediatria, não fechar/abrir janela dela, não
   interceptar botão dela). Ideia da pediatria só quando o Dr. Jonas sugerir, e entra como **cópia própria no adulto** (nunca chamando a peça da pediatria que guarda dado ou estado).
   Os pontos de contato já combinados (index.html, sw.js, o bloco Adulto em js/inicio.js, css/padrao.css) só para ligar coisa do adulto. Precisou de mais: não fazer; dizer a ele o que fica de fora.
-- **Pontos de contato com a pediatria (os únicos que podem ser mexidos):** `index.html` (scripts do adulto no fim), `sw.js` (arquivos novos e `CACHE_NOME`),
+- **Pontos de contato com a pediatria (os únicos que podem ser mexidos):** `index.html` (só `adulto/porta.js`, no fim), `sw.js` (arquivos novos e `CACHE_NOME`),
   `js/inicio.js` (o bloco Adulto abrir a página) e o `css/padrao.css`. Qualquer outra mudança em arquivo da pediatria: perguntar antes.
 - **Sessões:** a parte adulto pode ser feita numa sessão do Claude Code separada. Não trabalhar nas duas sessões ao mesmo tempo nos mesmos arquivos:
   terminar e publicar no teste um pedido antes de começar outro na outra sessão.
@@ -342,7 +346,7 @@ Teste antes de publicar uma mudança na busca (celular, página rolada até o fi
 A **ordem dos `<script>` no index.html importa**: base → registro → categorias → menu → app → formularios.
 Os scripts são clássicos (não módulos) e compartilham variáveis globais (`farmaciaJR`, `categorias`...).
 
-**Arquivo novo de .js/.css?** Acrescentar no `index.html` **e** em `ARQUIVOS_ESSENCIAIS` do
+**Arquivo novo de .js/.css?** (do adulto: ver `adulto/porta.js`, seção "Parte ADULTO") Acrescentar no `index.html` **e** em `ARQUIVOS_ESSENCIAIS` do
 `sw.js`, e subir o número de `CACHE_NOME`. O teste acusa se faltar.
 
 Todos os caminhos são **relativos** (`js/app.js`, nunca `/js/app.js`), para o mesmo código

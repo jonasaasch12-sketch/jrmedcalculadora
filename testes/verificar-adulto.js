@@ -36,8 +36,11 @@ const aviso = msg => { avisos++; console.log('  ⚠️  ' + msg); };
 
 // ---------- carrega pediatria e adulto em contextos separados ----------
 const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
-const locais = [...html.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)].map(m => m[1]).filter(u => !/^(https?:)?\/\//.test(u));
+const noIndex = [...html.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)].map(m => m[1]).filter(u => !/^(https?:)?\/\//.test(u));
 const ler = arq => fs.readFileSync(path.join(RAIZ, arq), 'utf8');
+/* o index.html só carrega adulto/porta.js; a lista dos outros arquivos, na ordem, está nela (ADULTO_ARQUIVOS) */
+const porta = vm.runInNewContext(ler('adulto/porta.js') + '\n;({ ADULTO_ARQUIVOS, ADULTO_AREAS_PRONTAS, ADULTO_LIBERADO })', { console });
+const locais = noIndex.concat(porta.ADULTO_ARQUIVOS);
 
 const scriptsPed = locais.filter(u => u === 'js/base.js' || u.startsWith('medicamentos/'));
 const ctxPed = vm.createContext({ console });
@@ -55,7 +58,7 @@ console.log(`JR MED ADULTO — ${ids.length} remédio(s) carregado(s) de ${scrip
 // ---------- 1: separação ----------
 console.log('1. Separação da pediatria');
 for (const arq of ['adulto/medicamentos/registro.js', 'adulto/menu.js', 'adulto/adulto.js'])
-    if (!locais.includes(arq)) falha(`index.html não carrega "${arq}"`);
+    if (!locais.includes(arq)) falha(`ADULTO_ARQUIVOS (adulto/porta.js) não tem "${arq}"`);
 ids.filter(id => !id.startsWith('ad_')).forEach(id => falha(`card do adulto "${id}" sem o prefixo ad_`));
 ids.filter(id => idsPedSozinha.includes(id)).forEach(id => falha(`"${id}" existe na pediatria e no adulto`));
 const idsPedJunto = Object.keys(farmaciaJR);
@@ -71,7 +74,7 @@ const arquivosAdulto = [];
     }
 })('adulto');
 for (const arq of arquivosAdulto) {
-    if (!locais.includes(arq)) falha(`"${arq}" não está no index.html`);
+    if (!locais.includes(arq)) falha(`"${arq}" não está em ADULTO_ARQUIVOS (adulto/porta.js)`);
     ler(arq).replace(/\/\*[\s\S]*?\*\//g, '').split('\n').forEach((linha, n) => {
         const semComentario = linha.replace(/\/\/.*$/, '');
         if (grava.test(semComentario)) falha(`${arq}:${n + 1} grava em variável da pediatria → ${linha.trim().slice(0, 60)}`);
@@ -80,6 +83,29 @@ for (const arq of arquivosAdulto) {
 for (const pasta of ['medicamentos', 'condutas']) for (const nome of fs.readdirSync(path.join(RAIZ, pasta))) {
     if (/\.js$/.test(nome) && /\b(farmaciaAdulto|registrarMedicamentosAdulto|categoriasAdulto|carrinhoAdulto)\b/.test(ler(`${pasta}/${nome}`)))
         falha(`${pasta}/${nome} (pediatria) usa dados do adulto`);
+}
+
+// ---------- 1b: a porta (carregar depois da tela inicial, sem perder o modo offline) ----------
+console.log('1b. Porta do adulto (abertura e modo offline)');
+if (!noIndex.includes('adulto/porta.js')) falha('index.html não carrega "adulto/porta.js"');
+noIndex.filter(u => u.startsWith('adulto/') && u !== 'adulto/porta.js').forEach(u => falha(`index.html carrega "${u}" na abertura: tirar de lá e deixar só em ADULTO_ARQUIVOS (adulto/porta.js)`));
+porta.ADULTO_ARQUIVOS.filter((u, i) => porta.ADULTO_ARQUIVOS.indexOf(u) !== i).forEach(u => falha(`"${u}" repetido em ADULTO_ARQUIVOS`));
+porta.ADULTO_ARQUIVOS.filter(u => !fs.existsSync(path.join(RAIZ, u))).forEach(u => falha(`ADULTO_ARQUIVOS cita "${u}", que não existe`));
+{
+    const offline = escopo => vm.runInNewContext(ler('sw.js') + '\n;({ ARQUIVOS_OFFLINE, ARQUIVOS_ADULTO, ADULTO_LIBERADO })', { console, URL, caches: {}, self: { registration: { scope: escopo }, addEventListener() { } } });
+    const sw = offline('https://site/'), swTeste = offline('https://site/teste/');
+    const lista = porta.ADULTO_ARQUIVOS.map(u => './' + u);
+    if (JSON.stringify([...sw.ARQUIVOS_ADULTO]) !== JSON.stringify(lista)) falha('ARQUIVOS_ADULTO (sw.js) diferente de ADULTO_ARQUIVOS (adulto/porta.js)');
+    if (sw.ADULTO_LIBERADO !== porta.ADULTO_LIBERADO) falha('ADULTO_LIBERADO diferente em sw.js e adulto/porta.js: trocar nos dois');
+    if (lista.some(u => !swTeste.ARQUIVOS_OFFLINE.includes(u))) falha('no teste, o adulto ficaria fora do modo offline');
+    if (lista.some(u => sw.ARQUIVOS_OFFLINE.includes(u)) !== porta.ADULTO_LIBERADO) falha('no oficial, o adulto só entra no modo offline depois de liberado');
+}
+{
+    /* áreas clicáveis na tela inicial = áreas que têm tela */
+    const texto = arquivosAdulto.map(ler).join('\n');
+    const bloco = (texto.match(/const ADULTO_AREAS = \{([\s\S]*?)\n\};/) || [])[1] || '';
+    const comTela = [...bloco.matchAll(/^    (\w+):/gm)].map(m => m[1]).concat([...texto.matchAll(/ADULTO_AREAS\.(\w+)\s*=(?!=)/g)].map(m => m[1])).sort();
+    if (comTela.join() !== [...porta.ADULTO_AREAS_PRONTAS].sort().join()) falha(`ADULTO_AREAS_PRONTAS (adulto/porta.js) diferente das áreas com tela: ${comTela.join(', ')}`);
 }
 
 // ---------- 2: cálculo ----------

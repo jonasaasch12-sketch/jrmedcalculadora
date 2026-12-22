@@ -23,7 +23,8 @@ igual, mas as duas versões passaram a ter históricos diferentes. Um caminho s�
 
 - Publicação automática: junção na `teste` roda `avisar-teste.yml`, que dispara `publicar.yml`;
   junção na `main` roda `publicar.yml` direto. Ele publica as duas versões juntas e **não publica
-  nada se `node testes/verificar.js` falhar na `main`**.
+  nada se `node testes/verificar.js` falhar na `main`**. `verificar-adulto.js` e `conferir-padroes.js` rodam junto: hoje só avisam
+  (aviso amarelo na execução); com `ADULTO_LIBERADO = true` na `main`, passam a bloquear também.
 - O banco de dados (Firebase) é o mesmo nas duas versões. Regras e dados não passam por aqui: skill `seguranca`.
 
 ## As quatro regras
