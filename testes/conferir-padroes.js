@@ -50,6 +50,7 @@ const REGRAS = {
     'geral-armazenamento': ['Chave de armazenamento sem o prefixo jrmed_', 'Toda chave de localStorage começa com "jrmed_".'],
     'geral-caminho': ['Caminho absoluto', 'Usar caminho relativo (js/app.js, nunca /js/app.js), para funcionar também em /teste/.'],
     'geral-termos': ['Versão dos Termos diferente entre o código e as páginas', 'VERSAO_TERMOS (js/cadastro.js) e a versão escrita em termos.html e privacidade.html têm de ser iguais.'],
+    'geral-numeros': ['Número da página pública maior que o real', 'O "Mais de N" (data-conta, no index.html) tem de ficar abaixo do que existe no oficial. Baixar o número.'],
     'geral-fora-do-index': ['Arquivo .js ou .css que o index.html não carrega', 'Acrescentar no index.html e no sw.js, ou apagar o arquivo.'],
     'geral-sw': ['sw.js lista um arquivo que não existe', 'Tirar da lista ARQUIVOS_ESSENCIAIS: um arquivo faltando impede o modo offline de instalar.'],
     'geral-console': ['console.log ou debugger esquecido', 'Apagar (console.warn pode ficar).'],
@@ -233,6 +234,17 @@ const versaoTermos = (ler('js/cadastro.js').match(/VERSAO_TERMOS\s*=\s*"([^"]+)"
 for (const arq of ['termos.html', 'privacidade.html']) {
     const escrita = (ler(arq).match(/vers[ãa]o\s+(\d{4}-\d{2})/i) || [])[1];
     if (!versaoTermos || escrita !== versaoTermos) achar('geral-termos', arq, `página: ${escrita || 'sem versão'}; código: ${versaoTermos || 'sem versão'}`);
+}
+
+// "Mais de N" da página pública: N tem de ser menor que o total de verdade no oficial (pedido do Dr. Jonas, 12/2026)
+{
+    const prescreve = id => !farmaciaJR[id].referencia && [[20, '6'], [4, '0.03'], [10, '1.5'], [50, '14'], [7, '0.4']].some(([p, i]) => !/^(ORIENTA|EXAME|DISPOSITIV|ATENÇÃO|Insira|Digite|ERRO)/i.test(calc(id, p, i).r.trim()));
+    const soNoTeste = (ler('medicamentos/menu.js').match(/^const \w+_LIBERADA\s*=\s*false/gm) || []).length;
+    const total = { prescricoes: ids.filter(prescreve).length, condutas: condutas.length - soNoTeste };
+    for (const m of ler('index.html').matchAll(/data-conta="(\w+)"[^>]*>([\s\S]*?)<\/b>/g)) {
+        const n = parseInt(m[2].replace(/<[^>]+>/g, '').replace(/\D/g, ''), 10);
+        if (!(n < total[m[1]])) achar('geral-numeros', m[1], `página: mais de ${n}; existem ${total[m[1]]}`);
+    }
 }
 
 const noIndex = new Set(locais);
