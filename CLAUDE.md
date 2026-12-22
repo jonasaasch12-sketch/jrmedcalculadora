@@ -57,6 +57,7 @@ Regra nova combinada com o Dr. Jonas: escrever aqui e na skill da área, no mesm
 index.html                 telas (login, cabeçalho, painel, modais) + lista de <script>
                            Página inicial pública (#paginaInicialPublica): redesenho institucional em 12/2026 (pedido do Dr. Jonas; sem nome pessoal na página pública, logo verde-azulado mantido, vídeo ocultado até nova gravação). O script do <head>
                            põe html.pagina-publica-ativa (e html.verificando-acesso se o aparelho já entrou antes) e traz pubAtualizarDemo() (exemplo interativo de dipirona com a fórmula SBP de dip_gts: 0,6 gota/kg, teto 40 gotas, mínimo 5 kg).
+                           Números da página: sempre "Mais de N", redondo e abaixo do real no oficial (data-conta; pedido do Dr. Jonas, 12/2026; conferir-padroes acusa se passar). Não anunciar o que não foi conferido.
                            Aparência nova em css/padrao.css (seção 18, só variáveis --p-*). Textos para buscadores (título, descrição, JSON-LD); telas internas com data-nosnippet.
                            Arquivos antigos de vídeo (video/apresentacao.mp4 e testes/video-fonte/) permanecem no repositório para regravação futura.
 css/estilo.css             aparência base (inclui tema escuro: html[data-theme="dark"])
@@ -96,7 +97,7 @@ js/atalhos.js              ⚡ Atalhos por cima do prontuário (Document Picture
                            Gravação espera a leitura da conta (atalhosProntos/atalhosGravando) para não apagar o que acabou de ser salvo. Limite 30 atalhos × 5000 letras. Aviso "não coloque dados de pacientes". Termos (item 5) e Privacidade já citam os atalhos.
                            Tablet (Android/iPad, ehTablet()): não há janela por cima de outro app → abre num PAINEL à direita dentro do app
                            (iframe sem src, abrirPainelAtalhos; ✕ fecha). Celular: botão não aparece.
-                           Termos e Privacidade na versão 2026-11: VERSAO_TERMOS (js/cadastro.js) é igual à versão escrita no topo de termos.html e privacidade.html
+                           Termos e Privacidade na versão 2026-12 (entrada com o Google): VERSAO_TERMOS (js/cadastro.js) é igual à versão escrita no topo de termos.html e privacidade.html
 js/inicio.js + css/inicio.css  🏠 TELA INICIAL depois do login (liberada para todos em 11/2026: INICIO_LIBERADO = true): estilo "Apple" (ícones SVG de traço,
                            listas com ›), blocos Pediatria (Prescrição, Condutas, Sala vermelha, Procedimentos, Calculadoras, Exame físico e orientações, Calendário vacinal, Atalhos; Emergência saiu em 11/2026, pedido do Dr. Jonas) e Adulto ("Em breve"),
                            Prescrições prontas (kits dos atalhos) e Recentes (localStorage jrmed_recentes; embrulha adicionarAoCarrinho/abrirConduta).

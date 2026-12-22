@@ -749,6 +749,7 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
     display: block; font-size: 30px; font-weight: 800; color: var(--p-marca-verde); line-height: 1.1; font-variant-numeric: tabular-nums;
     transition: transform .22s cubic-bezier(.22, 1, .36, 1);
 }
+#paginaInicialPublica .pub-metrica b small { font-size: 15px; font-weight: 700; letter-spacing: 0; }
 #paginaInicialPublica .pub-metrica:hover b { transform: scale(1.04); transform-origin: left; }
 #paginaInicialPublica .pub-metrica span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--p-legenda); }
 
