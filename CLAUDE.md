@@ -137,6 +137,10 @@ js/busca.js                🔎 Busca geral da caixinha do Início (#inicioBusca
                            (conduta aberta já na seção; card filtrado pelo nome: filtrarMedicas também casa data-nome). Setas, Enter e Esc funcionam.
 js/firebase.js             login e Firestore (módulo); sem e-mail de confirmação (suspenso: não chegava), o cadastro pede o e-mail 2x; grava cada acesso em `usuarios/{uid}` (tela 👥 Usuários, só admin;
                            precisa da regra da coleção `usuarios` publicada no console do Firebase)
+                           **Entrar com o Google (12/2026):** celular e tablet, sempre. No computador o botão fica escondido (computador do hospital: a conta Google continuaria aberta no navegador
+                           depois do "Sair") e só aparece se a pessoa marcar "Este computador é só meu" (localStorage jrmed_pc_pessoal; googlePermitido() no <head> do index.html, classe html.google-permitido;
+                           textos com-google/sem-google). Administrador no computador: só e-mail e senha, sempre (recusarAdminGoogle). Computador não marcado não guarda o e-mail de quem entrou.
+                           Conta criada só com o Google: "Esqueci minha senha" cria a senha do JR MED. Mudou a tela de login? Manter essas quatro regras.
 privacidade.html, termos.html  Política de Privacidade e Termos de Uso (LGPD; contato jrmedprescricao@gmail.com). Mudou o texto?
                            Subir VERSAO_TERMOS em js/cadastro.js (todos aceitam de novo). "Meus dados" (ver/corrigir/baixar/excluir) em js/firebase.js
 sw.js                      modo offline (rede primeiro)

@@ -80,7 +80,10 @@ function trocarModoCadastro(ligar) {
     let gTxt = document.getElementById('btnEntrarGoogleTxt');
     let divTxt = document.getElementById('loginDivisorTxt');
     if (tit) tit.innerText = ligar ? "Criar conta profissional" : "Entrar no JR MED";
-    if (sub) sub.innerText = ligar ? "Comece em 1 toque com o Google ou cadastre-se com e-mail e senha." : "Escolha a forma mais prática para acessar a calculadora e as condutas.";
+    /* com-google / sem-google: no computador compartilhado o botão do Google não aparece (index.html, googlePermitido) */
+    if (sub) sub.innerHTML = ligar
+        ? '<span class="com-google">Comece em 1 toque com o Google ou cadastre-se com e-mail e senha.</span><span class="sem-google">Cadastre-se com seu e-mail e uma senha.</span>'
+        : '<span class="com-google">Escolha a forma mais prática para acessar a calculadora e as condutas.</span><span class="sem-google">Entre com seu e-mail e a senha do JR MED.</span>';
     if (gTxt) gTxt.innerText = ligar ? "Cadastrar com o Google" : "Continuar com o Google";
     if (divTxt) divTxt.innerText = ligar ? "ou preencha com e-mail e senha" : "ou entre com e-mail e senha";
     btnCadastrar.innerText = ligar ? "Criar minha conta" : "Criar conta profissional";
@@ -174,7 +177,7 @@ function mensagemDeErro(error) {
             return "O Firebase bloqueou temporariamente por excesso de tentativas seguidas. Aguarde 5-10 minutos e tente de novo (isso NÃO significa que a senha está errada).";
         case 'auth/wrong-password':
         case 'auth/invalid-credential':
-            return "E-mail ou senha incorretos.";
+            return "E-mail ou senha incorretos." + (googlePermitido() ? "" : " Se você criou a conta com o Google, digite o e-mail e toque em \"Esqueci minha senha\" para criar uma senha do JR MED.");
         case 'auth/user-not-found':
             return "Não existe conta com esse e-mail. Toque em \"Criar conta profissional\".";
         case 'auth/network-request-failed':
@@ -204,13 +207,29 @@ function lerGoogleHint() { try { return (localStorage.getItem(CHAVE_GOOGLE_HINT)
 function atualizarBotaoTrocarGoogle() { if (btnTrocarGoogle) btnTrocarGoogle.style.display = lerGoogleHint() ? 'block' : 'none'; }
 function guardarGoogleHint(email) { try { if (email) localStorage.setItem(CHAVE_GOOGLE_HINT, email.trim().toLowerCase()); } catch (e) { } atualizarBotaoTrocarGoogle(); }
 function limparGoogleHint() { try { localStorage.removeItem(CHAVE_GOOGLE_HINT); } catch (e) { } atualizarBotaoTrocarGoogle(); }
-atualizarBotaoTrocarGoogle();
+if (googlePermitido()) atualizarBotaoTrocarGoogle(); else limparGoogleHint(); // computador compartilhado: não guarda o e-mail de ninguém
+
+// Administrador no computador entra só com e-mail e senha, mesmo em computador pessoal: a conta dele altera os remédios de toda a equipe.
+const AVISO_ADMIN_GOOGLE = "Conta de administrador: no computador, entre com e-mail e senha. Se não lembrar a senha, digite o e-mail e toque em \"Esqueci minha senha\".";
+let entradaGoogle = false; // esta entrada veio agora do botão do Google (e não de uma sessão guardada)
+let avisoLogin = "";       // aviso que a tela de login mostra depois de recusar uma entrada
+async function sessaoVeioDoGoogle(user) {
+    try { return (await user.getIdTokenResult()).signInProvider === 'google.com'; } catch (e) { return false; }
+}
+function recusarAdminGoogle() {
+    avisoLogin = AVISO_ADMIN_GOOGLE;
+    limparGoogleHint();
+    limparAtividade();
+    signOut(auth);
+}
 
 let entrouComSenha = false; // acabou de digitar a senha ou entrou via Google: não pede a digital logo em seguida
 let entrandoGoogle = false;
 async function entrarComGoogle(trocarConta) {
-    if (entrandoGoogle) return;
+    if (entrandoGoogle || !googlePermitido()) return;
     entrandoGoogle = true;
+    entradaGoogle = true;
+    avisoLogin = "";
     if (btnEntrarGoogle) btnEntrarGoogle.disabled = true;
     if (btnTrocarGoogle) btnTrocarGoogle.disabled = true;
     marcarAtividade();
@@ -226,11 +245,14 @@ async function entrarComGoogle(trocarConta) {
             if (hint) provider.setCustomParameters({ login_hint: hint });
         }
         const cred = await signInWithPopup(auth, provider);
-        if (cred?.user?.email) guardarGoogleHint(cred.user.email);
         if (modoCadastro) trocarModoCadastro(false);
-        msgErro.innerText = "";
+        if (!avisoLogin) {
+            if (cred?.user?.email) guardarGoogleHint(cred.user.email);
+            msgErro.innerText = "";
+        }
     } catch (error) {
         entrouComSenha = false;
+        entradaGoogle = false;
         const txt = mensagemDeErro(error);
         msgErro.style.color = "#dc2626";
         msgErro.innerText = txt;
@@ -244,6 +266,8 @@ if (btnEntrarGoogle) btnEntrarGoogle.addEventListener('click', () => entrarComGo
 if (btnTrocarGoogle) btnTrocarGoogle.addEventListener('click', () => entrarComGoogle(true));
 btnEntrar.addEventListener('click', () => {
     marcarAtividade();
+    entradaGoogle = false;
+    avisoLogin = "";
     entrouComSenha = true;
     msgErro.style.color = "#0f172a";
     msgErro.innerText = "Verificando credenciais...";
@@ -760,9 +784,16 @@ onAuthStateChanged(auth, async (user) => {
         else localStorage.removeItem('jrmed_sessao_conhecida');
     } catch (e) { }
     if (user) { // e-mail de confirmação suspenso: qualquer conta logada entra
+        avisoLogin = "";
         if (conferirInatividade()) return;
         if (!lerAtividade()) marcarAtividade();
         let ehAdmin = EMAILS_ADMIN.includes(user.email);
+        let veioDoGoogleAgora = entradaGoogle; entradaGoogle = false;
+        if (ehAdmin && ehComputador()) {
+            if (veioDoGoogleAgora) { recusarAdminGoogle(); return; }
+            /* sessão guardada: confere sem segurar a abertura do app */
+            sessaoVeioDoGoogle(user).then(sim => { if (sim && auth.currentUser?.uid === user.uid) recusarAdminGoogle(); });
+        }
         // Versão de teste (/teste/): só administradores entram.
         if (MODO_TESTE && !ehAdmin) { limparGoogleHint(); registrarAcesso(user); sairDaVerificacao(); document.documentElement.classList.add('login-aberto'); telaLogin.style.display = "none"; appPrincipal.style.display = "block"; mostrarBloqueioTeste(user.email); return; }
         // Celular com digital ativada: pede a digital antes de mostrar o app.
@@ -812,7 +843,8 @@ onAuthStateChanged(auth, async (user) => {
         // Visitante (teste): aparece a apresentação; o login abre pelo botão "Entrar" (ou se a sessão expirou, com o aviso).
         // Se a pessoa já tocou em "Entrar" antes da primeira resposta do Firebase, o login continua aberto.
         document.documentElement.classList.remove('verificando-acesso', 'com-sessao');
-        if (sessaoExpirada) document.documentElement.classList.add('login-aberto');
+        if (!googlePermitido()) limparGoogleHint(); /* computador compartilhado: esquece quem entrou */
+        if (sessaoExpirada || avisoLogin) document.documentElement.classList.add('login-aberto');
         else if (!primeiraResposta) document.documentElement.classList.remove('login-aberto');
         telaLogin.style.display = "flex";
         telaPerfil.style.display = "none";
@@ -823,6 +855,10 @@ onAuthStateChanged(auth, async (user) => {
             sessaoExpirada = false;
             msgErro.style.color = "#0f172a";
             msgErro.innerText = `Por segurança, sua sessão foi encerrada após ${LIMITE_HORAS} h sem uso. Entre novamente.`;
+        }
+        if (avisoLogin) {
+            msgErro.style.color = "#dc2626";
+            msgErro.innerText = avisoLogin;
         }
         window.usuarioEhAdmin = false;
         window.__usuarioAtual = null;
