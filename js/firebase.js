@@ -4,7 +4,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebas
 import {
     getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
     onAuthStateChanged, signOut, sendPasswordResetEmail,
-    deleteUser, EmailAuthProvider, reauthenticateWithCredential
+    deleteUser, EmailAuthProvider, reauthenticateWithCredential,
+    GoogleAuthProvider, signInWithPopup, reauthenticateWithPopup
 } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 import {
     getFirestore, collection, addDoc, updateDoc, deleteDoc, setDoc, doc, onSnapshot, serverTimestamp, query, orderBy, getDocs, getDoc, increment
@@ -55,6 +56,7 @@ const appPrincipal = document.getElementById('aplicativo-principal');
 const emailInput = document.getElementById('emailInput');
 const senhaInput = document.getElementById('senhaInput');
 const btnEntrar = document.getElementById('btnEntrar');
+const btnEntrarGoogle = document.getElementById('btnEntrarGoogle');
 const btnCadastrar = document.getElementById('btnCadastrar');
 const btnSair = document.getElementById('btnSair');
 const msgErro = document.getElementById('mensagemErro');
@@ -69,10 +71,19 @@ function trocarModoCadastro(ligar) {
         <div class="login-input-group"><input type="email" id="cadEmail2" class="login-input" placeholder="Digite o e-mail de novo" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
         <p class="perfil-dica">É para este e-mail que enviamos o link de "Esqueci minha senha". Confira se está certo.</p>` + htmlFormPerfil('cad');
     extra.style.display = ligar ? 'block' : 'none';
-    btnEntrar.style.display = ligar ? 'none' : 'block';
-    document.getElementById('btnEsqueciSenha').style.display = ligar ? 'none' : 'block';
-    document.getElementById('btnVoltarLogin').style.display = ligar ? 'block' : 'none';
-    btnCadastrar.innerText = ligar ? "Criar minha conta" : "Criar conta";
+    telaLogin.classList.toggle('modo-cadastro', ligar);
+    btnEntrar.style.display = ligar ? 'none' : 'inline-flex';
+    document.getElementById('btnEsqueciSenha').style.display = ligar ? 'none' : 'inline-block';
+    document.getElementById('btnVoltarLogin').style.display = ligar ? 'inline-flex' : 'none';
+    let tit = document.getElementById('loginCardTitulo');
+    let sub = document.getElementById('loginCardSub');
+    let gTxt = document.getElementById('btnEntrarGoogleTxt');
+    let divTxt = document.getElementById('loginDivisorTxt');
+    if (tit) tit.innerText = ligar ? "Criar conta profissional" : "Entrar no JR MED";
+    if (sub) sub.innerText = ligar ? "Comece em 1 toque com o Google ou cadastre-se com e-mail e senha." : "Escolha a forma mais prática para acessar a calculadora e as condutas.";
+    if (gTxt) gTxt.innerText = ligar ? "Cadastrar com o Google" : "Continuar com o Google";
+    if (divTxt) divTxt.innerText = ligar ? "ou preencha com e-mail e senha" : "ou entre com e-mail e senha";
+    btnCadastrar.innerText = ligar ? "Criar minha conta" : "Criar conta profissional";
     btnCadastrar.classList.toggle('btn-login', ligar);
     btnCadastrar.classList.toggle('btn-register', !ligar);
     senhaInput.setAttribute('autocomplete', ligar ? 'new-password' : 'current-password');
@@ -165,17 +176,72 @@ function mensagemDeErro(error) {
         case 'auth/invalid-credential':
             return "E-mail ou senha incorretos.";
         case 'auth/user-not-found':
-            return "Não existe conta com esse e-mail. Toque em \"Criar Conta\".";
+            return "Não existe conta com esse e-mail. Toque em \"Criar conta profissional\".";
         case 'auth/network-request-failed':
             return "Falha de conexão com a internet. Verifique o wifi/dados e tente de novo.";
         case 'auth/invalid-email':
             return "Esse e-mail não parece válido. Confira se digitou certo.";
+        case 'auth/popup-closed-by-user':
+            return "A janela do Google foi fechada antes de concluir o acesso.";
+        case 'auth/cancelled-popup-request':
+            return "";
+        case 'auth/popup-blocked':
+            return "O navegador bloqueou a janela do Google. Permita pop-ups para este site e tente de novo (ou entre com e-mail e senha).";
+        case 'auth/operation-not-allowed':
+            return "O acesso com Google ainda precisa ser ativado no painel do Firebase (Authentication → Sign-in method → Google).";
+        case 'auth/unauthorized-domain':
+            return "Este endereço ainda não está autorizado para login com Google no Firebase.";
+        case 'auth/account-exists-with-different-credential':
+            return "Já existe uma conta com este e-mail usando senha. Entre com e-mail e senha ou toque em \"Esqueci minha senha\".";
         default:
             return `Erro (${error.code || 'desconhecido'}): ${error.message}`;
     }
 }
 
-let entrouComSenha = false; // acabou de digitar a senha: não pede a digital logo em seguida
+const CHAVE_GOOGLE_HINT = 'jrmed_google_hint';
+const btnTrocarGoogle = document.getElementById('btnTrocarGoogle');
+function lerGoogleHint() { try { return (localStorage.getItem(CHAVE_GOOGLE_HINT) || '').trim(); } catch (e) { return ''; } }
+function atualizarBotaoTrocarGoogle() { if (btnTrocarGoogle) btnTrocarGoogle.style.display = lerGoogleHint() ? 'block' : 'none'; }
+function guardarGoogleHint(email) { try { if (email) localStorage.setItem(CHAVE_GOOGLE_HINT, email.trim().toLowerCase()); } catch (e) { } atualizarBotaoTrocarGoogle(); }
+function limparGoogleHint() { try { localStorage.removeItem(CHAVE_GOOGLE_HINT); } catch (e) { } atualizarBotaoTrocarGoogle(); }
+atualizarBotaoTrocarGoogle();
+
+let entrouComSenha = false; // acabou de digitar a senha ou entrou via Google: não pede a digital logo em seguida
+let entrandoGoogle = false;
+async function entrarComGoogle(trocarConta) {
+    if (entrandoGoogle) return;
+    entrandoGoogle = true;
+    if (btnEntrarGoogle) btnEntrarGoogle.disabled = true;
+    if (btnTrocarGoogle) btnTrocarGoogle.disabled = true;
+    marcarAtividade();
+    entrouComSenha = true;
+    msgErro.style.color = "#0f172a";
+    msgErro.innerText = "Abrindo sua conta Google...";
+    try {
+        const provider = new GoogleAuthProvider();
+        if (trocarConta) {
+            provider.setCustomParameters({ prompt: 'select_account' });
+        } else {
+            const hint = lerGoogleHint();
+            if (hint) provider.setCustomParameters({ login_hint: hint });
+        }
+        const cred = await signInWithPopup(auth, provider);
+        if (cred?.user?.email) guardarGoogleHint(cred.user.email);
+        if (modoCadastro) trocarModoCadastro(false);
+        msgErro.innerText = "";
+    } catch (error) {
+        entrouComSenha = false;
+        const txt = mensagemDeErro(error);
+        msgErro.style.color = "#dc2626";
+        msgErro.innerText = txt;
+    } finally {
+        entrandoGoogle = false;
+        if (btnEntrarGoogle) btnEntrarGoogle.disabled = false;
+        if (btnTrocarGoogle) btnTrocarGoogle.disabled = false;
+    }
+}
+if (btnEntrarGoogle) btnEntrarGoogle.addEventListener('click', () => entrarComGoogle(false));
+if (btnTrocarGoogle) btnTrocarGoogle.addEventListener('click', () => entrarComGoogle(true));
 btnEntrar.addEventListener('click', () => {
     marcarAtividade();
     entrouComSenha = true;
@@ -498,14 +564,19 @@ document.getElementById('btnBaixarMeusDados').addEventListener('click', async ()
 document.getElementById('btnExcluirConta').addEventListener('click', async () => {
     let u = auth.currentUser, senha = document.getElementById('mdSenhaExcluir').value;
     if (!u) return;
-    if (!senha) { msgMeusDados("Digite a sua senha para confirmar a exclusão.", "#dc2626"); return; }
+    let provedores = (u.providerData || []).map(p => p.providerId);
+    let usaSenha = provedores.includes('password');
+    let usaGoogle = provedores.includes('google.com');
+    if (usaSenha && !senha) { msgMeusDados("Digite a sua senha para confirmar a exclusão.", "#dc2626"); return; }
     if (!confirm("Excluir a sua conta do JR MED? O login e o cadastro serão apagados e isso não pode ser desfeito.")) return;
     msgMeusDados("Excluindo...");
     try {
-        await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, senha));
+        if (usaSenha) await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, senha));
+        else if (usaGoogle) await reauthenticateWithPopup(u, new GoogleAuthProvider());
         try { await deleteDoc(doc(db, COLECAO_ATALHOS, u.uid)); } catch (e) { }
         await deleteDoc(doc(db, COLECAO_USUARIOS, u.uid));
         ['jrmed_perfil', 'jrmed_atalhos_meus', 'jrmed_digital', CHAVE_ATIVIDADE].forEach(k => { try { localStorage.removeItem(k); } catch (e) { } });
+        limparGoogleHint();
         await deleteUser(u);
         fecharModal('modalMeusDados');
         msgErro.style.color = "#16a34a";
@@ -693,7 +764,7 @@ onAuthStateChanged(auth, async (user) => {
         if (!lerAtividade()) marcarAtividade();
         let ehAdmin = EMAILS_ADMIN.includes(user.email);
         // Versão de teste (/teste/): só administradores entram.
-        if (MODO_TESTE && !ehAdmin) { registrarAcesso(user); sairDaVerificacao(); document.documentElement.classList.add('login-aberto'); telaLogin.style.display = "none"; appPrincipal.style.display = "block"; mostrarBloqueioTeste(user.email); return; }
+        if (MODO_TESTE && !ehAdmin) { limparGoogleHint(); registrarAcesso(user); sairDaVerificacao(); document.documentElement.classList.add('login-aberto'); telaLogin.style.display = "none"; appPrincipal.style.display = "block"; mostrarBloqueioTeste(user.email); return; }
         // Celular com digital ativada: pede a digital antes de mostrar o app.
         if (!entrouComSenha && window.digitalAtivadaPara && digitalAtivadaPara(user.uid)) {
             sairDaVerificacao();
@@ -735,7 +806,7 @@ onAuthStateChanged(auth, async (user) => {
         }
         if (perfil && !pendenciaPerfil(perfil)) guardarPerfilLocal(user.uid, perfil);
         let motivo = lido ? pendenciaPerfil(perfil) : null;
-        if (motivo) pedirPerfil(user, perfil, motivo);
+        if (motivo) pedirPerfil(user, perfil || (user.displayName ? { nome: user.displayName } : null), motivo);
         else mostrarApp(user, perfil);
     } else {
         // Visitante (teste): aparece a apresentação; o login abre pelo botão "Entrar" (ou se a sessão expirou, com o aviso).
