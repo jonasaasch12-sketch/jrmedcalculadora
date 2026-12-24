@@ -10,7 +10,7 @@ registrarMedicamentos({
         cat: "cat-especialidades", sub: "🏠 Tópicos Otológicos", 
         kw: "otociriax ciprofloxacino ouvido otite", nome: "Otociriax Gotas", apres: "Uso Otológico",
         info: "<strong>Conduta:</strong> 3 gotas no ouvido de 12/12h por 7 dias.", badgeSt: "static-blue", badge: "3 Gotas", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "3 Gotas", r: `USO OTOLÓGICO\n\n1) OTOCIRIAX GOTAS --------------------------------- 1 FR\nAPLICAR 03 GOTAS NO OUVIDO, DE 12 EM 12 HORAS, DURANTE 7 DIAS.` }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 1) ? { v: "< 1 ano", r: "ATENÇÃO: Otociriax contraindicado em menores de 1 ano (bula). Não prescrever." } : ({ v: "3 Gotas", r: `USO OTOLÓGICO\n\n1) OTOCIRIAX GOTAS --------------------------------- 1 FR\nAPLICAR 03 GOTAS NO OUVIDO, DE 12 EM 12 HORAS, DURANTE 7 DIAS.` }),
         detalhes: {
             indicacao: "Otite externa.",
             dose: "3 gotas no ouvido afetado de 12/12h por 7 dias.",
@@ -43,7 +43,7 @@ registrarMedicamentos({
         cat: "cat-especialidades", sub: "🏠 Tópicos Oftalmológicos", 
         kw: "tobramicina dexametasona tobradex colirio olho conjuntivite alergia", nome: "Tobramicina + Dexametasona", apres: "Colírio",
         info: "<strong>Conduta:</strong> 1 gota de 6/6h por 7 dias.", badgeSt: "static-blue", badge: "1 Gota", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "1 Gota", r: `USO OFTALMOLÓGICO\n\n1) TOBRAMICINA + DEXAMETASONA COLÍRIO ------------------ 1 FR\nAPLICAR 1 GOTA EM CADA OLHO, DE 6/6 HORAS, POR 7 DIAS.` }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 2) ? { v: "< 2 anos", r: "ATENÇÃO: tobramicina + dexametasona não aprovada para menores de 2 anos (bula). Não prescrever." } : ({ v: "1 Gota", r: `USO OFTALMOLÓGICO\n\n1) TOBRAMICINA + DEXAMETASONA COLÍRIO ------------------ 1 FR\nAPLICAR 1 GOTA EM CADA OLHO, DE 6/6 HORAS, POR 7 DIAS.` }),
         detalhes: {
             indicacao: "Conjuntivite bacteriana com inflamação importante.",
             dose: "1 gota em cada olho de 6/6h por 7 dias.",
@@ -226,7 +226,7 @@ registrarMedicamentos({
         cat: "cat-especialidades", sub: "🏠 Tópicos Otológicos",
         kw: "otosporin polimixina neomicina hidrocortisona ouvido otite externa", nome: "Otosporin Solução Otológica", apres: "Uso Otológico (corticoide + antibiótico)",
         info: "<strong>Conduta:</strong> 3 gotas no ouvido de 8/8h por 7 dias.", badgeSt: "static-blue", badge: "3 Gotas", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "3 Gotas", r: `USO OTOLÓGICO\n\n1) OTOSPORIN SOLUÇÃO OTOLÓGICA ------------------- 1 FR\nAPLICAR 03 GOTAS NO OUVIDO ______ DE 8/8 HORAS POR 7 DIAS.` }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 1) ? { v: "< 1 ano", r: "ATENÇÃO: Otosporin contraindicado em menores de 1 ano (bula). Não prescrever." } : ({ v: "3 Gotas", r: `USO OTOLÓGICO\n\n1) OTOSPORIN SOLUÇÃO OTOLÓGICA ------------------- 1 FR\nAPLICAR 03 GOTAS NO OUVIDO ______ DE 8/8 HORAS POR 7 DIAS.` }),
         detalhes: {
             indicacao: "Otite externa (sem IVAS; manipulação ou piscina).",
             dose: "3 gotas no ouvido de 8/8h por 7 dias.",
@@ -248,7 +248,7 @@ registrarMedicamentos({
         cat: "cat-especialidades", sub: "🏠 Tópicos Oftalmológicos",
         kw: "tobracort pomada oftalmologica tobramicina dexametasona hordeolo terçol", nome: "Tobracort Pomada Oftalmológica", apres: "Tobramicina + Dexametasona (pomada)",
         info: "<strong>Conduta:</strong> Aplicar no olho de 8/8h por 7 dias.", badgeSt: "static-blue", badge: "Uso Oftálmico", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "Uso Oftálmico", r: `USO OFTALMOLÓGICO\n\n1) TOBRACORT POMADA OFTALMOLÓGICA -------------- 1 TUBO\nAPLICAR NO OLHO ______ DE 8/8 HORAS POR 7 DIAS.` }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 2) ? { v: "< 2 anos", r: "ATENÇÃO: Tobracort não aprovado para menores de 2 anos (bula). Não prescrever." } : ({ v: "Uso Oftálmico", r: `USO OFTALMOLÓGICO\n\n1) TOBRACORT POMADA OFTALMOLÓGICA -------------- 1 TUBO\nAPLICAR NO OLHO ______ DE 8/8 HORAS POR 7 DIAS.` }),
         detalhes: {
             indicacao: "Hordéolo (terçol).",
             dose: "Aplicar no olho de 8/8h por 7 dias.",
@@ -309,7 +309,7 @@ registrarMedicamentos({
         cat: "cat-especialidades", sub: "🏠 Tópicos Genitais",
         kw: "flogo rosa benzidamina banho de assento vaginite vulvovaginite", nome: "Flogo-Rosa (Banho de Assento)", apres: "Sachê",
         info: "<strong>Conduta:</strong> 1 sachê em 1 L de água morna, banho de assento 2x ao dia por 5 dias.", badgeSt: "static-blue", badge: "1 Sachê", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "1 Sachê", r: `USO TÓPICO\n\n1) FLOGO-ROSA ------------------------------- 10 SACHÊS\nDILUIR 01 SACHÊ EM 1 LITRO DE ÁGUA MORNA E FAZER BANHO DE ASSENTO 2 VEZES AO DIA POR 5 DIAS.` }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 2) ? { v: "< 2 anos", r: "ATENÇÃO: Flogo-Rosa liberado a partir de 2 anos (bula). Não prescrever." } : ({ v: "1 Sachê", r: `USO TÓPICO\n\n1) FLOGO-ROSA ------------------------------- 10 SACHÊS\nDILUIR 01 SACHÊ EM 1 LITRO DE ÁGUA MORNA E FAZER BANHO DE ASSENTO 2 VEZES AO DIA POR 5 DIAS.` }),
         detalhes: {
             indicacao: "Vulvovaginite.",
             dose: "1 sachê em 1 L de água morna, banho de assento 2x/dia por 5 dias.",
@@ -473,7 +473,7 @@ registrarMedicamentos({
         calc: (p) => {
             /* AHA 2017: 30-50 mg/kg/dia (moderada) ou 80-100 mg/kg/dia (alta) em 4 tomadas. Mostra só a dose em mg por tomada (arredondada de 5 em 5) */
             let r5 = x => Math.round(x / 5) * 5;
-            let m1 = r5(p * 30 / 4), m2 = r5(p * 50 / 4), a1 = r5(p * 80 / 4), a2 = r5(p * 100 / 4);
+            let m1 = Math.min(r5(p * 30 / 4), 1000), m2 = Math.min(r5(p * 50 / 4), 1000), a1 = Math.min(r5(p * 80 / 4), 1000), a2 = Math.min(r5(p * 100 / 4), 1000); /* teto 1 g por tomada = 4 g/dia, a dose máxima diária da bula do AAS (8 comprimidos de 500 mg) */
             return { v: `${m1}-${m2} mg 6/6h`, r: `${recHead}1) ÁCIDO ACETILSALICÍLICO (AAS)\nOPÇÃO DOSE MODERADA (30 A 50 MG/KG/DIA): DAR ${m1} A ${m2} MG, VIA ORAL, DE 6/6 HORAS.\nOPÇÃO DOSE ALTA (80 A 100 MG/KG/DIA): DAR ${a1} A ${a2} MG, VIA ORAL, DE 6/6 HORAS.\nMANTER ATÉ 48 A 72 HORAS SEM FEBRE; DEPOIS, PASSAR PARA A DOSE BAIXA (ANTIAGREGANTE).` };
         },
         detalhes: {

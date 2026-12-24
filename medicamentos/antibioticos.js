@@ -26,7 +26,7 @@ registrarMedicamentos({
         cat: "cat-antibioticos", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "amoxicilina suspensao pneumonia otite antibiotico oral ambulatorial", nome: "Amoxicilina Suspensão (Regular)", apres: "250 mg / 5 mL",
         info: "<strong>Posologia:</strong> 50 mg/kg/dia de 8/8h por 7 dias.", badge: "", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => { let v = round05((p * 50 * 5) / 750), tot = Math.ceil(parseFloat(v) * 3 * 7); /* total do tratamento em mL: 3 doses x 7 dias */ return { v: v + " mL", r: `${recHead}1) AMOXICILINA SUSPENSÃO 250 MG/5ML ---------- ${tot} ML\nDAR ${v} ML, VIA ORAL, DE 8/8 HORAS POR 7 DIAS.\nCONSERVAR NA GELADEIRA (NÃO NA PORTA).` }; },
+        calc: (p) => { let v = Math.min(parseFloat(round05((p * 50 * 5) / 750)), 40).toFixed(1) /* teto 40 mL = 2 g/dose = 6 g/dia, a dose máxima diária da bula Amoxil */, tot = Math.ceil(parseFloat(v) * 3 * 7); /* total do tratamento em mL: 3 doses x 7 dias */ return { v: v + " mL", r: `${recHead}1) AMOXICILINA SUSPENSÃO 250 MG/5ML ---------- ${tot} ML\nDAR ${v} ML, VIA ORAL, DE 8/8 HORAS POR 7 DIAS.\nCONSERVAR NA GELADEIRA (NÃO NA PORTA).` }; },
         detalhes: {
             indicacao: "Pneumonia e otite média aguda. Faringoamigdalite estreptocócica: usar o card \"Amoxicilina: Faringoamigdalite (10 dias)\".",
             dose: "50 mg/kg/dia VO de 8/8h por 7 dias.",
@@ -37,7 +37,7 @@ registrarMedicamentos({
         cat: "cat-antibioticos", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "amoxicilina suspensao 400 oral ambulatorial antibiotico", nome: "Amoxicilina Suspensão (12h)", apres: "400 mg / 5 mL",
         info: "<strong>Posologia:</strong> 50 mg/kg/dia de 12/12h por 7 dias.", badge: "", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => { let v = round05((p * 50 * 5) / 800), tot = Math.ceil(parseFloat(v) * 2 * 7); /* total do tratamento em mL: 2 doses x 7 dias */ return { v: v + " mL", r: `${recHead}1) AMOXICILINA SUSPENSÃO 400 MG/5ML ---------- ${tot} ML\nDAR ${v} ML, VIA ORAL, DE 12/12 HORAS POR 7 DIAS.\nCONSERVAR NA GELADEIRA (NÃO NA PORTA).` }; },
+        calc: (p) => { let v = Math.min(parseFloat(round05((p * 50 * 5) / 800)), 37.5).toFixed(1) /* teto 37,5 mL = 3 g/dose de 12/12h = 6 g/dia, a dose máxima da bula Amoxil */, tot = Math.ceil(parseFloat(v) * 2 * 7); /* total do tratamento em mL: 2 doses x 7 dias */ return { v: v + " mL", r: `${recHead}1) AMOXICILINA SUSPENSÃO 400 MG/5ML ---------- ${tot} ML\nDAR ${v} ML, VIA ORAL, DE 12/12 HORAS POR 7 DIAS.\nCONSERVAR NA GELADEIRA (NÃO NA PORTA).` }; },
         detalhes: {
             indicacao: "Pneumonia e otite média aguda. Faringoamigdalite estreptocócica: usar o card \"Amoxicilina: Faringoamigdalite (10 dias)\".",
             dose: "50 mg/kg/dia VO de 12/12h por 7 dias.",
@@ -48,7 +48,7 @@ registrarMedicamentos({
         cat: "cat-antibioticos", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "amoxicilina clavulanato clavulin pneumonia otite antibiotico oral ambulatorial", nome: "Amoxicilina + Clavulanato", apres: "400 mg + 57 mg / 5 mL",
         info: "<strong>Posologia:</strong> 45 mg/kg/dia de 12/12h por 7 dias.", badge: "", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => { let v = round05((p * 45 * 5) / 800), tot = Math.ceil(parseFloat(v) * 2 * 7); /* total do tratamento em mL: 2 doses x 7 dias */ return { v: v + " mL", r: `${recHead}1) AMOXICILINA + CLAVULANATO 400+57 MG/5ML - ${tot} ML\nDAR ${v} ML, VIA ORAL, DE 12/12 HORAS POR 7 DIAS.\nCONSERVAR NA GELADEIRA (NÃO NA PORTA).` }; },
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 2 / 12) return { v: "< 2 meses", r: "ATENÇÃO: amoxicilina + clavulanato BD (400 + 57 mg) liberada a partir de 2 meses (bula). Não prescrever." };  let v = Math.min(parseFloat(round05((p * 45 * 5) / 800)), 11).toFixed(1) /* teto 11 mL = 880 mg de amoxicilina/dose: a bula do Clavulin BD não traz máximo; a dose fixa que ela dá é a do adulto, 875 mg de 12/12h (o limite vem do clavulanato) */, tot = Math.ceil(parseFloat(v) * 2 * 7); /* total do tratamento em mL: 2 doses x 7 dias */ return { v: v + " mL", r: `${recHead}1) AMOXICILINA + CLAVULANATO 400+57 MG/5ML - ${tot} ML\nDAR ${v} ML, VIA ORAL, DE 12/12 HORAS POR 7 DIAS.\nCONSERVAR NA GELADEIRA (NÃO NA PORTA).` }; },
         detalhes: {
             indicacao: "Pneumonia, otite e sinusite com falha à amoxicilina.",
             dose: "45 mg/kg/dia VO de 12/12h por 7 dias.",
@@ -775,7 +775,7 @@ registrarMedicamentos({
         cat: "cat-antibioticos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
         kw: "imipenem cilastatina tienam carbapenemico antibiotico endovenoso hospitalar", nome: "Imipeném + Cilastatina EV", apres: "Frasco-ampola 500 mg + 500 mg",
         info: "<strong>Posologia (Manual HIAS 2026):</strong> 60 a 100 mg/kg/dia EV de 6/6h (máx. 100 mg/kg/dia ou 4 g/dia), concentração 5 mg/mL, infundir em 1 h.", badge: "Máx: 4 g/dia", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 0.25) return { v: "< 3 meses", r: "ATENÇÃO: imipeném + cilastatina só a partir de 3 meses (bula Tienam). Não prescrever." }; 
             let f = x => x.toFixed(1).replace('.', ',');
             let op = (mgkgDia, t) => { let mg = Math.min(p * mgkgDia / 4, 1000); return `${t}:\n Aspirar ${f(mg / 5)} mL (${Math.round(mg)} mg) da solução (5 mg/mL). Infundir EV em 1 hora, de 6/6 horas. Preparar ${Math.ceil(mg / 500)} FA (cada uma em 100 mL).`; };
             return { v: `${f(Math.min(p * 15, 1000) / 5)} mL (60/dia)`, r: `VIA ENDOVENOSA (USO HOSPITALAR)\n\nPREPARO: diluir cada FA (500 mg de imipeném) em 100 mL de SF 0,9% (5 mg/mL).\n\n${op(60, "60 MG/KG/DIA (15 MG/KG/DOSE)")}\n\n${op(100, "100 MG/KG/DIA (25 MG/KG/DOSE)")}` };

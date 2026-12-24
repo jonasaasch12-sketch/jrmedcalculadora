@@ -38,6 +38,14 @@ description: Segurança e dados do JR MED - regras do banco (Firebase/Firestore)
    o que muda para quem usa.
 5. Depois que ele publicar, pedir um teste simples no oficial: entrar e salvar "Meus dados".
 
+## Login (pedido do Dr. Jonas, 12/2026)
+
+- **Google no computador fica escondido**, a não ser que a pessoa marque "Este computador é só meu" (`googlePermitido()`, no `<head>` do
+  index.html; js/firebase.js confere de novo antes de abrir o Google). Celular e tablet: sempre aparece.
+- **Administrador no computador entra só com e-mail e senha**, também em computador pessoal.
+- **Computador compartilhado não guarda e-mail de ninguém** (`jrmed_google_hint` sai no "Sair", na saída de 1 hora e ao abrir a tela).
+- Mudança de aparência no login mantém essas regras. Conferir na tela, no computador e no celular, com a opção desmarcada e marcada.
+
 ## Dados na tela e nos arquivos
 
 - Todo dado do banco ou do usuário é escapado antes de entrar em HTML (skill `padroes`).

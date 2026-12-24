@@ -77,7 +77,7 @@ registrarMedicamentos({
         cat: "cat-sintomaticos", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "paracetamol bebe solução oral febre dor oral ambulatorial", nome: "Paracetamol Bebê", apres: "100 mg / mL",
         info: "<strong>Posologia:</strong> Dar 0,15 x Peso mL por via oral de 6/6 horas.", badge: "", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => { let v = round05(0.15 * p); return { v: v + " mL", r: `${recHead}1) PARACETAMOL SOLUÇÃO BEBÊ 100 MG/ML ------ 1 FR\nDAR ${v} ML, VIA ORAL, DE 6/6 HORAS SE DOR OU FEBRE (>37,5°C).` }; },
+        calc: (p) => { let v = Math.min(parseFloat(round05(0.15 * p)), 10).toFixed(1); /* teto 10 mL = 1 g/dose = 4 g/dia de 6/6h, a dose máxima da bula do paracetamol */ return { v: v + " mL", r: `${recHead}1) PARACETAMOL SOLUÇÃO BEBÊ 100 MG/ML ------ 1 FR\nDAR ${v} ML, VIA ORAL, DE 6/6 HORAS SE DOR OU FEBRE (>37,5°C).` }; },
         detalhes: {
             indicacao: "Febre e dor leve a moderada em lactentes.",
             dose: "0,15 mL/kg/dose (15 mg/kg) VO de 6/6h, se dor ou febre.",
@@ -248,7 +248,7 @@ registrarMedicamentos({
         cat: "cat-sintomaticos", sub: "🏠 Uso Ambulatorial (Vias Orais)",
         kw: "tramadol tramal dor analgesico opioide gotas oral", nome: "Tramadol Gotas", apres: "100 mg / mL (2,5 mg/gota)",
         info: "<strong>Posologia:</strong> 1 mg/kg/dose de 6/6h. Máx. 400 mg/dia.", badge: "Máx: 100 mg/dose", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 1) return { v: "< 1 ano", r: "ATENÇÃO: tramadol gotas só a partir de 1 ano (bula). Não prescrever." }; 
             // 1 mg/kg/dose (faixa 1-2 mg/kg) de 6/6h. Máximo 400 mg/dia = 100 mg/dose (40 gotas).
             let gts = Math.min(Math.round(p / 2.5), 40);
             return { v: gts + " gts", r: `${recHead}1) TRAMADOL GOTAS 100 MG/ML ---------------- 1 FR\nDAR ${gts} GOTAS (${(gts * 2.5).toFixed(1)} MG), VIA ORAL, DE 6/6 HORAS, SE DOR. MÁXIMO 400 MG POR DIA.` };
@@ -280,8 +280,8 @@ registrarMedicamentos({
         cat: "cat-sintomaticos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
         kw: "buscopan composto hioscina escopolamina dipirona colica dor abdominal endovenoso hospitalar injetavel", nome: "Buscopan Composto EV", apres: "Ampola 6,67 + 333,4 mg/mL",
         info: "<strong>Conduta:</strong> 0,03 x Peso em mL EV lento (5 min).", badge: "", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
-            let v = (p * 0.03).toFixed(2);
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 0.25) return { v: "< 3 meses", r: "ATENÇÃO: Buscopan Composto não deve ser usado em menores de 3 meses (bula). Não prescrever." }; 
+            let v = Math.min(p * 0.03, 5).toFixed(2); /* teto 5 mL = 1 ampola por vez (bula Buscopan Composto) */
             return { v: v + " mL", r: `VIA ENDOVENOSA (CÓLICA / DOR ABDOMINAL)\n\n Fazer ${v} mL de Buscopan Composto EV LENTO, em 5 minutos, de 8/8 ou 6/6 horas, se dor.` };
         },
         detalhes: {
@@ -352,7 +352,7 @@ registrarMedicamentos({
         cat: "cat-sintomaticos", sub: "🏥 Uso Hospitalar (Vias Injetáveis)",
         kw: "tramadol tramal injetavel endovenoso ev dor intensa analgesico opioide", nome: "Tramadol EV", apres: "Ampola 50 mg / mL",
         info: "<strong>Conduta:</strong> 1 mg/kg/dose de 8/8h, diluído em 50-100 mL de SF 0,9%.", badge: "Máx: 100 mg/dose", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 1) return { v: "< 1 ano", r: "ATENÇÃO: tramadol injetável só a partir de 1 ano (bula Tramal). Não prescrever." }; 
             let mg = Math.min(p * 1, 100), ml = mg / 50;
             return { v: `${ml.toFixed(1)} mL`, r: `VIA ENDOVENOSA\n\n1) TRAMADOL 50 MG/ML: aspirar ${ml.toFixed(1)} mL (${mg.toFixed(0)} mg = 1 mg/kg) + 50 a 100 mL de SF 0,9%, EV, de 8/8 horas, se dor intensa.` };
         },

@@ -144,7 +144,7 @@ registrarMedicamentos({
         cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "albendazol verme vermifugo parasitose oral ambulatorial", nome: "Albendazol Suspensão", apres: "400 mg / 10 mL",
         info: "<strong>Conduta:</strong> 10 mL dose única. Repetir em 14 dias.", badgeSt: "static-blue", badge: "10 mL", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "10 mL", r: `${recHead}1) ALBENDAZOL 400 MG/10ML ------------------- 2 FR\nTOMAR 10 ML VIA ORAL, DOSE ÚNICA. REPETIR APÓS 14 DIAS.` }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 2) ? { v: "< 2 anos", r: "ATENÇÃO: a bula do albendazol traz a dose a partir de 2 anos. Abaixo disso, não prescrever." } : ({ v: "10 mL", r: `${recHead}1) ALBENDAZOL 400 MG/10ML ------------------- 2 FR\nTOMAR 10 ML VIA ORAL, DOSE ÚNICA. REPETIR APÓS 14 DIAS.` }),
         detalhes: {
             indicacao: "Verminoses (ascaridíase, ancilostomíase, tricuríase, enterobíase).",
             dose: "10 mL (400 mg) VO em dose única. Repetir em 14 dias.",
@@ -155,7 +155,7 @@ registrarMedicamentos({
         cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)", 
         kw: "mebendazol verme vermifugo parasitose oral ambulatorial", nome: "Mebendazol Suspensão", apres: "20 mg / mL",
         info: "<strong>Conduta:</strong> 5 mL dose única. Repetir em 14 dias.", badgeSt: "static-blue", badge: "5 mL", recLabel: "Texto para selecionar e copiar:", ignoraPeso: true,
-        calc: () => ({ v: "5 mL", r: `${recHead}1) MEBENDAZOL 20 MG/ML ------------------- 1 FR\nDAR 5 ML VIA ORAL, DOSE ÚNICA. REPETIR APÓS 14 DIAS.` }),
+        calc: (p, i) => (i !== "" && parseFloat(i) < 1) ? { v: "< 1 ano", r: "ATENÇÃO: mebendazol contraindicado em menores de 1 ano (bula). Não prescrever." } : ({ v: "5 mL", r: `${recHead}1) MEBENDAZOL 20 MG/ML ------------------- 1 FR\nDAR 5 ML VIA ORAL, DOSE ÚNICA. REPETIR APÓS 14 DIAS.` }),
         detalhes: {
             indicacao: "Verminoses (ascaridíase, ancilostomíase, tricuríase, enterobíase).",
             dose: "5 mL (100 mg) VO em dose única. Repetir em 14 dias.",
@@ -729,7 +729,7 @@ registrarMedicamentos({
         cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
         kw: "leite de magnesia hidroxido de magnesio laxante constipacao intestino preso", nome: "Leite de Magnésia", apres: "Suspensão oral",
         info: "<strong>Posologia:</strong> 1 a 3 mL/kg/dia, em 1 a 2 tomadas.", badge: "Máx: 30 mL/dia", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 2) return { v: "< 2 anos", r: "ATENÇÃO: leite de magnésia liberado a partir de 2 anos (bula). Abaixo disso, não prescrever." }; 
             let a = Math.min(p * 1, 30), b = Math.min(p * 3, 30);
             return { v: `${a.toFixed(0)}-${b.toFixed(0)} mL/dia`, r: `${recHead}1) LEITE DE MAGNÉSIA ----------------------------------- 1 FR\nTOMAR ${a.toFixed(0)} A ${b.toFixed(0)} ML POR DIA, DIVIDIDOS EM 1 A 2 VEZES AO DIA (MÁXIMO 30 ML POR DIA).` };
         },
@@ -743,7 +743,7 @@ registrarMedicamentos({
         cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
         kw: "muvinlax macrogol polietilenoglicol peg laxante constipacao", nome: "Muvinlax (Macrogol)", apres: "Sachê",
         info: "<strong>Posologia:</strong> diluir 8 sachês em 1 L de água e dar 10 mL/kg/dia, 1x ao dia.", badge: "", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 7) return { v: "< 7 anos", r: "ATENÇÃO: Muvinlax contraindicado em menores de 7 anos (bula). Não prescrever." }; 
             let ml = Math.round(p * 10);
             return { v: `${ml} mL/dia`, r: `${recHead}1) MUVINLAX ------------------------------------------- 1 CX\nDILUIR 08 SACHÊS EM 1 LITRO DE ÁGUA E DAR ${ml} ML DA SOLUÇÃO 1 VEZ AO DIA.` };
         },
@@ -757,8 +757,8 @@ registrarMedicamentos({
         cat: "cat-diarreia", sub: "🏥 Uso Hospitalar (Via Retal)",
         kw: "fleet enema lavagem intestinal fecaloma constipacao via retal", nome: "Fleet Enema", apres: "Solução retal",
         info: "<strong>Conduta:</strong> 2,5 mL/kg via retal.", badge: "", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
-            let ml = Math.round(p * 2.5);
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 2) return { v: "< 2 anos", r: "ATENÇÃO: Fleet Enema (fosfato de sódio) não usar abaixo de 2 anos (risco de hiperfosfatemia). Não prescrever." }; 
+            let ml = Math.min(Math.round(p * 2.5), 133); /* teto 133 mL = 1 frasco adulto; mais de 1 frasco em 24 h pode ser prejudicial (bula) */
             return { v: `${ml} mL`, r: `VIA RETAL\n\n1) FLEET ENEMA: aplicar ${ml} mL (2,5 mL/kg) via retal.` };
         },
         detalhes: {
@@ -843,7 +843,7 @@ registrarMedicamentos({
         cat: "cat-diarreia", sub: "🏠 Uso Ambulatorial (Vias Orais)",
         kw: "esomeprazol nexium esio ibp inibidor bomba protons refluxo drge gastrite", nome: "Esomeprazol", apres: "Comprimidos 20 mg e 40 mg",
         info: "<strong>Posologia (Manual HIAS 2026):</strong> 0,7 a 3,3 mg/kg/dia (máx. 40 mg/dose). Prático: < 20 kg 10 mg/dia; > 20 kg 20 mg/dia. Ésio: único que pode ser diluído em água.", badge: "Máx: 40 mg/dose", recLabel: "Texto para selecionar e copiar:",
-        calc: (p) => {
+        calc: (p, i) => { /* trava de idade (bula) */ if (i !== "" && parseFloat(i) < 12) return { v: "< 12 anos", r: "ATENÇÃO: esomeprazol só a partir de 12 anos (bula Nexium). Abaixo disso, usar o omeprazol." }; 
             if (p < 20) return { v: "10 mg/dia", r: `${recHead}1) ESOMEPRAZOL 20 MG (ÉSIO) ---------- 1 CX\nDILUIR 1 COMPRIMIDO EM 10 ML DE ÁGUA E DAR 5 ML (10 MG), VIA ORAL, 1 VEZ AO DIA, EM JEJUM. DESPREZAR O RESTANTE.` };
             return { v: "20 mg/dia", r: `${recHead}1) ESOMEPRAZOL 20 MG ---------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, 1 VEZ AO DIA, EM JEJUM.` };
         },
@@ -869,9 +869,9 @@ registrarMedicamentos({
             if (i === "") return { v: "—", r: "Insira a idade: a loperamida é contraindicada abaixo de 2 anos (bula)." };
             if (parseFloat(String(i).replace(',', '.')) < 2) return { v: "< 2 anos", r: "ATENÇÃO: loperamida contraindicada em menores de 2 anos (bula)." };
             /* 0,08-0,24 mg/kg/dose; arredonda em 1/2 comprimido (1 mg) */
-            let r1 = x => Math.max(1, Math.round(x)), a = r1(p * 0.08), b = Math.max(a, Math.floor(p * 0.24));
+            let r1 = x => Math.max(1, Math.round(x)), a = Math.min(r1(p * 0.08), 4), b = Math.min(Math.max(a, Math.floor(p * 0.24)), 4); /* teto 4 mg/dose (bula Imosec: dose inicial do adulto 4 mg, máx. 16 mg/dia) */
             let cp = x => x === 1 ? "1/2" : String(x / 2).replace('.', ',');
-            return { v: `${a}-${b} mg`, r: `${recHead}1) LOPERAMIDA 2 MG COMPRIMIDO ---------- 1 CX\nTOMAR ${a === b ? a : a + " A " + b} MG (${a === b ? cp(a) : cp(a) + " A " + cp(b)} COMPRIMIDO), VIA ORAL, 2 A 3 VEZES AO DIA. NÃO USAR SE A DIARREIA FOR INFECCIOSA (COM FEBRE OU SANGUE).` };
+            return { v: `${a}-${b} mg`, r: `${recHead}1) LOPERAMIDA 2 MG COMPRIMIDO ---------- 1 CX\nTOMAR ${a === b ? a : a + " A " + b} MG (${a === b ? cp(a) : cp(a) + " A " + cp(b)} COMPRIMIDO), VIA ORAL, 2 A 3 VEZES AO DIA (MÁXIMO 16 MG POR DIA). NÃO USAR SE A DIARREIA FOR INFECCIOSA (COM FEBRE OU SANGUE).` };
         },
         detalhes: {
             indicacao: "Diarreia não infecciosa.",
