@@ -189,7 +189,7 @@ function fecharProcedimentos() {
     if (typeof voltarDaPagina === "function") voltarDaPagina();
 }
 
-// Página própria, como a Prescrição e as Condutas (pedido do Dr. Jonas, 11/2026): sem a lateral da tela inicial,
+// Página própria, como a Prescrição e as Condutas (pedido do Dr. Jonas, 11/2026):
 // com o subtítulo do app ("Prescrição e condutas médicas") e só o "🏠 Início" para voltar. Tudo isso se
 // desfaz sozinho quando a tela inicial é montada de novo (montarInicio troca todo o conteúdo).
 function procModoPagina() {
