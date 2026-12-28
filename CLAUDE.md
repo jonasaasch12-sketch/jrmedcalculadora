@@ -104,7 +104,7 @@ js/painel-menu.js          ☰ MENU "Painel organizado" (opção 1, escolhida pe
                            Não repetir no menu o que já está na tela inicial (Início e Condutas saíram). No adulto fica verde (classe cor-adulto). Novidades = lista NOVIDADES: acrescentar a cada liberação, só o que está no oficial.
                            SUGESTÕES (pedido do Dr. Jonas, 12/2026): o profissional sugere medicação, calculadora, conduta... ou reporta erro; o admin responde em "Sugestões recebidas" ("Adicionei" / "Em análise" / "Não vai entrar",
                            com resposta e nome para a busca) e quem enviou é avisado DENTRO do app (bolinha no Menu + quadro na tela inicial, #inicioAviso). Firestore `sugestoes` (window.JRSugestoes em firebase.js; precisa da regra publicada no console).
-                           Só no teste: SUGESTOES_LIBERADO = false. Entra em "Baixar meus dados" e some ao excluir a conta. Não há aviso por e-mail nem com o app fechado (precisaria de servidor).
+                           Liberado para todos em 12/2026 (SUGESTOES_LIBERADO = true). Entra em "Baixar meus dados" e some ao excluir a conta. Não há aviso por e-mail nem com o app fechado (precisaria de servidor).
                            Fez algo que alguém sugeriu? Lembrar o Dr. Jonas de tocar em "Adicionei".
 js/inicio.js + css/inicio.css  🏠 TELA INICIAL depois do login (liberada para todos em 11/2026: INICIO_LIBERADO = true): estilo "Apple" (ícones SVG de traço,
                            listas com ›), blocos Pediatria (Prescrição, Condutas, Sala vermelha, Procedimentos, Calculadoras, Exame físico e orientações, Calendário vacinal, Atalhos; Emergência saiu em 11/2026, pedido do Dr. Jonas) e Adulto ("Em breve"),

@@ -10,8 +10,8 @@
 // Uma coleção só no banco: sugestoes/{id} = { uid, nome, tipo, area, texto, status, resposta, busca, visto, criadoEm, respondidoEm }.
 // Precisa da regra da coleção publicada no console do Firebase. A leitura e a gravação ficam em js/firebase.js (window.JRSugestoes).
 
-// Só no teste até a regra do banco ser publicada e o Dr. Jonas liberar. Desligado: "Reportar erro" mostra o e-mail de contato.
-const SUGESTOES_LIBERADO = false;
+// Liberado para todos em 12/2026 (regra do banco publicada pelo Dr. Jonas). Desligado (false, só no teste): "Reportar erro" mostra o e-mail de contato.
+const SUGESTOES_LIBERADO = true;
 function sugestoesAtivo() { return SUGESTOES_LIBERADO || (typeof MODO_TESTE !== "undefined" && MODO_TESTE); }
 
 const MENU_CONTATO = "jrmedprescricao@gmail.com";
@@ -25,6 +25,7 @@ const sugStatusNome = s => s.tipo === "erro" && s.status === "adicionada" ? "Cor
 // Só entra o que está no oficial (ou vai junto na mesma liberação). Acrescentar aqui a cada liberação.
 const NOVIDADES = [
     { quando: "Dezembro de 2026", itens: [
+        "Sugestões: conte o que está faltando ou reporte um erro, em Menu, Ajuda. A resposta chega aqui no app",
         "Menu novo, organizado por assunto, com tema automático",
         "Entrar com a conta Google no celular e no tablet",
         "Sinais vitais e hemograma: valores normais pela idade",
