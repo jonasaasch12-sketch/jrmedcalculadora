@@ -33,6 +33,9 @@ está no repositório é exatamente o que vai para o ar. Login e dados da equipe
 - **Rodar também `node testes/conferir-padroes.js`** antes de publicar: confere a organização (cards, condutas, nomes,
   caminhos, versões). Desvio novo falha; os que já existiam estão em `testes/padroes-conhecidos.json` (fila de arrumação).
 
+- **Mudança enviada por outra pessoa (TI; pedido do Dr. Jonas, 12/2026):** nada entra sem relatório com imagens de antes e depois, dizendo na prática o que muda,
+  se alguma dose mudou e se há erro, e sem o sim dele. Ele não avalia código. Passo a passo: skill `auditoria`.
+
 ## Skills: o passo a passo de cada tipo de tarefa
 
 As regras deste arquivo valem sempre. O **como fazer**, passo a passo, fica nas skills em `.claude/skills/<nome>/SKILL.md`
