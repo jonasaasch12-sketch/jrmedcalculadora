@@ -488,16 +488,20 @@ window.JRFirestore = {
 const COLECAO_USUARIOS = "usuarios";
 let usuariosCarregados = [];
 
-async function registrarAcesso(user) {
+// entrou = false: a pessoa fez o login, mas ficou na porta (cadastro por completar ou versão de teste).
+// Ela aparece na lista de usuários, mas não conta como acesso: "acessos" é só quem abriu o app de verdade.
+async function registrarAcesso(user, entrou) {
     try {
         await setDoc(doc(db, COLECAO_USUARIOS, user.uid), {
             email: user.email,
             cadastroEm: user.metadata?.creationTime || null,
             ultimoAcesso: serverTimestamp(),
-            acessos: increment(1),
+            acessos: increment(entrou ? 1 : 0),
             versao: MODO_TESTE ? "teste" : "oficial"
         }, { merge: true });
     } catch (e) {
+        // A regra do banco não aceitou gravar 0: grava como antes, para a pessoa não sumir da lista de usuários.
+        if (!entrou && e.code === 'permission-denied') return registrarAcesso(user, true);
         // Sem a regra do Firestore, o registro é recusado: o app segue normalmente.
         console.warn("Registro de acesso não gravado:", e.code || e.message);
     }
@@ -509,27 +513,59 @@ function dataBR(d, comHora) {
     return comHora ? txt + " " + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : txt;
 }
 
+// Situação do cadastro na lista (situacaoPerfil, js/cadastro.js). "Falta aceitar os Termos" não é cadastro incompleto:
+// os dados estão certos e o app pede o aceite na próxima entrada.
+const SITUACOES_USUARIO = {
+    completo: { nome: "Completo" },
+    termos: { nome: "Falta aceitar os Termos", tag: "falta aceitar os Termos", classe: "usu-tag-termos" },
+    incompleto: { nome: "Cadastro incompleto", tag: "cadastro incompleto", classe: "usu-tag-pend" },
+    vazio: { nome: "Sem cadastro", tag: "sem cadastro", classe: "usu-tag-pend" }
+};
+const FILTROS_USUARIOS = [["todos", "Todos"], ["incompletos", "Incompletos"], ["termos", "Falta aceitar os Termos"]];
+let filtroUsuarios = "todos";
+window.filtrarUsuarios = f => { filtroUsuarios = f; window.renderizarUsuarios(); };
+function usuarioNoFiltro(u, filtro) {
+    let s = situacaoPerfil(u.perfil);
+    return filtro === "todos" || (filtro === "termos" ? s === "termos" : s === "incompleto" || s === "vazio");
+}
+function textoFaltas(perfil) {
+    return situacaoPerfil(perfil) === "vazio" ? "todo o cadastro (não preencheu nada)" : faltasPerfil(perfil).map(f => f.texto).join(", ");
+}
+
 window.renderizarUsuarios = function () {
     let caixa = document.getElementById('listaUsuarios');
     if (!caixa) return;
     let termo = (document.getElementById('buscaUsuarios')?.value || "").trim().toLowerCase();
-    let lista = usuariosCarregados.filter(u => [u.email, u.perfil?.nome, u.perfil?.registro, resumoPerfil(u.perfil)].join(' ').toLowerCase().includes(termo));
+    let lista = usuariosCarregados.filter(u => usuarioNoFiltro(u, filtroUsuarios) && [u.email, u.perfil?.nome, u.perfil?.registro, resumoPerfil(u.perfil)].join(' ').toLowerCase().includes(termo));
     let seteDias = Date.now() - 7 * 864e5;
     let recentes = usuariosCarregados.filter(u => u.ultimo && u.ultimo.getTime() >= seteDias).length;
     let esc = t => String(t).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
     let limiteInativo = Date.now() - PRAZO_INATIVO_MS;
     let nInativos = usuariosCarregados.filter(u => u.ultimo && u.ultimo.getTime() < limiteInativo && !EMAILS_ADMIN.includes(u.email)).length;
-    caixa.innerHTML = `<div class="usu-resumo"><strong>${usuariosCarregados.length}</strong> usuário(s) no total · ${recentes} acessaram nos últimos 7 dias</div>` +
-        (nInativos ? `<div class="usu-erro">${nInativos} cadastro(s) sem acesso há mais de 5 anos devem ser excluídos (Política de Privacidade). <button type="button" class="usu-csv" onclick="excluirInativos()">Excluir agora</button></div>` : '') +
-        (lista.length ? lista.map(u => `<div class="usu-item">
+    let filtros = FILTROS_USUARIOS.map(([id, nome]) => `<button type="button" class="usu-filtro" aria-pressed="${filtroUsuarios === id}" onclick="filtrarUsuarios('${id}')">${nome} (${usuariosCarregados.filter(u => usuarioNoFiltro(u, id)).length})</button>`).join('');
+    // No filtro "Incompletos": quantas pessoas deixaram cada item em branco, do mais comum para o menos comum
+    let contagem = {};
+    if (filtroUsuarios === "incompletos") usuariosCarregados.filter(u => usuarioNoFiltro(u, "incompletos")).forEach(u =>
+        (situacaoPerfil(u.perfil) === "vazio" ? ["não preencheram nada"] : faltasPerfil(u.perfil).map(f => f.tipo === "formatura" ? "CRM depois da formatura" : f.texto)).forEach(t => contagem[t] = (contagem[t] || 0) + 1));
+    let resumoFaltas = Object.entries(contagem).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${esc(t)}: ${n}`).join(' · ');
+    let item = u => {
+        let s = situacaoPerfil(u.perfil), sit = SITUACOES_USUARIO[s], naPorta = s === "incompleto" || s === "vazio", n = +u.acessos || 0;
+        return `<div class="usu-item">
             <div class="usu-avatar">${esc((u.email || "?").charAt(0).toUpperCase())}</div>
             <div class="usu-dados">
-                <div class="usu-email">${esc(u.perfil?.nome || u.email || "(sem e-mail)")}${EMAILS_ADMIN.includes(u.email) ? ' <span class="usu-tag">admin</span>' : ''}${pendenciaPerfil(u.perfil) ? ' <span class="usu-tag usu-tag-pend">cadastro incompleto</span>' : ''}</div>
+                <div class="usu-email">${esc(u.perfil?.nome || u.email || "(sem e-mail)")}${EMAILS_ADMIN.includes(u.email) ? ' <span class="usu-tag">admin</span>' : ''}${sit.tag ? ` <span class="usu-tag ${sit.classe}">${sit.tag}</span>` : ''}</div>
                 ${u.perfil?.nome ? `<div class="usu-info">${esc(u.email)}</div>` : ''}
                 ${u.perfil ? `<div class="usu-perfil">${esc(resumoPerfil(u.perfil))}${u.perfil.celular ? ' · ' + esc(u.perfil.celular) : ''}</div>` : ''}
-                <div class="usu-info">Cadastro: ${dataBR(u.cadastro)} · Último acesso: ${dataBR(u.ultimo, true)}${u.versao === 'teste' ? ' (teste)' : ''} · ${esc(String(u.acessos || 1))} acesso(s)</div>
+                ${naPorta ? `<div class="usu-falta"><strong>Falta:</strong> ${esc(textoFaltas(u.perfil))}</div>` : ''}
+                <div class="usu-info">Cadastro: ${dataBR(u.cadastro)} · ${naPorta ? 'Último login' : 'Último acesso'}: ${dataBR(u.ultimo, true)}${u.versao === 'teste' ? ' (teste)' : ''} · ${n ? `${n} acesso(s)` : 'nunca abriu o app'}</div>
             </div>
-        </div>`).join('') : '<p class="form-hint">Nenhum usuário encontrado.</p>');
+        </div>`;
+    };
+    caixa.innerHTML = `<div class="usu-resumo"><strong>${usuariosCarregados.length}</strong> usuário(s) no total · ${recentes} fizeram login nos últimos 7 dias</div>
+        <div class="usu-filtros">${filtros}</div>` +
+        (resumoFaltas ? `<div class="usu-resumo"><strong>O que mais falta:</strong> ${resumoFaltas}</div>` : '') +
+        (nInativos ? `<div class="usu-erro">${nInativos} cadastro(s) sem acesso há mais de 5 anos devem ser excluídos (Política de Privacidade). <button type="button" class="usu-csv" onclick="excluirInativos()">Excluir agora</button></div>` : '') +
+        (lista.length ? lista.map(u => item(u)).join('') : '<p class="form-hint">Nenhum usuário encontrado.</p>');
 };
 
 // ===== Meus dados (LGPD, art. 18): ver, corrigir, baixar e excluir a própria conta =====
@@ -623,7 +659,7 @@ window.excluirInativos = async function () {
 
 // Planilha (CSV com ";" e acentos, abre direto no Excel).
 window.baixarUsuariosCSV = function () {
-    let cab = ["Nome", "E-mail", "Atividade", "Conselho", "Registro", "UF", "Especialidade", "Faculdade", "Formatura", "Celular", "Cadastro", "Último acesso", "Acessos", "Situação"];
+    let cab = ["Nome", "E-mail", "Atividade", "Conselho", "Registro", "UF", "Especialidade", "Faculdade", "Formatura", "Celular", "Cadastro", "Último acesso", "Acessos", "Situação", "O que falta"];
     let cel = v => {
         let s = String(v ?? "");
         if (/^[=@\-\t\r]|^\+(?!\d)/.test(s)) s = "'" + s; // fórmula de planilha: texto que começa com = @ - ou + (sem número depois) ganha apóstrofo
@@ -633,7 +669,7 @@ window.baixarUsuariosCSV = function () {
         let p = u.perfil || {};
         return [p.nome, u.email, ATIVIDADES_PERFIL[p.atividade]?.nome, p.conselho, p.registro, p.uf, p.especialidade, p.instituicao,
             p.formaturaMes ? String(p.formaturaMes).padStart(2, '0') + "/" + p.formaturaAno : "", p.celular,
-            dataBR(u.cadastro), dataBR(u.ultimo, true), u.acessos || "", pendenciaPerfil(u.perfil) ? "Cadastro incompleto" : "OK"].map(cel).join(';');
+            dataBR(u.cadastro), dataBR(u.ultimo, true), u.acessos || "", SITUACOES_USUARIO[situacaoPerfil(u.perfil)].nome, textoFaltas(u.perfil)].map(cel).join(';');
     });
     let blob = new Blob(["\uFEFF" + [cab.map(cel).join(';'), ...linhas].join('\r\n')], { type: "text/csv;charset=utf-8" });
     let a = document.createElement('a');
@@ -699,13 +735,12 @@ function atualizarPerfilNaTela(user, perfil) {
 
 // Teste: depois de abrir o app com a cópia do aparelho, confere o cadastro no servidor sem travar a tela.
 async function conferirPerfilDepois(user, copia) {
-    registrarAcesso(user);
     try {
         let snap = await getDoc(doc(db, COLECAO_USUARIOS, user.uid));
         let doServidor = snap.exists() ? (snap.data().perfil || null) : null;
         if (pendenciaPerfil(doServidor)) {
             // Servidor sem cadastro completo: grava a cópia que está completa (igual à entrada de antes)
-            setDoc(doc(db, COLECAO_USUARIOS, user.uid), { email: user.email, perfil: copia }, { merge: true }).catch(() => { });
+            gravarCopiaDoCadastro(user, copia);
         } else if (JSON.stringify(doServidor) !== JSON.stringify(copia)) {
             // Cadastro mudou em outro aparelho: atualiza a cópia e o nome na tela
             guardarPerfilLocal(user.uid, doServidor);
@@ -715,6 +750,17 @@ async function conferirPerfilDepois(user, copia) {
         // Sem internet agora: segue com a cópia do aparelho
         console.warn("Perfil não conferido agora:", e.code || e.message);
     }
+    registrarAcesso(user, true); /* depois da leitura: com a gravação pendente, o Firebase devolvia a cópia local sem o perfil */
+}
+
+// Manda para o servidor o cadastro completo que está só neste aparelho. Se o servidor recusar, o cadastro continuaria
+// incompleto na lista com a pessoa usando o app: abre a tela do cadastro para ela conferir e salvar de novo.
+function gravarCopiaDoCadastro(user, copia) {
+    setDoc(doc(db, COLECAO_USUARIOS, user.uid), { email: user.email, perfil: copia }, { merge: true }).catch(e => {
+        console.warn("Cadastro não gravado:", e.code || e.message);
+        if (e.code === 'permission-denied' && auth.currentUser?.uid === user.uid)
+            pedirPerfil(user, copia, "O seu cadastro não ficou gravado no servidor. Confira os dados e salve de novo.");
+    });
 }
 
 function mostrarApp(user, perfil) {
@@ -753,24 +799,100 @@ function pedirPerfil(user, perfil, motivo) {
     document.documentElement.classList.add('com-sessao');
     telaLogin.style.display = "none";
     appPrincipal.style.display = "none";
+    if (window.aoSairDoApp) aoSairDoApp(); /* esconde também a tela inicial, se o app já estava aberto */
     telaPerfil.style.display = "flex";
+    document.getElementById('perfilTitulo').innerText = "Complete seu cadastro";
     document.getElementById('perfilMotivo').innerText = motivo;
     document.getElementById('perfilForm').innerHTML = htmlFormPerfil('pf', perfil);
     document.getElementById('perfilErro').innerText = "";
-    document.getElementById('btnSalvarPerfil').onclick = async () => {
+    let btnSalvar = document.getElementById('btnSalvarPerfil');
+    btnSalvar.innerText = "Salvar e entrar";
+    btnSalvar.disabled = false;
+    btnSalvar.onclick = async () => {
         let erroEl = document.getElementById('perfilErro');
         let lido = lerFormPerfil('pf');
         if (lido.erro) { erroEl.style.color = "#dc2626"; erroEl.innerText = lido.erro; document.getElementById('pf' + lido.campo)?.focus(); return; }
         erroEl.style.color = "#0f172a"; erroEl.innerText = "Salvando...";
+        btnSalvar.disabled = true;
+        /* sem internet, o Firebase não responde: ele espera a conexão voltar. Avisa em vez de ficar parado em "Salvando..." */
+        let demora = setTimeout(() => { erroEl.innerText = "Está demorando. Confira a internet: assim que a conexão voltar, o cadastro é salvo e o app abre sozinho."; }, 10000);
         try {
             await setDoc(doc(db, COLECAO_USUARIOS, user.uid), { email: user.email, perfil: lido.perfil }, { merge: true });
             guardarPerfilLocal(user.uid, lido.perfil);
+            if (auth.currentUser?.uid !== user.uid) return; /* saiu enquanto salvava */
             mostrarApp(user, lido.perfil);
+            registrarAcesso(user, true);
         } catch (e) {
             erroEl.style.color = "#dc2626";
-            erroEl.innerText = "Não foi possível salvar (" + (e.code || e.message) + "). Verifique a internet e tente de novo.";
-        }
+            erroEl.innerText = e.code === 'permission-denied'
+                ? "O servidor não aceitou o cadastro. Confira os dados e salve de novo; se continuar, escreva para jrmedprescricao@gmail.com."
+                : "Não foi possível salvar (" + (e.code || e.message) + "). Verifique a internet e tente de novo.";
+        } finally { clearTimeout(demora); btnSalvar.disabled = false; }
     };
+}
+
+// O servidor não respondeu e este aparelho não tem o cadastro completo guardado: o app NÃO abre sem conferir
+// (pedido do Dr. Jonas, 12/2026: ninguém entra com cadastro incompleto). Tenta de novo no botão e quando a internet volta.
+let esperandoConferencia = null;
+function pedirNovaConferencia(user) {
+    sairDaVerificacao();
+    document.documentElement.classList.add('com-sessao');
+    telaLogin.style.display = "none";
+    appPrincipal.style.display = "none";
+    if (window.aoSairDoApp) aoSairDoApp(); /* esconde também a tela inicial, se o app já estava aberto */
+    telaPerfil.style.display = "flex";
+    document.getElementById('perfilTitulo').innerText = "Sem conexão com o servidor";
+    document.getElementById('perfilMotivo').innerText = "Não conseguimos conferir o seu cadastro agora. Verifique a internet e tente de novo. Depois da primeira entrada neste aparelho, o app abre mesmo sem internet.";
+    document.getElementById('perfilForm').innerHTML = "";
+    document.getElementById('perfilErro').innerText = "";
+    let btn = document.getElementById('btnSalvarPerfil');
+    btn.innerText = "Tentar de novo";
+    btn.disabled = false;
+    esperandoConferencia = user;
+    btn.onclick = () => {
+        if (!esperandoConferencia) return;
+        esperandoConferencia = null;
+        btn.disabled = true;
+        btn.innerText = "Conferindo...";
+        conferirCadastro(user);
+    };
+}
+window.addEventListener('online', () => { if (esperandoConferencia && auth.currentUser?.uid === esperandoConferencia.uid) document.getElementById('btnSalvarPerfil').click(); });
+
+// Entrada sem cópia completa no aparelho: só o servidor diz se o cadastro está completo.
+async function conferirCadastro(user) {
+    // Lê o perfil ANTES de gravar o acesso: com uma gravação pendente, o Firebase devolvia a cópia
+    // local (só com os dados do acesso, sem o perfil) e o app pedia o cadastro de novo a cada entrada.
+    let perfil = null, lido = false;
+    for (let vez = 1; vez <= 2 && !lido; vez++) {
+        try {
+            let snap = await getDoc(doc(db, COLECAO_USUARIOS, user.uid));
+            perfil = snap.exists() ? (snap.data().perfil || null) : null;
+            lido = true;
+        } catch (e) {
+            console.warn("Perfil não lido:", e.code || e.message);
+            if (vez === 1) await new Promise(r => setTimeout(r, 1500));
+        }
+    }
+    if (auth.currentUser?.uid !== user.uid) return; /* saiu (ou a entrada foi recusada) enquanto conferia */
+    // Cópia do perfil salva neste aparelho: se o servidor não trouxer, usa e regrava.
+    let copia = lerPerfilLocal(user.uid);
+    if (perfilDoCadastro && perfilDoCadastro.email === (user.email || '').toLowerCase()) { copia = perfilDoCadastro.perfil; perfilDoCadastro = null; }
+    if (!lido) {
+        // Dados completos e só o aceite dos Termos novos pendente: sem internet, usa o app hoje e aceita na próxima entrada.
+        if (copia && ["completo", "termos"].includes(situacaoPerfil(copia))) { mostrarApp(user, copia); registrarAcesso(user, true); }
+        else pedirNovaConferencia(user);
+        return;
+    }
+    if (pendenciaPerfil(perfil) && copia && !pendenciaPerfil(copia)) {
+        perfil = copia;
+        gravarCopiaDoCadastro(user, copia);
+    }
+    let motivo = pendenciaPerfil(perfil);
+    registrarAcesso(user, !motivo);
+    if (motivo) { pedirPerfil(user, perfil || (user.displayName ? { nome: user.displayName } : null), motivo); return; }
+    guardarPerfilLocal(user.uid, perfil);
+    mostrarApp(user, perfil);
 }
 document.getElementById('btnSairPerfil').addEventListener('click', () => signOut(auth));
 
@@ -795,7 +917,7 @@ onAuthStateChanged(auth, async (user) => {
             sessaoVeioDoGoogle(user).then(sim => { if (sim && auth.currentUser?.uid === user.uid) recusarAdminGoogle(); });
         }
         // Versão de teste (/teste/): só administradores entram.
-        if (MODO_TESTE && !ehAdmin) { limparGoogleHint(); registrarAcesso(user); sairDaVerificacao(); document.documentElement.classList.add('login-aberto'); telaLogin.style.display = "none"; appPrincipal.style.display = "block"; mostrarBloqueioTeste(user.email); return; }
+        if (MODO_TESTE && !ehAdmin) { limparGoogleHint(); registrarAcesso(user, false); sairDaVerificacao(); document.documentElement.classList.add('login-aberto'); telaLogin.style.display = "none"; appPrincipal.style.display = "block"; mostrarBloqueioTeste(user.email); return; }
         // Celular com digital ativada: pede a digital antes de mostrar o app.
         if (!entrouComSenha && window.digitalAtivadaPara && digitalAtivadaPara(user.uid)) {
             sairDaVerificacao();
@@ -816,30 +938,9 @@ onAuthStateChanged(auth, async (user) => {
                 return;
             }
         }
-        // Lê o perfil ANTES de gravar o acesso: com uma gravação pendente, o Firebase devolvia a cópia
-        // local (só com os dados do acesso, sem o perfil) e o app pedia o cadastro de novo a cada entrada.
-        let perfil = null, lido = false;
-        try {
-            let snap = await getDoc(doc(db, COLECAO_USUARIOS, user.uid));
-            perfil = snap.exists() ? (snap.data().perfil || null) : null;
-            lido = true;
-        } catch (e) {
-            // Sem permissão de leitura (regra antiga) ou sem internet: não trava o acesso.
-            console.warn("Perfil não lido:", e.code || e.message);
-        }
-        registrarAcesso(user);
-        // Cópia do perfil salva neste aparelho: se o servidor não trouxer, usa e regrava.
-        let copia = lerPerfilLocal(user.uid);
-        if (perfilDoCadastro && perfilDoCadastro.email === (user.email || '').toLowerCase()) { copia = perfilDoCadastro.perfil; perfilDoCadastro = null; }
-        if (pendenciaPerfil(perfil) && copia && !pendenciaPerfil(copia)) {
-            perfil = copia;
-            setDoc(doc(db, COLECAO_USUARIOS, user.uid), { email: user.email, perfil: copia }, { merge: true }).catch(() => { });
-        }
-        if (perfil && !pendenciaPerfil(perfil)) guardarPerfilLocal(user.uid, perfil);
-        let motivo = lido ? pendenciaPerfil(perfil) : null;
-        if (motivo) pedirPerfil(user, perfil || (user.displayName ? { nome: user.displayName } : null), motivo);
-        else mostrarApp(user, perfil);
+        await conferirCadastro(user);
     } else {
+        esperandoConferencia = null;
         // Visitante (teste): aparece a apresentação; o login abre pelo botão "Entrar" (ou se a sessão expirou, com o aviso).
         // Se a pessoa já tocou em "Entrar" antes da primeira resposta do Firebase, o login continua aberto.
         document.documentElement.classList.remove('verificando-acesso', 'com-sessao');

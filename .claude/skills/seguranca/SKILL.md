@@ -44,6 +44,10 @@ description: Segurança e dados do JR MED - regras do banco (Firebase/Firestore)
   index.html; js/firebase.js confere de novo antes de abrir o Google). Celular e tablet: sempre aparece.
 - **Administrador no computador entra só com e-mail e senha**, também em computador pessoal.
 - **Computador compartilhado não guarda e-mail de ninguém** (`jrmed_google_hint` sai no "Sair", na saída de 1 hora e ao abrir a tela).
+- **Ninguém entra com cadastro incompleto:** sem conferir no servidor (ou sem cópia completa no aparelho), o app não abre. Todo caminho que
+  chama `mostrarApp()` passa antes por `pendenciaPerfil()`. O que falta é decidido só em `faltasPerfil()` (js/cadastro.js), com as mesmas
+  exigências do formulário. Mexeu na entrada: testar sem cadastro, sem CRM, com o servidor fora (com e sem cópia no aparelho) e com o
+  servidor recusando gravar. Na lista de Usuários, "falta aceitar os Termos" é separado de "cadastro incompleto".
 - Mudança de aparência no login mantém essas regras. Conferir na tela, no computador e no celular, com a opção desmarcada e marcada.
 
 ## Dados na tela e nos arquivos

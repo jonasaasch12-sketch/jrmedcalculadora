@@ -140,6 +140,10 @@ js/busca.js                🔎 Busca geral da caixinha do Início (#inicioBusca
                            (conduta aberta já na seção; card filtrado pelo nome: filtrarMedicas também casa data-nome). Setas, Enter e Esc funcionam.
 js/firebase.js             login e Firestore (módulo); sem e-mail de confirmação (suspenso: não chegava), o cadastro pede o e-mail 2x; grava cada acesso em `usuarios/{uid}` (tela 👥 Usuários, só admin;
                            precisa da regra da coleção `usuarios` publicada no console do Firebase)
+                           **Ninguém entra com cadastro incompleto (pedido do Dr. Jonas, 12/2026):** o app só abre com o cadastro completo conferido no servidor (`conferirCadastro`) ou guardado completo no aparelho.
+                           Servidor fora e aparelho sem cópia completa → tela "Sem conexão com o servidor" (não abre). Exceção: sem internet e só faltando o aceite dos Termos novos. O que falta sai de um lugar só:
+                           `faltasPerfil()`/`situacaoPerfil()` (js/cadastro.js), usado na entrada, na lista de Usuários ("Falta: ...", filtros Incompletos / Falta aceitar os Termos) e na planilha. Campo novo obrigatório no
+                           formulário (`lerFormPerfil`) = acrescentar em `faltasPerfil`. `acessos` conta só quem abriu o app; quem parou no cadastro ou foi barrado no teste entra na lista com 0.
                            **Entrar com o Google (12/2026):** celular e tablet, sempre. No computador o botão fica escondido (computador do hospital: a conta Google continuaria aberta no navegador
                            depois do "Sair") e só aparece se a pessoa marcar "Este computador é só meu" (localStorage jrmed_pc_pessoal; googlePermitido() no <head> do index.html, classe html.google-permitido;
                            textos com-google/sem-google). Administrador no computador: só e-mail e senha, sempre (recusarAdminGoogle). Computador não marcado não guarda o e-mail de quem entrou.
