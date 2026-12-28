@@ -1246,3 +1246,17 @@ html.estilo-apple .login-box .btn-login:hover, #tela-login .btn-login:hover {
 }
 .usu-tag.usu-tag-pend { background: var(--p-atencao-claro); color: var(--p-atencao-texto); border: 1px solid var(--p-atencao); }
 .usu-tag.usu-tag-termos { background: var(--p-cartao-2); color: var(--p-legenda); border: 1px solid var(--p-campo); }
+
+/* Acesso da equipe: só o dono vê (pedido do Dr. Jonas, 12/2026) */
+.usu-acesso { margin-top: 6px; }
+.usu-acesso > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; font: 600 13px var(--p-fonte); color: var(--p-legenda); }
+.usu-acesso > summary::-webkit-details-marker { display: none; }
+.usu-acesso > summary span { color: var(--p-azul-texto); text-decoration: underline; }
+.usu-nivel {
+    display: block; width: 100%; min-height: 44px; margin-bottom: 8px; padding: 10px 14px; text-align: left; cursor: pointer;
+    border: 1px solid var(--p-campo); border-radius: 10px; background: var(--p-cartao); color: var(--p-texto); font: 400 13px/1.4 var(--p-fonte);
+}
+.usu-nivel strong { display: block; font-size: 14px; }
+.usu-nivel span { color: var(--p-legenda); }
+.usu-nivel[aria-pressed="true"] { background: var(--p-azul-claro); border-color: var(--p-azul); }
+.usu-nivel[aria-pressed="true"] strong { color: var(--p-azul-texto); }
