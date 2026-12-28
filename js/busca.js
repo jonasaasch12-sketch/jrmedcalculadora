@@ -157,17 +157,17 @@ function buscaMostrar(input) {
 }
 function buscaEscolher(i) {
     let x = buscaAtuais[i]; if (!x) return;
-    document.querySelectorAll("#inicioBusca, #inicioBuscaLado").forEach(c => { c.value = ""; });
+    document.querySelectorAll("#inicioBusca").forEach(c => { c.value = ""; });
     buscaFechar();
     x.ir();
 }
 
 document.addEventListener("input", ev => {
-    if (ev.target.matches && ev.target.matches("#inicioBusca, #inicioBuscaLado")) buscaMostrar(ev.target);
+    if (ev.target.matches && ev.target.matches("#inicioBusca")) buscaMostrar(ev.target);
 });
 /* fase de captura: roda antes do Enter antigo (js/inicio.js), que só filtrava a Prescrição */
 document.addEventListener("keydown", ev => {
-    if (!ev.target.matches || !ev.target.matches("#inicioBusca, #inicioBuscaLado")) return;
+    if (!ev.target.matches || !ev.target.matches("#inicioBusca")) return;
     let caixa = buscaCaixa(ev.target);
     let itens = caixa ? [...caixa.querySelectorAll(".busca-item")] : [];
     if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {

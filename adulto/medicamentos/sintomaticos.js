@@ -270,7 +270,7 @@ registrarMedicamentosAdulto({
     "ad_tramadol_50_cp": {
         cat: "ad-cat-sintomaticos", nome: "Tramadol 50 mg Cápsula", apres: "Cápsula 50 mg (cloridrato de tramadol)",
         kw: "tramadol tramal capsula 50 mg dor moderada intensa opioide",
-        calc: pac => adultoAvisoIdade(pac, 12, "Tramadol cápsula") || { v: "1 cáps", r: `${AD_USO_ORAL}1) CLORIDRATO DE TRAMADOL 50 MG ----------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, DE 6/6 HORAS, SE DOR. NÃO PASSAR DE 8 CÁPSULAS (400 MG) POR DIA.` },
+        calc: pac => adultoAvisoIdade(pac, 12, "Tramadol cápsula") || { v: "1 cáps", r: `${AD_USO_ORAL}1) CLORIDRATO DE TRAMADOL 50 MG ----------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, DE 6/6 HORAS, SE DOR.` },
         detalhes: { indicacao: "Dor moderada a intensa.", dose: "1 cápsula de 6/6 horas (padrão JR MED; bula: 1 a 2 cápsulas por vez, efeito de 4 a 8 horas).", atencao: "Máximo 400 mg por dia. Não usar com IMAO. Acima de 75 anos, rim ou fígado: intervalo maior." },
         ficha: {
             apresentacoes: "Cápsula 50 mg.",
@@ -381,7 +381,7 @@ registrarMedicamentosAdulto({
         cat: "ad-cat-sintomaticos", nome: "Tramadol Injetável", apres: "Ampola 50 mg/mL (1 mL = 50 mg; 2 mL = 100 mg)",
         kw: "tramadol tramal injetavel endovenoso ev im 50 mg 100 mg dor intensa opioide hospitalar",
         opcoes: [{ id: "100", rotulo: "100 mg" }, { id: "50", rotulo: "50 mg" }],
-        calc: (pac, opcao) => adultoAvisoIdade(pac, 12, "Tramadol injetável na dose de adulto") || { v: `${opcao === "50" ? 50 : 100} mg`, r: `VIA ENDOVENOSA\n\n1) CLORIDRATO DE TRAMADOL 50 MG/ML: ${opcao === "50" ? 1 : 2} ML (${opcao === "50" ? 50 : 100} MG) + 100 ML DE SF 0,9%, EV LENTO, DE 6/6 HORAS, SE DOR. NÃO PASSAR DE 400 MG POR DIA.` },
+        calc: (pac, opcao) => adultoAvisoIdade(pac, 12, "Tramadol injetável na dose de adulto") || { v: `${opcao === "50" ? 50 : 100} mg`, r: `VIA ENDOVENOSA\n\n1) CLORIDRATO DE TRAMADOL 50 MG/ML: ${opcao === "50" ? 1 : 2} ML (${opcao === "50" ? 50 : 100} MG) + 100 ML DE SF 0,9%, EV LENTO, DE 6/6 HORAS, SE DOR.` },
         detalhes: { indicacao: "Dor moderada a intensa.", dose: "50 mg (1 mL) ou 100 mg (2 mL) por dose (escolha no card), sempre em 100 mL de SF 0,9% (padrão JR MED).", atencao: "Máximo 400 mg por dia. Sem diluir: IV lento, 1 mL por minuto. Não usar com IMAO." },
         ficha: {
             apresentacoes: "Solução injetável 50 mg/mL (ampolas de 1 mL = 50 mg e 2 mL = 100 mg).",
@@ -406,8 +406,8 @@ registrarMedicamentosAdulto({
     "ad_paracetamol_codeina": {
         cat: "ad-cat-sintomaticos", nome: "Paracetamol 500 mg + Codeína 30 mg (Tylex 30)", apres: "Comprimido 500 mg + 30 mg",
         kw: "paracetamol codeina tylex 30 opioide dor intensa trauma",
-        calc: pac => adultoAvisoIdade(pac, 12, "Paracetamol + codeína") || { v: "1 cp", r: `${AD_USO_ORAL}1) PARACETAMOL 500 MG + CODEÍNA 30 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR INTENSA. USAR O MENOR TEMPO POSSÍVEL.` },
-        detalhes: { indicacao: "Dor moderada a intensa (trauma, cólica, pós-procedimento).", dose: "1 comprimido de 6/6 horas, se dor intensa (Guia da UPA; bula: 1 comprimido a cada 4 horas, ou 2 a cada 6 horas na dor intensa).", atencao: "Máximo 8 comprimidos por dia (codeína 240 mg e paracetamol 4 g). Sonolência e constipação. Não usar com álcool. Contraindicada em metabolizador ultrarrápido do CYP2D6 e na amamentação." },
+        calc: pac => adultoAvisoIdade(pac, 12, "Paracetamol + codeína") || { v: "1 cp", r: `${AD_USO_ORAL}1) PARACETAMOL 500 MG + CODEÍNA 30 MG -------- 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 6/6 HORAS, SE DOR INTENSA.` },
+        detalhes: { indicacao: "Dor moderada a intensa (trauma, cólica, pós-procedimento).", dose: "1 comprimido de 6/6 horas, se dor intensa (Guia da UPA; bula: 1 comprimido a cada 4 horas, ou 2 a cada 6 horas na dor intensa).", atencao: "Máximo 8 comprimidos por dia (codeína 240 mg e paracetamol 4 g). Usar o menor tempo possível. Sonolência e constipação. Não usar com álcool. Contraindicada em metabolizador ultrarrápido do CYP2D6 e na amamentação." },
         ficha: {
             apresentacoes: "Comprimido paracetamol 500 mg + fosfato de codeína 7,5 mg ou 30 mg.",
             indicacoes: "Dor moderada a intensa.",
@@ -423,8 +423,8 @@ registrarMedicamentosAdulto({
     "ad_codeina_30": {
         cat: "ad-cat-sintomaticos", nome: "Codeína 30 mg (Codein)", apres: "Comprimido 30 mg",
         kw: "codeina codein opioide dor moderada intensa",
-        calc: pac => adultoAvisoIdade(pac, 18, "Codeína comprimido") || { v: "1 cp", r: `${AD_USO_ORAL}1) FOSFATO DE CODEÍNA 30 MG ------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE DOR INTENSA. USAR O MENOR TEMPO POSSÍVEL (RISCO DE DEPENDÊNCIA).` },
-        detalhes: { indicacao: "Dor moderada (junto com anti-inflamatório).", dose: "30 mg de 8/8 horas, se dor intensa (Guia da UPA; bula: 30 mg, de 15 a 60 mg, a cada 4 a 6 horas).", atencao: "Máximo 360 mg por dia. Na bula a indicação é dor; o guia também usa na tosse seca (fora da bula, não entrou). Sonolência, constipação; não usar com álcool." },
+        calc: pac => adultoAvisoIdade(pac, 18, "Codeína comprimido") || { v: "1 cp", r: `${AD_USO_ORAL}1) FOSFATO DE CODEÍNA 30 MG ------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE DOR INTENSA.` },
+        detalhes: { indicacao: "Dor moderada (junto com anti-inflamatório).", dose: "30 mg de 8/8 horas, se dor intensa (Guia da UPA; bula: 30 mg, de 15 a 60 mg, a cada 4 a 6 horas).", atencao: "Máximo 360 mg por dia. Risco de dependência: usar o menor tempo possível. Na bula a indicação é dor; o guia também usa na tosse seca (fora da bula, não entrou). Sonolência, constipação; não usar com álcool." },
         ficha: {
             apresentacoes: "Comprimido 30 mg e 60 mg; solução oral; solução injetável.",
             indicacoes: "Alívio da dor moderada.",

@@ -103,10 +103,12 @@ js/inicio.js + css/inicio.css  🏠 TELA INICIAL depois do login (liberada para 
                            Prescrições prontas (kits dos atalhos) e Recentes (localStorage jrmed_recentes; embrulha adicionarAoCarrinho/abrirConduta).
                            firebase.js chama aoEntrarNoApp()/aoSairDoApp(). Volta: logotipo/nome "JR MED" clicável (tarja e páginas), aba 🏠 no celular, item no Menu.
                            O adulto tem os PRÓPRIOS atalhos (adulto/atalhos.js, decisão do Dr. Jonas).
+                           **Sem menu lateral na tela inicial** (pedido do Dr. Jonas, 12/2026: repetia o que já está nos blocos): no computador o conteúdo fica centralizado, até 1200px;
+                           "Sair da conta" fica no botão Menu. Não recriar a lateral: item novo entra só nos blocos (INICIO_PEDIATRIA / INICIO_ADULTO).
 js/procedimentos.js        📝 Descrição de procedimentos (tela inicial → Pediatria): modelos de texto para o prontuário (PL, CVC, IOT, intraósseo,
                            drenagem torácica, toracocentese, paracentese, recepção do RN, politrauma ABCDE, sutura, cateterismo vesical); campos {{rótulo}}, {{?rótulo}} (opcional),
                            {{rótulo|opção|opção}} ou {{=nome}} (conta feita pela função calc do modelo), \\n = quebra de linha; em vermelho até
-                           preencher; "Copiar texto" espera: enquanto faltar campo obrigatório, mostra "Faltam N campos" e leva ao que falta. Página própria como Prescrição/Condutas (sem a lateral do início, subtítulo do app, "🏠 Início"). Lista em ordem alfabética. Nada é salvo. Liberado para todos em 11/2026 (PROCEDIMENTOS_LIBERADO = true)
+                           preencher; "Copiar texto" espera: enquanto faltar campo obrigatório, mostra "Faltam N campos" e leva ao que falta. Página própria como Prescrição/Condutas (subtítulo do app, "🏠 Início"). Lista em ordem alfabética. Nada é salvo. Liberado para todos em 11/2026 (PROCEDIMENTOS_LIBERADO = true)
 js/calculadoras.js         🧮 Calculadoras e escores (tela inicial → Pediatria): os escores e as ferramentas que já existem nas condutas, num lugar só,
                            em ÍCONES por área (CALC_TEMAS: Respiratório, Neurologia e trauma, Infecção e febre, Hidratação e metabólico, Emergência, Cardiovascular, Neonatologia;
                            12/2026), nome do escore em MAIÚSCULAS e negrito e a finalidade embaixo (nome no formato "ESCORE: finalidade"), com busca. NADA É COPIADO: CALCULADORAS aponta { conduta, escore: id } ou { ferramenta: "função" };
@@ -132,7 +134,7 @@ js/vacinas.js              💉 Calendário vacinal (tela inicial → Pediatria,
                            sido tomado; o que for desmarcado entra no texto "ORIENTAÇÕES (VACINAÇÃO)" para copiar. Nada é salvo.
                            Abre em TABELA igual à da SBP (VAC_LINHAS × VAC_COLUNAS; bolinha verde = devida, toque = vermelha/em atraso, cinza = idade não chegou;
                            rola até a coluna da idade; ocupa a tela toda no computador); botão "Lista" mostra a versão em lista. Liberado para todos em 11/2026 (VACINAS_LIBERADO = true)
-js/busca.js                🔎 Busca geral da caixinha do Início (#inicioBusca e #inicioBuscaLado): sugere enquanto digita, no site todo — páginas, cards, condutas,
+js/busca.js                🔎 Busca geral da caixinha do Início (#inicioBusca): sugere enquanto digita, no site todo — páginas, cards, condutas,
                            SEÇÕES de dentro das condutas (calculadora/ferramenta sobe na lista; escore também), seções do menu da Prescrição e, onde existem,
                            Calculadoras e Procedimentos. Índice montado na 1ª busca (remonta se a equipe acrescentar remédios). Tocar leva direto ao lugar
                            (conduta aberta já na seção; card filtrado pelo nome: filtrarMedicas também casa data-nome). Setas, Enter e Esc funcionam.
@@ -175,7 +177,7 @@ condutas/<doenca>.js       uma doença por arquivo: registrarConduta({...}); as 
 
 ## Parte ADULTO (estrutura vazia criada em 12/2026; só no teste)
 
-**Estrutura pronta, ainda sem nenhum remédio nem conduta.** No teste, cada item do bloco Adulto da tela inicial (e da lateral) que já existe abre
+**Estrutura pronta, ainda sem nenhum remédio nem conduta.** No teste, cada item do bloco Adulto da tela inicial que já existe abre
 **direto** a sua tela, sem página intermediária (pedido do Dr. Jonas, 12/2026): hoje só "Prescrição" → Prescrição do adulto (`abrirAdulto("prescricao")`,
 adulto/adulto.js, ainda vazia). Os outros itens ficam "Em breve". Área nova: uma entrada em `ADULTO_AREAS` (adulto/adulto.js) e em `ADULTO_AREAS_PRONTAS` (adulto/porta.js) com a mesma chave do `d` do item
 em `INICIO_ADULTO`; `adultoTemArea()` decide o que fica clicável. No oficial continua só o bloco "Em breve" (`INICIO_ADULTO`, js/inicio.js). A parte adulto é construída **separada da pediatria**:
@@ -231,6 +233,7 @@ o maior risco é um card ou uma receita de adulto aparecer numa tela de criança
 - **Dose de casa do adulto** (padrão do Dr. Jonas, 12/2026): a receita leva **uma dose fixa**, não a faixa da bula: 1 comprimido/cápsula/drágea por vez;
   gotas de dipirona e de paracetamol: 40 gotas. A faixa da bula fica só na ficha (no `detalhes.dose`: "padrão JR MED; bula: ..."). Remédio novo: seguir isso;
   se o padrão não couber (dose por peso, ClCr...), perguntar.
+  - Tramadol cápsula: a receita termina em "SE DOR.", sem a frase do máximo por dia (pedido do Dr. Jonas, 12/2026; 1 cápsula de 6/6 h = 200 mg, metade do máximo). O máximo fica na ficha e no "atenção" do card. Codeína 30 mg: a receita termina em "SE DOR INTENSA."; o "menor tempo possível, risco de dependência" fica só no "atenção" do card (pedido do Dr. Jonas, 12/2026). Tramadol injetável (sem "não passar de 400 mg por dia") e paracetamol + codeína (sem "usar o menor tempo possível"): mesma regra, aviso só no card. Paracetamol 500 e 750 mg: a frase do máximo de comprimidos por dia continua na receita. Salbutamol spray para casa (alta da asma e da DPOC): 10 jatos de 4/4 h por 2 dias, depois de 6/6 h por mais 3 dias, total de 5 dias, 2 frascos (240 jatos; frasco de 200). Dose escolhida pelo Dr. Jonas (12/2026), acima da bula: o card avisa no "atenção".
 - **Tela (12/2026):** a Prescrição do adulto é a **mesma tela da Prescrição da pediatria**, num contêiner próprio `#aplicativo-adulto` (adulto/adulto.js),
   com as mesmas peças e classes (tarja, faixa do paciente, menu lateral e fileira de categorias, `.med-card`, "Receita em construção", barra de baixo).
   Ids próprios com `ad-` (`#ad-app-container`, `#ad-modalCarrinho`...). **Não existe CSS do adulto:** na 1ª abertura, `adultoCopiarEstilos()` copia cada regra
@@ -257,6 +260,8 @@ o maior risco é um card ou uma receita de adulto aparecer numa tela de criança
 - **Testes próprios:** `node testes/verificar-adulto.js` (separação da pediatria, cálculo em 8 pacientes de teste, menu, fotografia em `testes/referencia-doses-adulto.json`;
   `--atualizar` aceita doses novas). Na publicação (`publicar.yml`, 12/2026), este teste e o conferir-padroes rodam no oficial e no teste como **aviso**; quando `ADULTO_LIBERADO` for true no oficial, a falha de um dos dois passa a **bloquear** sozinha. Rodar à mão antes de publicar. Enquanto o adulto não for liberado, um erro nele não pode travar a publicação da pediatria;
   `testes/verificar.js` (pediatria) não carrega nada de `adulto/`. Toda mudança no adulto confere também que a fotografia das doses da pediatria não mudou.
+  Nenhuma tela mostra palavra de programação ("undefined", "null", "NaN"): o passo 3b do verificar-adulto monta a Prescrição do adulto inteira e reprova (pedido do Dr. Jonas,
+  12/2026). Em `.map(...)`, chamar função de mais de um parâmetro como `x => funcao(x)`: o map manda também o número da posição, e foi isso que escreveu "undefined" em 289 cards.
 - **AGENTE DO ADULTO NÃO MEXE NA PEDIATRIA** (regra do Dr. Jonas, 12/2026: "aqui você é o agente do adulto... não é para mexer nada lá"): nenhum arquivo, nenhuma função
   e nenhum comportamento da pediatria muda por causa do adulto, nem em tempo de execução (não trocar função da pediatria, não fechar/abrir janela dela, não
   interceptar botão dela). Ideia da pediatria só quando o Dr. Jonas sugerir, e entra como **cópia própria no adulto** (nunca chamando a peça da pediatria que guarda dado ou estado).
@@ -428,7 +433,7 @@ Todas as telas (login, início, prescrição, condutas e as próximas) seguem o 
 
 - **Página nova aberta pela tela inicial** (pedido do Dr. Jonas, 11/2026): é uma página do app, igual à Prescrição e às Condutas,
   e NÃO uma cópia da tela inicial. Mesma tarja azul com o logotipo JR e o subtítulo "Prescrição e condutas médicas" (nunca "Início"),
-  **sem a lateral da tela inicial**, só o botão "Início" (ícone de casa) para voltar (no celular, a aba Início da barra de baixo).
+  só o botão "Início" (ícone de casa) para voltar (no celular, a aba Início da barra de baixo).
   Modelo: `js/procedimentos.js` (`procModoPagina()`, que grava o passo {modo: "pagina"} no histórico para o "voltar" do celular/tablet
   voltar à tela inicial em vez de sair do app; o "🏠 Início" da página chama `voltarDaPagina()` em js/inicio.js).
 - **Botão "voltar" do celular/tablet volta SEMPRE à tela ANTERIOR, em qualquer tela** (regra do Dr. Jonas, 12/2026, para todo o app, sem ele precisar pedir de novo;
@@ -445,7 +450,7 @@ Todas as telas (login, início, prescrição, condutas e as próximas) seguem o 
 - **Tarja azul no topo:** `#005eb8` (faixa do cabeçalho da Prescrição e da tarja do login). Texto da tarja em branco.
 - **Botão principal:** azul sólido `#005eb8` (hover `#0a6fd6`), cantos 10px, sem degradê e sem sombra forte.
 - **Logo:** "JR" em quadrado verde-azulado (gradiente de `#0f766e` a `#14b8a6`). Não mudar a cor do logo.
-- **Fundo das telas:** cinza claro `#f2f4f7` (login, início e lateral). Blocos e cartões brancos.
+- **Fundo das telas:** cinza claro `#f2f4f7` (login e início). Blocos e cartões brancos.
 - **Cartões:** fundo branco, borda `#e3e7ec`, cantos 12–14px, sombra suave (`0 10px 30px rgba(16,24,40,.08)`).
 - **Campos:** borda `#cfd6de`, cantos 10px; foco com contorno azul fino.
 - **Texto:** `#212b32` para título e corpo; `#5b6670` para legenda. Fonte Inter.

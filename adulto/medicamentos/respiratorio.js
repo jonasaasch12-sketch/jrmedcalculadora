@@ -227,8 +227,8 @@ registrarMedicamentosAdulto({
     "ad_salbutamol_spray_casa": {
         cat: "ad-cat-respiratorio", nome: "Salbutamol Spray 100 mcg (Alta)", apres: "Aerossol 100 mcg/jato (Aerolin)",
         kw: "salbutamol aerolin spray bombinha asma dpoc alta casa resgate",
-        calc: () => ({ v: "1 jato 8/8h", r: `${AD_RSP_INAL}1) SALBUTAMOL SPRAY 100 MCG/JATO (AEROLIN) ---- 1 FR\nFAZER 1 JATO DE 8/8 HORAS, POR 30 DIAS. SE CANSAÇO, FAZER 2 JATOS, NO MÁXIMO DE 4/4 HORAS. PARAR SE PALPITAÇÃO.` }),
-        detalhes: { indicacao: "Alta da crise de asma e da DPOC (com a beclometasona).", dose: "1 jato de 8/8 horas por 30 dias e 2 jatos até de 4/4 horas se cansaço (manual do PS).", atencao: "Usar com espaçador. Tremor e palpitação." },
+        calc: () => ({ v: "10 jatos", r: `${AD_RSP_INAL}1) SALBUTAMOL SPRAY 100 MCG/JATO (AEROLIN) ---- 2 FR\nFAZER 10 JATOS DE 4/4 HORAS, POR 2 DIAS. DEPOIS, 10 JATOS DE 6/6 HORAS, POR MAIS 3 DIAS (TOTAL DE 5 DIAS). PARAR SE PALPITAÇÃO.` }),
+        detalhes: { indicacao: "Alta da crise de asma e da DPOC (com a beclometasona).", dose: "10 jatos de 4/4 horas por 2 dias, depois de 6/6 horas por mais 3 dias; total de 5 dias (padrão JR MED; bula: 1 a 2 jatos, até 4 vezes ao dia).", atencao: "Dose acima da bula. Usar com espaçador. Tremor, palpitação e queda do potássio: cuidado no idoso, no cardiopata e com diurético. São 240 jatos: 2 frascos de 200." },
         ficha: {
             apresentacoes: "Aerossol 100 mcg por jato, 200 doses.",
             indicacoes: "Broncoespasmo na asma, bronquite crônica e enfisema.",
@@ -237,7 +237,7 @@ registrarMedicamentosAdulto({
             contraindicacoes: "Alergia ao salbutamol.",
             efeitosAdversos: "Tremor, cefaleia, taquicardia; raros: hipocalemia, arritmia.",
             interacoes: "Betabloqueador não seletivo; diuréticos, xantinas e corticoides (potássio).",
-            fonteRevisao: AD_RSP_FONTE("Aerolin spray (GSK)")
+            fonteRevisao: "Dose e duração: padrão JR MED, definido pelo Dr. Jonas em 12/2026. Ficha: bula Aerolin spray (GSK), via Consulta Remédios, consultada em 12/2026."
         }
     },
     "ad_prednisolona_40_5d": {

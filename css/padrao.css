@@ -255,6 +255,8 @@ html[data-theme="dark"] #aplicativo-principal #area-condutas, html[data-theme="d
 #tela-inicio .proc-corpo:not(.vac-corpo) { max-width: 1200px !important; margin-left: auto !important; margin-right: auto !important; width: 100% !important; box-sizing: border-box; }
 /* Página do adulto (adulto/adulto.js; só no teste): mesma largura e título das outras páginas */
 /* Itens do bloco Adulto da tela inicial que ainda não existem (só no teste; os prontos abrem direto) */
+/* Início no computador sem o menu da esquerda (pedido do Dr. Jonas, 12/2026): conteúdo centralizado, até 1200px */
+@media (min-width: 850px) and (orientation: landscape) { #tela-inicio .in-corpo:not(.pag-proc) main { max-width: none !important; padding-left: max(30px, calc((100% - 1200px) / 2)) !important; padding-right: max(30px, calc((100% - 1200px) / 2)) !important; } }
 #tela-inicio .in-row-breve { cursor: default; }
 #tela-inicio .in-row-breve .in-q { filter: saturate(.2) brightness(1.2); }
 #tela-inicio .in-row-breve .in-tx, #tela-inicio .in-row-breve .in-tx small { color: var(--p-legenda); }
