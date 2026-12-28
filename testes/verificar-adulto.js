@@ -150,6 +150,26 @@ const noMenu = new Set();
 }));
 ids.filter(id => !noMenu.has(id)).forEach(id => aviso(`"${id}" não aparece no menu do adulto`));
 
+// ---------- 3b: tela ----------
+/* monta a Prescrição do adulto inteira (adultoHtmlPrescricao) e procura palavra de programação no texto que o médico lê
+   (12/2026: "undefined" aparecia embaixo do nome em 289 cards) */
+console.log('3b. Textos da tela da Prescrição do adulto');
+{
+    const falso = () => new Proxy(function () { }, { get: (t, k) => (k === Symbol.toPrimitive ? () => '' : falso()), set: () => true, apply: () => falso(), construct: () => falso() });
+    const tela = vm.createContext({ console: { log() { }, warn() { } }, document: falso(), window: {}, history: falso(), navigator: falso(), localStorage: falso(), location: { pathname: '/teste/', href: '' }, setTimeout: () => 0, MODO_TESTE: true });
+    tela.window.addEventListener = () => { };
+    const comuns = ['js/base.js', 'adulto/porta.js'];
+    try {
+        vm.runInContext((ler('js/app.js').match(/^function escaparHtml\([\s\S]*?^}/m) || [''])[0], tela);  /* só esta função: o resto do app.js precisa da página */
+        for (const arq of [...comuns, ...porta.ADULTO_ARQUIVOS.filter(u => u !== 'adulto/sala-vermelha.js' && u !== 'adulto/atalhos.js')]) vm.runInContext(ler(arq), tela, { filename: arq });
+        const pagina = vm.runInContext('adultoHtmlPrescricao()', tela);
+        const cards = pagina.split(/(?=<div id="ad-card-)/).slice(1);
+        if (!cards.length) falha('a tela da Prescrição do adulto saiu sem nenhum card');
+        const comErro = cards.filter(c => ruim.test(c.replace(/<[^>]*>/g, ' ')) || /="(undefined|null|NaN)"/.test(c)).map(c => (c.match(/data-nome="([^"]*)"/) || [])[1]);
+        if (comErro.length) falha(`${comErro.length} card(s) com "undefined" (ou parecido) escrito na tela: ${[...new Set(comErro)].slice(0, 5).join('; ')}...`);
+    } catch (e) { falha(`não consegui montar a tela da Prescrição do adulto: ${e.message}`); }
+}
+
 // ---------- 4: fotografia das doses ----------
 console.log('4. Fotografia das doses do adulto');
 const atual = {};

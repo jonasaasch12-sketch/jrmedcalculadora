@@ -260,6 +260,8 @@ o maior risco é um card ou uma receita de adulto aparecer numa tela de criança
 - **Testes próprios:** `node testes/verificar-adulto.js` (separação da pediatria, cálculo em 8 pacientes de teste, menu, fotografia em `testes/referencia-doses-adulto.json`;
   `--atualizar` aceita doses novas). Na publicação (`publicar.yml`, 12/2026), este teste e o conferir-padroes rodam no oficial e no teste como **aviso**; quando `ADULTO_LIBERADO` for true no oficial, a falha de um dos dois passa a **bloquear** sozinha. Rodar à mão antes de publicar. Enquanto o adulto não for liberado, um erro nele não pode travar a publicação da pediatria;
   `testes/verificar.js` (pediatria) não carrega nada de `adulto/`. Toda mudança no adulto confere também que a fotografia das doses da pediatria não mudou.
+  Nenhuma tela mostra palavra de programação ("undefined", "null", "NaN"): o passo 3b do verificar-adulto monta a Prescrição do adulto inteira e reprova (pedido do Dr. Jonas,
+  12/2026). Em `.map(...)`, chamar função de mais de um parâmetro como `x => funcao(x)`: o map manda também o número da posição, e foi isso que escreveu "undefined" em 289 cards.
 - **AGENTE DO ADULTO NÃO MEXE NA PEDIATRIA** (regra do Dr. Jonas, 12/2026: "aqui você é o agente do adulto... não é para mexer nada lá"): nenhum arquivo, nenhuma função
   e nenhum comportamento da pediatria muda por causa do adulto, nem em tempo de execução (não trocar função da pediatria, não fechar/abrir janela dela, não
   interceptar botão dela). Ideia da pediatria só quando o Dr. Jonas sugerir, e entra como **cópia própria no adulto** (nunca chamando a peça da pediatria que guarda dado ou estado).

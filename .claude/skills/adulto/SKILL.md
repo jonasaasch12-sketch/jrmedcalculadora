@@ -63,6 +63,7 @@ O Dr. Jonas não deve precisar ditar padrão de tela de novo.
 
 1. `node testes/verificar.js` (pediatria): nenhuma receita mudada.
 2. `node testes/verificar-adulto.js` (dose nova de propósito: `--atualizar` e mostrar o diff de `testes/referencia-doses-adulto.json`).
+   Reprova também "undefined"/"null"/"NaN" escrito num card (passo 3b). `.map(x => funcao(x))`, nunca `.map(funcao)` quando a função tem 2 parâmetros.
 3. `node testes/conferir-padroes.js`: sem desvio novo.
 4. Fotos (skill `testar-tela`) do Início e da Prescrição da pediatria, para ver que nada mudou, e da tela do adulto.
 5. Publicar pela skill `publicar` (teste primeiro).
