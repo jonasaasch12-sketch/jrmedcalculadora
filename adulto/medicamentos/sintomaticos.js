@@ -270,7 +270,7 @@ registrarMedicamentosAdulto({
     "ad_tramadol_50_cp": {
         cat: "ad-cat-sintomaticos", nome: "Tramadol 50 mg Cápsula", apres: "Cápsula 50 mg (cloridrato de tramadol)",
         kw: "tramadol tramal capsula 50 mg dor moderada intensa opioide",
-        calc: pac => adultoAvisoIdade(pac, 12, "Tramadol cápsula") || { v: "1 cáps", r: `${AD_USO_ORAL}1) CLORIDRATO DE TRAMADOL 50 MG ----------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, DE 6/6 HORAS, SE DOR. NÃO PASSAR DE 8 CÁPSULAS (400 MG) POR DIA.` },
+        calc: pac => adultoAvisoIdade(pac, 12, "Tramadol cápsula") || { v: "1 cáps", r: `${AD_USO_ORAL}1) CLORIDRATO DE TRAMADOL 50 MG ----------- 1 CX\nTOMAR 1 CÁPSULA, VIA ORAL, DE 6/6 HORAS, SE DOR.` },
         detalhes: { indicacao: "Dor moderada a intensa.", dose: "1 cápsula de 6/6 horas (padrão JR MED; bula: 1 a 2 cápsulas por vez, efeito de 4 a 8 horas).", atencao: "Máximo 400 mg por dia. Não usar com IMAO. Acima de 75 anos, rim ou fígado: intervalo maior." },
         ficha: {
             apresentacoes: "Cápsula 50 mg.",
