@@ -49,7 +49,7 @@ O Dr. Jonas não deve precisar ditar padrão de tela de novo.
 - Site que bloqueia acesso automático (Anvisa, BVS, fabricantes): não insistir nem contornar; pedir o PDF ao Dr. Jonas.
 - Fontes divergem: mostrar as duas e perguntar. Não inventar dose, teto, intervalo nem ajuste renal: perguntar.
 - Texto com palavras nossas, sem copiar trechos ou tabelas das fontes; `fonteRevisao` com nome e data da consulta.
-- Tramadol cápsula: a receita termina em "SE DOR.", sem a frase do máximo por dia (pedido do Dr. Jonas, 12/2026; 1 cápsula de 6/6 h = 200 mg, metade do máximo). O máximo fica na ficha e no "atenção" do card. Codeína 30 mg: a receita termina em "SE DOR INTENSA."; o "menor tempo possível, risco de dependência" fica só no "atenção" do card (pedido do Dr. Jonas, 12/2026).
+- Tramadol cápsula: a receita termina em "SE DOR.", sem a frase do máximo por dia (pedido do Dr. Jonas, 12/2026; 1 cápsula de 6/6 h = 200 mg, metade do máximo). O máximo fica na ficha e no "atenção" do card. Codeína 30 mg: a receita termina em "SE DOR INTENSA."; o "menor tempo possível, risco de dependência" fica só no "atenção" do card (pedido do Dr. Jonas, 12/2026). Tramadol injetável (sem "não passar de 400 mg por dia") e paracetamol + codeína (sem "usar o menor tempo possível"): mesma regra, aviso só no card. Paracetamol 500 e 750 mg: a frase do máximo de comprimidos por dia continua na receita.
 - Card novo sempre com ficha completa tirada da bula (mesma regra da pediatria).
 - Recusa (contraindicação, ClCr baixo, gestação): texto começa com `ATENÇÃO:` e sem a linha da via, para o app travar o Copiar.
 
