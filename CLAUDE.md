@@ -156,6 +156,9 @@ js/firebase.js             login e Firestore (módulo); sem e-mail de confirmaç
                            depois do "Sair") e só aparece se a pessoa marcar "Este computador é só meu" (localStorage jrmed_pc_pessoal; googlePermitido() no <head> do index.html, classe html.google-permitido;
                            textos com-google/sem-google). Administrador no computador: só e-mail e senha, sempre (recusarAdminGoogle). Computador não marcado não guarda o e-mail de quem entrou.
                            Conta criada só com o Google: "Esqueci minha senha" cria a senha do JR MED. Mudou a tela de login? Manter essas quatro regras.
+                           **ACESSOS DA EQUIPE (pedido do Dr. Jonas, 12/2026):** Menu → Usuários cadastrados → "Acesso: ... Mudar": Comum, Equipe ou Administrador. Só a conta dele (o dono, EMAILS_ADMIN) dá e tira acesso.
+                           Administrador = tudo menos dar acesso; Equipe = entra no /teste/ e lê as sugestões, sem editar e sem ver cadastros (NIVEIS_ACESSO). Firestore `acessos_equipe/{uid}` ({nivel, desde}; precisa da regra publicada).
+                           Nunca pôr e-mail de outra pessoa no código (o repositório é público). Tela que depende do acesso: window.usuarioEhAdmin (administrador) ou window.usuarioVeSugestoes (qualquer um da equipe); a trava de verdade é a regra.
 privacidade.html, termos.html  Política de Privacidade e Termos de Uso (LGPD; contato jrmedprescricao@gmail.com). Mudou o texto?
                            Subir VERSAO_TERMOS em js/cadastro.js (todos aceitam de novo). "Meus dados" (ver/corrigir/baixar/excluir) em js/firebase.js
 sw.js                      modo offline (rede primeiro)

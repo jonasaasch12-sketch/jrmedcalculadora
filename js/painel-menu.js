@@ -63,7 +63,7 @@ function atualizarMenu() {
     ["menu-geral", "painelConfig"].forEach(id => document.getElementById(id)?.classList.toggle("cor-adulto", verde));
     document.getElementById("btnSugerir").style.display = sugestoesAtivo() ? "" : "none";
     let adm = document.getElementById("btnSugestoesAdm");
-    if (adm) adm.style.display = sugestoesAtivo() && window.usuarioEhAdmin ? "" : "none";
+    if (adm) adm.style.display = sugestoesAtivo() && window.usuarioVeSugestoes ? "" : "none";
     menuVersao();
 }
 // Versão do app = número do modo offline (CACHE_NOME, sw.js): um número só para manter
@@ -182,7 +182,7 @@ function sugVerNoApp(s) {
 
 // ===== Avisos: bolinha no Menu e quadro na tela inicial =====
 function sugAvisos() {
-    let minhas = sugestoesAtivo() ? sugNovasParaMim() : [], adm = sugestoesAtivo() && window.usuarioEhAdmin ? sugAbertas().length : 0;
+    let minhas = sugestoesAtivo() ? sugNovasParaMim() : [], adm = sugestoesAtivo() && window.usuarioVeSugestoes ? sugAbertas().length : 0;
     document.body.classList.toggle("menu-com-aviso", minhas.length + adm > 0);
     let selo = (id, n) => { let el = document.getElementById(id); if (el) { el.textContent = n || ""; el.style.display = n ? "" : "none"; } };
     selo("seloSugerir", minhas.length); selo("seloSugestoesAdm", adm);
@@ -197,7 +197,7 @@ function sugAvisos() {
 window.aoReceberMinhasSugestoes = (lista, erro) => { sugErro = erro ? sugErroTexto(erro) : ""; sugMinhas = lista.sort((a, b) => sugMs(b.criadoEm) - sugMs(a.criadoEm)); sugDesenharMinhas(); sugAvisos(); };
 window.aoReceberTodasSugestoes = (lista, erro) => { sugErroAdm = erro ? sugErroTexto(erro) : ""; sugTodas = lista; sugDesenharAdm(); sugAvisos(); };
 
-// ===== Sugestões: administrador =====
+// ===== Sugestões recebidas: a equipe lê, só o administrador responde =====
 function sugAbrirAdm() { menuJanela("Sugestões recebidas", `<div id="sugAdmLista"></div>`); sugDesenharAdm(); }
 const SUG_FILTROS = { abertas: ["Novas", s => s.status === "nova"], analise: ["Em análise", s => s.status === "analise"], feitas: ["Respondidas", s => s.status === "adicionada" || s.status === "nao"] };
 function sugDesenharAdm() {
@@ -208,12 +208,12 @@ function sugDesenharAdm() {
     let lista = sugTodas.filter(SUG_FILTROS[sugFiltro][1]);
     caixa.innerHTML = (sugErroAdm ? `<p class="mn-msg ruim">${escaparHtml(sugErroAdm)}</p>` : "") +
         `<div class="usu-filtros">${Object.entries(SUG_FILTROS).map(([id, [t, f]]) => `<button type="button" class="usu-filtro" aria-pressed="${id === sugFiltro}" data-mn="filtro" data-id="${id}">${t} (${sugTodas.filter(f).length})</button>`).join("")}</div>` +
-        (lista.length ? lista.map(s => { let id = escaparHtml(s.id), erro = s.tipo === "erro"; return sugItem({ ...s, visto: true }, `<div class="sug-quem">${escaparHtml(s.nome || "Sem nome")}</div>
+        (lista.length ? lista.map(s => { let id = escaparHtml(s.id), erro = s.tipo === "erro"; return sugItem({ ...s, visto: true }, `<div class="sug-quem">${escaparHtml(s.nome || "Sem nome")}</div>${window.usuarioEhAdmin ? `
             <details data-id="${id}"${abertos.has(s.id) ? " open" : ""}><summary>Responder</summary>
                 <label class="mn-rotulo">Resposta (opcional)<textarea class="form-textarea" rows="2" maxlength="${SUG_MAX_TEXTO}" data-campo="resposta:${id}"></textarea></label>
                 <label class="mn-rotulo">Nome para achar na busca do app (opcional)<input class="form-input" maxlength="80" data-campo="busca:${id}" placeholder="Ex.: amoxicilina"></label>
                 <div class="mn-botoes">${[["adicionada", erro ? "Corrigi" : "Adicionei"], ["analise", "Em análise"], ["nao", erro ? "Está certo" : "Não vai entrar"]].map(([st, t], i) => `<button type="button" class="mn-btn${i ? " mn-btn-2" : ""}" data-mn="responder" data-id="${id}" data-st="${st}">${t}</button>`).join("")}</div>
-                <p class="mn-dica">Ao tocar, quem enviou é avisado dentro do app.</p></details>`); }).join("") : `<p class="mn-txt">Nada aqui por enquanto.</p>`);
+                <p class="mn-dica">Ao tocar, quem enviou é avisado dentro do app.</p></details>` : ""}`); }).join("") : `<p class="mn-txt">Nada aqui por enquanto.</p>`);
     caixa.querySelectorAll("[data-campo]").forEach(c => { let [campo, id] = c.dataset.campo.split(":"); c.value = rascunho[c.dataset.campo] ?? (sugTodas.find(s => s.id === id)?.[campo] || ""); });
 }
 
