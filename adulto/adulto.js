@@ -309,7 +309,7 @@ function adultoHtmlPrescricao() {
             let hosp = adultoEhHosp(p.nome);
             cards += `<div class="subtype-group" id="${e(c.id)}-s${i}"><div class="sub-type-title${hosp ? " sub-type-hosp" : ""}"${hosp ? ` style="--cor-cat:${cor}"` : ""}><span>${hosp ? `🏥 ${e(p.nome)} 🏥` : e(p.nome)}</span></div>`
                 + adultoHtmlAtalhos(p, cats)
-                + (p.remedios || []).filter(ch => farmaciaAdulto[adultoIdDaChave(ch)]).map(adultoHtmlCard).join("") + `</div>`;
+                + (p.remedios || []).filter(ch => farmaciaAdulto[adultoIdDaChave(ch)]).map(ch => adultoHtmlCard(ch)).join("") + `</div>`;
         });
         cards += `</div>`;
     });
