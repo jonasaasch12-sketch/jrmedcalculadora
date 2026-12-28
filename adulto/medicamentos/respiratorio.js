@@ -237,7 +237,7 @@ registrarMedicamentosAdulto({
             contraindicacoes: "Alergia ao salbutamol.",
             efeitosAdversos: "Tremor, cefaleia, taquicardia; raros: hipocalemia, arritmia.",
             interacoes: "Betabloqueador não seletivo; diuréticos, xantinas e corticoides (potássio).",
-            fonteRevisao: AD_RSP_FONTE("Aerolin spray (GSK)")
+            fonteRevisao: "Dose e duração: padrão JR MED, definido pelo Dr. Jonas em 12/2026. Ficha: bula Aerolin spray (GSK), via Consulta Remédios, consultada em 12/2026."
         }
     },
     "ad_prednisolona_40_5d": {
