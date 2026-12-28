@@ -1135,18 +1135,19 @@ function copiarReceitaCompleta() {
 // ===================================================== 
 // MODO ESCURO E TAMANHO DA FONTE (preferência por aparelho)
 // ===================================================== 
+// Tema: claro, escuro ou automático (segue o aparelho). Escolhido no Menu (12/2026).
+const temaDoAparelho = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+function temaSalvo() { try { let t = localStorage.getItem('jrmed_tema'); return t === 'escuro' || t === 'auto' ? t : 'claro'; } catch (e) { return 'claro'; } }
 function aplicarTemaSalvo() {
-    let tema = localStorage.getItem('jrmed_tema') || 'claro';
-    document.documentElement.setAttribute('data-theme', tema === 'escuro' ? 'dark' : 'light');
-    let btn = document.getElementById('btnTema');
-    btn.setAttribute('aria-pressed', tema === 'escuro' ? 'true' : 'false');
-    btn.classList.toggle('ligado', tema === 'escuro');
+    let tema = temaSalvo(), escuro = tema === 'escuro' || (tema === 'auto' && !!temaDoAparelho && temaDoAparelho.matches);
+    document.documentElement.setAttribute('data-theme', escuro ? 'dark' : 'light');
+    document.querySelectorAll('#escolhaTema [data-tema]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tema === tema ? 'true' : 'false'));
 }
-function alternarTema() {
-    let atual = localStorage.getItem('jrmed_tema') || 'claro';
-    localStorage.setItem('jrmed_tema', atual === 'claro' ? 'escuro' : 'claro');
+function escolherTema(tema) {
+    try { localStorage.setItem('jrmed_tema', tema); } catch (e) { }
     aplicarTemaSalvo();
 }
+if (temaDoAparelho && temaDoAparelho.addEventListener) temaDoAparelho.addEventListener('change', aplicarTemaSalvo);
 
 /* Tamanho do texto em degraus fixos de 10% (90% a 130%), sempre passando pelo 100%. Antes o mínimo era 85% e, depois de bater
    nele, a conta seguia de 5 em 5 (95%, 105%...) sem nunca voltar a 100% (relato do Dr. Jonas, 12/2026): o valor salvo é

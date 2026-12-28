@@ -411,6 +411,7 @@ document.getElementById('btnNovoPaciente').addEventListener('click', () => {
 });
 // Menu de configurações (painel lateral): fonte, tema, equipe e sair ficam aqui, não no cabeçalho.
 function abrirConfig() {
+    atualizarMenu(); /* js/painel-menu.js */
     document.body.classList.add('config-aberto');
     document.getElementById('painelConfig').setAttribute('aria-hidden', 'false');
 }
@@ -423,7 +424,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.b
 ['btnAddMed', 'btnCategorias', 'btnUsuarios'].forEach(id => document.getElementById(id).addEventListener('click', fecharConfig));
 document.getElementById('btnUsuarios').addEventListener('click', () => { abrirModal('modalUsuarios'); if (window.carregarUsuarios) window.carregarUsuarios(); });
 
-document.getElementById('btnTema').addEventListener('click', alternarTema);
+document.getElementById('escolhaTema').addEventListener('click', ev => { let b = ev.target.closest('[data-tema]'); if (b) escolherTema(b.dataset.tema); });
 document.getElementById('btnFontPlus').addEventListener('click', () => ajustarFonte(0.1));
 document.getElementById('btnFontMinus').addEventListener('click', () => ajustarFonte(-0.1));
 document.getElementById('btnAddMed').addEventListener('click', () => abrirModal('modalAddMed'));
