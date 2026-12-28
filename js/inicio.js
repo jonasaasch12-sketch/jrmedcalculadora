@@ -28,7 +28,8 @@ const INICIO_ICONES = {
     seta: '<path d="m9 5 7 7-7 7"/>',
     receita: '<path d="M6 2.5h9l3.5 3.5v15.5H6z"/><path d="M9 9h6M9 13h6M9 17h4"/>',
     lista: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
-    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    sino: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21h4"/>'
 };
 function inIcone(nome) { return `<svg class="in-i" viewBox="0 0 24 24" aria-hidden="true">${INICIO_ICONES[nome] || ""}</svg>`; }
 function inQuad(nome, cor, grande) { return `<div class="in-q${grande ? " grande" : ""}" style="background:${cor}">${inIcone(nome)}</div>`; }
@@ -106,8 +107,6 @@ function htmlInicio() {
     let nome = (p.nome || u.nome || "").trim();
     let primeiro = nome ? nome.split(/\s+/)[0] : "";
     let titulo = primeiro ? "Olá, " + primeiro : "Início";
-    let atividade = { medico: "Médico(a)", enfermeiro: "Enfermeiro(a)", farmaceutico: "Farmacêutico(a)", academico: "Acadêmico(a)" }[p.atividade] || "";
-    let papel = [atividade, window.usuarioEhAdmin ? "Administrador" : ""].filter(Boolean).join(" · ");
     let data = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
     data = data.charAt(0).toUpperCase() + data.slice(1);
     let teste = typeof MODO_TESTE !== "undefined" && MODO_TESTE;
@@ -122,11 +121,6 @@ function htmlInicio() {
         ? `<button type="button" class="in-row" data-ir="adulto-${i.d}">${inQuad(i.ic, "var(--in-adu)")}<div class="in-tx">${e(i.t)}<small>${e(i.s)}</small></div><span class="in-d">${inIcone("seta")}</span></button>`
         : `<div class="in-row${aduAberto ? " in-row-breve" : ""}">${inQuad(i.ic, "var(--in-adu)")}<div class="in-tx">${e(i.t)}<small>${e(i.s)}</small></div>${aduAberto ? '<span class="in-d">Em breve</span>' : ""}</div>`).join("");
 
-    let menuPed = ped.map(i => `<button type="button" class="in-it" data-ir="${i.d}">${inIcone(i.ic)}${e(i.t)}</button>`).join("");
-    let menuAdu = INICIO_ADULTO.slice(0, 3).map(i => aduPronto(i)
-        ? `<button type="button" class="in-it" data-ir="adulto-${i.d}">${inIcone(i.ic)}${e(i.t)}</button>`
-        : `<div class="in-it off">${inIcone(i.ic)}${e(i.t)}<span class="in-mt">Em breve</span></div>`).join("");
-
     return `
   <header class="in-topo-cel">
     <div class="in-logo-cel"><div class="in-lg">JR</div><div><b>JR MED</b><small>Prescrição e condutas médicas</small></div></div>
@@ -137,18 +131,10 @@ function htmlInicio() {
   <button type="button" class="in-menu" data-ir="menu">${inIcone("menu")}Menu</button>
 </header>
 <div class="in-corpo">
-<aside>
-  <div class="in-marca"><div class="in-lg">JR</div>JR MED${teste ? ' <span class="in-teste">TESTE</span>' : ""}</div>
-  <label class="in-busca">${inIcone("lupa")}<input id="inicioBuscaLado" placeholder="Buscar" autocomplete="off"></label>
-  <button type="button" class="in-it on">${inIcone("casa")}Início</button>
-  <div class="in-grp">Pediatria</div>${menuPed}
-  <div class="in-grp">Adulto</div>${menuAdu}
-  <div class="in-esp"></div>
-  <div class="in-user"><div class="in-av">${e((primeiro || u.email || "?").charAt(0).toUpperCase())}</div><div><span class="in-nome">${e(nome || u.email || "")}</span><small>${e(papel || u.email || "")}</small></div><button type="button" class="in-sair" data-ir="sair">Sair</button></div>
-</aside>
 <main>
   <div class="in-data">${e(data)}</div>
   <h1>${e(titulo)}</h1>
+  <div id="inicioAviso"></div>
   <label class="in-busca">${inIcone("lupa")}<input id="inicioBusca" placeholder="Buscar remédio, doença ou conduta" autocomplete="off"></label>
   <div class="in-areas">
     <section class="in-area">
@@ -206,6 +192,7 @@ function montarInicio() {
     paginaAtual = null;
     tela.innerHTML = htmlInicio();
     inicioKitsHtml(); inicioRecentesHtml();
+    if (typeof sugAvisos === "function") sugAvisos();   /* resposta a uma sugestão (js/painel-menu.js) */
     if (typeof carregarAtalhosMeus === "function") carregarAtalhosMeus().then(inicioKitsHtml).catch(() => { });
     if (!inicioMontada) {
         inicioMontada = true;
@@ -220,7 +207,7 @@ function montarInicio() {
             }
         });
         tela.addEventListener("keydown", (ev) => {
-            if (ev.key !== "Enter" || !ev.target.matches("#inicioBusca, #inicioBuscaLado")) return;
+            if (ev.key !== "Enter" || !ev.target.matches("#inicioBusca")) return;
             let q = ev.target.value.trim(); if (!q) return;
             ev.preventDefault();
             irDoInicio("prescricao", q);
@@ -247,7 +234,7 @@ function mostrarAppDoInicio() {
     if (typeof atualizarAlturaTopo === "function") atualizarAlturaTopo();
 }
 function irDoInicio(destino, busca) {
-    if (destino === "sair") { if (window.sairDaConta) sairDaConta(); return; }
+    if (destino === "menu") { abrirConfig(); return; }   /* o Menu abre por cima da tela em que a pessoa está */
     if (destino.startsWith("adulto-")) { if (typeof abrirAdulto === "function") abrirAdulto(destino.slice(7)); return; }
     mostrarAppDoInicio();
     /* passo no histórico (o voltar retorna à tela inicial); Condutas grava o próprio passo em trocarModo */
@@ -263,7 +250,6 @@ function irDoInicio(destino, busca) {
     if (destino === "emergencia") irParaCategoria("cat-pals");
     else if (destino === "exame") irParaCategoria("cat-exame-fisico");
     else if (destino === "atalhos") { if (typeof abrirAtalhos === "function") abrirAtalhos(); }
-    else if (destino === "menu") { if (typeof abrirConfig === "function") abrirConfig(); }
     else if (destino === "receita") { window.scrollTo(0, 0); if (typeof abrirModal === "function") abrirModal("modalCarrinho"); }
     else window.scrollTo(0, 0);
 }
@@ -314,14 +300,14 @@ window.addEventListener("popstate", (ev) => {
 // Vale na tarja da Prescrição/Condutas e nas páginas abertas pela tela inicial (Calendário vacinal, Procedimentos...).
 document.addEventListener("click", (ev) => {
     if (!inicioAtivo() || !ev.target.closest) return;
-    if (!ev.target.closest(".header-banner .header-left, #tela-inicio .in-b-l, #tela-inicio .in-logo-cel, #tela-inicio .in-marca")) return;
+    if (!ev.target.closest(".header-banner .header-left, #tela-inicio .in-b-l, #tela-inicio .in-logo-cel")) return;
     let tela = document.getElementById("tela-inicio");
     if (tela && tela.style.display === "flex") {
         if (typeof voltarDaPagina === "function") voltarDaPagina(); else { montarInicio(); window.scrollTo(0, 0); }
     } else mostrarInicio();
 });
 
-// Botões para voltar ao início: "‹ Início" no cabeçalho (computador), aba na barra do celular e item no Menu.
+// Botões para voltar ao início: "‹ Início" no cabeçalho (computador), aba na barra do celular.
 function instalarBotoesInicio() {
     if (!inicioAtivo()) return;
     /* O "‹ Início" da tarja saiu: no computador o Início fica no topo da lateral (js/app.js) e nas Condutas, fora da tarja (condutas/condutas.js) */
@@ -332,14 +318,6 @@ function instalarBotoesInicio() {
         b.innerHTML = inIcone("casa") + "Início";
         b.addEventListener("click", () => mostrarInicio());
         barra.insertBefore(b, barra.firstChild);
-    }
-    let drawer = document.querySelector("#painelConfig .config-conta");
-    if (drawer && !document.getElementById("btnInicioCfg")) {
-        let sec = document.createElement("div");
-        sec.className = "config-secao";
-        sec.innerHTML = '<button type="button" id="btnInicioCfg" class="config-acao" title="Voltar à tela inicial">' + inIcone("casa") + ' Tela inicial</button>';
-        drawer.parentNode.insertBefore(sec, drawer.nextSibling);
-        sec.querySelector("button").addEventListener("click", () => mostrarInicio());
     }
 }
 

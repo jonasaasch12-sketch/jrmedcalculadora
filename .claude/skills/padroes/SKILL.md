@@ -25,6 +25,7 @@ consequências que explicam quase todas as regras abaixo:
 | `js/app.js` | Cards, busca, cálculo, alergias, receita, tema e tamanho da letra |
 | `js/formularios.js` | Modais da equipe (remédio, categorias, ficha) e a inicialização |
 | `js/cadastro.js`, `js/digital.js` | Cadastro profissional e desbloqueio por digital |
+| `js/painel-menu.js` | Menu (painel lateral), janelas dele e sugestões da equipe |
 | `js/atalhos.js`, `js/inicio.js` | Atalhos ⚡ e tela inicial |
 | `js/firebase.js` | Login e banco. É **módulo**: não divide variáveis com os outros |
 | `condutas/` | `condutas.js` e `condutas.css` (motor) e um arquivo por doença |
@@ -33,7 +34,7 @@ consequências que explicam quase todas as regras abaixo:
 | `testes/` | `verificar.js` (doses) e `conferir-padroes.js` (organização). Não vai para o site |
 
 Ordem dos scripts: `base` → `modo-teste` → `registro` → categorias de remédio → `menu` → `grupos` →
-`fontes` → `cadastro` → `digital` → `app` → `formularios` → `atalhos` → `condutas.js` → condutas →
+`fontes` → `cadastro` → `digital` → `app` → `painel-menu` → `formularios` → `atalhos` → `condutas.js` → condutas →
 `inicio` → `firebase` (módulo).
 
 ## Arquivo novo
@@ -95,7 +96,7 @@ risco real na tela de usuários.
 | Texto | `#212b32` (título e corpo), `#5b6670` (legenda), fonte Inter |
 
 - **Página nova aberta pela tela inicial:** é uma página do app, como a Prescrição e as Condutas, não uma cópia
-  da tela inicial: tarja azul com o logotipo e o subtítulo "Prescrição e condutas médicas", sem a lateral do início,
+  da tela inicial: tarja azul com o logotipo e o subtítulo "Prescrição e condutas médicas", sem menu lateral (a tela inicial também não tem),
   só o "🏠 Início" para voltar (pedido do Dr. Jonas, 11/2026). Modelo: `js/procedimentos.js` (`procModoPagina`).
 - Toda mudança de tela é testada no celular e no computador, no claro e no escuro: skill `testar-tela`.
 

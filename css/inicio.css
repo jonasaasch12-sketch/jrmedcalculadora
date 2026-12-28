@@ -7,39 +7,19 @@
     --in-bg: #f5f5f7; --in-card: #fff; --in-txt: #1d1d1f; --in-sec: #6e6e73; --in-ter: #86868b;
     --in-linha: rgba(0, 0, 0, .08); --in-azul: #0071e3; --in-lista: #f5f5f7; --in-busca: rgba(0, 0, 0, .055);
     --in-ped: #0a84ff; --in-adu: #30b0a0; --in-cond: #af52de; --in-emer: #ff3b30; --in-exa: #34c759; --in-ata: #ff9f0a;
-    --in-aside: rgba(236, 236, 240, .75); --in-on: rgba(0, 113, 227, .12);
     font-family: -apple-system, "SF Pro Text", Inter, system-ui, sans-serif; color: var(--in-txt);
     letter-spacing: -.01em; min-height: 100vh; -webkit-font-smoothing: antialiased;
 }
 html[data-theme="dark"] #tela-inicio {
     --in-bg: #000; --in-card: #1c1c1e; --in-txt: #f5f5f7; --in-sec: #a1a1a6; --in-ter: #8e8e93;
     --in-linha: rgba(255, 255, 255, .1); --in-azul: #0a84ff; --in-lista: #2c2c2e; --in-busca: rgba(255, 255, 255, .1);
-    --in-aside: #141416; --in-on: rgba(10, 132, 255, .22);
 }
 #tela-inicio button:not(:where(.calc-ferramenta button)) { /* os botões das calculadoras das condutas mantêm o próprio estilo */  font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; letter-spacing: inherit; }
 #tela-inicio svg.in-i { width: 18px; height: 18px; stroke-width: 1.7; }
 #tela-inicio .in-q { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: #fff; flex: none; }
 #tela-inicio .in-q svg.in-i { width: 17px; height: 17px; stroke-width: 2; }
 
-/* barra lateral (computador) */
-#tela-inicio aside { width: 264px; flex: none; background: var(--in-aside); border-right: 1px solid var(--in-linha); padding: 22px 14px; display: flex; flex-direction: column; gap: 2px; position: sticky; top: 0; height: 100vh; }
-#tela-inicio .in-marca { display: flex; align-items: center; gap: 9px; padding: 0 8px 18px; font-weight: 700; font-size: 17px; letter-spacing: -.02em; }
 #tela-inicio .in-lg { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(160deg, #2b8cff, #0057c2); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; letter-spacing: 0; }
-#tela-inicio .in-marca .in-teste { font-size: 10px; font-weight: 800; background: #ff3b30; color: #fff; padding: 2px 6px; border-radius: 99px; letter-spacing: .02em; }
-#tela-inicio .in-grp { font-size: 11.5px; font-weight: 600; color: var(--in-ter); padding: 14px 10px 5px; }
-#tela-inicio .in-it { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; font-size: 14.5px; width: 100%; }
-#tela-inicio .in-it svg.in-i { color: var(--in-azul); }
-#tela-inicio .in-it:hover { background: var(--in-on); }
-#tela-inicio .in-it.on { background: var(--in-on); color: var(--in-azul); font-weight: 600; }
-#tela-inicio .in-it .in-mt { margin-left: auto; font-size: 11.5px; color: var(--in-ter); }
-#tela-inicio .in-it.off { color: var(--in-ter); cursor: default; }
-#tela-inicio .in-it.off:hover { background: none; }
-#tela-inicio .in-it.off svg.in-i { color: var(--in-ter); }
-#tela-inicio .in-esp { flex: 1; }
-#tela-inicio .in-user { display: flex; align-items: center; gap: 10px; padding: 10px; border-top: 1px solid var(--in-linha); margin-top: 10px; font-size: 13.5px; }
-#tela-inicio .in-av { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(160deg, #9aa4b2, #6b7280); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 13px; flex: none; }
-#tela-inicio .in-user small { display: block; color: var(--in-ter); font-size: 12px; }
-#tela-inicio .in-user .in-sair { margin-left: auto; color: var(--in-azul); font-size: 13px; }
 
 /* conteúdo */
 #tela-inicio main { flex: 1; max-width: 1180px; min-width: 0; }
@@ -96,7 +76,6 @@ html[data-theme="dark"] #tela-inicio .in-tab { background: rgba(22, 22, 24, .88)
     #tela-inicio .in-logo-cel b { display: block; line-height: 1.1; }
     #tela-inicio .in-logo-cel small { display: block; }
     #tela-inicio .in-topo-cel .in-teste { font-size: 10px; font-weight: 800; background: #ff3b30; padding: 3px 7px; border-radius: 99px; }
-    #tela-inicio aside { display: none; }
     #tela-inicio main { padding: 18px 16px 110px; }
     #tela-inicio .in-data { font-size: 12.5px; }
     #tela-inicio main .in-busca { margin: 12px 0 0; max-width: none; font-size: 16px; }
@@ -263,11 +242,11 @@ html.estilo-apple .login-box .login-input { border-radius: 10px; border: 1px sol
 html.estilo-apple .login-box .login-input:focus { border-color: #005eb8; box-shadow: 0 0 0 3px rgba(0,94,184,.15); }
 html.estilo-apple #tela-login, html.estilo-apple .login-container { background: #f2f4f7 !important; }
 
-/* ===== Início no computador: mesma faixa azul e mesma barra lateral da Prescrição (opção 1, aprovada 11/2026; só no teste) ===== */
+/* ===== Início no computador: mesma faixa azul da Prescrição, sem menu lateral (pedido do Dr. Jonas, 12/2026) ===== */
 #tela-inicio .in-corpo { display: flex; flex: 1; min-height: 0; }
 @media (min-width: 850px) and (orientation: landscape) {
-    /* Tela fixa (computador e tablet na horizontal): a faixa azul e a barra lateral ficam no lugar.
-       Só a área da direita rola, se o conteúdo for maior que a tela. Sem display forçado aqui:
+    /* Tela fixa (computador e tablet na horizontal): a faixa azul fica no lugar.
+       Só a área de baixo rola, se o conteúdo for maior que a tela. Sem display forçado aqui:
        js/inicio.js esconde a tela (display:none) ao abrir a Prescrição ou as Condutas. */
     #tela-inicio { flex-wrap: wrap; align-content: flex-start; height: 100vh; overflow: hidden; }
     body.na-tela-inicio { padding: 0 !important; overflow: hidden; }
@@ -281,16 +260,8 @@ html.estilo-apple #tela-login, html.estilo-apple .login-container { background: 
     #tela-inicio .in-corpo { display: flex; flex: 0 0 100%; min-height: 0; height: calc(100vh - 58px); }
     #tela-inicio .in-band small { display: block; opacity: .85; }
     #tela-inicio .in-band .in-teste { font-size: 10px; font-weight: 800; background: #e0342f; padding: 2px 7px; border-radius: 99px; margin-left: 6px; vertical-align: middle; }
-    #tela-inicio aside { flex: none; position: relative; width: 232px; height: 100%; }
     #tela-inicio main { flex: 1 1 0; min-width: 0; height: 100%; overflow-y: auto; padding: 18px 30px 14px; }
-    #tela-inicio .in-marca, #tela-inicio aside .in-busca { display: none; }
     html:not([data-theme="dark"]) #tela-inicio { --in-bg: #f0f4f5; }
-    html:not([data-theme="dark"]) #tela-inicio aside { background: #f2f4f7; border-right: 1px solid #d8dde0; width: 232px; padding-top: 18px; }
-    html:not([data-theme="dark"]) #tela-inicio aside::before { content: "Navegação"; text-transform: uppercase; display: block; font-size: 11px; font-weight: 700; color: #5b6670; letter-spacing: .04em; padding: 6px 10px 8px; }
-    html:not([data-theme="dark"]) #tela-inicio .in-it { font-size: 14px; color: #212b32; }
-    html:not([data-theme="dark"]) #tela-inicio .in-it svg.in-i { color: #212b32; }
-    html:not([data-theme="dark"]) #tela-inicio .in-it.on { background: #fff; color: #005eb8; font-weight: 700; box-shadow: inset 3px 0 0 #005eb8; }
-    html:not([data-theme="dark"]) #tela-inicio .in-it.on svg.in-i, html:not([data-theme="dark"]) #tela-inicio .in-it:not(.off) svg.in-i { color: #005eb8; }
     html:not([data-theme="dark"]) #tela-inicio main { max-width: none; padding: 18px 30px 14px; }
     html:not([data-theme="dark"]) #tela-inicio main .in-busca { background: #fff; border: 1px solid #cfd6de; max-width: none; margin: 12px 0 0; }
     html:not([data-theme="dark"]) #tela-inicio .in-area { background: #fff; padding: 14px; }
@@ -400,7 +371,6 @@ html[data-theme="dark"] #tela-inicio .proc-dica, html[data-theme="dark"] #tela-i
 /* ===== Tela inicial no celular: topo azul com o logotipo, igual à tarja do computador (pedido do Dr. Jonas, 11/2026) ===== */
 
 /* Procedimentos como página própria (igual Prescrição e Condutas): sem a lateral da tela inicial */
-#tela-inicio .in-corpo.pag-proc aside { display: none; }
 #tela-inicio .in-corpo.pag-proc main { max-width: none; padding-top: 16px; }
 #tela-inicio .in-corpo.pag-proc .cond-inicio-linha { margin: 0 0 8px -10px; }
 #tela-inicio .in-corpo.pag-proc .proc-voltar { margin-top: 4px; }
@@ -581,9 +551,8 @@ html[data-theme="dark"] #tela-inicio .busca-sugestoes { background: #17212b; bor
 html[data-theme="dark"] #tela-inicio button.busca-item { color: #e6edf3; }
 html[data-theme="dark"] #tela-inicio button.busca-item.on, html[data-theme="dark"] #tela-inicio button.busca-item:hover { background: #1d2833; }
 html[data-theme="dark"] #tela-inicio .busca-tx small, html[data-theme="dark"] #tela-inicio .busca-vazio { color: #9aa4ad; }
-#tela-inicio aside .busca-sugestoes { right: auto; width: min(400px, 90vw); }
 /* Logotipo e nome clicáveis: voltam à tela inicial (js/inicio.js) */
-.header-banner .header-left, #tela-inicio .in-b-l, #tela-inicio .in-logo-cel, #tela-inicio .in-marca { cursor: pointer; -webkit-tap-highlight-color: transparent; } /* centralizada no computador (pedido do Dr. Jonas) */
+.header-banner .header-left, #tela-inicio .in-b-l, #tela-inicio .in-logo-cel { cursor: pointer; -webkit-tap-highlight-color: transparent; } /* centralizada no computador (pedido do Dr. Jonas) */
 /* Sala vermelha: medicação em destaque (opção escolhida pelo Dr. Jonas, 11/2026): nome grande e a dose logo abaixo, numa etiqueta na cor do bloco */
 #tela-inicio .sv-item { border-left: 5px solid var(--sv-cor); }
 #tela-inicio .sv-item summary { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px; }

@@ -13,7 +13,7 @@ const MESES_PERFIL = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho"
 const TEXTO_ACEITE_PERFIL = "Declaro que as informações são verdadeiras, que sou profissional ou estudante da área da saúde e que entendo que o JR MED é ferramenta de apoio: doses e condutas devem ser conferidas pelo prescritor.";
 // Versão dos Termos de Uso e da Política de Privacidade (termos.html / privacidade.html).
 // Mudou a versão = todos aceitam de novo no próximo acesso.
-const VERSAO_TERMOS = "2026-12";
+const VERSAO_TERMOS = "2027-01";
 const TEXTO_ACEITE_TERMOS = 'Li e concordo com os <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.';
 
 function escPerfil(t) { return String(t ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch])); }
@@ -114,17 +114,47 @@ function lerFormPerfil(px) {
     return { perfil };
 }
 
+// O que falta no cadastro, item por item (lista vazia = completo). As mesmas exigências do formulário (lerFormPerfil):
+// mudou lá, mudar aqui. tipo: "dados" = falta preencher; "formatura" = a previsão já passou; "termos" = só falta aceitar os Termos.
+// Usada na entrada do app (pendenciaPerfil) e na tela Usuários do administrador.
+function faltasPerfil(p) {
+    p = p || {};
+    let faltas = [], falta = (texto, tipo) => faltas.push({ texto, tipo: tipo || "dados" });
+    let nome = String(p.nome || "").trim(), a = ATIVIDADES_PERFIL[p.atividade];
+    if (nome.split(/\s+/).filter(x => x.length >= 2).length < 2) falta(nome ? "sobrenome" : "nome completo");
+    if (!a) falta("atividade");
+    else if (a.conselho) {
+        if ((String(p.registro || "").match(/\d/g) || []).length < 3) falta(`número do ${a.conselho}`);
+        if (!p.uf) falta(`UF do ${a.conselho}`);
+    } else {
+        if (String(p.instituicao || "").trim().length < 3) falta("faculdade");
+        if (!p.formaturaMes || !p.formaturaAno) falta("previsão de formatura");
+        else if (fimDaFormatura(p.formaturaMes, p.formaturaAno) < new Date()) falta(`CRM (a formatura era prevista para ${String(p.formaturaMes).padStart(2, '0')}/${p.formaturaAno})`, "formatura");
+    }
+    if (!p.aceiteEm) falta("declaração de que é da área da saúde");
+    if (!(String(p.aceiteVersao || "") >= VERSAO_TERMOS)) /* ">=": aceite de versão mais nova (teste) vale no oficial */
+        falta(p.aceiteVersao ? "aceite da versão nova dos Termos e da Privacidade" : "aceite dos Termos e da Privacidade", "termos");
+    return faltas;
+}
+
+// "completo", "termos" (dados completos, só falta aceitar os Termos), "vazio" (fez o login e não preencheu nada) ou "incompleto".
+function situacaoPerfil(p) {
+    let faltas = faltasPerfil(p);
+    if (!faltas.length) return "completo";
+    if (faltas.every(f => f.tipo === "termos")) return "termos";
+    return p && (p.nome || p.atividade) ? "incompleto" : "vazio";
+}
+
 // null = perfil completo. Senão, o motivo (texto) para pedir que complete.
 function pendenciaPerfil(p) {
-    if (!p || !p.nome || !ATIVIDADES_PERFIL[p.atividade] || !p.aceiteEm) return "Para continuar usando o JR MED, complete o seu cadastro profissional.";
-    if (!(String(p.aceiteVersao || "") >= VERSAO_TERMOS)) return /* ">=": aceite de versão mais nova (teste) vale no oficial */ "Publicamos os Termos de Uso e a Política de Privacidade do JR MED (LGPD). Confira os seus dados, leia os documentos e marque o aceite no final.";
-    if (ATIVIDADES_PERFIL[p.atividade].conselho && (!p.registro || !p.uf)) return `Falta informar o seu ${ATIVIDADES_PERFIL[p.atividade].conselho} e a UF.`;
-    if (p.atividade === 'academico') {
-        if (!p.formaturaMes || !p.formaturaAno || !p.instituicao) return "Falta informar a faculdade e a previsão de formatura.";
-        if (fimDaFormatura(p.formaturaMes, p.formaturaAno) < new Date())
-            return `A sua previsão de formatura (${MESES_PERFIL[p.formaturaMes - 1].toLowerCase()} de ${p.formaturaAno}) já passou. Se já se formou, escolha Médico(a) e informe o CRM; se não, atualize a previsão.`;
-    }
-    return null;
+    let faltas = faltasPerfil(p), situacao = situacaoPerfil(p);
+    if (situacao === "completo") return null;
+    if (situacao === "vazio") return "Para continuar usando o JR MED, complete o seu cadastro profissional.";
+    if (situacao === "termos") return "Publicamos os Termos de Uso e a Política de Privacidade do JR MED (LGPD). Confira os seus dados, leia os documentos e marque o aceite no final.";
+    let dados = faltas.filter(f => f.tipo !== "termos");
+    if (dados.every(f => f.tipo === "formatura"))
+        return `A sua previsão de formatura (${MESES_PERFIL[p.formaturaMes - 1].toLowerCase()} de ${p.formaturaAno}) já passou. Se já se formou, escolha Médico(a) e informe o CRM; se não, atualize a previsão.`;
+    return `Para continuar usando o JR MED, complete o seu cadastro. Falta: ${faltas.map(f => f.texto).join(", ")}.`;
 }
 
 // Uma linha curta para a lista de usuários: "Médico(a) · CRM 12345/SC · Pediatria".
