@@ -1158,3 +1158,18 @@ html.estilo-apple .login-box .btn-login:hover, #tela-login .btn-login:hover {
 }
 
 
+
+/* ---------- 20. Usuários cadastrados: o que falta no cadastro (só administrador; pedido do Dr. Jonas, 12/2026) ---------- */
+.usu-filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.usu-filtro {
+    min-height: 44px; padding: 0 14px; border: 1px solid var(--p-campo); border-radius: 10px;
+    background: var(--p-cartao); color: var(--p-texto); font: 600 13px var(--p-fonte); cursor: pointer;
+}
+.usu-filtro[aria-pressed="true"] { background: var(--p-azul-claro); border-color: var(--p-azul); color: var(--p-azul-texto); }
+.usu-item .usu-dados { flex: 1; }
+.usu-falta {
+    margin-top: 4px; padding: 6px 10px; border-radius: 8px; font-size: 13px; line-height: 1.4;
+    background: var(--p-atencao-claro); color: var(--p-atencao-texto);
+}
+.usu-tag.usu-tag-pend { background: var(--p-atencao-claro); color: var(--p-atencao-texto); border: 1px solid var(--p-atencao); }
+.usu-tag.usu-tag-termos { background: var(--p-cartao-2); color: var(--p-legenda); border: 1px solid var(--p-campo); }

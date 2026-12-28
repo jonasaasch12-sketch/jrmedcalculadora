@@ -586,7 +586,7 @@ DAR 10 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,
     <div id="tela-perfil" class="login-container" data-nosnippet style="display:none;">
         <div class="login-box">
             <div class="logo-futurista logo-login" aria-hidden="true">JR</div>
-            <h2 class="login-titulo">Complete seu cadastro</h2>
+            <h2 class="login-titulo" id="perfilTitulo">Complete seu cadastro</h2>
             <p class="login-sub" id="perfilMotivo"></p>
             <div id="perfilForm"></div>
             <button id="btnSalvarPerfil" class="btn-login">Salvar e entrar</button>
@@ -786,7 +786,7 @@ DAR 10 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,
                     <h3 class="modal-title">👥 Usuários cadastrados</h3>
                     <button class="btn-fechar-modal" onclick="fecharModal('modalUsuarios')">✕</button>
                 </div>
-                <p class="form-hint" style="margin-bottom:12px;">Quem já entrou no app (oficial ou teste) desde que esta tela foi criada; cada pessoa aparece no primeiro acesso. A lista completa de cadastros fica no console do Firebase → Authentication → Usuários.</p>
+                <p class="form-hint" style="margin-bottom:12px;">Quem já fez login (oficial ou teste) desde que esta tela foi criada. Quem está com o cadastro incompleto fica na tela "Complete seu cadastro" e só entra depois de preencher; nos acessos antigos, essas tentativas também eram contadas. A lista completa de contas fica no console do Firebase → Authentication → Usuários.</p>
                 <div class="usu-topo">
                     <input type="text" id="buscaUsuarios" class="usu-busca" placeholder="Filtrar por nome, e-mail ou registro" oninput="renderizarUsuarios()">
                     <button type="button" class="usu-csv" onclick="baixarUsuariosCSV()" title="Baixar a lista em planilha (Excel)">⬇️ Planilha</button>
