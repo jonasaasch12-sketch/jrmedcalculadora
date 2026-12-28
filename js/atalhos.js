@@ -586,14 +586,10 @@ async function abrirAtalhos() {
 function instalarBotaoAtalhos() {
     if (!atalhosDisponivel()) return;
     if (ehCelular()) return; /* celular: tela pequena demais; tablet abre como painel (abrirPainelAtalhos) */
-    let drawer = document.querySelector("#painelConfig .config-rodape");
-    if (drawer && !document.getElementById("btnAtalhosCfg")) {
-        let sec = document.createElement("div");
-        sec.className = "config-secao";
-        sec.innerHTML = `<div class="config-secao-titulo">Ferramentas</div>
-<button type="button" id="btnAtalhosCfg" class="config-acao" title="Janela que fica por cima do prontuário do hospital"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/></svg> Atalhos por cima do prontuário</button>`;
-        drawer.parentNode.insertBefore(sec, drawer);
-        sec.querySelector("button").addEventListener("click", abrirAtalhos);
+    let grupo = document.getElementById("cfgFerramentas");
+    if (grupo && !document.getElementById("btnAtalhosCfg")) {
+        grupo.insertAdjacentHTML("afterbegin", `<button type="button" id="btnAtalhosCfg" class="config-acao" title="Janela que fica por cima do prontuário do hospital"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/></svg><span>Atalhos por cima do prontuário</span><svg class="p-ic mn-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>`);
+        document.getElementById("btnAtalhosCfg").addEventListener("click", abrirAtalhos);
     }
     let cfg = document.getElementById("btnAbrirConfig");
     if (cfg && !document.getElementById("btnAtalhosTopo")) {

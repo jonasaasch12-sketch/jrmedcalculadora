@@ -8,7 +8,7 @@ import {
     GoogleAuthProvider, signInWithPopup, reauthenticateWithPopup
 } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 import {
-    getFirestore, collection, addDoc, updateDoc, deleteDoc, setDoc, doc, onSnapshot, serverTimestamp, query, orderBy, getDocs, getDoc, increment
+    getFirestore, collection, addDoc, updateDoc, deleteDoc, setDoc, doc, onSnapshot, serverTimestamp, query, orderBy, where, limit, getDocs, getDoc, increment
 } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -430,6 +430,30 @@ window.JRAtalhos = {
     }
 };
 
+// Sugestões e erros reportados (js/painel-menu.js): cada pessoa lê e apaga só as dela; só o administrador lê todas e responde
+// (regra no Firestore). O aviso para quem sugeriu é o campo "visto": a resposta grava false, a leitura grava true.
+const COLECAO_SUGESTOES = "sugestoes";
+let paradasSugestoes = [];
+function iniciarListenerSugestoes(user) {
+    if (paradasSugestoes.length || !sugestoesAtivo()) return;
+    let ouvir = (consulta, avisar) => onSnapshot(consulta, s => avisar(s.docs.map(d => ({ ...d.data(), id: d.id }))), e => { console.warn("Sugestões não lidas:", e.code || e.message); avisar([], e); });
+    paradasSugestoes.push(ouvir(query(collection(db, COLECAO_SUGESTOES), where("uid", "==", user.uid)), window.aoReceberMinhasSugestoes));
+    if (EMAILS_ADMIN.includes(user.email)) paradasSugestoes.push(ouvir(query(collection(db, COLECAO_SUGESTOES), orderBy("criadoEm", "desc"), limit(300)), window.aoReceberTodasSugestoes));
+}
+function pararListenerSugestoes() { paradasSugestoes.forEach(p => p()); paradasSugestoes = []; }
+const sugestoesDe = uid => getDocs(query(collection(db, COLECAO_SUGESTOES), where("uid", "==", uid)));
+async function apagarSugestoesDe(uid) { let s = await sugestoesDe(uid); await Promise.all(s.docs.map(d => deleteDoc(d.ref))); }
+window.JRSugestoes = {
+    enviar: async ({ tipo, area, texto }) => {
+        let u = auth.currentUser; if (!u) throw new Error("sem-login");
+        await addDoc(collection(db, COLECAO_SUGESTOES), { uid: u.uid, nome: String(window.__perfilAtual?.nome || "").slice(0, 120), tipo, area, texto, status: "nova", visto: true, criadoEm: serverTimestamp() });
+    },
+    responder: async (id, { status, resposta, busca }) => updateDoc(doc(db, COLECAO_SUGESTOES, id), { status, resposta, busca, visto: false, respondidoEm: serverTimestamp() }),
+    marcarVista: async id => updateDoc(doc(db, COLECAO_SUGESTOES, id), { visto: true }),
+    apagar: async id => deleteDoc(doc(db, COLECAO_SUGESTOES, id))
+};
+window.JRConta = { trocarSenha: async () => { let u = auth.currentUser; if (!u) throw new Error("sem-login"); await enviarNovaSenha(u.email); } };
+
 // Exposto para o script principal do app (não-módulo) poder salvar/excluir.
 window.JRFirestore = {
     salvarMedicamento: async (regra) => {
@@ -599,8 +623,6 @@ document.getElementById('btnSalvarMeusDados').addEventListener('click', async ()
         await setDoc(doc(db, COLECAO_USUARIOS, u.uid), { email: u.email, perfil: lido.perfil }, { merge: true });
         guardarPerfilLocal(u.uid, lido.perfil);
         window.__perfilAtual = lido.perfil;
-        let tag = document.getElementById('userEmailTag');
-        if (tag) tag.innerText = lido.perfil.nome + " · " + u.email + (EMAILS_ADMIN.includes(u.email) ? " (admin)" : "");
         msgMeusDados("✅ Dados atualizados.", "#16a34a");
     } catch (e) { msgMeusDados("Não foi possível salvar (" + (e.code || e.message) + ").", "#dc2626"); }
 });
@@ -617,6 +639,7 @@ document.getElementById('btnBaixarMeusDados').addEventListener('click', async ()
         }
     } catch (e) { dados.perfil = window.__perfilAtual || null; }
     try { dados.atalhos = await window.JRAtalhos.ler(); } catch (e) { }
+    try { dados.sugestoes = (await sugestoesDe(u.uid)).docs.map(d => { let { uid, visto, criadoEm, respondidoEm, ...s } = d.data(); return { ...s, enviadaEm: criadoEm?.toDate?.().toISOString() || null, respondidaEm: respondidoEm?.toDate?.().toISOString() || null }; }); } catch (e) { }
     baixarArquivo("meus-dados-jrmed.json", JSON.stringify(dados, null, 2), "application/json");
     msgMeusDados("Arquivo \"meus-dados-jrmed.json\" baixado.", "#16a34a");
 });
@@ -634,6 +657,7 @@ document.getElementById('btnExcluirConta').addEventListener('click', async () =>
         if (usaSenha) await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, senha));
         else if (usaGoogle) await reauthenticateWithPopup(u, new GoogleAuthProvider());
         try { await deleteDoc(doc(db, COLECAO_ATALHOS, u.uid)); } catch (e) { }
+        try { pararListenerSugestoes(); await apagarSugestoesDe(u.uid); } catch (e) { }
         await deleteDoc(doc(db, COLECAO_USUARIOS, u.uid));
         ['jrmed_perfil', 'jrmed_atalhos_meus', 'jrmed_digital', CHAVE_ATIVIDADE].forEach(k => { try { localStorage.removeItem(k); } catch (e) { } });
         limparGoogleHint();
@@ -652,7 +676,7 @@ window.excluirInativos = async function () {
     let inativos = usuariosCarregados.filter(u => u.ultimo && u.ultimo.getTime() < limite && !EMAILS_ADMIN.includes(u.email));
     if (!inativos.length) return;
     if (!confirm(`Excluir ${inativos.length} cadastro(s) sem acesso há mais de 5 anos?\n\nO login (e-mail) dessas pessoas também deve ser apagado no console do Firebase → Authentication → Usuários.`)) return;
-    for (let u of inativos) { try { await deleteDoc(doc(db, COLECAO_USUARIOS, u.uid)); } catch (e) { console.warn(e); } }
+    for (let u of inativos) { try { await apagarSugestoesDe(u.uid); } catch (e) { console.warn(e); } try { await deleteDoc(doc(db, COLECAO_USUARIOS, u.uid)); } catch (e) { console.warn(e); } }
     alert("Cadastros excluídos:\n" + inativos.map(u => u.email).join("\n"));
     window.carregarUsuarios();
 };
@@ -727,10 +751,6 @@ function sairDaVerificacao() { document.documentElement.classList.remove('verifi
 function atualizarPerfilNaTela(user, perfil) {
     window.__perfilAtual = perfil || null;
     window.__usuarioAtual = { uid: user.uid, email: user.email, nome: perfil?.nome || "" };
-    let tag = document.getElementById('userEmailTag');
-    if (tag) tag.innerText = (perfil?.nome ? perfil.nome + " · " : "") + user.email + (EMAILS_ADMIN.includes(user.email) ? " (admin)" : "");
-    let avatar = document.getElementById('configAvatar');
-    if (avatar) avatar.innerText = (perfil?.nome || user.email || "?").charAt(0).toUpperCase();
 }
 
 // Teste: depois de abrir o app com a cópia do aparelho, confere o cadastro no servidor sem travar a tela.
@@ -769,13 +789,11 @@ function mostrarApp(user, perfil) {
     telaLogin.style.display = "none";
     telaPerfil.style.display = "none";
     appPrincipal.style.display = "block";
-    let tag = document.getElementById('userEmailTag');
     let ehAdmin = EMAILS_ADMIN.includes(user.email);
     window.usuarioEhAdmin = ehAdmin;
     window.__usuarioAtual = { uid: user.uid, email: user.email, nome: perfil?.nome || "" };
     window.__perfilAtual = perfil || null;
     if (window.atualizarBotaoDigital) atualizarBotaoDigital();
-    if (tag) tag.innerText = (perfil?.nome ? perfil.nome + " · " : "") + user.email + (ehAdmin ? " (admin)" : "");
     let btnAdd = document.getElementById('btnAddMed');
     if (btnAdd) btnAdd.style.display = ehAdmin ? "inline-flex" : "none";
     let btnCat = document.getElementById('btnCategorias');
@@ -784,11 +802,10 @@ function mostrarApp(user, perfil) {
     if (btnUsu) btnUsu.style.display = ehAdmin ? "inline-flex" : "none";
     let secEquipe = document.getElementById('cfgEquipe');
     if (secEquipe) secEquipe.style.display = ehAdmin ? "block" : "none";
-    let avatar = document.getElementById('configAvatar');
-    if (avatar) avatar.innerText = (perfil?.nome || user.email || "?").charAt(0).toUpperCase();
     iniciarListenerMedicamentos();
     iniciarListenerCategorias();
     iniciarListenerFichas();
+    iniciarListenerSugestoes(user);
     if (window.atualizarVisibilidadeAdmin) window.atualizarVisibilidadeAdmin();
     if (window.aoEntrarNoApp) aoEntrarNoApp(); /* tela inicial (js/inicio.js), só no teste */
 }
@@ -966,6 +983,8 @@ onAuthStateChanged(auth, async (user) => {
         pararListenerMedicamentos();
         pararListenerCategorias();
         pararListenerFichas();
+        pararListenerSugestoes();
+        limparMenuDaConta();
         if (window.atualizarMedicamentosCustomizados) window.atualizarMedicamentosCustomizados([]);
         if (window.atualizarCategoriasCustomizadas) window.atualizarCategoriasCustomizadas([]);
         if (window.atualizarFichasMedicamentos) window.atualizarFichasMedicamentos([]);

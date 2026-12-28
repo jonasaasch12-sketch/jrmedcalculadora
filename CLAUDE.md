@@ -97,11 +97,19 @@ js/atalhos.js              ⚡ Atalhos por cima do prontuário (Document Picture
                            Gravação espera a leitura da conta (atalhosProntos/atalhosGravando) para não apagar o que acabou de ser salvo. Limite 30 atalhos × 5000 letras. Aviso "não coloque dados de pacientes". Termos (item 5) e Privacidade já citam os atalhos.
                            Tablet (Android/iPad, ehTablet()): não há janela por cima de outro app → abre num PAINEL à direita dentro do app
                            (iframe sem src, abrirPainelAtalhos; ✕ fecha). Celular: botão não aparece.
-                           Termos e Privacidade na versão 2026-12 (entrada com o Google): VERSAO_TERMOS (js/cadastro.js) é igual à versão escrita no topo de termos.html e privacidade.html
+                           Termos e Privacidade na versão 2027-01 (sugestões e erros reportados): VERSAO_TERMOS (js/cadastro.js) é igual à versão escrita no topo de termos.html e privacidade.html
+js/painel-menu.js          ☰ MENU "Painel organizado" (opção 1, escolhida pelo Dr. Jonas em 12/2026): conta (nome, profissão, registro, e-mail → Meus dados), Trocar senha, Preferências (tema claro/escuro/automático,
+                           tamanho do texto, digital no celular), Ferramentas (#cfgFerramentas: atalhos, instalar), Ajuda (sugerir, reportar erro, fontes, novidades, contato), Equipe (só admin) e Sair fixo embaixo.
+                           HTML em #menu-geral (index.html), FORA do #aplicativo-principal, com as janelas da conta: abre por cima da tela em que a pessoa está, sem trocar de tela. Item novo = botão num .mn-grupo com data-mn.
+                           Não repetir no menu o que já está na tela inicial (Início e Condutas saíram). No adulto fica verde (classe cor-adulto). Novidades = lista NOVIDADES: acrescentar a cada liberação, só o que está no oficial.
+                           SUGESTÕES (pedido do Dr. Jonas, 12/2026): o profissional sugere medicação, calculadora, conduta... ou reporta erro; o admin responde em "Sugestões recebidas" ("Adicionei" / "Em análise" / "Não vai entrar",
+                           com resposta e nome para a busca) e quem enviou é avisado DENTRO do app (bolinha no Menu + quadro na tela inicial, #inicioAviso). Firestore `sugestoes` (window.JRSugestoes em firebase.js; precisa da regra publicada no console).
+                           Só no teste: SUGESTOES_LIBERADO = false. Entra em "Baixar meus dados" e some ao excluir a conta. Não há aviso por e-mail nem com o app fechado (precisaria de servidor).
+                           Fez algo que alguém sugeriu? Lembrar o Dr. Jonas de tocar em "Adicionei".
 js/inicio.js + css/inicio.css  🏠 TELA INICIAL depois do login (liberada para todos em 11/2026: INICIO_LIBERADO = true): estilo "Apple" (ícones SVG de traço,
                            listas com ›), blocos Pediatria (Prescrição, Condutas, Sala vermelha, Procedimentos, Calculadoras, Exame físico e orientações, Calendário vacinal, Atalhos; Emergência saiu em 11/2026, pedido do Dr. Jonas) e Adulto ("Em breve"),
                            Prescrições prontas (kits dos atalhos) e Recentes (localStorage jrmed_recentes; embrulha adicionarAoCarrinho/abrirConduta).
-                           firebase.js chama aoEntrarNoApp()/aoSairDoApp(). Volta: logotipo/nome "JR MED" clicável (tarja e páginas), aba 🏠 no celular, item no Menu.
+                           firebase.js chama aoEntrarNoApp()/aoSairDoApp(). Volta: logotipo/nome "JR MED" clicável (tarja e páginas), aba 🏠 no celular.
                            O adulto tem os PRÓPRIOS atalhos (adulto/atalhos.js, decisão do Dr. Jonas).
                            **Sem menu lateral na tela inicial** (pedido do Dr. Jonas, 12/2026: repetia o que já está nos blocos): no computador o conteúdo fica centralizado, até 1200px;
                            "Sair da conta" fica no botão Menu. Não recriar a lateral: item novo entra só nos blocos (INICIO_PEDIATRIA / INICIO_ADULTO).
