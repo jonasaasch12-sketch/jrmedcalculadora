@@ -38,6 +38,10 @@ igual, mas as duas versões passaram a ter históricos diferentes. Um caminho s�
 4. **Nunca enviar direto, nem reescrever, a `teste` ou a `main`.** Reescrever só a própria branch
    de trabalho, com `--force-with-lease`.
 
+## Mudança enviada por outra pessoa
+
+Não juntar direto. Primeiro o relatório com imagens (skill `auditoria`, "Mudança enviada por outra pessoa (TI)") e o sim do Dr. Jonas.
+
 ## Levar para o teste
 
 1. **Começar do teste atual.** `git fetch origin` e `git log --oneline -3 origin/teste`. Se o pedido
