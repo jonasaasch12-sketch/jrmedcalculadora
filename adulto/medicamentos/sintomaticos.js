@@ -423,8 +423,8 @@ registrarMedicamentosAdulto({
     "ad_codeina_30": {
         cat: "ad-cat-sintomaticos", nome: "Codeína 30 mg (Codein)", apres: "Comprimido 30 mg",
         kw: "codeina codein opioide dor moderada intensa",
-        calc: pac => adultoAvisoIdade(pac, 18, "Codeína comprimido") || { v: "1 cp", r: `${AD_USO_ORAL}1) FOSFATO DE CODEÍNA 30 MG ------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE DOR INTENSA. USAR O MENOR TEMPO POSSÍVEL (RISCO DE DEPENDÊNCIA).` },
-        detalhes: { indicacao: "Dor moderada (junto com anti-inflamatório).", dose: "30 mg de 8/8 horas, se dor intensa (Guia da UPA; bula: 30 mg, de 15 a 60 mg, a cada 4 a 6 horas).", atencao: "Máximo 360 mg por dia. Na bula a indicação é dor; o guia também usa na tosse seca (fora da bula, não entrou). Sonolência, constipação; não usar com álcool." },
+        calc: pac => adultoAvisoIdade(pac, 18, "Codeína comprimido") || { v: "1 cp", r: `${AD_USO_ORAL}1) FOSFATO DE CODEÍNA 30 MG ------------------ 1 CX\nTOMAR 1 COMPRIMIDO, VIA ORAL, DE 8/8 HORAS, SE DOR INTENSA.` },
+        detalhes: { indicacao: "Dor moderada (junto com anti-inflamatório).", dose: "30 mg de 8/8 horas, se dor intensa (Guia da UPA; bula: 30 mg, de 15 a 60 mg, a cada 4 a 6 horas).", atencao: "Máximo 360 mg por dia. Risco de dependência: usar o menor tempo possível. Na bula a indicação é dor; o guia também usa na tosse seca (fora da bula, não entrou). Sonolência, constipação; não usar com álcool." },
         ficha: {
             apresentacoes: "Comprimido 30 mg e 60 mg; solução oral; solução injetável.",
             indicacoes: "Alívio da dor moderada.",
