@@ -120,7 +120,7 @@ com `<em>App: dose média de 18,75 mg/kg/dose.</em>`: o card mostra "O app usa a
 
 1. **Menu:** pôr o id em `medicamentos/menu.js`, numa seção só. Repetir em outra seção só quando lá
    ele serve para outra coisa (ivermectina em Pele = sarna; em Parasitoses = verme).
-   Remédio que já existe em outro card (outra via, apresentação ou doença): pôr também em `BARRA_MESMO`; seção nova: linha em `BARRA_SINONIMOS` (js/atalhos-barra.js).
+   Remédio que já existe em outro card (outra via, apresentação ou doença): pôr também em `ATB_MESMO`; seção nova: linha em `ATB_SINONIMOS` (js/atalhos-busca.js).
 2. **Fonte:** registrar em `medicamentos/fontes.js` (`FONTES_CARDS`), reaproveitando as entradas de
    `REF`. É a mesma referência de onde a dose saiu. Sem fonte, o card não mostra de onde veio a dose.
 3. **Teto:** se o card tem dose máxima, acrescentar em `TETOS`, em `testes/verificar.js`, com o
