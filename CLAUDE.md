@@ -115,7 +115,10 @@ js/atalhos-busca.js        ATALHOS "UMA BUSCA SÓ" (ideia 1; 01/2027, só no tes
                            aplicativo foi descartado por ele: os outros médicos não saberiam). Aberta (360 × 560): peso, idade (dias/meses/anos) e busca no alto; exame físico, orientações de alta e meus atalhos no meio;
                            receita fixa embaixo. Diminuída: um campo de busca e o número de itens da receita. **Copiou, diminui sozinha**, com aviso verde, para o prontuário ficar livre na hora de colar.
                            win.resizeTo só funciona logo depois de clique ou tecla. Peso e idade são os MESMOS do app (#pesoInput/#idadeInput), porque a receita é a mesma. "Novo paciente" confirma quando há receita.
-                           Dados, limites e gravação de "meus atalhos" continuam em js/atalhos.js. Cores copiadas das variáveis --p-*.
+                           Dados, limites e gravação de "meus atalhos" continuam em js/atalhos.js.
+                           **Cor "azul forte"** (escolha do Dr. Jonas entre três tons, 01/2027: "as cores ficaram muito claras"; o cinza-claro sumia no monitor apagado do hospital): alto e botões principais em azul cheio,
+                           os outros em azul médio com contorno, **nunca botão só cinza-claro sobre branco**. Variáveis --p-at-* em css/padrao.css (claro e escuro), copiadas para a janela por ATB_CORES: cor nova usada no
+                           ATB_CSS entra nessa lista. Peso e idade ficam em laranja-claro enquanto faltam.
                            Busca própria com as regras fixas da busca: ATB_MESMO (o mesmo remédio em vários cards = uma vez só, um botão por apresentação/doença já com a dose) e ATB_SINONIMOS (fala comum → seção).
                            **Card novo de remédio que já existe em outra via/doença: acrescentar em ATB_MESMO; seção nova no menu: linha em ATB_SINONIMOS** (conferir-padroes confere: geral-atalhos).
                            O navegador lembra o tamanho em que a janela foi fechada (fechou diminuída = reabre diminuída). Tablet: painel à direita, com ✕.

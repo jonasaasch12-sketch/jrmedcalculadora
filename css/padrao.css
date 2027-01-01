@@ -23,6 +23,9 @@ html:root {
     --p-cta-bg: linear-gradient(135deg, #efeae0 0%, #e7f3f1 100%); --p-cta-borda: #d6cfc1; --p-login-item-bg: rgba(255, 255, 255, .74);
     --p-marca-verde: #0f766e; --p-marca-verde-claro: #e6f6f4; --p-marca-brilho: #5eead4;
     --p-r-campo: 8px; --p-r-cartao: 12px;
+    /* janela de Atalhos (js/atalhos-busca.js): "azul forte", escolha do Dr. Jonas em 01/2027 (o cinza-claro sumia no monitor do hospital) */
+    --p-at-topo: #005eb8; --p-at-botao: #005eb8; --p-at-hover: #0a6fd6; --p-at-suave: #d3e5f6; --p-at-suave-2: #e4eef8; --p-at-linha: #4b87bd; --p-at-divisa: #b9c9d8;
+    --p-at-letra: #00386d; --p-at-azul: #00529f; --p-at-legenda: #45525e; --p-at-campo: #ffffff; --p-at-nao: #eceff3; --p-at-foco: #8cc4ff;
     --p-fonte: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     /* as camadas antigas leem estas: ficam iguais ao padrão */
     --primary: var(--p-azul); --primary-dark: #004a91; --primary-soft: var(--p-azul-claro);
@@ -43,6 +46,8 @@ html:root[data-theme="dark"] {
     --p-hero-btn1: #0f766e; --p-hero-btn1-hover: #138a80; --p-hero-btn1-sombra: 0 6px 18px rgba(0, 0, 0, .4); --p-hero-btn1-sombra-hover: 0 10px 24px rgba(0, 0, 0, .5); --p-hero-btn2-borda: #3a4856; --p-hero-btn2-hover: #1f2a36;
     --p-cta-bg: linear-gradient(135deg, #161d24 0%, #122929 100%); --p-cta-borda: #263940; --p-login-item-bg: rgba(255, 255, 255, .05);
     --p-marca-verde: #2dd4bf; --p-marca-verde-claro: #0f302c; --p-marca-brilho: #5eead4;
+    --p-at-topo: #005eb8; --p-at-botao: #1a73d0; --p-at-hover: #3187e0; --p-at-suave: #173a5e; --p-at-suave-2: #152b43; --p-at-linha: #4f90cf; --p-at-divisa: #33475b;
+    --p-at-letra: #d6e9ff; --p-at-azul: #8cc4ff; --p-at-legenda: #b4c3d1; --p-at-campo: #0f1720; --p-at-nao: #202c38; --p-at-foco: #8cc4ff;
     --primary: var(--p-botao); --primary-dark: #8cc4ff; --primary-soft: var(--p-azul-claro);
     --bg-app: var(--p-fundo); --surface: var(--p-cartao); --surface-2: var(--p-cartao-2); --surface-3: #202c38;
     --text-main: var(--p-texto); --text-soft: #c5d0db; --text-muted: var(--p-legenda);
