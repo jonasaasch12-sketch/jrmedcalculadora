@@ -55,8 +55,9 @@ description: Segurança e dados do JR MED - regras do banco (Firebase/Firestore)
 - Todo dado do banco ou do usuário é escapado antes de entrar em HTML (skill `padroes`).
 - Planilha exportada (CSV): texto que começa com `=`, `+`, `-` ou `@` leva apóstrofo antes, para o
   Excel não executar como fórmula.
-- O administrador é reconhecido no código por `EMAILS_ADMIN` (js/firebase.js). Trocar o
-  administrador é mudar o código **e** as regras, juntos.
+- O **dono** é reconhecido no código por `EMAILS_ADMIN` (js/firebase.js) e nas regras (`ehDono()`): trocar é mudar os dois juntos.
+  Só ele dá e tira acesso. **Administrador** e **Equipe** ficam em `acessos_equipe/{uid}` (`nivel`: `admin` ou `equipe`), nunca no código.
+  Nenhuma regra pode deixar um administrador criar ou mudar documento de `acessos_equipe`.
 - Origem externa nova (script, fonte, imagem de outro site) precisa entrar na política de segurança
   do `index.html` (a tag `Content-Security-Policy`). Evitar: cada origem a mais é um risco a mais.
 
@@ -65,6 +66,7 @@ description: Segurança e dados do JR MED - regras do banco (Firebase/Firestore)
 - **Nenhum dado de paciente** entra no app, no banco, em teste, em foto ou em conversa.
 - O banco guarda o cadastro profissional de cada pessoa. Recurso novo que guarda um dado a mais:
   citar nos Termos e na Política de Privacidade antes de liberar.
+- `sugestoes` (Menu → Ajuda): cada pessoa lê e apaga só as dela; a equipe lê todas e só o administrador responde. Entra em "Baixar meus dados" e é apagada com a conta.
 - Mudou o texto de `termos.html` ou `privacidade.html`: subir `VERSAO_TERMOS` (js/cadastro.js) e a
   versão escrita no topo das duas páginas. Assim todos aceitam de novo. A conferência de padrões
   acusa se as três não baterem.

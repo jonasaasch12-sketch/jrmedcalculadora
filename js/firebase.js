@@ -8,7 +8,7 @@ import {
     GoogleAuthProvider, signInWithPopup, reauthenticateWithPopup
 } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 import {
-    getFirestore, collection, addDoc, updateDoc, deleteDoc, setDoc, doc, onSnapshot, serverTimestamp, query, orderBy, getDocs, getDoc, increment
+    getFirestore, collection, addDoc, updateDoc, deleteDoc, setDoc, doc, onSnapshot, serverTimestamp, query, orderBy, where, limit, getDocs, getDoc, increment
 } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -26,13 +26,8 @@ const auth = getAuth(app);
 auth.languageCode = 'pt-BR'; // e-mails do Firebase (confirmação e nova senha) em português
 const db = getFirestore(app);
 
-// ⚠️ IMPORTANTE — EDITE ESTA LISTA ⚠️
-// Coloque aqui o(s) e-mail(s) que podem administrar medicamentos
-// (adicionar/editar/remover). Todos os outros e-mails cadastrados
-// conseguem USAR o app normalmente, mas NÃO verão o botão de
-// administração. Isso é reforçado também no arquivo firestore.rules
-// (o navegador do usuário não decide sozinho quem é admin — o
-// banco de dados também confere).
+// Dono do JR MED: a única conta que coloca e tira pessoas da equipe. Trocar aqui exige trocar também nas regras do Firestore.
+// Os outros acessos (equipe e administrador) NÃO ficam no código, que é público: ficam em "acessos_equipe/{uid}" (ver "Acessos da equipe").
 const EMAILS_ADMIN = ["jonasaasch12@gmail.com"];
 
 // Coleção compartilhada: TODOS os usuários autenticados deste projeto Firebase
@@ -221,6 +216,11 @@ function recusarAdminGoogle() {
     limparGoogleHint();
     limparAtividade();
     signOut(auth);
+}
+
+// Sessão guardada de administrador que veio do Google: confere sem segurar a abertura do app
+function conferirGoogleAdmin(user) {
+    if (ehAdminTotal() && ehComputador()) sessaoVeioDoGoogle(user).then(sim => { if (sim && auth.currentUser?.uid === user.uid) recusarAdminGoogle(); });
 }
 
 let entrouComSenha = false; // acabou de digitar a senha ou entrou via Google: não pede a digital logo em seguida
@@ -430,49 +430,123 @@ window.JRAtalhos = {
     }
 };
 
+// Sugestões e erros reportados (js/painel-menu.js): cada pessoa lê e apaga só as dela; a equipe lê todas e só o administrador responde
+// (regra no Firestore). O aviso para quem sugeriu é o campo "visto": a resposta grava false, a leitura grava true.
+const COLECAO_SUGESTOES = "sugestoes";
+let paradasSugestoes = [];
+function iniciarListenerSugestoes(user) {
+    if (paradasSugestoes.length || !sugestoesAtivo()) return;
+    let ouvir = (consulta, avisar) => onSnapshot(consulta, s => avisar(s.docs.map(d => ({ ...d.data(), id: d.id }))), e => { console.warn("Sugestões não lidas:", e.code || e.message); avisar([], e); });
+    paradasSugestoes.push(ouvir(query(collection(db, COLECAO_SUGESTOES), where("uid", "==", user.uid)), window.aoReceberMinhasSugestoes));
+    if (window.usuarioVeSugestoes) paradasSugestoes.push(ouvir(query(collection(db, COLECAO_SUGESTOES), orderBy("criadoEm", "desc"), limit(300)), window.aoReceberTodasSugestoes));
+}
+function pararListenerSugestoes() { paradasSugestoes.forEach(p => p()); paradasSugestoes = []; }
+const sugestoesDe = uid => getDocs(query(collection(db, COLECAO_SUGESTOES), where("uid", "==", uid)));
+async function apagarSugestoesDe(uid) { let s = await sugestoesDe(uid); await Promise.all(s.docs.map(d => deleteDoc(d.ref))); }
+window.JRSugestoes = {
+    enviar: async ({ tipo, area, texto }) => {
+        let u = auth.currentUser; if (!u) throw new Error("sem-login");
+        await addDoc(collection(db, COLECAO_SUGESTOES), { uid: u.uid, nome: String(window.__perfilAtual?.nome || "").slice(0, 120), tipo, area, texto, status: "nova", visto: true, criadoEm: serverTimestamp() });
+    },
+    responder: async (id, { status, resposta, busca }) => updateDoc(doc(db, COLECAO_SUGESTOES, id), { status, resposta, busca, visto: false, respondidoEm: serverTimestamp() }),
+    marcarVista: async id => updateDoc(doc(db, COLECAO_SUGESTOES, id), { visto: true }),
+    apagar: async id => deleteDoc(doc(db, COLECAO_SUGESTOES, id))
+};
+// ===== Acessos da equipe (pedido do Dr. Jonas, 12/2026) =====
+// Dono (EMAILS_ADMIN): pode tudo e é o único que dá ou tira acesso, em Usuários cadastrados.
+// Administrador: tudo, menos dar ou tirar acesso. Equipe: entra na versão de teste e lê as sugestões, sem editar nada nem ver cadastros.
+// O nível guardado no aparelho só adianta a tela: quem decide o que cada um lê e grava são as regras do Firestore.
+const COLECAO_ACESSOS = "acessos_equipe";
+const NIVEIS_ACESSO = {
+    equipe: { nome: "Equipe", pode: "Entra na versão de teste e lê as sugestões recebidas. Não edita remédios e não vê os cadastros." },
+    admin: { nome: "Administrador", pode: "Faz tudo o que você faz: edita remédios, categorias e fichas (vale na hora no site oficial), responde sugestões, vê e exclui os cadastros dos médicos. Só não coloca nem tira pessoas da equipe." }
+};
+let nivelAcesso = "", paradaAcesso = null;
+const ehDono = () => EMAILS_ADMIN.includes(auth.currentUser?.email);
+const ehAdminTotal = () => ehDono() || nivelAcesso === "admin";
+const nivelValido = n => Object.hasOwn(NIVEIS_ACESSO, n) ? n : "";
+function lerNivelLocal(uid) { try { let d = JSON.parse(localStorage.getItem('jrmed_acesso') || 'null'); return d && d.uid === uid ? nivelValido(d.nivel) : ""; } catch (e) { return ""; } }
+function guardarNivelLocal(uid, nivel) { try { if (nivel) localStorage.setItem('jrmed_acesso', JSON.stringify({ uid, nivel })); else localStorage.removeItem('jrmed_acesso'); } catch (e) { } }
+async function buscarNivel(uid) {
+    try { let s = await getDoc(doc(db, COLECAO_ACESSOS, uid)); return nivelValido(s.data()?.nivel); }
+    catch (e) { console.warn("Acesso da equipe não lido:", e.code || e.message); return ""; }
+}
+// O que aparece na tela para cada nível
+function aplicarAcesso(user) {
+    let adm = ehAdminTotal(), daEquipe = adm || !!nivelAcesso;
+    window.usuarioEhAdmin = adm;
+    window.usuarioVeSugestoes = daEquipe;
+    let mostrar = (id, sim, como) => { let el = document.getElementById(id); if (el) el.style.display = sim ? como : "none"; };
+    ['btnAddMed', 'btnCategorias', 'btnUsuarios'].forEach(id => mostrar(id, adm, "inline-flex"));
+    mostrar('cfgEquipe', adm || (daEquipe && sugestoesAtivo()), "block");
+    pararListenerSugestoes();
+    iniciarListenerSugestoes(user);
+    if (window.atualizarVisibilidadeAdmin) window.atualizarVisibilidadeAdmin();
+}
+// Acesso dado aparece na hora; acesso trocado ou tirado recarrega a página, para não sobrar nada do nível antigo na tela.
+function iniciarListenerAcesso(user) {
+    if (paradaAcesso || ehDono()) return;
+    let mudou = nivel => {
+        if (nivel === nivelAcesso) return;
+        let tinha = nivelAcesso;
+        nivelAcesso = nivel;
+        guardarNivelLocal(user.uid, nivel);
+        if (tinha) { location.reload(); return; }
+        aplicarAcesso(user);
+        conferirGoogleAdmin(user);
+    };
+    paradaAcesso = onSnapshot(doc(db, COLECAO_ACESSOS, user.uid), s => {
+        if (s.metadata?.fromCache && !s.exists()) return; /* sem internet: não dá para saber */
+        mudou(nivelValido(s.data()?.nivel));
+    }, e => { if (e.code === 'permission-denied') mudou(""); });
+}
+function pararListenerAcesso() { if (paradaAcesso) { paradaAcesso(); paradaAcesso = null; } }
+
+window.JRConta = { trocarSenha: async () => { let u = auth.currentUser; if (!u) throw new Error("sem-login"); await enviarNovaSenha(u.email); } };
+
 // Exposto para o script principal do app (não-módulo) poder salvar/excluir.
 window.JRFirestore = {
     salvarMedicamento: async (regra) => {
         if (!auth.currentUser) throw new Error("Sessão expirada. Faça login novamente.");
-        if (!EMAILS_ADMIN.includes(auth.currentUser.email)) throw new Error("Apenas o administrador pode adicionar medicamentos.");
+        if (!ehAdminTotal()) throw new Error("Apenas o administrador pode adicionar medicamentos.");
         regra.criadoPor = auth.currentUser.email;
         regra.criadoEm = serverTimestamp();
         await addDoc(collection(db, COLECAO_MEDICAMENTOS), regra);
     },
     editarMedicamento: async (idDocumento, regra) => {
         if (!auth.currentUser) throw new Error("Sessão expirada. Faça login novamente.");
-        if (!EMAILS_ADMIN.includes(auth.currentUser.email)) throw new Error("Apenas o administrador pode editar medicamentos.");
+        if (!ehAdminTotal()) throw new Error("Apenas o administrador pode editar medicamentos.");
         regra.editadoPor = auth.currentUser.email;
         regra.editadoEm = serverTimestamp();
         await updateDoc(doc(db, COLECAO_MEDICAMENTOS, idDocumento), regra);
     },
     excluirMedicamento: async (idDocumento) => {
         if (!auth.currentUser) throw new Error("Sessão expirada. Faça login novamente.");
-        if (!EMAILS_ADMIN.includes(auth.currentUser.email)) throw new Error("Apenas o administrador pode remover medicamentos.");
+        if (!ehAdminTotal()) throw new Error("Apenas o administrador pode remover medicamentos.");
         await deleteDoc(doc(db, COLECAO_MEDICAMENTOS, idDocumento));
     },
     salvarCategoria: async (dados) => {
         if (!auth.currentUser) throw new Error("Sessão expirada. Faça login novamente.");
-        if (!EMAILS_ADMIN.includes(auth.currentUser.email)) throw new Error("Apenas o administrador pode criar categorias.");
+        if (!ehAdminTotal()) throw new Error("Apenas o administrador pode criar categorias.");
         dados.criadoPor = auth.currentUser.email;
         dados.criadoEm = serverTimestamp();
         await addDoc(collection(db, COLECAO_CATEGORIAS), dados);
     },
     editarCategoria: async (idDocumento, dados) => {
         if (!auth.currentUser) throw new Error("Sessão expirada. Faça login novamente.");
-        if (!EMAILS_ADMIN.includes(auth.currentUser.email)) throw new Error("Apenas o administrador pode editar categorias.");
+        if (!ehAdminTotal()) throw new Error("Apenas o administrador pode editar categorias.");
         dados.editadoPor = auth.currentUser.email;
         dados.editadoEm = serverTimestamp();
         await updateDoc(doc(db, COLECAO_CATEGORIAS, idDocumento), dados);
     },
     excluirCategoria: async (idDocumento) => {
         if (!auth.currentUser) throw new Error("Sessão expirada. Faça login novamente.");
-        if (!EMAILS_ADMIN.includes(auth.currentUser.email)) throw new Error("Apenas o administrador pode remover categorias.");
+        if (!ehAdminTotal()) throw new Error("Apenas o administrador pode remover categorias.");
         await deleteDoc(doc(db, COLECAO_CATEGORIAS, idDocumento));
     },
     salvarFicha: async (idMedicamento, dados) => {
         if (!auth.currentUser) throw new Error("Sessão expirada. Faça login novamente.");
-        if (!EMAILS_ADMIN.includes(auth.currentUser.email)) throw new Error("Apenas o administrador pode editar a ficha completa.");
+        if (!ehAdminTotal()) throw new Error("Apenas o administrador pode editar a ficha completa.");
         dados.atualizadoPor = auth.currentUser.email;
         dados.atualizadoEm = serverTimestamp();
         // Documento com ID = o próprio ID do medicamento, pra funcionar tanto com
@@ -521,16 +595,49 @@ const SITUACOES_USUARIO = {
     incompleto: { nome: "Cadastro incompleto", tag: "cadastro incompleto", classe: "usu-tag-pend" },
     vazio: { nome: "Sem cadastro", tag: "sem cadastro", classe: "usu-tag-pend" }
 };
-const FILTROS_USUARIOS = [["todos", "Todos"], ["incompletos", "Incompletos"], ["termos", "Falta aceitar os Termos"]];
+const FILTROS_USUARIOS = [["todos", "Todos"], ["equipe", "Equipe"], ["incompletos", "Incompletos"], ["termos", "Falta aceitar os Termos"]];
 let filtroUsuarios = "todos";
 window.filtrarUsuarios = f => { filtroUsuarios = f; window.renderizarUsuarios(); };
 function usuarioNoFiltro(u, filtro) {
+    if (filtro === "equipe") return !!u.nivel || EMAILS_ADMIN.includes(u.email);
     let s = situacaoPerfil(u.perfil);
     return filtro === "todos" || (filtro === "termos" ? s === "termos" : s === "incompleto" || s === "vazio");
 }
 function textoFaltas(perfil) {
     return situacaoPerfil(perfil) === "vazio" ? "todo o cadastro (não preencheu nada)" : faltasPerfil(perfil).map(f => f.texto).join(", ");
 }
+
+// Só o dono vê: escolher o acesso de cada pessoa
+let avisoAcesso = null; // { uid, texto, ruim } da última troca
+function htmlAcesso(u, esc) {
+    if (!ehDono() || EMAILS_ADMIN.includes(u.email)) return '';
+    let aviso = avisoAcesso && avisoAcesso.uid === u.uid ? avisoAcesso : null;
+    let opcao = (nivel, nome, pode) => `<button type="button" class="usu-nivel" aria-pressed="${(u.nivel || "") === nivel}" data-acesso="${nivel}" data-uid="${esc(u.uid)}"><strong>${nome}</strong><span>${pode}</span></button>`;
+    return `<details class="usu-acesso"${aviso ? ' open' : ''}><summary>Acesso: ${NIVEIS_ACESSO[u.nivel]?.nome || "comum"} <span>Mudar</span></summary>
+        ${opcao("", "Comum", "Usa o JR MED como qualquer profissional.")}${Object.entries(NIVEIS_ACESSO).map(([id, n]) => opcao(id, n.nome, n.pode)).join('')}
+        <p class="mn-msg${aviso ? (aviso.ruim ? ' ruim' : ' bom') : ''}" role="status">${aviso ? esc(aviso.texto) : ''}</p></details>`;
+}
+async function mudarAcesso(uid, nivel) {
+    let u = usuariosCarregados.find(x => x.uid === uid);
+    if (!u || !ehDono() || (u.nivel || "") === nivel) return;
+    let quem = `${u.perfil?.nome || "Sem nome"}\n${u.email}`;
+    if (!confirm(nivel ? `Dar acesso de ${NIVEIS_ACESSO[nivel].nome.toUpperCase()} para:\n\n${quem}\n\n${NIVEIS_ACESSO[nivel].pode}\n\nConfirme antes, com a própria pessoa, que esta conta é dela.` : `Tirar o acesso de:\n\n${quem}\n\nA pessoa volta a usar o JR MED como qualquer profissional.`)) return;
+    avisoAcesso = { uid, texto: "Salvando..." };
+    window.renderizarUsuarios();
+    try {
+        let ref = doc(db, COLECAO_ACESSOS, uid);
+        if (nivel) await setDoc(ref, { nivel, desde: serverTimestamp() }); else await deleteDoc(ref);
+        u.nivel = nivel;
+        avisoAcesso = { uid, texto: nivel ? "Acesso liberado." : "Acesso retirado." };
+    } catch (e) {
+        avisoAcesso = { uid, ruim: true, texto: e.code === 'permission-denied' ? "O Firebase não aceitou. Falta publicar as regras novas (acessos da equipe)." : "Não foi possível salvar. Confira a internet e tente de novo." };
+    }
+    window.renderizarUsuarios();
+}
+document.getElementById('listaUsuarios').addEventListener('click', ev => {
+    let b = ev.target.closest('[data-acesso]');
+    if (b) mudarAcesso(b.dataset.uid, b.dataset.acesso);
+});
 
 window.renderizarUsuarios = function () {
     let caixa = document.getElementById('listaUsuarios');
@@ -541,7 +648,7 @@ window.renderizarUsuarios = function () {
     let recentes = usuariosCarregados.filter(u => u.ultimo && u.ultimo.getTime() >= seteDias).length;
     let esc = t => String(t).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
     let limiteInativo = Date.now() - PRAZO_INATIVO_MS;
-    let nInativos = usuariosCarregados.filter(u => u.ultimo && u.ultimo.getTime() < limiteInativo && !EMAILS_ADMIN.includes(u.email)).length;
+    let nInativos = usuariosCarregados.filter(u => u.ultimo && u.ultimo.getTime() < limiteInativo && !usuarioNoFiltro(u, "equipe")).length;
     let filtros = FILTROS_USUARIOS.map(([id, nome]) => `<button type="button" class="usu-filtro" aria-pressed="${filtroUsuarios === id}" onclick="filtrarUsuarios('${id}')">${nome} (${usuariosCarregados.filter(u => usuarioNoFiltro(u, id)).length})</button>`).join('');
     // No filtro "Incompletos": quantas pessoas deixaram cada item em branco, do mais comum para o menos comum
     let contagem = {};
@@ -553,11 +660,12 @@ window.renderizarUsuarios = function () {
         return `<div class="usu-item">
             <div class="usu-avatar">${esc((u.email || "?").charAt(0).toUpperCase())}</div>
             <div class="usu-dados">
-                <div class="usu-email">${esc(u.perfil?.nome || u.email || "(sem e-mail)")}${EMAILS_ADMIN.includes(u.email) ? ' <span class="usu-tag">admin</span>' : ''}${sit.tag ? ` <span class="usu-tag ${sit.classe}">${sit.tag}</span>` : ''}</div>
+                <div class="usu-email">${esc(u.perfil?.nome || u.email || "(sem e-mail)")}${EMAILS_ADMIN.includes(u.email) ? ' <span class="usu-tag">dono</span>' : u.nivel ? ` <span class="usu-tag">${NIVEIS_ACESSO[u.nivel].nome.toLowerCase()}</span>` : ''}${sit.tag ? ` <span class="usu-tag ${sit.classe}">${sit.tag}</span>` : ''}</div>
                 ${u.perfil?.nome ? `<div class="usu-info">${esc(u.email)}</div>` : ''}
                 ${u.perfil ? `<div class="usu-perfil">${esc(resumoPerfil(u.perfil))}${u.perfil.celular ? ' · ' + esc(u.perfil.celular) : ''}</div>` : ''}
                 ${naPorta ? `<div class="usu-falta"><strong>Falta:</strong> ${esc(textoFaltas(u.perfil))}</div>` : ''}
                 <div class="usu-info">Cadastro: ${dataBR(u.cadastro)} · ${naPorta ? 'Último login' : 'Último acesso'}: ${dataBR(u.ultimo, true)}${u.versao === 'teste' ? ' (teste)' : ''} · ${n ? `${n} acesso(s)` : 'nunca abriu o app'}</div>
+                ${htmlAcesso(u, esc)}
             </div>
         </div>`;
     };
@@ -599,8 +707,6 @@ document.getElementById('btnSalvarMeusDados').addEventListener('click', async ()
         await setDoc(doc(db, COLECAO_USUARIOS, u.uid), { email: u.email, perfil: lido.perfil }, { merge: true });
         guardarPerfilLocal(u.uid, lido.perfil);
         window.__perfilAtual = lido.perfil;
-        let tag = document.getElementById('userEmailTag');
-        if (tag) tag.innerText = lido.perfil.nome + " · " + u.email + (EMAILS_ADMIN.includes(u.email) ? " (admin)" : "");
         msgMeusDados("✅ Dados atualizados.", "#16a34a");
     } catch (e) { msgMeusDados("Não foi possível salvar (" + (e.code || e.message) + ").", "#dc2626"); }
 });
@@ -616,7 +722,9 @@ document.getElementById('btnBaixarMeusDados').addEventListener('click', async ()
             Object.assign(dados, { perfil: x.perfil || null, acessos: x.acessos || null, ultimoAcesso: x.ultimoAcesso?.toDate ? x.ultimoAcesso.toDate().toISOString() : null });
         }
     } catch (e) { dados.perfil = window.__perfilAtual || null; }
+    if (nivelAcesso) dados.acessoNaEquipe = NIVEIS_ACESSO[nivelAcesso].nome;
     try { dados.atalhos = await window.JRAtalhos.ler(); } catch (e) { }
+    try { dados.sugestoes = (await sugestoesDe(u.uid)).docs.map(d => { let { uid, visto, criadoEm, respondidoEm, ...s } = d.data(); return { ...s, enviadaEm: criadoEm?.toDate?.().toISOString() || null, respondidaEm: respondidoEm?.toDate?.().toISOString() || null }; }); } catch (e) { }
     baixarArquivo("meus-dados-jrmed.json", JSON.stringify(dados, null, 2), "application/json");
     msgMeusDados("Arquivo \"meus-dados-jrmed.json\" baixado.", "#16a34a");
 });
@@ -634,8 +742,11 @@ document.getElementById('btnExcluirConta').addEventListener('click', async () =>
         if (usaSenha) await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, senha));
         else if (usaGoogle) await reauthenticateWithPopup(u, new GoogleAuthProvider());
         try { await deleteDoc(doc(db, COLECAO_ATALHOS, u.uid)); } catch (e) { }
+        pararListenerAcesso(); /* sem isto, apagar o acesso recarregava a página no meio da exclusão */
+        if (nivelAcesso) await deleteDoc(doc(db, COLECAO_ACESSOS, u.uid));
+        try { pararListenerSugestoes(); await apagarSugestoesDe(u.uid); } catch (e) { }
         await deleteDoc(doc(db, COLECAO_USUARIOS, u.uid));
-        ['jrmed_perfil', 'jrmed_atalhos_meus', 'jrmed_digital', CHAVE_ATIVIDADE].forEach(k => { try { localStorage.removeItem(k); } catch (e) { } });
+        ['jrmed_perfil', 'jrmed_acesso', 'jrmed_atalhos_meus', 'jrmed_digital', CHAVE_ATIVIDADE].forEach(k => { try { localStorage.removeItem(k); } catch (e) { } });
         limparGoogleHint();
         await deleteUser(u);
         fecharModal('modalMeusDados');
@@ -649,10 +760,10 @@ document.getElementById('btnExcluirConta').addEventListener('click', async () =>
 // Administrador: excluir os cadastros sem acesso há mais de 5 anos.
 window.excluirInativos = async function () {
     let limite = Date.now() - PRAZO_INATIVO_MS;
-    let inativos = usuariosCarregados.filter(u => u.ultimo && u.ultimo.getTime() < limite && !EMAILS_ADMIN.includes(u.email));
+    let inativos = usuariosCarregados.filter(u => u.ultimo && u.ultimo.getTime() < limite && !usuarioNoFiltro(u, "equipe"));
     if (!inativos.length) return;
     if (!confirm(`Excluir ${inativos.length} cadastro(s) sem acesso há mais de 5 anos?\n\nO login (e-mail) dessas pessoas também deve ser apagado no console do Firebase → Authentication → Usuários.`)) return;
-    for (let u of inativos) { try { await deleteDoc(doc(db, COLECAO_USUARIOS, u.uid)); } catch (e) { console.warn(e); } }
+    for (let u of inativos) { try { await apagarSugestoesDe(u.uid); } catch (e) { console.warn(e); } try { await deleteDoc(doc(db, COLECAO_USUARIOS, u.uid)); } catch (e) { console.warn(e); } }
     alert("Cadastros excluídos:\n" + inativos.map(u => u.email).join("\n"));
     window.carregarUsuarios();
 };
@@ -684,11 +795,14 @@ window.carregarUsuarios = async function () {
     if (!caixa) return;
     caixa.innerHTML = '<p class="form-hint">Carregando…</p>';
     try {
-        if (!EMAILS_ADMIN.includes(auth.currentUser?.email)) throw new Error("Apenas o administrador pode ver os usuários.");
+        if (!ehAdminTotal()) throw new Error("Apenas o administrador pode ver os usuários.");
         let snap = await getDocs(query(collection(db, COLECAO_USUARIOS), orderBy("ultimoAcesso", "desc")));
+        let niveis = {};
+        try { (await getDocs(collection(db, COLECAO_ACESSOS))).docs.forEach(d => niveis[d.id] = nivelValido(d.data().nivel)); } catch (e) { console.warn("Acessos não lidos:", e.code || e.message); }
+        avisoAcesso = null;
         usuariosCarregados = snap.docs.map(d => {
             let x = d.data();
-            return { uid: d.id, email: x.email, perfil: x.perfil || null, cadastro: x.cadastroEm ? new Date(x.cadastroEm) : null, ultimo: x.ultimoAcesso?.toDate ? x.ultimoAcesso.toDate() : null, acessos: x.acessos, versao: x.versao };
+            return { uid: d.id, nivel: niveis[d.id] || "", email: x.email, perfil: x.perfil || null, cadastro: x.cadastroEm ? new Date(x.cadastroEm) : null, ultimo: x.ultimoAcesso?.toDate ? x.ultimoAcesso.toDate() : null, acessos: x.acessos, versao: x.versao };
         });
         window.renderizarUsuarios();
     } catch (e) {
@@ -727,10 +841,6 @@ function sairDaVerificacao() { document.documentElement.classList.remove('verifi
 function atualizarPerfilNaTela(user, perfil) {
     window.__perfilAtual = perfil || null;
     window.__usuarioAtual = { uid: user.uid, email: user.email, nome: perfil?.nome || "" };
-    let tag = document.getElementById('userEmailTag');
-    if (tag) tag.innerText = (perfil?.nome ? perfil.nome + " · " : "") + user.email + (EMAILS_ADMIN.includes(user.email) ? " (admin)" : "");
-    let avatar = document.getElementById('configAvatar');
-    if (avatar) avatar.innerText = (perfil?.nome || user.email || "?").charAt(0).toUpperCase();
 }
 
 // Teste: depois de abrir o app com a cópia do aparelho, confere o cadastro no servidor sem travar a tela.
@@ -769,27 +879,14 @@ function mostrarApp(user, perfil) {
     telaLogin.style.display = "none";
     telaPerfil.style.display = "none";
     appPrincipal.style.display = "block";
-    let tag = document.getElementById('userEmailTag');
-    let ehAdmin = EMAILS_ADMIN.includes(user.email);
-    window.usuarioEhAdmin = ehAdmin;
     window.__usuarioAtual = { uid: user.uid, email: user.email, nome: perfil?.nome || "" };
     window.__perfilAtual = perfil || null;
     if (window.atualizarBotaoDigital) atualizarBotaoDigital();
-    if (tag) tag.innerText = (perfil?.nome ? perfil.nome + " · " : "") + user.email + (ehAdmin ? " (admin)" : "");
-    let btnAdd = document.getElementById('btnAddMed');
-    if (btnAdd) btnAdd.style.display = ehAdmin ? "inline-flex" : "none";
-    let btnCat = document.getElementById('btnCategorias');
-    if (btnCat) btnCat.style.display = ehAdmin ? "inline-flex" : "none";
-    let btnUsu = document.getElementById('btnUsuarios');
-    if (btnUsu) btnUsu.style.display = ehAdmin ? "inline-flex" : "none";
-    let secEquipe = document.getElementById('cfgEquipe');
-    if (secEquipe) secEquipe.style.display = ehAdmin ? "block" : "none";
-    let avatar = document.getElementById('configAvatar');
-    if (avatar) avatar.innerText = (perfil?.nome || user.email || "?").charAt(0).toUpperCase();
     iniciarListenerMedicamentos();
     iniciarListenerCategorias();
     iniciarListenerFichas();
-    if (window.atualizarVisibilidadeAdmin) window.atualizarVisibilidadeAdmin();
+    aplicarAcesso(user);
+    iniciarListenerAcesso(user);
     if (window.aoEntrarNoApp) aoEntrarNoApp(); /* tela inicial (js/inicio.js), só no teste */
 }
 
@@ -909,15 +1006,20 @@ onAuthStateChanged(auth, async (user) => {
         avisoLogin = "";
         if (conferirInatividade()) return;
         if (!lerAtividade()) marcarAtividade();
-        let ehAdmin = EMAILS_ADMIN.includes(user.email);
+        nivelAcesso = ehDono() ? "" : lerNivelLocal(user.uid);
+        if (MODO_TESTE && !ehDono() && !nivelAcesso) { /* no teste, o acesso decide se a pessoa entra: espera a resposta */
+            nivelAcesso = await buscarNivel(user.uid);
+            if (auth.currentUser?.uid !== user.uid) return;
+            guardarNivelLocal(user.uid, nivelAcesso);
+        }
+        let ehAdmin = ehAdminTotal();
         let veioDoGoogleAgora = entradaGoogle; entradaGoogle = false;
         if (ehAdmin && ehComputador()) {
             if (veioDoGoogleAgora) { recusarAdminGoogle(); return; }
-            /* sessão guardada: confere sem segurar a abertura do app */
-            sessaoVeioDoGoogle(user).then(sim => { if (sim && auth.currentUser?.uid === user.uid) recusarAdminGoogle(); });
+            conferirGoogleAdmin(user);
         }
-        // Versão de teste (/teste/): só administradores entram.
-        if (MODO_TESTE && !ehAdmin) { limparGoogleHint(); registrarAcesso(user, false); sairDaVerificacao(); document.documentElement.classList.add('login-aberto'); telaLogin.style.display = "none"; appPrincipal.style.display = "block"; mostrarBloqueioTeste(user.email); return; }
+        // Versão de teste (/teste/): só o dono e quem ele colocou na equipe entram.
+        if (MODO_TESTE && !ehAdmin && !nivelAcesso) { limparGoogleHint(); registrarAcesso(user, false); sairDaVerificacao(); document.documentElement.classList.add('login-aberto'); telaLogin.style.display = "none"; appPrincipal.style.display = "block"; mostrarBloqueioTeste(user.email); return; }
         // Celular com digital ativada: pede a digital antes de mostrar o app.
         if (!entrouComSenha && window.digitalAtivadaPara && digitalAtivadaPara(user.uid)) {
             sairDaVerificacao();
@@ -961,11 +1063,16 @@ onAuthStateChanged(auth, async (user) => {
             msgErro.style.color = "#dc2626";
             msgErro.innerText = avisoLogin;
         }
-        window.usuarioEhAdmin = false;
+        window.usuarioEhAdmin = window.usuarioVeSugestoes = false;
+        pararListenerAcesso();
+        nivelAcesso = ""; guardarNivelLocal("", "");
+        usuariosCarregados = [];
         window.__usuarioAtual = null;
         pararListenerMedicamentos();
         pararListenerCategorias();
         pararListenerFichas();
+        pararListenerSugestoes();
+        limparMenuDaConta();
         if (window.atualizarMedicamentosCustomizados) window.atualizarMedicamentosCustomizados([]);
         if (window.atualizarCategoriasCustomizadas) window.atualizarCategoriasCustomizadas([]);
         if (window.atualizarFichasMedicamentos) window.atualizarFichasMedicamentos([]);

@@ -35,7 +35,7 @@ function montarEstruturaCondutas() {
     abas.querySelectorAll('.aba-modo').forEach(b => b.addEventListener('click', () => trocarModo(b.dataset.modo)));
 
     // Cabeçalho (computador): sem a troca Prescrição/Condutas. Na tela de Condutas aparece o botão
-    // "Prescrição" ao lado do Menu; Condutas fica no Menu (☰), na seção Telas.
+    // "Prescrição" ao lado do Menu; Condutas abre pela tela inicial (saiu do Menu em 12/2026).
     let btnPresc = document.createElement('button');
     btnPresc.type = 'button'; btnPresc.id = 'btnIrPrescricao'; btnPresc.className = 'btn-config btn-ir-prescricao';
     btnPresc.title = 'Voltar para a Prescrição';
@@ -43,16 +43,6 @@ function montarEstruturaCondutas() {
     btnPresc.addEventListener('click', () => trocarModo('prescricao'));
     let btnMenu = document.getElementById('btnAbrirConfig');
     if (btnMenu) btnMenu.parentNode.insertBefore(btnPresc, btnMenu);
-
-    let drawer = document.querySelector('#painelConfig .config-rodape') || document.getElementById('painelConfig');
-    let secaoTelas = document.createElement('div');
-    secaoTelas.className = 'config-secao';
-    secaoTelas.innerHTML = `<div class="config-secao-titulo">Telas</div>
-<button type="button" id="btnIrCondutas" class="config-acao"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg> Condutas</button>`;
-    let primeiraSecao = document.querySelector('#painelConfig .config-secao');
-    if (primeiraSecao) primeiraSecao.parentNode.insertBefore(secaoTelas, primeiraSecao);
-    else if (drawer) drawer.parentNode.insertBefore(secaoTelas, drawer);
-    secaoTelas.querySelector('button').addEventListener('click', () => { if (typeof fecharConfig === 'function') fecharConfig(); trocarModo('condutas'); });
 
     let area = document.createElement('div');
     area.id = 'area-condutas';

@@ -28,7 +28,8 @@ const INICIO_ICONES = {
     seta: '<path d="m9 5 7 7-7 7"/>',
     receita: '<path d="M6 2.5h9l3.5 3.5v15.5H6z"/><path d="M9 9h6M9 13h6M9 17h4"/>',
     lista: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
-    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
+    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    sino: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21h4"/>'
 };
 function inIcone(nome) { return `<svg class="in-i" viewBox="0 0 24 24" aria-hidden="true">${INICIO_ICONES[nome] || ""}</svg>`; }
 function inQuad(nome, cor, grande) { return `<div class="in-q${grande ? " grande" : ""}" style="background:${cor}">${inIcone(nome)}</div>`; }
@@ -133,6 +134,7 @@ function htmlInicio() {
 <main>
   <div class="in-data">${e(data)}</div>
   <h1>${e(titulo)}</h1>
+  <div id="inicioAviso"></div>
   <label class="in-busca">${inIcone("lupa")}<input id="inicioBusca" placeholder="Buscar remédio, doença ou conduta" autocomplete="off"></label>
   <div class="in-areas">
     <section class="in-area">
@@ -190,6 +192,7 @@ function montarInicio() {
     paginaAtual = null;
     tela.innerHTML = htmlInicio();
     inicioKitsHtml(); inicioRecentesHtml();
+    if (typeof sugAvisos === "function") sugAvisos();   /* resposta a uma sugestão (js/painel-menu.js) */
     if (typeof carregarAtalhosMeus === "function") carregarAtalhosMeus().then(inicioKitsHtml).catch(() => { });
     if (!inicioMontada) {
         inicioMontada = true;
@@ -231,6 +234,7 @@ function mostrarAppDoInicio() {
     if (typeof atualizarAlturaTopo === "function") atualizarAlturaTopo();
 }
 function irDoInicio(destino, busca) {
+    if (destino === "menu") { abrirConfig(); return; }   /* o Menu abre por cima da tela em que a pessoa está */
     if (destino.startsWith("adulto-")) { if (typeof abrirAdulto === "function") abrirAdulto(destino.slice(7)); return; }
     mostrarAppDoInicio();
     /* passo no histórico (o voltar retorna à tela inicial); Condutas grava o próprio passo em trocarModo */
@@ -246,7 +250,6 @@ function irDoInicio(destino, busca) {
     if (destino === "emergencia") irParaCategoria("cat-pals");
     else if (destino === "exame") irParaCategoria("cat-exame-fisico");
     else if (destino === "atalhos") { if (typeof abrirAtalhos === "function") abrirAtalhos(); }
-    else if (destino === "menu") { if (typeof abrirConfig === "function") abrirConfig(); }
     else if (destino === "receita") { window.scrollTo(0, 0); if (typeof abrirModal === "function") abrirModal("modalCarrinho"); }
     else window.scrollTo(0, 0);
 }
@@ -304,7 +307,7 @@ document.addEventListener("click", (ev) => {
     } else mostrarInicio();
 });
 
-// Botões para voltar ao início: "‹ Início" no cabeçalho (computador), aba na barra do celular e item no Menu.
+// Botões para voltar ao início: "‹ Início" no cabeçalho (computador), aba na barra do celular.
 function instalarBotoesInicio() {
     if (!inicioAtivo()) return;
     /* O "‹ Início" da tarja saiu: no computador o Início fica no topo da lateral (js/app.js) e nas Condutas, fora da tarja (condutas/condutas.js) */
@@ -315,14 +318,6 @@ function instalarBotoesInicio() {
         b.innerHTML = inIcone("casa") + "Início";
         b.addEventListener("click", () => mostrarInicio());
         barra.insertBefore(b, barra.firstChild);
-    }
-    let drawer = document.querySelector("#painelConfig .config-conta");
-    if (drawer && !document.getElementById("btnInicioCfg")) {
-        let sec = document.createElement("div");
-        sec.className = "config-secao";
-        sec.innerHTML = '<button type="button" id="btnInicioCfg" class="config-acao" title="Voltar à tela inicial">' + inIcone("casa") + ' Tela inicial</button>';
-        drawer.parentNode.insertBefore(sec, drawer.nextSibling);
-        sec.querySelector("button").addEventListener("click", () => mostrarInicio());
     }
 }
 

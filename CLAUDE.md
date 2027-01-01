@@ -33,6 +33,9 @@ está no repositório é exatamente o que vai para o ar. Login e dados da equipe
 - **Rodar também `node testes/conferir-padroes.js`** antes de publicar: confere a organização (cards, condutas, nomes,
   caminhos, versões). Desvio novo falha; os que já existiam estão em `testes/padroes-conhecidos.json` (fila de arrumação).
 
+- **Mudança enviada por outra pessoa (TI; pedido do Dr. Jonas, 12/2026):** nada entra sem relatório com imagens de antes e depois, dizendo na prática o que muda,
+  se alguma dose mudou e se há erro, e sem o sim dele. Ele não avalia código. Passo a passo: skill `auditoria`.
+
 ## Skills: o passo a passo de cada tipo de tarefa
 
 As regras deste arquivo valem sempre. O **como fazer**, passo a passo, fica nas skills em `.claude/skills/<nome>/SKILL.md`
@@ -97,11 +100,19 @@ js/atalhos.js              ⚡ Atalhos por cima do prontuário (Document Picture
                            Gravação espera a leitura da conta (atalhosProntos/atalhosGravando) para não apagar o que acabou de ser salvo. Limite 30 atalhos × 5000 letras. Aviso "não coloque dados de pacientes". Termos (item 5) e Privacidade já citam os atalhos.
                            Tablet (Android/iPad, ehTablet()): não há janela por cima de outro app → abre num PAINEL à direita dentro do app
                            (iframe sem src, abrirPainelAtalhos; ✕ fecha). Celular: botão não aparece.
-                           Termos e Privacidade na versão 2026-12 (entrada com o Google): VERSAO_TERMOS (js/cadastro.js) é igual à versão escrita no topo de termos.html e privacidade.html
+                           Termos e Privacidade na versão 2027-01 (sugestões e erros reportados): VERSAO_TERMOS (js/cadastro.js) é igual à versão escrita no topo de termos.html e privacidade.html
+js/painel-menu.js          ☰ MENU "Painel organizado" (opção 1, escolhida pelo Dr. Jonas em 12/2026): conta (nome, profissão, registro, e-mail → Meus dados), Trocar senha, Preferências (tema claro/escuro/automático,
+                           tamanho do texto, digital no celular), Ferramentas (#cfgFerramentas: atalhos, instalar), Ajuda (sugerir, reportar erro, fontes, novidades, contato), Equipe (só admin) e Sair fixo embaixo.
+                           HTML em #menu-geral (index.html), FORA do #aplicativo-principal, com as janelas da conta: abre por cima da tela em que a pessoa está, sem trocar de tela. Item novo = botão num .mn-grupo com data-mn.
+                           Não repetir no menu o que já está na tela inicial (Início e Condutas saíram). No adulto fica verde (classe cor-adulto). Novidades = lista NOVIDADES: acrescentar a cada liberação, só o que está no oficial.
+                           SUGESTÕES (pedido do Dr. Jonas, 12/2026): o profissional sugere medicação, calculadora, conduta... ou reporta erro; o admin responde em "Sugestões recebidas" ("Adicionei" / "Em análise" / "Não vai entrar",
+                           com resposta e nome para a busca) e quem enviou é avisado DENTRO do app (bolinha no Menu + quadro na tela inicial, #inicioAviso). Firestore `sugestoes` (window.JRSugestoes em firebase.js; precisa da regra publicada no console).
+                           Liberado para todos em 12/2026 (SUGESTOES_LIBERADO = true). Entra em "Baixar meus dados" e some ao excluir a conta. Não há aviso por e-mail nem com o app fechado (precisaria de servidor).
+                           Fez algo que alguém sugeriu? Lembrar o Dr. Jonas de tocar em "Adicionei".
 js/inicio.js + css/inicio.css  🏠 TELA INICIAL depois do login (liberada para todos em 11/2026: INICIO_LIBERADO = true): estilo "Apple" (ícones SVG de traço,
                            listas com ›), blocos Pediatria (Prescrição, Condutas, Sala vermelha, Procedimentos, Calculadoras, Exame físico e orientações, Calendário vacinal, Atalhos; Emergência saiu em 11/2026, pedido do Dr. Jonas) e Adulto ("Em breve"),
                            Prescrições prontas (kits dos atalhos) e Recentes (localStorage jrmed_recentes; embrulha adicionarAoCarrinho/abrirConduta).
-                           firebase.js chama aoEntrarNoApp()/aoSairDoApp(). Volta: logotipo/nome "JR MED" clicável (tarja e páginas), aba 🏠 no celular, item no Menu.
+                           firebase.js chama aoEntrarNoApp()/aoSairDoApp(). Volta: logotipo/nome "JR MED" clicável (tarja e páginas), aba 🏠 no celular.
                            O adulto tem os PRÓPRIOS atalhos (adulto/atalhos.js, decisão do Dr. Jonas).
                            **Sem menu lateral na tela inicial** (pedido do Dr. Jonas, 12/2026: repetia o que já está nos blocos): no computador o conteúdo fica centralizado, até 1200px;
                            "Sair da conta" fica no botão Menu. Não recriar a lateral: item novo entra só nos blocos (INICIO_PEDIATRIA / INICIO_ADULTO).
@@ -148,6 +159,9 @@ js/firebase.js             login e Firestore (módulo); sem e-mail de confirmaç
                            depois do "Sair") e só aparece se a pessoa marcar "Este computador é só meu" (localStorage jrmed_pc_pessoal; googlePermitido() no <head> do index.html, classe html.google-permitido;
                            textos com-google/sem-google). Administrador no computador: só e-mail e senha, sempre (recusarAdminGoogle). Computador não marcado não guarda o e-mail de quem entrou.
                            Conta criada só com o Google: "Esqueci minha senha" cria a senha do JR MED. Mudou a tela de login? Manter essas quatro regras.
+                           **ACESSOS DA EQUIPE (pedido do Dr. Jonas, 12/2026):** Menu → Usuários cadastrados → "Acesso: ... Mudar": Comum, Equipe ou Administrador. Só a conta dele (o dono, EMAILS_ADMIN) dá e tira acesso.
+                           Administrador = tudo menos dar acesso; Equipe = entra no /teste/ e lê as sugestões, sem editar e sem ver cadastros (NIVEIS_ACESSO). Firestore `acessos_equipe/{uid}` ({nivel, desde}; precisa da regra publicada).
+                           Nunca pôr e-mail de outra pessoa no código (o repositório é público). Tela que depende do acesso: window.usuarioEhAdmin (administrador) ou window.usuarioVeSugestoes (qualquer um da equipe); a trava de verdade é a regra.
 privacidade.html, termos.html  Política de Privacidade e Termos de Uso (LGPD; contato jrmedprescricao@gmail.com). Mudou o texto?
                            Subir VERSAO_TERMOS em js/cadastro.js (todos aceitam de novo). "Meus dados" (ver/corrigir/baixar/excluir) em js/firebase.js
 sw.js                      modo offline (rede primeiro)

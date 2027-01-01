@@ -602,158 +602,87 @@ DAR 10 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,
     <!-- TELA INICIAL (Pediatria | Adulto), montada por js/inicio.js -->
     <div id="tela-inicio" style="display:none;"></div>
 
-    <div id="aplicativo-principal" data-nosnippet style="display: none;">
-        <header class="header-banner">
-            <div class="header-left">
-                <div class="logo-futurista logo-header" aria-hidden="true">JR</div>
-                <div>
-                    <h1 class="brand-title">JR MED</h1>
-                    <p class="brand-subtitle">Prescrição e condutas médicas</p>
-                </div>
-            </div>
-            <div id="slotAbas" class="slot-abas"></div>
-            <div class="search-container">
-                <input type="text" id="searchInput" class="search-input" placeholder="Buscar medicamento, indicação, sintoma, RSI, asma, sarna..." oninput="filtrarMedicas()">
-            </div>
-            <button type="button" id="btnAbrirConfig" class="btn-config" aria-haspopup="dialog" aria-controls="painelConfig" title="Menu e configurações" onclick="abrirConfig()">
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-                <span class="btn-config-texto">Menu</span>
-            </button>
-        </header>
-
-        <!-- MENU DE CONFIGURAÇÕES (painel lateral) -->
+    <!-- MENU E JANELAS DA CONTA: fora do app, para abrir por cima de qualquer tela -->
+    <div id="menu-geral" data-nosnippet>
+        <!-- MENU (painel lateral): lógica em js/painel-menu.js -->
         <div id="configOverlay" class="config-overlay" onclick="fecharConfig()"></div>
         <aside id="painelConfig" class="config-drawer" role="dialog" aria-modal="true" aria-labelledby="configTitulo" aria-hidden="true">
             <div class="config-topo">
-                <h2 id="configTitulo">Configurações</h2>
-                <button type="button" class="config-fechar" onclick="fecharConfig()" title="Fechar">✕</button>
+                <h2 id="configTitulo">Menu</h2>
+                <button type="button" class="config-fechar" onclick="fecharConfig()" title="Fechar" aria-label="Fechar"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
             </div>
-
-            <div class="config-conta">
-                <div class="config-avatar" id="configAvatar" aria-hidden="true">JR</div>
-                <div class="config-conta-info">
-                    <span class="config-conta-rotulo">Conectado como</span>
-                    <span id="userEmailTag" class="user-email-tag"></span>
+            <div class="mn-rola">
+                <div class="mn-grupo">
+                    <button type="button" id="btnMeusDados" class="config-acao mn-conta" title="Ver, corrigir, baixar ou excluir os seus dados">
+                        <span class="config-avatar" id="configAvatar" aria-hidden="true">JR</span>
+                        <span class="mn-quem"><strong id="menuNome"></strong><small id="menuRegistro"></small><small id="menuEmail"></small></span><svg class="p-ic mn-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+                    </button>
+                    <button type="button" class="config-acao" data-mn="senha"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15.5" r="4"/><path d="m11 12.5 8-8M16 7.5l2.5 2.5"/></svg><span>Trocar senha</span><svg class="p-ic mn-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
                 </div>
-            </div>
 
-            <div class="config-secao">
-                <div class="config-secao-titulo">Aparência</div>
-                <div class="config-linha">
-                    <div><strong>Modo escuro</strong><small>Mais confortável à noite e no plantão</small></div>
-                    <button type="button" id="btnTema" class="config-switch" role="switch" aria-pressed="false" title="Alternar modo escuro"><span></span></button>
+                <h3 class="config-secao-titulo">Preferências</h3>
+                <div class="mn-grupo">
+                    <div class="mn-linha mn-linha-tema">
+                        <svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg><span>Tema</span>
+                        <div class="mn-tema" id="escolhaTema" role="group" aria-label="Tema">
+                            <button type="button" data-tema="claro">Claro</button><button type="button" data-tema="escuro">Escuro</button><button type="button" data-tema="auto">Automático</button>
+                        </div>
+                    </div>
+                    <div class="mn-linha">
+                        <svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 8.5 5 14 19M5 14.5h7M15 19l3-8 3 8M16 16.5h4"/></svg><span>Tamanho do texto</span>
+                        <div class="config-fonte">
+                            <button type="button" id="btnFontMinus" class="config-fonte-btn" title="Diminuir texto">A−</button>
+                            <span id="fonteValor" class="config-fonte-valor">100%</span>
+                            <button type="button" id="btnFontPlus" class="config-fonte-btn" title="Aumentar texto">A+</button>
+                        </div>
+                    </div>
+                    <div id="linhaDigital" style="display:none;">
+                        <div class="mn-linha">
+                            <svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18c1-2 1.5-4 1.5-6.5a4.5 4.5 0 0 1 9 0c0 3-.3 5.5-1 8M12 11.5c0 4-.6 6.5-1.800 9M4 13.5V11a8 8 0 0 1 14.5-4.600M20 11v2.5"/></svg><span>Entrar com digital</span>
+                            <button type="button" id="btnDigital" class="config-switch" role="switch" aria-pressed="false" title="Ao abrir o app, pede a digital (ou o rosto) deste celular" onclick="alternarDigital()"><span></span></button>
+                        </div>
+                        <p class="config-digital-aviso" id="digitalAviso"></p>
+                    </div>
                 </div>
-                <div class="config-linha">
-                    <div><strong>Tamanho do texto</strong><small>Vale só para este aparelho</small></div>
-                    <div class="config-fonte">
-                        <button type="button" id="btnFontMinus" class="config-fonte-btn" title="Diminuir texto">A−</button>
-                        <span id="fonteValor" class="config-fonte-valor">100%</span>
-                        <button type="button" id="btnFontPlus" class="config-fonte-btn" title="Aumentar texto">A+</button>
+
+                <h3 class="config-secao-titulo">Ferramentas</h3>
+                <div class="mn-grupo" id="cfgFerramentas">
+                    <button type="button" class="config-acao" data-mn="instalar"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/></svg><span>Instalar no celular</span><svg class="p-ic mn-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                </div>
+
+                <h3 class="config-secao-titulo">Ajuda</h3>
+                <div class="mn-grupo">
+                    <button type="button" class="config-acao" data-mn="sugerir" id="btnSugerir" title="Medicação, calculadora ou conduta que está faltando"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.2 1 2V17h6v-.4c0-.8.3-1.4 1-2A6.5 6.5 0 0 0 12 3z"/></svg><span>Sugerir algo para o JR MED</span><b class="mn-selo" id="seloSugerir" style="display:none;"></b><svg class="p-ic mn-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                    <button type="button" class="config-acao" data-mn="erro"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.3v.1"/></svg><span>Reportar erro em uma dose</span><svg class="p-ic mn-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                    <button type="button" class="config-acao" data-mn="fontes"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg><span>Fontes das doses</span><svg class="p-ic mn-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                    <button type="button" class="config-acao" data-mn="novidades"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21h4"/></svg><span>Novidades</span><svg class="p-ic mn-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                    <button type="button" class="config-acao" data-mn="contato"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><span>Fale conosco</span><svg class="p-ic mn-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                </div>
+
+                <div id="cfgEquipe" style="display:none;">
+                    <h3 class="config-secao-titulo">Equipe (só administrador)</h3>
+                    <div class="mn-grupo">
+                        <button type="button" class="config-acao" data-mn="sugestoes-adm" id="btnSugestoesAdm"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span>Sugestões recebidas</span><b class="mn-selo" id="seloSugestoesAdm" style="display:none;"></b><svg class="p-ic mn-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                        <button type="button" class="config-acao" id="btnAddMed" style="display:none;"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar medicamento</span><svg class="p-ic mn-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                        <button type="button" class="config-acao" id="btnCategorias" style="display:none;"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Gerenciar categorias</span><svg class="p-ic mn-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+                        <button type="button" class="config-acao" id="btnUsuarios" style="display:none;"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span>Usuários cadastrados</span><svg class="p-ic mn-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
                     </div>
                 </div>
             </div>
-
-            <div class="config-secao">
-                <div class="config-secao-titulo">Minha conta</div>
-                <button type="button" id="btnMeusDados" class="config-acao" title="Ver, corrigir, baixar ou excluir os seus dados"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg> Meus dados</button>
-            </div>
-
-            <div class="config-secao" id="linhaDigital" style="display:none;">
-                <div class="config-secao-titulo">Segurança</div>
-                <div class="config-linha">
-                    <div><strong>Entrar com digital</strong><small>Ao abrir o app, pede a digital (ou o rosto) deste celular</small></div>
-                    <button type="button" id="btnDigital" class="config-switch" role="switch" aria-pressed="false" title="Ativar ou desativar a digital" onclick="alternarDigital()"><span></span></button>
-                </div>
-                <p class="config-digital-aviso" id="digitalAviso"></p>
-            </div>
-
-            <div class="config-secao" id="cfgEquipe" style="display:none;">
-                <div class="config-secao-titulo">Equipe (administrador)</div>
-                <button id="btnAddMed" class="config-acao" style="display:none;" title="Adicionar medicamento para a equipe"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Adicionar medicamento</button>
-                <button id="btnCategorias" class="config-acao" style="display:none;" title="Gerenciar categorias e subcategorias"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Gerenciar categorias</button>
-                <button id="btnUsuarios" class="config-acao" style="display:none;" title="Ver quem já entrou no app"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg> Usuários cadastrados</button>
-            </div>
-
             <div class="config-rodape">
                 <button id="btnSair" class="config-sair"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4"/></svg> Sair da conta</button>
                 <p class="config-sessao" id="infoSessao"></p>
-                <p>© 2026 JR MED</p>
-                <p><a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a> · <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a></p>
+                <p><a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a> · <a href="privacidade.html" target="_blank" rel="noopener">Privacidade</a><span id="menuVersao"></span></p>
             </div>
         </aside>
 
-        <!-- PAINEL FIXO E ESTREITO -->
-        <div class="control-panel">
-            <div class="panel-inner">
-                <span class="pac-rotulo">Paciente</span>
-                <div class="inputs-inline">
-                    <div class="input-group">
-                        <span class="input-label">Idade</span>
-                        <input type="number" id="idadeInput" class="age-input" value="" min="0" step="any" placeholder="—" inputmode="decimal" oninput="calcularTudo()" onchange="ajustarUnidadeIdade()">
-                        <select id="idadeUnidade" class="idade-unidade" onchange="calcularTudo()" aria-label="Unidade da idade">
-                            <option value="dias">dias</option>
-                            <option value="meses">meses</option>
-                            <option value="anos" selected>anos</option>
-                        </select>
-                    </div>
-                    <div class="input-group">
-                        <span class="input-label">Peso</span>
-                        <input type="number" id="pesoInput" class="weight-input numeric-input" value="" min="0" step="0.1" placeholder="—" inputmode="decimal" oninput="calcularTudo()">
-                        <span class="input-unidade">kg</span>
-                    </div>
-                </div>
-            </div>
-            <div class="linha-secundaria">
-                <input type="text" id="alergiaInput" class="allergy-input" placeholder="Alergias do paciente (ex.: dipirona, penicilina)" oninput="calcularTudo()">
-                <button id="btnNovoPaciente" class="btn-novo-paciente" title="Limpar peso, idade, alergias e o carrinho de prescrição" aria-label="Novo paciente"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.5 15a8 8 0 1 0 1.9-8.3L4 10"/></svg><span class="btn-novo-texto">Novo paciente</span></button>
-            </div>
-            <div id="avisoPesoIdade" class="aviso-peso-idade"></div>
-        </div>
-
-        <!-- CATEGORIAS EM BOTÕES (celular: faixa que desliza para o lado) -->
-        <div class="bottom-nav" id="bottom-menu"></div>
-
-        <!-- LAYOUT DE DUAS COLUNAS -->
-        <div class="app-layout">
-            <nav class="sidebar-nav" id="sidebar-menu">
-                <div class="nav-category-title">NAVEGAÇÃO</div>
-            </nav>
-
-            <main class="main-content">
-                <div class="clinical-disclaimer">
-                    <svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>
-                    <span><strong>Ferramenta de apoio à decisão.</strong> As doses são calculadas automaticamente e devem ser sempre conferidas pelo profissional prescritor antes do uso, considerando o quadro clínico completo, alergias, contraindicações e protocolos vigentes na instituição.</span>
-                </div>
-                <div id="app-container"></div>
-                <div class="copyright-card">
-                    <strong>© 2026 JR MED</strong>
-                    Todos os direitos reservados. Aplicativo de uso exclusivo para consulta rápida por profissionais de saúde.
-                </div>
-            </main>
-        </div>
-
-
-        <!-- BARRA INFERIOR (celular): Prescrição · Condutas · Receita · Menu -->
-        <nav class="barra-abas" id="barraAbas" aria-label="Navegação principal">
-            <button type="button" class="tab-b ativa" data-modo="prescricao" onclick="irParaModo('prescricao')"><svg class="in-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></svg>Prescrição</button>
-            <button type="button" class="tab-b tab-condutas" data-modo="condutas" onclick="irParaModo('condutas')"><svg class="in-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg>Condutas</button>
-            <button type="button" class="tab-b" onclick="abrirModal('modalCarrinho')"><svg class="in-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h9l3.5 3.5v15.5H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>Receita</button>
-            <button type="button" class="tab-b" onclick="abrirConfig()"><svg class="in-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
-        </nav>
-
-        <!-- BOTÃO FLUTUANTE DO CARRINHO DE PRESCRIÇÃO -->
-        <button id="btnAbrirCarrinho" class="cart-fab">
-            Receita · <span id="cartBadgeCount" class="badge-count">0</span> <span class="cart-fab-itens">itens →</span>
-        </button>
-
-        <!-- MODAL: CARRINHO DE PRESCRIÇÃO -->
-        <div id="modalCarrinho" class="modal-overlay">
-            <div class="modal-box">
+        <div id="modalMenu" class="modal-overlay">
+            <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalMenuTitulo">
                 <div class="modal-header-row">
-                    <h3 class="modal-title">Receita em construção</h3>
-                    <button class="btn-fechar-modal" onclick="fecharModal('modalCarrinho')">✕</button>
+                    <h3 class="modal-title" id="modalMenuTitulo"></h3>
+                    <button class="btn-fechar-modal" onclick="fecharModal('modalMenu')" aria-label="Fechar">✕</button>
                 </div>
-                <div id="listaCarrinho"></div>
+                <div id="modalMenuCorpo"></div>
             </div>
         </div>
 
@@ -835,95 +764,6 @@ DAR 10 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,
                 <div id="erroFormCategoria" class="form-erro"></div>
                 <button id="btnSalvarCategoria" class="btn-salvar-med" onclick="salvarCategoriaEquipe()">Salvar categoria</button>
                 <button id="btnExcluirCategoria" class="btn-limpar-carrinho" style="display:none; color:#dc2626; border-color:#fecaca;" onclick="excluirCategoriaEquipe()"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg> Excluir esta categoria</button>
-            </div>
-        </div>
-
-        <!-- MODAL: FICHA COMPLETA DO MEDICAMENTO (CONTRAINDICAÇÃO, INTERAÇÃO, AJUSTE RENAL/HEPÁTICO) -->
-        <div id="modalFicha" class="modal-overlay">
-            <div class="modal-box">
-                <div class="modal-header-row">
-                    <h3 class="modal-title">📋 Ficha Completa</h3>
-                    <button class="btn-fechar-modal" onclick="fecharModal('modalFicha')">✕</button>
-                </div>
-                <p id="fichaMedNome" class="form-hint" style="margin-bottom:12px; font-weight:700; color:var(--text-main);"></p>
-                <p class="form-hint" style="margin-bottom:12px;">Deixe em branco o que não se aplicar — só aparece no card o que for preenchido. Preencha com base numa fonte que você confia (bulário, protocolo do serviço etc.); isso não é preenchido automaticamente.</p>
-
-                <div class="form-group">
-                    <label>Indicações</label>
-                    <textarea id="hIndicacoes" class="form-textarea" rows="3" placeholder="Ex: infecções por bactérias sensíveis..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Dose</label>
-                    <textarea id="hDose" class="form-textarea" rows="2" placeholder="Ex: 50 mg/kg/dia..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Dose máxima</label>
-                    <textarea id="hDoseMaxima" class="form-textarea" rows="2" placeholder="Ex: 2g/dia..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Apresentações / Concentrações</label>
-                    <textarea id="hApresentacoes" class="form-textarea" rows="3" placeholder="Ex: 250 mg/5 mL, 500 mg comprimido..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Via de administração</label>
-                    <textarea id="hVia" class="form-textarea" rows="2" placeholder="Ex: oral, endovenosa, intramuscular..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Intervalo entre doses</label>
-                    <textarea id="hIntervalo" class="form-textarea" rows="2" placeholder="Ex: 6/6h, 8/8h..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Contraindicações</label>
-                    <textarea id="hContraindicacoes" class="form-textarea" rows="3" placeholder="Ex: hipersensibilidade a penicilinas..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Alertas pediátricos</label>
-                    <textarea id="hAlertasPediatricos" class="form-textarea" rows="3" placeholder="Ex: evitar em menores de 6 meses..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Efeitos adversos importantes</label>
-                    <textarea id="hEfeitosAdversos" class="form-textarea" rows="3" placeholder="Ex: fotossensibilidade, diarreia..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Interações medicamentosas importantes</label>
-                    <textarea id="hInteracoes" class="form-textarea" rows="3" placeholder="Ex: evitar uso concomitante com..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Ajuste na insuficiência renal</label>
-                    <textarea id="hAjusteRenal" class="form-textarea" rows="3" placeholder="Ex: reduzir dose se ClCr < 30..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Ajuste na insuficiência hepática</label>
-                    <textarea id="hAjusteHepatico" class="form-textarea" rows="3" placeholder="Ex: usar com cautela, sem necessidade de ajuste..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Fonte / Data de revisão</label>
-                    <textarea id="hFonteRevisao" class="form-textarea" rows="2" placeholder="Ex: Pediatric Dosage Handbook (2024)..."></textarea>
-                </div>
-
-                <!-- Campos específicos para injetáveis -->
-                <div id="camposInjetaveis" style="display:none; border-top: 2px solid var(--border); padding-top: 12px; margin-top: 12px;">
-                    <p class="form-hint" style="font-weight: 700; margin-bottom: 12px;">⚕️ Campos específicos para medicamentos parenterais:</p>
-                    <div class="form-group">
-                        <label>Diluição</label>
-                        <textarea id="hDiluicao" class="form-textarea" rows="3" placeholder="Ex: diluir em SF 0,9% ou SG 5%..."></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label>Reconstituição</label>
-                        <textarea id="hReconstituicao" class="form-textarea" rows="3" placeholder="Ex: adicionar 5 mL de água destilada..."></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label>Infusão</label>
-                        <textarea id="hInfusao" class="form-textarea" rows="3" placeholder="Ex: infundir lentamente em 30 minutos..."></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label>Conservação</label>
-                        <textarea id="hConservacao" class="form-textarea" rows="3" placeholder="Ex: guardar em temperatura ambiente, proteger da luz..."></textarea>
-                    </div>
-                </div>
-
-                <div id="erroFormFicha" class="form-erro"></div>
-                <button id="btnSalvarFicha" class="btn-salvar-med" onclick="salvarFichaEquipe()">Salvar ficha</button>
             </div>
         </div>
 
@@ -1063,6 +903,195 @@ DAR 10 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,
         </div>
     </div>
 
+    <div id="aplicativo-principal" data-nosnippet style="display: none;">
+        <header class="header-banner">
+            <div class="header-left">
+                <div class="logo-futurista logo-header" aria-hidden="true">JR</div>
+                <div>
+                    <h1 class="brand-title">JR MED</h1>
+                    <p class="brand-subtitle">Prescrição e condutas médicas</p>
+                </div>
+            </div>
+            <div id="slotAbas" class="slot-abas"></div>
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Buscar medicamento, indicação, sintoma, RSI, asma, sarna..." oninput="filtrarMedicas()">
+            </div>
+            <button type="button" id="btnAbrirConfig" class="btn-config" aria-haspopup="dialog" aria-controls="painelConfig" title="Menu e configurações" onclick="abrirConfig()">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <span class="btn-config-texto">Menu</span>
+            </button>
+        </header>
+
+
+        <!-- PAINEL FIXO E ESTREITO -->
+        <div class="control-panel">
+            <div class="panel-inner">
+                <span class="pac-rotulo">Paciente</span>
+                <div class="inputs-inline">
+                    <div class="input-group">
+                        <span class="input-label">Idade</span>
+                        <input type="number" id="idadeInput" class="age-input" value="" min="0" step="any" placeholder="—" inputmode="decimal" oninput="calcularTudo()" onchange="ajustarUnidadeIdade()">
+                        <select id="idadeUnidade" class="idade-unidade" onchange="calcularTudo()" aria-label="Unidade da idade">
+                            <option value="dias">dias</option>
+                            <option value="meses">meses</option>
+                            <option value="anos" selected>anos</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <span class="input-label">Peso</span>
+                        <input type="number" id="pesoInput" class="weight-input numeric-input" value="" min="0" step="0.1" placeholder="—" inputmode="decimal" oninput="calcularTudo()">
+                        <span class="input-unidade">kg</span>
+                    </div>
+                </div>
+            </div>
+            <div class="linha-secundaria">
+                <input type="text" id="alergiaInput" class="allergy-input" placeholder="Alergias do paciente (ex.: dipirona, penicilina)" oninput="calcularTudo()">
+                <button id="btnNovoPaciente" class="btn-novo-paciente" title="Limpar peso, idade, alergias e o carrinho de prescrição" aria-label="Novo paciente"><svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.5 15a8 8 0 1 0 1.9-8.3L4 10"/></svg><span class="btn-novo-texto">Novo paciente</span></button>
+            </div>
+            <div id="avisoPesoIdade" class="aviso-peso-idade"></div>
+        </div>
+
+        <!-- CATEGORIAS EM BOTÕES (celular: faixa que desliza para o lado) -->
+        <div class="bottom-nav" id="bottom-menu"></div>
+
+        <!-- LAYOUT DE DUAS COLUNAS -->
+        <div class="app-layout">
+            <nav class="sidebar-nav" id="sidebar-menu">
+                <div class="nav-category-title">NAVEGAÇÃO</div>
+            </nav>
+
+            <main class="main-content">
+                <div class="clinical-disclaimer">
+                    <svg class="p-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>
+                    <span><strong>Ferramenta de apoio à decisão.</strong> As doses são calculadas automaticamente e devem ser sempre conferidas pelo profissional prescritor antes do uso, considerando o quadro clínico completo, alergias, contraindicações e protocolos vigentes na instituição.</span>
+                </div>
+                <div id="app-container"></div>
+                <div class="copyright-card">
+                    <strong>© 2026 JR MED</strong>
+                    Todos os direitos reservados. Aplicativo de uso exclusivo para consulta rápida por profissionais de saúde.
+                </div>
+            </main>
+        </div>
+
+
+        <!-- BARRA INFERIOR (celular): Prescrição · Condutas · Receita · Menu -->
+        <nav class="barra-abas" id="barraAbas" aria-label="Navegação principal">
+            <button type="button" class="tab-b ativa" data-modo="prescricao" onclick="irParaModo('prescricao')"><svg class="in-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></svg>Prescrição</button>
+            <button type="button" class="tab-b tab-condutas" data-modo="condutas" onclick="irParaModo('condutas')"><svg class="in-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg>Condutas</button>
+            <button type="button" class="tab-b" onclick="abrirModal('modalCarrinho')"><svg class="in-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h9l3.5 3.5v15.5H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>Receita</button>
+            <button type="button" class="tab-b" onclick="abrirConfig()"><svg class="in-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+        </nav>
+
+        <!-- BOTÃO FLUTUANTE DO CARRINHO DE PRESCRIÇÃO -->
+        <button id="btnAbrirCarrinho" class="cart-fab">
+            Receita · <span id="cartBadgeCount" class="badge-count">0</span> <span class="cart-fab-itens">itens →</span>
+        </button>
+
+        <!-- MODAL: CARRINHO DE PRESCRIÇÃO -->
+        <div id="modalCarrinho" class="modal-overlay">
+            <div class="modal-box">
+                <div class="modal-header-row">
+                    <h3 class="modal-title">Receita em construção</h3>
+                    <button class="btn-fechar-modal" onclick="fecharModal('modalCarrinho')">✕</button>
+                </div>
+                <div id="listaCarrinho"></div>
+            </div>
+        </div>
+
+
+
+
+        <!-- MODAL: FICHA COMPLETA DO MEDICAMENTO (CONTRAINDICAÇÃO, INTERAÇÃO, AJUSTE RENAL/HEPÁTICO) -->
+        <div id="modalFicha" class="modal-overlay">
+            <div class="modal-box">
+                <div class="modal-header-row">
+                    <h3 class="modal-title">📋 Ficha Completa</h3>
+                    <button class="btn-fechar-modal" onclick="fecharModal('modalFicha')">✕</button>
+                </div>
+                <p id="fichaMedNome" class="form-hint" style="margin-bottom:12px; font-weight:700; color:var(--text-main);"></p>
+                <p class="form-hint" style="margin-bottom:12px;">Deixe em branco o que não se aplicar — só aparece no card o que for preenchido. Preencha com base numa fonte que você confia (bulário, protocolo do serviço etc.); isso não é preenchido automaticamente.</p>
+
+                <div class="form-group">
+                    <label>Indicações</label>
+                    <textarea id="hIndicacoes" class="form-textarea" rows="3" placeholder="Ex: infecções por bactérias sensíveis..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Dose</label>
+                    <textarea id="hDose" class="form-textarea" rows="2" placeholder="Ex: 50 mg/kg/dia..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Dose máxima</label>
+                    <textarea id="hDoseMaxima" class="form-textarea" rows="2" placeholder="Ex: 2g/dia..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Apresentações / Concentrações</label>
+                    <textarea id="hApresentacoes" class="form-textarea" rows="3" placeholder="Ex: 250 mg/5 mL, 500 mg comprimido..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Via de administração</label>
+                    <textarea id="hVia" class="form-textarea" rows="2" placeholder="Ex: oral, endovenosa, intramuscular..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Intervalo entre doses</label>
+                    <textarea id="hIntervalo" class="form-textarea" rows="2" placeholder="Ex: 6/6h, 8/8h..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Contraindicações</label>
+                    <textarea id="hContraindicacoes" class="form-textarea" rows="3" placeholder="Ex: hipersensibilidade a penicilinas..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Alertas pediátricos</label>
+                    <textarea id="hAlertasPediatricos" class="form-textarea" rows="3" placeholder="Ex: evitar em menores de 6 meses..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Efeitos adversos importantes</label>
+                    <textarea id="hEfeitosAdversos" class="form-textarea" rows="3" placeholder="Ex: fotossensibilidade, diarreia..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Interações medicamentosas importantes</label>
+                    <textarea id="hInteracoes" class="form-textarea" rows="3" placeholder="Ex: evitar uso concomitante com..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Ajuste na insuficiência renal</label>
+                    <textarea id="hAjusteRenal" class="form-textarea" rows="3" placeholder="Ex: reduzir dose se ClCr < 30..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Ajuste na insuficiência hepática</label>
+                    <textarea id="hAjusteHepatico" class="form-textarea" rows="3" placeholder="Ex: usar com cautela, sem necessidade de ajuste..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Fonte / Data de revisão</label>
+                    <textarea id="hFonteRevisao" class="form-textarea" rows="2" placeholder="Ex: Pediatric Dosage Handbook (2024)..."></textarea>
+                </div>
+
+                <!-- Campos específicos para injetáveis -->
+                <div id="camposInjetaveis" style="display:none; border-top: 2px solid var(--border); padding-top: 12px; margin-top: 12px;">
+                    <p class="form-hint" style="font-weight: 700; margin-bottom: 12px;">⚕️ Campos específicos para medicamentos parenterais:</p>
+                    <div class="form-group">
+                        <label>Diluição</label>
+                        <textarea id="hDiluicao" class="form-textarea" rows="3" placeholder="Ex: diluir em SF 0,9% ou SG 5%..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Reconstituição</label>
+                        <textarea id="hReconstituicao" class="form-textarea" rows="3" placeholder="Ex: adicionar 5 mL de água destilada..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Infusão</label>
+                        <textarea id="hInfusao" class="form-textarea" rows="3" placeholder="Ex: infundir lentamente em 30 minutos..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Conservação</label>
+                        <textarea id="hConservacao" class="form-textarea" rows="3" placeholder="Ex: guardar em temperatura ambiente, proteger da luz..."></textarea>
+                    </div>
+                </div>
+
+                <div id="erroFormFicha" class="form-erro"></div>
+                <button id="btnSalvarFicha" class="btn-salvar-med" onclick="salvarFichaEquipe()">Salvar ficha</button>
+            </div>
+        </div>
+
+    </div>
+
 
     <!-- ========================================== -->
     <!-- SCRIPT DA CALCULADORA E PROTOCOLOS         -->
@@ -1094,6 +1123,7 @@ DAR 10 GOTAS, VIA ORAL, DE 6/6 HORAS, SE DOR OU FEBRE (TEMPERATURA MAIOR QUE 37,
     <script src="js/cadastro.js"></script>
     <script src="js/digital.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/painel-menu.js"></script>
     <script src="js/formularios.js"></script>
     <script src="js/atalhos.js"></script>
     <!-- Área de Condutas: cada doença em condutas/<doenca>.js -->
