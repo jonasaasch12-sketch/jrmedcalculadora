@@ -51,6 +51,7 @@ const REGRAS = {
     'geral-caminho': ['Caminho absoluto', 'Usar caminho relativo (js/app.js, nunca /js/app.js), para funcionar também em /teste/.'],
     'geral-termos': ['Versão dos Termos diferente entre o código e as páginas', 'VERSAO_TERMOS (js/cadastro.js) e a versão escrita em termos.html e privacidade.html têm de ser iguais.'],
     'geral-numeros': ['Número da página pública maior que o real', 'O "Mais de N" (data-conta, no index.html) tem de ficar abaixo do que existe no oficial. Baixar o número.'],
+    'geral-barra': ['Busca da barra de Atalhos desatualizada', 'Em js/atalhos-barra.js: BARRA_MESMO (o mesmo remédio em vários cards) só tem ids que existem, sem repetir, e inclui todo card de GRUPOS_CARDS; BARRA_SINONIMOS aponta para palavras do nome de uma seção do menu.'],
     'geral-fora-do-index': ['Arquivo .js ou .css que o index.html não carrega', 'Acrescentar no index.html e no sw.js, ou apagar o arquivo.'],
     'geral-sw': ['sw.js lista um arquivo que não existe', 'Tirar da lista ARQUIVOS_ESSENCIAIS: um arquivo faltando impede o modo offline de instalar.'],
     'geral-console': ['console.log ou debugger esquecido', 'Apagar (console.warn pode ficar).'],
@@ -245,6 +246,22 @@ for (const arq of ['termos.html', 'privacidade.html']) {
         const n = parseInt(m[2].replace(/<[^>]+>/g, '').replace(/\D/g, ''), 10);
         if (!(n < total[m[1]])) achar('geral-numeros', m[1], `página: mais de ${n}; existem ${total[m[1]]}`);
     }
+}
+
+// Barra de Atalhos (js/atalhos-barra.js): cada remédio uma vez só na busca, e sinônimo que leva a uma seção que existe
+{
+    vm.runInContext(ler('js/atalhos-barra.js'), ctx, { filename: 'js/atalhos-barra.js' });
+    const vistos = new Set(), semAcento = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    global_('BARRA_MESMO').forEach(([nome, cards]) => cards.forEach(([id]) => {
+        if (!farmaciaJR[id]) achar('geral-barra', `${nome}: ${id}`, 'card não existe');
+        if (vistos.has(id)) achar('geral-barra', `${nome}: ${id}`, 'card repetido');
+        vistos.add(id);
+    }));
+    Object.keys(global_('GRUPO_DO_CARD')).forEach(id => { if (!vistos.has(id)) achar('geral-barra', id, 'está em GRUPOS_CARDS e falta em BARRA_MESMO'); });
+    const secoes = categorias.flatMap(c => (c.patologias || []).map(p => semAcento(`${p.nome} ${c.nome}`).split(/[^a-z0-9]+/)));
+    global_('BARRA_SINONIMOS').forEach(([de, para, primeiro]) => [...para.split('|'), ...(primeiro ? [primeiro] : [])].forEach(alvo => {
+        if (!secoes.some(s => alvo.split(' ').every(w => s.some(p => p.startsWith(w))))) achar('geral-barra', `${de.split('|')[0]} → ${alvo}`, 'nenhuma seção do menu com essas palavras');
+    }));
 }
 
 const noIndex = new Set(locais);
