@@ -288,7 +288,7 @@ function atalhosReceitaHtml(doc) {
         `</div><div class="btns" style="margin-top:8px"><button class="b forte" id="at-copiar-receita">📋 Copiar receita completa</button><button class="b" id="at-limpar">Limpar</button></div>`;
 }
 function atalhosAtualizarReceita() {
-    if (atalhosEmBarra()) { barraReceitaMudou(); return; } /* js/atalhos-barra.js */
+    if (atalhosEmBusca()) { atbReceitaMudou(); return; } /* js/atalhos-busca.js */
     if (janelaAtalhos && !janelaAtalhos.closed) atalhosReceitaHtml(janelaAtalhos.document);
 }
 function atalhosAdicionar(id, p, idade) {
@@ -383,7 +383,7 @@ function alternarAtalhosMinimizado(doc, win) {
 }
 
 function montarAtalhos(win) {
-    if (atalhosEmBarra()) { montarBarraAtalhos(win); return; } /* barra de botões (js/atalhos-barra.js), só no teste */
+    if (atalhosEmBusca()) { montarAtalhosBusca(win); return; } /* "uma busca só" (js/atalhos-busca.js), só no teste */
     let doc = win.document;
     doc.title = "JR MED · Atalhos";
     let st = doc.createElement("style"); st.textContent = ATALHOS_CSS; doc.head.appendChild(st);
@@ -568,7 +568,7 @@ async function abrirAtalhos() {
     }
     if (janelaAtalhos && !janelaAtalhos.closed) { try { janelaAtalhos.focus(); } catch (e) {} return; }
     atalhosEstado.minimizado = false;
-    let barra = atalhosEmBarra(), larg = barra ? BARRA_LARGURA : 380, alt = barra ? BARRA_ALTURA : 640;
+    let nova = atalhosEmBusca(), larg = nova ? ATB_LARGURA : 380, alt = nova ? ATB_ALTURA : 640;
     if (ehTablet()) { abrirPainelAtalhos(); return; }
     let win = null;
     if ("documentPictureInPicture" in window) {
