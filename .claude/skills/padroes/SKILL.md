@@ -26,7 +26,7 @@ consequências que explicam quase todas as regras abaixo:
 | `js/formularios.js` | Modais da equipe (remédio, categorias, ficha) e a inicialização |
 | `js/cadastro.js`, `js/digital.js` | Cadastro profissional e desbloqueio por digital |
 | `js/painel-menu.js` | Menu (painel lateral), janelas dele e sugestões da equipe |
-| `js/atalhos.js`, `js/inicio.js` | Atalhos ⚡ e tela inicial |
+| `js/atalhos.js`, `js/atalhos-barra.js`, `js/inicio.js` | Atalhos ⚡ (dados e janela antiga; barra de botões, só no teste) e tela inicial |
 | `js/firebase.js` | Login e banco. É **módulo**: não divide variáveis com os outros |
 | `condutas/` | `condutas.js` e `condutas.css` (motor) e um arquivo por doença |
 | `css/` | `estilo` → (`condutas/condutas.css`) → `visual` → `layout-b` → `inicio` → `padrao` (nesta ordem; o último vence). Regra nova de aparência: SÓ em `css/padrao.css` |
@@ -34,7 +34,7 @@ consequências que explicam quase todas as regras abaixo:
 | `testes/` | `verificar.js` (doses) e `conferir-padroes.js` (organização). Não vai para o site |
 
 Ordem dos scripts: `base` → `modo-teste` → `registro` → categorias de remédio → `menu` → `grupos` →
-`fontes` → `cadastro` → `digital` → `app` → `painel-menu` → `formularios` → `atalhos` → `condutas.js` → condutas →
+`fontes` → `cadastro` → `digital` → `app` → `painel-menu` → `formularios` → `atalhos` → `atalhos-barra` → `condutas.js` → condutas →
 `inicio` → `firebase` (módulo).
 
 ## Arquivo novo
@@ -76,7 +76,7 @@ risco real na tela de usuários.
   commit não prende nada. Se precisa ficar só no teste, precisa de `if`.
 - Ao liberar: trocar a constante, corrigir os comentários que diziam "só no teste" e atualizar o `CLAUDE.md`.
 - Constantes de hoje: `CONDUTAS_LIBERADAS`, `INICIO_LIBERADO` e `ATALHOS_LIBERADOS` (ligadas);
-  `VENTILACAO_LIBERADA` (desligada até a conferência com a fisioterapia).
+  `VENTILACAO_LIBERADA` (desligada até a conferência com a fisioterapia); `ATALHOS_BARRA_LIBERADA` (desligada: o Dr. Jonas está experimentando no teste).
 
 ## CSS e padrão visual
 

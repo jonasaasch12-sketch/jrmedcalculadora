@@ -109,6 +109,14 @@ js/painel-menu.js          ☰ MENU "Painel organizado" (opção 1, escolhida pe
                            com resposta e nome para a busca) e quem enviou é avisado DENTRO do app (bolinha no Menu + quadro na tela inicial, #inicioAviso). Firestore `sugestoes` (window.JRSugestoes em firebase.js; precisa da regra publicada no console).
                            Liberado para todos em 12/2026 (SUGESTOES_LIBERADO = true). Entra em "Baixar meus dados" e some ao excluir a conta. Não há aviso por e-mail nem com o app fechado (precisaria de servidor).
                            Fez algo que alguém sugeriu? Lembrar o Dr. Jonas de tocar em "Adicionei".
+js/atalhos-barra.js        ATALHOS EM BARRA (01/2027, só no teste: ATALHOS_BARRA_LIBERADA = false; no oficial continua a janela de js/atalhos.js). O Dr. Jonas achou a janela "meio Windows 95" e, entre três
+                           desenhos, escolheu **experimentar a ideia 3**; se não gostar, quer a **ideia 1** ("uma busca só": tela única com peso/idade e busca no topo, exame, orientações e meus atalhos no meio e a
+                           receita fixa embaixo; diminuída = um campo de busca). Barra de 360 × 60 (por dentro): paciente · Masc. · Fem. · Alta · Dose · Meus · Receita. Masc./Fem. copiam o exame com 1 clique, sem
+                           abrir nada; os outros abrem um painel (até 560 de altura, win.resizeTo, só depois de clique ou tecla) e copiar fecha sozinho, com o aviso verde na barra. Peso e idade são os MESMOS do app
+                           (#pesoInput/#idadeInput, com dias/meses/anos), porque a receita é a mesma. Dados, limites e gravação de "meus atalhos" continuam em js/atalhos.js. Cores copiadas das variáveis --p-*.
+                           Busca própria com as regras fixas da busca: BARRA_MESMO (o mesmo remédio em vários cards = uma vez só, um botão por apresentação/doença já com a dose) e BARRA_SINONIMOS (fala comum → seção).
+                           **Card novo de remédio que já existe em outra via/doença: acrescentar em BARRA_MESMO; seção nova no menu: linha em BARRA_SINONIMOS** (conferir-padroes confere: geral-barra).
+                           O navegador lembra o tamanho em que a janela foi fechada (fechou aberta = reabre na Dose) e a faixa com o endereço e o X não dá para tirar. Tablet: a barra fica no painel à direita, com ✕.
 js/inicio.js + css/inicio.css  🏠 TELA INICIAL depois do login (liberada para todos em 11/2026: INICIO_LIBERADO = true): estilo "Apple" (ícones SVG de traço,
                            listas com ›), blocos Pediatria (Prescrição, Condutas, Sala vermelha, Procedimentos, Calculadoras, Exame físico e orientações, Calendário vacinal, Atalhos; Emergência saiu em 11/2026, pedido do Dr. Jonas) e Adulto ("Em breve"),
                            Prescrições prontas (kits dos atalhos) e Recentes (localStorage jrmed_recentes; embrulha adicionarAoCarrinho/abrirConduta).

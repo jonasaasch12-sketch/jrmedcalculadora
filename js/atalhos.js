@@ -288,6 +288,7 @@ function atalhosReceitaHtml(doc) {
         `</div><div class="btns" style="margin-top:8px"><button class="b forte" id="at-copiar-receita">📋 Copiar receita completa</button><button class="b" id="at-limpar">Limpar</button></div>`;
 }
 function atalhosAtualizarReceita() {
+    if (atalhosEmBarra()) { barraReceitaMudou(); return; } /* js/atalhos-barra.js */
     if (janelaAtalhos && !janelaAtalhos.closed) atalhosReceitaHtml(janelaAtalhos.document);
 }
 function atalhosAdicionar(id, p, idade) {
@@ -382,6 +383,7 @@ function alternarAtalhosMinimizado(doc, win) {
 }
 
 function montarAtalhos(win) {
+    if (atalhosEmBarra()) { montarBarraAtalhos(win); return; } /* barra de botões (js/atalhos-barra.js), só no teste */
     let doc = win.document;
     doc.title = "JR MED · Atalhos";
     let st = doc.createElement("style"); st.textContent = ATALHOS_CSS; doc.head.appendChild(st);
@@ -566,13 +568,14 @@ async function abrirAtalhos() {
     }
     if (janelaAtalhos && !janelaAtalhos.closed) { try { janelaAtalhos.focus(); } catch (e) {} return; }
     atalhosEstado.minimizado = false;
+    let barra = atalhosEmBarra(), larg = barra ? BARRA_LARGURA : 380, alt = barra ? BARRA_ALTURA : 640;
     if (ehTablet()) { abrirPainelAtalhos(); return; }
     let win = null;
     if ("documentPictureInPicture" in window) {
-        try { win = await documentPictureInPicture.requestWindow({ width: 380, height: 640 }); } catch (e) { win = null; }
+        try { win = await documentPictureInPicture.requestWindow({ width: larg, height: alt }); } catch (e) { win = null; }
     }
     if (!win) {
-        win = window.open("", "jrmed_atalhos", "popup,width=380,height=640");
+        win = window.open("", "jrmed_atalhos", `popup,width=${larg},height=${alt}`);
         if (!win) { alert("O navegador bloqueou a janela. Permita pop-ups para este site e tente de novo."); return; }
         if (!("documentPictureInPicture" in window)) {
             setTimeout(() => alert("Neste navegador a janela de atalhos não fica por cima dos outros programas. Para isso, use o Google Chrome ou o Microsoft Edge no computador."), 300);
