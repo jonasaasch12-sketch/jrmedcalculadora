@@ -6,18 +6,17 @@ description: Cria, altera ou revisa uma conduta do JR MED (arquivos em condutas/
 # Conduta
 
 Uma conduta é o passo a passo de uma doença, lido no plantão. O formato é sempre o mesmo para que o
-médico ache a informação no mesmo lugar em qualquer doença. As 30 condutas atuais seguem este padrão.
+médico ache a informação no mesmo lugar em qualquer doença. Todas as condutas seguem este padrão.
+O que é próprio de cada arquivo (ventilação, mordeduras, intoxicações...) está em `.claude/rules/condutas.md`.
 
 ## 1. Antes de escrever
 
-- **Fonte primeiro:** diretriz da SBP, AAP, IDSA, Ministério da Saúde. Doses pelo Whitebook e pela SBP.
-- **PubMed** (conector da sessão): estudos **grandes e robustos** primeiro — diretrizes e consensos → revisões sistemáticas e metanálises
-  (Cochrane primeiro) → ensaios randomizados grandes → grandes coortes; recentes (5 a 10 anos); buscar com `[Publication Type]`.
-  Relato de caso ou estudo pequeno só sem alternativa, e avisando. Citar tipo, n e ano. Regra completa no `CLAUDE.md` (Regras de trabalho).
+- **Fonte primeiro:** a diretriz da SBP vem na frente; depois AAP, IDSA, Ministério da Saúde. PubMed: regra no `CLAUDE.md` (Regras de trabalho).
   Texto técnico, igual à fonte. Não inventar critério, ponto de corte nem dose. Na dúvida, perguntar.
 - Material enviado com parte de adulto: ignorar a parte de adulto.
 - **A dose nunca é escrita na conduta.** As medicações são ids de cards (`remedios: ["amox_oma"]`), e o
-  app calcula com o peso e a idade digitados. Card que falta: skill `remedio`.
+  app calcula com o peso e a idade digitados. Card que falta: skill `remedio`. Card criado ou ajustado durante a conduta também espera o
+  "pode liberar" do Dr. Jonas (decisão de 01/2027).
 - **Ferramenta que usa a idade do paciente:** ler por `idadeComoAnos()` (nunca `#idadeInput` direto: "3 meses" viraria 3 anos) e se refazer
   escutando `jr-paciente` (`document.addEventListener('jr-paciente', ...)`). Modelo: condutas/queimados.js. O verificar.js reprova quem ler direto.
 - A fonte da conduta diverge de um card que existe: **não mudar o card sem perguntar.** Quando o
@@ -50,7 +49,8 @@ sinais vitais e, por último, a gravidade ou o escore.
 1. 1ª seção: "Linha do tempo (resumo)", com `lista: "passos"` e um item por passo
    (`<span class="cond-passo">1</span> <strong>Rótulo:</strong> ...`).
 2. `passo: 1`: "🏥 Critérios de internação", clicáveis (`escore` com `checklist: true`): 🔴 UTI vale 2,
-   🟠 enfermaria vale 1, 🟢 "Nenhum critério" vale 0, e `classificar` decide pelo maior valor.
+   🟠 enfermaria vale 1, 🟢 "Nenhum critério" vale 0, e `classificar` decide pelo maior valor (UTI / Internar / Alta com retorno).
+   Com o nível 🟡 "considerar internar", os valores são 3, 2, 1 e 0.
    Sinais de complicação entram neste passo. Se a diretriz não traz lista formal, dizer na `nota` de onde vieram os critérios.
 3. Passos seguintes, um por seção (`passo: 2`, `3`...), sem pular número: chegada e exames,
    hidratação, medicação... Cada passo diz o que fazer, em frases curtas e imperativas, com o card da etapa.
@@ -58,31 +58,34 @@ sinais vitais e, por último, a gravidade ou o escore.
 
 Emergência (anafilaxia, TCE, queimados): o resumo dos critérios avisa que eles não atrasam o
 tratamento imediato. Conduta sem passos numerados: os critérios de internação são a 1ª seção do bloco.
+Exceção: na cetoacidose, "Indica UTI?" fica no bloco 🔎.
 
 **Trocar a ordem dos passos muda a conduta para todos.** Texto de conduta não tem trava de teste:
 confirmar com o Dr. Jonas e atualizar toda referência a "passo N" no arquivo.
 
 **Várias doenças na mesma conduta:** um bloco por doença, com tudo da doença dentro, nesta ordem de
 seções: Apresentação clínica (com foto) → Critérios diagnósticos → Tratamento ambulatorial →
-Tratamento hospitalar (critérios de internação clicáveis e depois os cards EV) → Complicações.
+Tratamento hospitalar (critérios de internação clicáveis da doença, `internacaoPele()`, e depois os cards EV) → Complicações.
+Sem bloco geral separado: o índice do topo vira a lista de doenças. Modelo: `condutas/pele_bacteriana.js`.
 Repetir o mesmo card em várias doenças quando a dose é a mesma; dose diferente pede card próprio.
 
 ## 4. Seções
 
 - Toda seção tem `titulo`, `icone` e `resumo` de uma linha.
-- Todas começam fechadas. O campo `aberta` é ignorado: não usar em seção nova.
+- Todas começam fechadas (quem quiser usa "Abrir tudo"). O campo `aberta` é ignorado: não usar em seção nova.
 - Outros campos: `itens`, `remedios`, `escore`, `tabela` (`{ colunas, linhas, nota }`),
   `grupos` (`[{ nome, itens, remedios, escore }]`), `nota`, `ferramenta`.
 
 ## 5. Padrão de escrita
 
+- Toda conduta leva `padraoTexto: true` (o rótulo aparece em azul). Modelo: `condutas/sinusite.js`.
 - **Negrito só no rótulo do início do item**, uma vez, terminando em dois-pontos:
   `<strong>Exame de imagem:</strong> ...`. Nunca negrito no meio da frase. Item sem rótulo, sem negrito.
 - **Lista dentro de um item:** `{ texto: "<strong>Rótulo:</strong> ...", sub: ["...", "..."] }`.
-  Nada de "•" digitado. Não numerar subitens: número parece ponto de escore.
+  Nada de "•" digitado. Não numerar subitens: número parece ponto de escore. Legenda sem negrito.
 - **Ponto de atenção:** `{ alerta: "texto em minúscula..." }`. No máximo 1 ou 2 por seção, só o que muda a conduta.
 - Itálico só em nome científico. Fonte entre parênteses no fim da frase: `(AAP 2013)`.
-- Para apontar outra parte da conduta: "aba Diagnóstico", "aba Emergência", "aba Ambulatório".
+- Para apontar outra parte da conduta: "aba Diagnóstico", "aba Emergência", "aba Ambulatório" (na tela o app mostra "bloco 🔎/🚨/🏠").
 - Texto em português, técnico.
 
 ## 6. Escores e ferramentas
@@ -101,7 +104,8 @@ Repetir o mesmo card em várias doenças quando a dose é a mesma; dose diferent
 
 - `fontes`: lista numerada, no final, com a referência completa.
 - `citacoes: { "AAP 2013": 0, "AAP": 0, "revisões 2023": [2, 3] }`: a sigla que aparece no texto
-  aponta para a posição em `fontes` (começa em 0). Fonte nova: acrescentar a sigla aqui.
+  aponta para a posição em `fontes` (começa em 0) e vira link com o número; o clique leva à fonte, com "↩ voltar ao texto".
+  Fonte nova: acrescentar a sigla aqui. Não linka dentro de cards, ferramentas e botões.
 - `revisao: "MM/AAAA"`.
 
 ## 8. Fotos
@@ -112,7 +116,8 @@ marca d'água, crédito "Image sourced from DermNet" e link. Ou Wikimedia/CDC. S
 ## 9. Ligar com a Prescrição
 
 `conduta: "<id>"` (e `condutaNome`, opcional) na categoria ou seção de `medicamentos/menu.js` põe o
-botão "📖 Conduta passo a passo" na Prescrição.
+botão "📖 Conduta passo a passo" na Prescrição, que abre a conduta já no bloco da condução.
+Escore ou ferramenta nova: pôr também em Calculadoras (`.claude/rules/tela-inicial.md`).
 
 ## 10. Conferir
 

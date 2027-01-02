@@ -14,28 +14,13 @@ consequências que explicam quase todas as regras abaixo:
 2. **A ordem dos `<script>` no `index.html` importa.**
 3. O mesmo código roda em `/` (oficial) e em `/teste/`. Caminho absoluto quebra uma das duas.
 
-## Mapa do projeto
+## Ordem dos scripts
 
-| Onde | O que tem |
-|---|---|
-| `index.html` | Telas (página pública, login, início, app, modais) e a lista de `<script>` |
-| `js/base.js` | Auxiliares dos cálculos (`recHead`, `round05`, ceftriaxona): carrega antes de tudo |
-| `js/modo-teste.js` | `MODO_TESTE` (endereço com `/teste/`), faixa vermelha e escolha de visual |
-| `medicamentos/` | Um arquivo por categoria, mais `registro.js`, `menu.js`, `grupos.js`, `fontes.js` |
-| `js/app.js` | Cards, busca, cálculo, alergias, receita, tema e tamanho da letra |
-| `js/formularios.js` | Modais da equipe (remédio, categorias, ficha) e a inicialização |
-| `js/cadastro.js`, `js/digital.js` | Cadastro profissional e desbloqueio por digital |
-| `js/painel-menu.js` | Menu (painel lateral), janelas dele e sugestões da equipe |
-| `js/atalhos.js`, `js/inicio.js` | Atalhos ⚡ e tela inicial |
-| `js/firebase.js` | Login e banco. É **módulo**: não divide variáveis com os outros |
-| `condutas/` | `condutas.js` e `condutas.css` (motor) e um arquivo por doença |
-| `css/` | `estilo` → (`condutas/condutas.css`) → `visual` → `layout-b` → `inicio` → `padrao` (nesta ordem; o último vence). Regra nova de aparência: SÓ em `css/padrao.css` |
-| `sw.js` | Modo offline (rede primeiro) |
-| `testes/` | `verificar.js` (doses) e `conferir-padroes.js` (organização). Não vai para o site |
+Mapa dos arquivos: seção "Estrutura" do `CLAUDE.md`. O que já foi combinado para cada tela: `.claude/rules/`.
 
-Ordem dos scripts: `base` → `modo-teste` → `registro` → categorias de remédio → `menu` → `grupos` →
-`fontes` → `cadastro` → `digital` → `app` → `painel-menu` → `formularios` → `atalhos` → `condutas.js` → condutas →
-`inicio` → `firebase` (módulo).
+`base` → `voltar` → `modo-teste` → `registro` → categorias de remédio → `menu` → `grupos` → `fontes` → `cadastro` → `digital` → `app` → `painel-menu` →
+`formularios` → `atalhos` → `atalhos-busca` → `condutas.js` → condutas → `inicio` → páginas da tela inicial (`procedimentos`, `pressao-arterial`,
+`calculadoras`, `sala-vermelha`, `vacinas`) → `busca` → `adulto/porta` → `firebase` (módulo).
 
 ## Arquivo novo
 
@@ -74,37 +59,48 @@ risco real na tela de usuários.
   `VENTILACAO_LIBERADA` (medicamentos/menu.js). Esconder só com CSS não protege nada.
 - Dado clínico (card, texto de conduta, cálculo) não tem trava automática: escrever "só no teste" no
   commit não prende nada. Se precisa ficar só no teste, precisa de `if`.
-- Ao liberar: trocar a constante, corrigir os comentários que diziam "só no teste" e atualizar o `CLAUDE.md`.
-- Constantes de hoje: `CONDUTAS_LIBERADAS`, `INICIO_LIBERADO` e `ATALHOS_LIBERADOS` (ligadas);
-  `VENTILACAO_LIBERADA` (desligada até a conferência com a fisioterapia).
+- Ao liberar: trocar a constante, corrigir os comentários que diziam "só no teste" e a regra da tela.
+- Para saber o que está preso hoje, olhar o código, não uma lista: `git grep -n -E "(LIBERAD|MODO_TESTE)" -- "*.js"`.
 
 ## CSS e padrão visual
 
-- São cinco arquivos em camadas (o último, padrao.css, decide), e o mais novo vence o mais antigo. Antes de mexer, descobrir em qual
-  camada a regra está: `git grep -n "seletor" -- "*.css"`. Mudar na camada errada parece não fazer efeito.
+- Os arquivos entram em camadas (ordem na "Estrutura" do `CLAUDE.md`) e o último, `css/padrao.css`, decide. **Aparência nova: só nele**, com as variáveis
+  `--p-*` (claro e escuro juntos). As camadas antigas ainda fazem efeito no que o padrão não cobre: não acrescentar nada nelas. Para achar onde uma
+  regra está: `git grep -n "seletor" -- "*.css"`. Não criar arquivo de estilo novo: o conferir-padroes reprova (regras visual-*).
 - Tema escuro: `html[data-theme="dark"]`. Toda cor nova precisa do par escuro.
-- Aparência nova vai em `css/padrao.css`, com as variáveis `--p-*` (claro e escuro juntos). Não criar arquivo de estilo novo nem ícone em emoji: `node testes/conferir-padroes.js` reprova (regras visual-*). As camadas antigas foram limpas em 12/2026 (saiu tudo o que o padrao.css já sobrepunha, sem mudar nada na tela); o que restou nelas ainda faz efeito. Não acrescentar nada nas camadas antigas.
+- Ícones só de traço (`inIcone()`, `iconeCategoria()`, `<svg class="p-ic">`), **sem emoji em botão, aba ou menu** (emoji só no texto das condutas e dos cards).
+  Botões e campos com 44 px de altura.
+- No computador, a receita fica fixa à direita (≥ 1280px). Texto da receita na tela: ler com `textoDaCaixa()` (js/base.js).
 - Cores combinadas com o Dr. Jonas (não inventar cor nova):
 
 | Uso | Valor |
 |---|---|
-| Tarja do topo e botão principal | `#005eb8` (hover `#0a6fd6`), cantos 10px, sem degradê |
+| Tarja do topo e botão principal | `#005eb8` (hover `#0a6fd6`), texto branco, cantos 10px, sem degradê e sem sombra forte |
 | Logo "JR" | degradê de `#0f766e` a `#14b8a6` (não muda) |
 | Fundo das telas | `#f2f4f7`; blocos e cartões brancos |
 | Cartões | borda `#e3e7ec`, cantos 12 a 14px, sombra `0 10px 30px rgba(16,24,40,.08)` |
 | Campos | borda `#cfd6de`, cantos 10px, foco com contorno azul fino |
 | Texto | `#212b32` (título e corpo), `#5b6670` (legenda), fonte Inter |
 
-- **Página nova aberta pela tela inicial:** é uma página do app, como a Prescrição e as Condutas, não uma cópia
-  da tela inicial: tarja azul com o logotipo e o subtítulo "Prescrição e condutas médicas", sem menu lateral (a tela inicial também não tem),
-  só o "🏠 Início" para voltar (pedido do Dr. Jonas, 11/2026). Modelo: `js/procedimentos.js` (`procModoPagina`).
+- **Página nova aberta pela tela inicial** é uma página do app, como a Prescrição e as Condutas, não uma cópia da tela inicial: tarja azul com o
+  logotipo e o subtítulo "Prescrição e condutas médicas" (nunca "Início"), sem menu lateral, só o botão "Início" (ícone de casa) para voltar; no celular, a aba
+  Início da barra de baixo. Modelo: `js/procedimentos.js` (`procModoPagina()`, que grava o passo no histórico).
 - Toda mudança de tela é testada no celular e no computador, no claro e no escuro: skill `testar-tela`.
 
 ## Botão "voltar" (regra do app inteiro)
 
-O "voltar" do celular/tablet SEMPRE volta à tela anterior (Dr. Jonas, 12/2026). Peça única em `js/voltar.js`: janelas por cima (modais, menu, painéis,
-fotos) viram passo sozinhas; telas dentro de uma página usam `paginaPasso(nome, dados)` + `PAGINAS[nome]` + `paginaAtual` (js/inicio.js). Detalhes no CLAUDE.md
-("Botão voltar"). Tela ou janela nova: testar abrir → voltar no celular antes de publicar.
+O "voltar" do celular/tablet SEMPRE volta à tela anterior, em qualquer tela. Peça única: `js/voltar.js` (carregado logo depois de js/base.js).
+
+1. **Janelas por cima** (receita, menu, fichas, cadastros, painel de atalhos, foto ampliada, janelas do adulto): automático. Um observador marca cada janela
+   que abre como um passo; voltar fecha a janela; fechou no X, o passo sai do caminho. Janela nova com outra classe: acrescentar em `jrCamadasAbertas()`.
+2. **Telas dentro de uma página da tela inicial** (calculadora aberta, procedimento aberto, parte da Sala vermelha, tabela/lista das vacinas), em js/inicio.js:
+   a cada troca de tela, `paginaPasso(nome, dados)`; `PAGINAS[nome] = dados => redesenha` (dados `null` = 1ª tela); `paginaAtual = nome` ao abrir a página (depois do
+   `mostrarInicio`); botão "‹ voltar à lista" = `paginaVoltarUm()`; aberta direto numa tela de dentro (busca do Início) = `paginaRaiz(nome, dados)`;
+   "Início" = `voltarDaPagina()` (volta tudo).
+3. Início ↔ Prescrição/Condutas: js/inicio.js. Conduta aberta: condutas/condutas.js. A Sala vermelha do adulto tem o próprio (`svaPasso`), no mesmo formato.
+
+- Todo `popstate` novo começa com `if (typeof jrPopTratado === "function" && jrPopTratado()) return;` (o voltar só fechou uma janela).
+- Tela ou janela nova: testar no celular antes de publicar (abrir → voltar → tem de aparecer a tela anterior).
 
 ## Comentários
 
@@ -127,13 +123,13 @@ node testes/conferir-padroes.js   # organização: cards, condutas, nomes, camin
   motivo no commit.
 - **Não arrumar desvio conhecido "de passagem".** Vários mudam texto de receita ou dependem de
   decisão clínica (fonte, teto, via). Perguntar ao Dr. Jonas e fazer num pedido só para isso.
-- Regra nova combinada com ele: escrever aqui ou na skill da área e, se der para conferir por
-  programa, acrescentar em `testes/conferir-padroes.js`.
+- Regra nova combinada com ele: escrever num lugar só (skill da área ou `.claude/rules/` da tela) e, se der para conferir por
+  programa, acrescentar em `testes/conferir-padroes.js`. Regra que mudou: trocar o texto antigo. O `CLAUDE.md` tem limite de tamanho, conferido ali.
 
 ## Organizar, limpar, refatorar
 
 - Só a pedido. Um assunto por pedido de mudança.
 - Nunca junto com mudança de dose ou de conduta: se a fotografia das receitas mudar numa limpeza, algo saiu errado.
 - Antes de apagar código "morto", confirmar que nada usa: `git grep -n -w "nome"`.
-- Mudou a estrutura (arquivo, pasta, constante de liberação): atualizar o `CLAUDE.md` no mesmo pedido.
-  Se o `CLAUDE.md` e o código discordarem, vale o código, e o `CLAUDE.md` é corrigido.
+- Mudou a estrutura (arquivo, pasta, constante de liberação): atualizar a regra (`CLAUDE.md`, skill ou
+  `.claude/rules/`) no mesmo pedido. Se a regra e o código discordarem, vale o código, e a regra é corrigida.

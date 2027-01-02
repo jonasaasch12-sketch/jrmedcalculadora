@@ -257,7 +257,7 @@ console.log('5. Idade em dias, meses e anos (Prescrição e Condutas)');
         if (errados.length) falha(`Condutas com ${n} ${un}: ${errados.length} card(s) com a dose de outra idade (ex.: ${errados.slice(0, 5).join(', ')})`);
     }
     // ninguém lê a idade direto do campo: só por idadeComoAnos() (js/app.js). As telas com campo de idade próprio ficam na lista.
-    const podem = ['js/app.js', 'js/sala-vermelha.js', 'js/vacinas.js', 'js/calculadoras.js', 'js/atalhos.js'];
+    const podem = ['js/app.js', 'js/sala-vermelha.js', 'js/vacinas.js', 'js/calculadoras.js', 'js/atalhos.js', 'js/atalhos-busca.js'];
     for (const pasta of ['js', 'condutas']) for (const arq of fs.readdirSync(path.join(RAIZ, pasta)).filter(a => a.endsWith('.js')).map(a => pasta + '/' + a)) {
         if (!podem.includes(arq) && /['"#]idadeInput\b/.test(ler(arq))) falha(`${arq} lê a idade direto do campo #idadeInput; usar idadeComoAnos(), senão dias e meses viram anos`);
     }

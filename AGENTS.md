@@ -18,6 +18,9 @@ Este é o JR MED, um app de prescrição pediátrica usado por médicos no plant
 | Testar a tela no navegador | `.claude/skills/testar-tela/SKILL.md` |
 | Parte adulto (remédios, condutas e telas do adulto) | `.claude/skills/adulto/SKILL.md` |
 
+3. **As regras da tela em que vai mexer**, em `.claude/rules/` (atalhos, tela inicial, sala vermelha, login e Menu, página pública,
+   medicamentos, condutas). O topo de cada arquivo diz a que arquivos do projeto ele se aplica.
+
 ## As regras que não têm exceção
 
 1. **Toda mudança entra pela branch `teste`**: pedido de mudança com base `teste`, junção por squash.
@@ -26,7 +29,7 @@ Este é o JR MED, um app de prescrição pediátrica usado por médicos no plant
    para aquela mudança. Melhoria pequena, de texto ou de SEO segue o mesmo caminho.
 3. **Antes de publicar**, as duas conferências têm de passar:
    `node testes/verificar.js` (doses) e `node testes/conferir-padroes.js` (organização).
-4. **Não inventar** dose, teto, idade mínima nem fonte. Na dúvida, perguntar.
+4. **Não inventar** dose, teto, idade mínima nem fonte. Na pediatria, a SBP vem primeiro. Na dúvida, perguntar.
 5. **Nada no Firebase a partir daqui.** As regras do banco são publicadas só pelo Dr. Jonas, no console.
 6. **Sem dados de pacientes e sem dados pessoais** em código, commits, pedidos de mudança ou
    relatórios. O repositório é público, e commit enviado não se apaga.

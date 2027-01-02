@@ -10,7 +10,8 @@ mais importante vem antes do código.
 
 ## 1. Antes de escrever: a fonte
 
-- A dose vem do **Whitebook** (prioridade) ou da **SBP**. O Manual HIAS (2017) é a referência mais antiga.
+- **A SBP vem primeiro** (decisão do Dr. Jonas, 01/2027). Dose: SBP → Whitebook. Idade mínima e dose máxima: SBP → bula.
+  O Manual HIAS (2017) é a referência mais antiga. Vale para card novo ou alterado a pedido: card que já existe não muda sozinho.
 - **Não inventar dose, teto, intervalo, duração nem idade mínima.** Faltou um desses dados? Perguntar
   ao Dr. Jonas antes de escrever o card.
 - Material enviado que trata de adulto: ignorar a parte de adulto.
@@ -23,7 +24,9 @@ mais importante vem antes do código.
 - Id só com minúsculas, números e sublinhado: `amox_oma`, `dip_gts`.
 - Doença com dose ou tempo de tratamento próprio ganha **card próprio**, com o nome da doença
   (`amox_faringo`, `amox_oma`), no arquivo do sistema. Assim um card nunca muda por causa de outra doença.
-- Sintomáticos (antitérmico, antiemético) ficam só em Sintomáticos.
+- **Menu por doença dentro do sistema** (ex.: Respiratório → Bronquiolite, Crupe, Asma, Pneumonia, Faringoamigdalite, Otite média aguda).
+  Sintomáticos (antitérmico, antiemético) ficam só em Sintomáticos: a conduta já os mostra. Antibióticos é a prateleira geral
+  (amoxicilina comum, outros orais, hospitalares EV).
 
 ## 3. O modelo
 
@@ -50,7 +53,9 @@ mais importante vem antes do código.
 
 **Todo card novo leva o campo `ficha` (ficha completa)** (pedido do Dr. Jonas, 12/2026), preenchido pela bula ou fonte lida, só com o que ela traz (campo sem informação fica fora; nada inventado). Sem a bula completa: fazer o card, avisar e pedir o PDF. Campos: `apresentacoes, indicacoes, dose, doseMaxima, via, intervalo,
 reconstituicao, diluicao, infusao, alertasPediatricos, contraindicacoes, efeitosAdversos, interacoes,
-ajusteRenal, ajusteHepatico, conservacao, fonteRevisao`. A ordem de exibição é fixa e a fonte vem por último.
+ajusteRenal, ajusteHepatico, conservacao, fonteRevisao`. A ordem de exibição é fixa (`renderizarBlocoFicha`) e a fonte vem por último.
+Card com ficha que tem dose mostra "Ver 📋 Ficha completa" abaixo do nome. A ficha escrita pela equipe no app (Firestore `fichas_medicamentos`) tem
+prioridade sobre a do arquivo.
 
 ## 4. O cálculo (`calc`)
 
@@ -59,7 +64,7 @@ ajusteRenal, ajusteHepatico, conservacao, fonteRevisao`. A ordem de exibição �
 - Devolve `{ v, r }`. O `v` é o quadro azul: curto, com o número logo seguido da unidade (`"11.5 mL"`).
   É esse primeiro número que o teste de teto lê.
 - **Travas de idade e de dose (auditoria pedida pelo Dr. Jonas, 12/2026):** todo card tem que travar abaixo da idade mínima (`r` com `ATENÇÃO:`) e não passar da dose máxima.
-  Fonte da trava: **SBP primeiro, bula depois** (a SBP não traz? vale a bula). **Card que já tem trava ou limite não se mexe** (foi o Dr. Jonas que pôs).
+  Fonte da trava: SBP, depois bula. **Card que já tem trava ou limite não se mexe** (foi o Dr. Jonas que pôs).
   **Teto = dose máxima por dia da doença/bula, e o máximo por dose quando a bula tiver** (ex.: amoxicilina 6 g/dia, 3 g por dose de 12/12h; paracetamol 1 g/dose e 4 g/dia):
   nunca um corte fixo menor, que segure a dose de quem precisa (a dose comum de adulto NÃO é teto). Card só de recém-nascido (reanimação neonatal, sepse neonatal)
   ou de faixa de idade (ITU < 2 meses) trava fora da faixa da fonte e manda usar o card da idade.
@@ -113,6 +118,9 @@ OPÇÃO 24/24H (100 MG/KG EM DOSE ÚNICA DIÁRIA):
 Em card novo, decimal com vírgula na receita (`String(v).replace('.', ',')`). Muitos cards antigos
 ainda usam ponto; não converter os antigos sem o Dr. Jonas pedir, porque muda o texto de muitas receitas.
 
+O app põe sozinho a seringa 💉 nos injetáveis (pelo texto da receita) e o 🏥 nas seções hospitalares (nome com "hospitalar" ou lista
+`SECOES_HOSPITALARES`, js/app.js).
+
 O `info` segue `<strong>Posologia (FONTE):</strong> ...`. Se o app usa a média de uma faixa, terminar
 com `<em>App: dose média de 18,75 mg/kg/dose.</em>`: o card mostra "O app usa a média".
 
@@ -120,6 +128,7 @@ com `<em>App: dose média de 18,75 mg/kg/dose.</em>`: o card mostra "O app usa a
 
 1. **Menu:** pôr o id em `medicamentos/menu.js`, numa seção só. Repetir em outra seção só quando lá
    ele serve para outra coisa (ivermectina em Pele = sarna; em Parasitoses = verme).
+   Remédio que já existe em outro card (outra via, apresentação ou doença): pôr também em `ATB_MESMO`; seção nova: linha em `ATB_SINONIMOS` (js/atalhos-busca.js).
 2. **Fonte:** registrar em `medicamentos/fontes.js` (`FONTES_CARDS`), reaproveitando as entradas de
    `REF`. É a mesma referência de onde a dose saiu. Sem fonte, o card não mostra de onde veio a dose.
 3. **Teto:** se o card tem dose máxima, acrescentar em `TETOS`, em `testes/verificar.js`, com o
