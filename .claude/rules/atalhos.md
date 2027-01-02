@@ -25,8 +25,9 @@ Aprovado ou pedido pelo Dr. Jonas. Mudou o combinado: corrigir aqui no mesmo ped
 
 Só no teste: `ATALHOS_BUSCA_LIBERADA = false`; no oficial continua a janela de js/atalhos.js, que também guarda os dados e os limites.
 
-- **Diminuída, a janela tampa o mínimo possível:** 240 × 52 por dentro, o menor que o Chrome aceita. A faixa com o endereço e o X é do
-  navegador e não dá para tirar. Uma barra com todos os botões foi testada e recusada: ocupava espaço sobre o prontuário e tampava os ícones do
+- **Diminuída, a janela tampa o mínimo possível:** com a faixa do endereço e o X (do navegador, não dá para tirar), fica com 248 × 100. É o piso do
+  Chrome ao diminuir uma janela aberta, medido em 01/2027: `resizeTo`/`resizeBy` menores são ignorados. Abrindo outra janela já pequena chega a 90, mas
+  ela pula para o canto de baixo da tela a cada vez: não vale. Uma barra com todos os botões foi testada e recusada: ocupava espaço sobre o prontuário e tampava os ícones do
   hospital. Instalar como aplicativo também foi descartado: os outros médicos não saberiam.
 - **Aberta (360 × 560):** peso, idade (dias/meses/anos) e busca no alto; exame físico, orientações de alta e meus atalhos no meio; receita fixa
   embaixo. Diminuída: um campo de busca e o número de itens da receita.
@@ -35,6 +36,7 @@ Só no teste: `ATALHOS_BUSCA_LIBERADA = false`; no oficial continua a janela de 
 - **Cor "azul forte"** (escolhida entre três tons; o cinza-claro sumia no monitor apagado do hospital): alto e botões principais em azul cheio,
   os outros em azul médio com contorno, **nunca botão só cinza-claro sobre branco**. Peso e idade ficam em laranja-claro enquanto faltam.
   Variáveis `--p-at-*` em css/padrao.css (claro e escuro), copiadas para a janela por `ATB_CORES`: cor nova usada no `ATB_CSS` entra nessa lista.
+- **Movimento ao passar o mouse**, como na página pública: o botão sobe 2px e o ícone mexe (nada de sublinhado). Só com mouse (`hover:hover`).
 - **Busca:** segue as "Regras fixas da busca" do CLAUDE.md. `ATB_MESMO` = o mesmo remédio em vários cards aparece uma vez só, com um botão por
   apresentação ou doença já com a dose. `ATB_SINONIMOS` = fala comum → seção do menu.
   **Card novo de remédio que já existe em outra via ou doença: pôr em `ATB_MESMO`. Seção nova no menu: linha em `ATB_SINONIMOS`.**
