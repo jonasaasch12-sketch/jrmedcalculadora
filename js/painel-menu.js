@@ -24,6 +24,10 @@ const sugStatusNome = s => s.tipo === "erro" && s.status === "adicionada" ? "Cor
 // NOVIDADES: o que mudou para quem usa, em linguagem simples, do mais novo para o mais antigo.
 // Só entra o que está no oficial (ou vai junto na mesma liberação). Acrescentar aqui a cada liberação.
 const NOVIDADES = [
+    { quando: "Janeiro de 2027", itens: [
+        "Atalhos de cara nova no computador e no tablet: uma busca só para remédio, doença ou exame, e a receita na mesma janela",
+        "Nos Atalhos, a tecla Tab vai do peso para a idade e da idade para a busca"
+    ] },
     { quando: "Dezembro de 2026", itens: [
         "Sugestões: conte o que está faltando ou reporte um erro, em Menu, Ajuda. A resposta chega aqui no app",
         "Menu novo, organizado por assunto, com tema automático",
