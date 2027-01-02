@@ -51,6 +51,8 @@ const REGRAS = {
     'geral-caminho': ['Caminho absoluto', 'Usar caminho relativo (js/app.js, nunca /js/app.js), para funcionar também em /teste/.'],
     'geral-termos': ['Versão dos Termos diferente entre o código e as páginas', 'VERSAO_TERMOS (js/cadastro.js) e a versão escrita em termos.html e privacidade.html têm de ser iguais.'],
     'geral-numeros': ['Número da página pública maior que o real', 'O "Mais de N" (data-conta, no index.html) tem de ficar abaixo do que existe no oficial. Baixar o número.'],
+    'regras-tamanho': ['CLAUDE.md grande demais', 'É lido em toda conversa: no máximo 40.000 letras. Mover o detalhe para a skill da área ou para .claude/rules/ da tela, e apagar o que não vale mais.'],
+    'regras-vencidas': ['Regra que não bate com o código', 'O texto (CLAUDE.md, skill ou .claude/rules/) cita arquivo que não existe ou uma trava com valor diferente do código. Vale o código: corrigir o texto.'],
     'geral-atalhos': ['Busca dos Atalhos desatualizada', 'Em js/atalhos-busca.js: ATB_MESMO (o mesmo remédio em vários cards) só tem ids que existem, sem repetir, e inclui todo card de GRUPOS_CARDS; ATB_SINONIMOS aponta para palavras do nome de uma seção do menu.'],
     'geral-fora-do-index': ['Arquivo .js ou .css que o index.html não carrega', 'Acrescentar no index.html e no sw.js, ou apagar o arquivo.'],
     'geral-sw': ['sw.js lista um arquivo que não existe', 'Tirar da lista ARQUIVOS_ESSENCIAIS: um arquivo faltando impede o modo offline de instalar.'],
@@ -262,6 +264,27 @@ for (const arq of ['termos.html', 'privacidade.html']) {
     global_('ATB_SINONIMOS').forEach(([de, para, primeiro]) => [...para.split('|'), ...(primeiro ? [primeiro] : [])].forEach(alvo => {
         if (!secoes.some(s => alvo.split(' ').every(w => s.some(p => p.startsWith(w))))) achar('geral-atalhos', `${de.split('|')[0]} → ${alvo}`, 'nenhuma seção do menu com essas palavras');
     }));
+}
+
+// ---------- as próprias regras: não inchar e não vencer (faxina pedida pelo Dr. Jonas, 01/2027) ----------
+{
+    const pasta = p => { try { return fs.readdirSync(path.join(RAIZ, p)); } catch (e) { return []; } };
+    const textos = ['CLAUDE.md', 'AGENTS.md', ...pasta('.claude/rules').map(n => '.claude/rules/' + n), ...pasta('.claude/skills').map(n => `.claude/skills/${n}/SKILL.md`)];
+    if (ler('CLAUDE.md').length > 40000) achar('regras-tamanho', 'CLAUDE.md');
+    const travas = {};
+    for (const p of ['js', 'medicamentos', 'condutas', 'adulto']) for (const n of pasta(p)) if (n.endsWith('.js')) {
+        for (const m of ler(`${p}/${n}`).matchAll(/^const ([A-Z_]+_LIBERAD[AO]S?) = (true|false)/gm)) travas[m[1]] = m[2];
+    }
+    for (const arq of textos) {
+        const t = ler(arq);
+        for (const m of t.matchAll(/\b([A-Z_]+_LIBERAD[AO]S?) = (true|false)/g)) {
+            /* "para liberar, trocar para true" fala do futuro: só cobra o que o texto diz que está desligado ou ligado hoje */
+            if (travas[m[1]] && travas[m[1]] !== m[2] && !/\b(com|quando)\W*$/i.test(t.slice(Math.max(0, m.index - 12), m.index))) achar('regras-vencidas', `${arq}: ${m[1]}`, `o texto diz ${m[2]}, o código diz ${travas[m[1]]}`);
+        }
+        for (const m of t.matchAll(/(?<![\w\/.-])(?:js|css|medicamentos|condutas|adulto|testes)\/[\w\/-]+\.(?:js|css|json|html)\b/g)) {
+            if (!fs.existsSync(path.join(RAIZ, m[0]))) achar('regras-vencidas', `${arq}: ${m[0]}`, 'arquivo não existe');
+        }
+    }
 }
 
 const noIndex = new Set(locais);
