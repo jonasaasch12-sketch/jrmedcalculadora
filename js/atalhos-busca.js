@@ -1,12 +1,12 @@
 // =====================================================
-// ATALHOS "UMA BUSCA SÓ" (ideia 1, escolhida pelo Dr. Jonas em 01/2027; só no teste)
+// ATALHOS "UMA BUSCA SÓ" (ideia 1, escolhida pelo Dr. Jonas; liberada para todos em 01/2027)
 // Aberta: peso, idade e busca no alto; exame físico, orientações de alta e meus atalhos no meio; receita fixa embaixo.
 // Diminuída: só um campo de busca, na menor largura que o navegador aceita, para tampar o mínimo do prontuário. Copiou, diminui sozinha.
 // Antes dela ele experimentou a barra de botões (ideia 3, #563) e achou que ocupava muito espaço sobre o prontuário.
 // Os dados são os mesmos de js/atalhos.js (atalhosMeus, receita do app, textos dos cards): aqui só tem a tela e a busca.
 // Peso e idade são os MESMOS do app (#pesoInput / #idadeInput), porque a receita também é a mesma.
 // =====================================================
-const ATALHOS_BUSCA_LIBERADA = false; /* false = só no teste; no oficial continua a janela de js/atalhos.js */
+const ATALHOS_BUSCA_LIBERADA = true; /* liberada para todos (01/2027). false = o oficial volta para a janela antiga, em js/atalhos.js */
 function atalhosEmBusca() { return ATALHOS_BUSCA_LIBERADA || (typeof MODO_TESTE !== "undefined" && MODO_TESTE); }
 
 /* Medidas por dentro da janela. 240 × 52 é o mínimo que o Chrome aceita na janela por cima dos outros programas. */

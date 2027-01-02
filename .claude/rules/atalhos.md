@@ -23,7 +23,7 @@ Aprovado ou pedido pelo Dr. Jonas. Mudou o combinado: corrigir aqui no mesmo ped
 
 ## Tela "uma busca só" (js/atalhos-busca.js; 01/2027)
 
-Só no teste: `ATALHOS_BUSCA_LIBERADA = false`; no oficial continua a janela de js/atalhos.js, que também guarda os dados e os limites.
+Liberada para todos (`ATALHOS_BUSCA_LIBERADA = true`). js/atalhos.js guarda os dados, os limites e a janela antiga, desligada (só para poder voltar).
 
 - **Diminuída, a janela tampa o mínimo possível:** com a faixa do endereço e o X (do navegador, não dá para tirar), fica com 248 × 100. É o piso do
   Chrome ao diminuir uma janela aberta, medido em 01/2027: `resizeTo`/`resizeBy` menores são ignorados. Abrindo outra janela já pequena chega a 90, mas

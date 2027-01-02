@@ -383,7 +383,7 @@ function alternarAtalhosMinimizado(doc, win) {
 }
 
 function montarAtalhos(win) {
-    if (atalhosEmBusca()) { montarAtalhosBusca(win); return; } /* "uma busca só" (js/atalhos-busca.js), só no teste */
+    if (atalhosEmBusca()) { montarAtalhosBusca(win); return; } /* "uma busca só" (js/atalhos-busca.js); daqui para baixo é a janela antiga, guardada para poder voltar */
     let doc = win.document;
     doc.title = "JR MED · Atalhos";
     let st = doc.createElement("style"); st.textContent = ATALHOS_CSS; doc.head.appendChild(st);
