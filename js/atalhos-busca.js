@@ -681,8 +681,11 @@ function atbDigitou(ev) {
     else if (t.id === "ab-txt-nome") n.txtNome = t.value;
     else if (t.id === "ab-txt") n.txt = t.value;
 }
-/* Enter: do peso para a idade e da idade para a busca. Esc: apaga a busca */
+/* Enter: do peso para a idade e da idade para a busca. Esc: apaga a busca.
+   Tab: peso → idade → busca, sem parar em dias/meses/anos (igual à Prescrição, js/app.js; pedido do Dr. Jonas, 01/2027); Shift+Tab na busca volta para a idade */
 function atbTecla(ev) {
+    let tab = ev.key !== "Tab" ? "" : !ev.shiftKey && ["ab-idade", "ab-unidade"].includes(ev.target.id) ? "ab-busca" : ev.shiftKey && ev.target.id === "ab-busca" ? "ab-idade" : "";
+    if (tab) { ev.preventDefault(); let c = atbEl(tab); c.focus(); c.select(); return; }
     let ir = { "ab-peso": "ab-idade", "ab-idade": "ab-busca" }[ev.target.id];
     if (ev.key === "Enter" && ir) { ev.preventDefault(); let c = atbEl(ir); c.focus(); c.select(); }
     else if (ev.key === "Escape" && ev.target.id === "ab-busca" && ev.target.value) { ev.target.value = ""; atbDigitou(ev); }
