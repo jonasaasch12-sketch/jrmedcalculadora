@@ -18,7 +18,7 @@ igual, mas as duas versões passaram a ter históricos diferentes. Um caminho s�
 | Onde | Branch | Endereço | Quem vê |
 |---|---|---|---|
 | Trabalho | a branch da sessão | não é publicada | ninguém |
-| Teste | `teste` | jrmedprescricao.com.br/teste/ | só administradores (faixa vermelha) |
+| Teste | `teste` | jrmedprescricao.com.br/teste/ | administradores e equipe autorizada (faixa vermelha) |
 | Oficial | `main` | jrmedprescricao.com.br | toda a equipe |
 
 - Publicação automática: junção na `teste` roda `avisar-teste.yml`, que dispara `publicar.yml`;
@@ -31,7 +31,7 @@ igual, mas as duas versões passaram a ter históricos diferentes. Um caminho s�
 
 1. **Tudo entra pelo teste.** Nunca abrir pedido de uma branch de trabalho direto para a `main`.
 2. **Oficial só com "pode liberar"** do Dr. Jonas, nesta conversa, para esta mudança. Autorização
-   antiga não vale para mudança nova, e "deu certo" não é "pode liberar".
+   antiga não vale para mudança nova, e "deu certo" não é "pode liberar". Sem exceção: card feito durante uma conduta também espera (decisão de 01/2027).
 3. **Trabalho → teste: squash. Teste → oficial: merge commit**, com base `main` e origem `teste`.
    O squash cria um commit novo; se fosse usado na liberação, a `main` deixaria de conter a `teste`
    e as duas divergiriam.
@@ -109,6 +109,6 @@ Ele é médico, não programador. Português simples e curto, nesta ordem: o que
 
 ## Ferramentas
 
-- Na nuvem não há `gh`: usar as ferramentas de GitHub da sessão para abrir, ler e juntar pedidos e
-  para listar as execuções dos workflows.
+- GitHub: `gh api repos/...` para abrir, ler e juntar pedidos e para listar as execuções dos workflows (os comandos `gh pr` e `gh run` não funcionam na nuvem).
+  Sem `gh` na sessão: usar as ferramentas de GitHub que ela tiver.
 - Mensagens de commit e pedidos de mudança não levam nome de modelo de IA.
