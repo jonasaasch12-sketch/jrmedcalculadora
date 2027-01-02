@@ -1,12 +1,12 @@
 // =====================================================
-// ATALHOS "UMA BUSCA SÓ" (ideia 1, escolhida pelo Dr. Jonas em 01/2027; só no teste)
+// ATALHOS "UMA BUSCA SÓ" (ideia 1, escolhida pelo Dr. Jonas; liberada para todos em 01/2027)
 // Aberta: peso, idade e busca no alto; exame físico, orientações de alta e meus atalhos no meio; receita fixa embaixo.
 // Diminuída: só um campo de busca, na menor largura que o navegador aceita, para tampar o mínimo do prontuário. Copiou, diminui sozinha.
 // Antes dela ele experimentou a barra de botões (ideia 3, #563) e achou que ocupava muito espaço sobre o prontuário.
 // Os dados são os mesmos de js/atalhos.js (atalhosMeus, receita do app, textos dos cards): aqui só tem a tela e a busca.
 // Peso e idade são os MESMOS do app (#pesoInput / #idadeInput), porque a receita também é a mesma.
 // =====================================================
-const ATALHOS_BUSCA_LIBERADA = false; /* false = só no teste; no oficial continua a janela de js/atalhos.js */
+const ATALHOS_BUSCA_LIBERADA = true; /* liberada para todos (01/2027). false = o oficial volta para a janela antiga, em js/atalhos.js */
 function atalhosEmBusca() { return ATALHOS_BUSCA_LIBERADA || (typeof MODO_TESTE !== "undefined" && MODO_TESTE); }
 
 /* Medidas por dentro da janela. 240 × 52 é o mínimo que o Chrome aceita na janela por cima dos outros programas. */
@@ -310,7 +310,7 @@ function atbIc(n) { return `<svg class="i" viewBox="0 0 24 24" aria-hidden="true
 
 /* As cores vêm do padrão do app (--p-*, css/padrao.css): claro e escuro saem de lá. As --p-at-* são desta janela: "azul forte", escolha
    do Dr. Jonas (01/2027), porque o cinza-claro sumia no monitor do hospital. Botão aqui é sempre cheio ou com contorno, nunca só cinza-claro. */
-const ATB_CORES = ["--p-at-azul", "--p-at-botao", "--p-at-campo", "--p-at-divisa", "--p-at-foco", "--p-at-hover", "--p-at-legenda", "--p-at-letra", "--p-at-linha", "--p-at-nao", "--p-at-suave", "--p-at-suave-2", "--p-at-topo", "--p-atencao-claro", "--p-atencao-texto", "--p-cartao", "--p-logo", "--p-perigo-claro", "--p-perigo-texto", "--p-seguro", "--p-seguro-claro", "--p-texto"];
+const ATB_CORES = ["--p-at-azul", "--p-at-botao", "--p-at-campo", "--p-at-divisa", "--p-at-foco", "--p-at-hover", "--p-at-legenda", "--p-at-letra", "--p-at-linha", "--p-at-nao", "--p-at-suave", "--p-at-suave-2", "--p-at-topo", "--p-atencao-claro", "--p-atencao-texto", "--p-cartao", "--p-logo", "--p-perigo-claro", "--p-perigo-texto", "--p-seguro", "--p-seguro-claro", "--p-sombra-hover", "--p-texto"];
 const ATB_CSS = `
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{height:100%;margin:0}
@@ -352,7 +352,6 @@ h3{display:flex;align-items:center;justify-content:space-between;margin:12px 2px
 .ch>span,.ch .novo{display:inline-flex;border-radius:99px;background:var(--p-at-suave);box-shadow:inset 0 0 0 1.5px var(--p-at-linha);color:var(--p-at-letra);height:38px}
 .ch button{border:0;background:none;border-radius:99px;height:38px;padding:0 12px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:7px;max-width:300px}
 .ch button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ch button:hover{text-decoration:underline;text-underline-offset:3px}
 .ch .po{padding:0 9px 0 7px;background:var(--p-at-botao);color:#fff;border-radius:0 99px 99px 0}.ch .po:hover{background:var(--p-at-hover)}.ch .no{padding-right:8px;border-radius:99px 0 0 99px}
 .ch svg{width:16px;height:16px;stroke-width:2.2;color:var(--p-at-azul)}.ch .novo svg,.ch .po svg{color:inherit}
 .dica{font-size:13px;color:var(--p-at-legenda);margin:8px 2px 0}.num{font-size:12.5px}
@@ -392,6 +391,20 @@ h3{display:flex;align-items:center;justify-content:space-between;margin:12px 2px
 textarea.campo{height:130px;padding:10px 12px;font-size:14px;line-height:1.45;resize:vertical}.cima{margin-top:8px}
 .abas{display:flex;gap:4px;background:var(--p-at-suave-2);border-radius:10px;padding:3px;margin-bottom:10px}
 .abas button{flex:1;min-height:36px;border:0;background:none;border-radius:8px;font-size:13.5px;font-weight:500;line-height:1.2;color:var(--p-at-legenda)}.abas button[aria-selected=true]{background:var(--p-at-botao);color:#fff;font-weight:700}
+/* movimento ao passar o mouse, como na página pública (pedido do Dr. Jonas, 01/2027): o botão sobe e o ícone mexe. Só com mouse: no tablet, não. */
+svg.i{transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.ex button,.ch>span,.ch .novo,.op,.pri{transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,background .2s}
+@media(hover:hover){
+.ex button:hover,.ch>span:hover,.ch .novo:hover,.op:not(.nao):hover,.pri:not(:disabled):hover{transform:translateY(-2px)}
+.ex button:hover,.op:not(.nao):hover,.pri:not(:disabled):hover{box-shadow:var(--p-sombra-hover)}
+.ch>span:hover,.ch .novo:hover{background:var(--p-at-suave-2);box-shadow:inset 0 0 0 2px var(--p-at-botao),var(--p-sombra-hover)}
+.ex button:hover svg{transform:scale(1.3) rotate(-8deg)}
+.ch button:hover svg,.op .por:hover>svg,.op .cop:hover svg,.pri:not(:disabled):hover svg,.lig:hover svg,.ln .pr:hover>svg,.mini .abre:hover svg{transform:scale(1.25)}
+.ch>span:hover .po svg{transform:scale(1.15)}.ch .po:hover svg,.ch .novo:hover svg{transform:rotate(90deg) scale(1.25)!important}
+.ib:hover svg{transform:scale(1.18)}.ib[data-novo]:hover svg{transform:rotate(-70deg) scale(1.1)}.ib[data-fechar]:hover svg{transform:translateY(3px)}
+.ex button:active,.ch>span:active,.ch .novo:active,.op:not(.nao):active,.pri:not(:disabled):active{transform:translateY(0) scale(.98)}
+}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 `;
 
 function atbDoc() { return janelaAtalhos && !janelaAtalhos.closed ? janelaAtalhos.document : null; }
@@ -668,8 +681,11 @@ function atbDigitou(ev) {
     else if (t.id === "ab-txt-nome") n.txtNome = t.value;
     else if (t.id === "ab-txt") n.txt = t.value;
 }
-/* Enter: do peso para a idade e da idade para a busca. Esc: apaga a busca */
+/* Enter: do peso para a idade e da idade para a busca. Esc: apaga a busca.
+   Tab: peso → idade → busca, sem parar em dias/meses/anos (igual à Prescrição, js/app.js; pedido do Dr. Jonas, 01/2027); Shift+Tab na busca volta para a idade */
 function atbTecla(ev) {
+    let tab = ev.key !== "Tab" ? "" : !ev.shiftKey && ["ab-idade", "ab-unidade"].includes(ev.target.id) ? "ab-busca" : ev.shiftKey && ev.target.id === "ab-busca" ? "ab-idade" : "";
+    if (tab) { ev.preventDefault(); let c = atbEl(tab); c.focus(); c.select(); return; }
     let ir = { "ab-peso": "ab-idade", "ab-idade": "ab-busca" }[ev.target.id];
     if (ev.key === "Enter" && ir) { ev.preventDefault(); let c = atbEl(ir); c.focus(); c.select(); }
     else if (ev.key === "Escape" && ev.target.id === "ab-busca" && ev.target.value) { ev.target.value = ""; atbDigitou(ev); }
