@@ -36,6 +36,7 @@ Só no teste: `ATALHOS_BUSCA_LIBERADA = false`; no oficial continua a janela de 
 - **Cor "azul forte"** (escolhida entre três tons; o cinza-claro sumia no monitor apagado do hospital): alto e botões principais em azul cheio,
   os outros em azul médio com contorno, **nunca botão só cinza-claro sobre branco**. Peso e idade ficam em laranja-claro enquanto faltam.
   Variáveis `--p-at-*` em css/padrao.css (claro e escuro), copiadas para a janela por `ATB_CORES`: cor nova usada no `ATB_CSS` entra nessa lista.
+- **Tab:** peso → idade → busca, sem parar em dias/meses/anos; Shift+Tab na busca volta para a idade (igual à Prescrição). Enter faz o mesmo caminho.
 - **Movimento ao passar o mouse**, como na página pública: o botão sobe 2px e o ícone mexe (nada de sublinhado). Só com mouse (`hover:hover`).
 - **Busca:** segue as "Regras fixas da busca" do CLAUDE.md. `ATB_MESMO` = o mesmo remédio em vários cards aparece uma vez só, com um botão por
   apresentação ou doença já com a dose. `ATB_SINONIMOS` = fala comum → seção do menu.
